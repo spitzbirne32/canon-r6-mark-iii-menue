@@ -251,7 +251,7 @@ const releaseNoCard = choice('Auslöser ohne Karte betätigen', enable, 'Bei „
 // ---------- Assistenz ----------
 const digitalIs = (extra = {}) => choice('{mov} Digital-IS', '*Aus ; Ein ; Erweitert = Stärker, mit deutlichem Beschnitt.', 'Zusätzliche elektronische Stabilisierung für Movies.', { note: 'Beschneidet das Bild. Nicht mit RAW-Movies.', tags: 'digital is, videostabilisierung', ...extra });
 const isMode = still => menu('IS (Bildstabilisator) Modus', [
-  choice('IS Modus', '*Ein ; Aus', 'Stabilisator im Gehäuse.', { note: 'Bei Objektiven mit IS-Schalter gilt der Schalter am Objektiv.' }),
+  choice('IS Modus', '*Ein ; Aus', 'Schaltet den Bildstabilisator im Objektiv ein oder aus.', { note: 'Erscheint nur mit IS-Objektiven ohne IS-Schalter. Hat das Objektiv einen Schalter, gilt dieser.' }),
   digitalIs(),
   ...(still
     ? [choice('Foto-Stabilisierung', '*Immer ; Nur Aufnahme = Nur während der Belichtung.', 'Wann beim Fotografieren stabilisiert wird.')]
@@ -261,7 +261,7 @@ const isMode = still => menu('IS (Bildstabilisator) Modus', [
 
 const meteringTimer = choice('Messtimer', '4 Sek. ; *8 Sek. ; 16 Sek. ; 30 Sek. ; 1 Min. ; 10 Min. ; 30 Min.', 'Wie lange Belichtungswerte nach dem Antippen des Auslösers angezeigt bleiben.', { man: '4_0580', tags: 'belichtungsmessung dauer' });
 const imageReview = menu('Bildrückschau', [
-  choice('Rückschauzeit', '~Aus|Off ; *2 Sek. ; 4 Sek. ; 8 Sek. ; Halten = Bis zur nächsten Bedienung.', 'Wie lange ein Foto nach der Aufnahme gezeigt wird.'),
+  choice('Rückschauzeit', '~Aus|Off ; *2 Sek. ; 4 Sek. ; 8 Sek. ; Halten = So lange, bis der Bildschirm nach der Zeit im Stromsparmodus ausgeht.', 'Wie lange ein Foto nach der Aufnahme gezeigt wird.'),
   choice('Sucheranzeige', disable, 'Zeigt die Rückschau auch im Sucher.'),
 ], 'Zeigt das Foto direkt nach der Aufnahme an.', { man: '4_0590', tags: 'bild nach aufnahme anzeigen, vorschau, review, rückschau ausschalten' });
 const highSpeedDisplay = choice('{shooting-high2}Schnellanzeige', 'Aktivieren ; *Deaktiv.', 'Wechselt bei schnellen Serien zwischen aufgenommenem Bild und Livebild, damit sich Motive leichter verfolgen lassen.', { man: '4_0600', note: 'Nur mit Reihenaufnahme „hohe Geschwindigkeit“. Nicht mit simuliertem optischem Sucher und nur bei bestimmten Einstellungen von „Simulation anzeigen“.' });

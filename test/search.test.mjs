@@ -95,3 +95,26 @@ test('eine Funktion, die sich auf viele Tasten legen lässt, erscheint nur einma
   const hits = search(index, 'augen af', { mode: 'photo', limit: 40 }).filter(h => h.option !== undefined).map(h => h.trail.at(-1).de + '/' + h.node.options[h.option].de);
   assert.equal(new Set(hits).size, hits.length, hits.join(' | '));
 });
+
+test('Bedienverben lenken die Suche nicht um', () => {
+  const place = q => { const [h] = search(index, q, { mode: 'photo' }); return h && [h.path.tab, h.path.page, h.path.row].join('/'); }; // dieselbe Menüzeile genügt
+  const nouns = 'belichtungskorrektur;iso;weißabgleich;bildstil;zebra;datum;wlan;piepton;histogramm;serienbild;copyright;messmethode;canon log;bluetooth;sprache'.split(';');
+  for (const noun of nouns) for (const q of [`${noun} ändern`, `${noun} einstellen`, `${noun} ausschalten`, `${noun} aktivieren`, `wie ändere ich ${noun}`, `wo kann ich ${noun} einstellen`]) {
+    assert.ok(place(noun), noun);
+    assert.equal(place(q), place(noun), q);
+  }
+});
+
+test('steht das Verb im Menünamen, zählt es weiter', () => {
+  assert.equal(first('Movie-Rot.info ändern'), 'Movie-Rot.info ändern');
+  assert.equal(first('Sucher-Info/Einstellungen ändern'), 'Sucher-Info/Einstellungen ändern');
+  assert.ok(names('ändern').length > 0, 'allein bleibt das Verb ein Suchwort');
+});
+
+test('naheliegende Wörter führen an die richtige Stelle', () => {
+  const first = { 'bilder drehen': 'Fotos drehen', 'bild drehen': 'Fotos drehen', 'display aus': 'Stromsparmodus', 'display ausschalten': 'Stromsparmodus', individualmodus: 'Indiv. Aufnahmemodus (C1-C3)' };
+  for (const [q, want] of Object.entries(first)) {
+    const [hit] = search(index, q, { mode: 'photo' });
+    assert.ok(hit && [...hit.trail, hit.node].some(n => n.de === want), `${q} → ${hit?.node.de}`);
+  }
+});

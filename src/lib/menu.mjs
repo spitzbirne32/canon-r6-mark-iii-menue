@@ -54,6 +54,12 @@ export function setValue(s, node, value) {
   save(s);
 }
 
+// Zieht die Markierung nach, wenn sich der Wert der offenen Ansicht von außen geändert hat
+export function showValue(s) {
+  const { node } = screen(s);
+  if (node?.type === 'choice' || node?.type === 'range') s.cursor = getValue(s, node);
+}
+
 export const isChanged = (s, node) => JSON.stringify(getValue(s, node)) !== JSON.stringify(node.def);
 
 export function resetAll(s) {

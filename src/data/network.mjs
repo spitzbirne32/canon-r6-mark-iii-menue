@@ -61,7 +61,7 @@ const ftp = menu('{ftp-server} Bilder zum FTP-Server übertr.', [
   ], 'Was wann gesendet wird.'),
 ], 'Sendet Bilder direkt an einen FTP-Server, zum Beispiel eine Redaktion oder das eigene NAS.', { man: '7_0070', tags: 'ftp, ftps, sftp, nas, server' });
 const advanced = menu('Erweiterte Verbindung', [
-  action('M. Smartphone verb.(Tablet)', 'Verbindung mit dem Smartphone über ein vorhandenes WLAN statt direkt.'),
+  action('M. Smartphone verb.(Tablet)', 'Direkte WLAN-Verbindung, um die Kamera mit der App Camera Connect zu steuern.'),
   menu('Camera Control API', [
     menu('Verbinden', [action('Mit Assistenten hinzufügen', 'Geführte Einrichtung.'), action('Manuell hinzufügen', 'Netzwerkdaten selbst eingeben.')], 'Verbindung für die API anlegen.'),
     action('Verbindungen prüfen/bearbeiten', 'Gespeicherte Verbindungen ändern.', { note: 'Abgeblendet, bis eine Verbindung besteht.' }),
@@ -71,7 +71,7 @@ const advanced = menu('Erweiterte Verbindung', [
     info('Portnummer (HTTPS)', 'Netzwerkport für verschlüsselten Zugriff.'),
     choice('HTTPS', enable, 'Verschlüsselt die Verbindung.'),
   ], 'Schnittstelle für eigene Programme, die die Kamera über das Netzwerk steuern.', { tags: 'ccapi, api, programmieren' }),
-], 'Verbindungen für besondere Fälle: Smartphone über ein bestehendes WLAN und die Programmierschnittstelle CCAPI.', { man: '7_0080', tags: 'ccapi, api, heimnetz' });
+], 'Verbindungen für besondere Fälle: Smartphone direkt per WLAN und die Programmierschnittstelle CCAPI.', { man: '7_0080', tags: 'ccapi, api, heimnetz' });
 
 const usbStream = action('{computer} USB (UVC/UAC)-Streaming', 'Macht die Kamera per USB zur Webcam für Videokonferenz oder Livestream.', { man: '7_0090', tags: 'webcam, zoom, teams, obs, streaming, uvc' });
 const hdmiStream = action('{computer} HDMI-Streaming', 'Gibt das Kamerabild über HDMI für einen Livestream aus.', { man: '7_0100', tags: 'capture card, obs, livestream' });

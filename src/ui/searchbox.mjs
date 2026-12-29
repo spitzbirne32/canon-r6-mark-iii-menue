@@ -26,7 +26,7 @@ export function searchBox({ index, getMode, getLang, onPick }) {
     const text = input.value.trim();
     clear.hidden = !input.value;
     hits = text ? search(index, text, { mode: getMode(), limit: 40 }) : [];
-    active = Math.min(active, Math.max(hits.length - 1, 0));
+    active = text ? Math.min(Math.max(active, 0), Math.max(hits.length - 1, 0)) : -1; // ein Vorschlag ist erst nach einer Pfeiltaste markiert
     if (!text) head.textContent = 'Oft gesucht';
     else if (hits.length) head.textContent = hits.length === 1 ? '1 Treffer' : hits.length === 40 ? 'Die 40 besten Treffer' : `${hits.length} Treffer`;
     else head.textContent = `Nichts gefunden zu „${text}“. Ein anderes Wort hilft oft, zum Beispiel die Funktion statt des Namens.`;
@@ -35,14 +35,15 @@ export function searchBox({ index, getMode, getLang, onPick }) {
   }
   function mark() {
     const options = [...list.children];
-    options.forEach((li, i) => li.setAttribute('aria-selected', String(Boolean(input.value.trim()) && i === active)));
-    const li = input.value.trim() ? options[active] : null;
+    options.forEach((li, i) => li.setAttribute('aria-selected', String(i === active)));
+    const li = options[active];
     if (li) input.setAttribute('aria-activedescendant', li.id); else input.removeAttribute('aria-activedescendant');
     if (!li) return;
     if (li.offsetTop < list.scrollTop) list.scrollTop = li.offsetTop;
     else if (li.offsetTop + li.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = li.offsetTop + li.offsetHeight - list.clientHeight;
   }
   const show = on => { box.hidden = !on; input.setAttribute('aria-expanded', String(on)); if (on) draw(); };
+  function suggest(text) { input.value = text; active = 0; draw(); }
   function pick(i) {
     const hit = hits[i];
     if (!hit) return;
@@ -57,15 +58,16 @@ export function searchBox({ index, getMode, getLang, onPick }) {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
       if (box.hidden) return show(true);
-      if (hits.length) { active = (active + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; mark(); }
-    } else if (e.key === 'Enter') { e.preventDefault(); pick(active); }
+      const n = list.children.length;
+      if (n) { active = e.key === 'ArrowDown' ? (active + 1) % n : (Math.max(active, 0) - 1 + n) % n; mark(); }
+    } else if (e.key === 'Enter') { e.preventDefault(); if (input.value.trim()) pick(active); else if (active >= 0) suggest(COMMON[active]); }
     else if (e.key === 'Escape') { e.stopPropagation(); if (box.hidden || !input.value) { show(false); input.blur(); } else { input.value = ''; show(true); } }
   });
   // mousedown statt click, damit das Feld den Fokus nicht vorher verliert
   list.addEventListener('mousedown', e => e.preventDefault());
   list.addEventListener('click', e => {
     const li = e.target.closest('li');
-    if (li?.dataset.common) { input.value = li.dataset.common; active = 0; draw(); input.focus(); } else if (li) pick(Number(li.dataset.hit));
+    if (li?.dataset.common) { suggest(li.dataset.common); input.focus(); } else if (li) pick(Number(li.dataset.hit));
   });
   clear.addEventListener('click', () => { input.value = ''; input.focus(); show(true); });
   document.addEventListener('pointerdown', e => { if (!e.target.closest('.find')) show(false); });

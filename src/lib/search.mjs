@@ -1,5 +1,7 @@
 // Suche über alle Menüpunkte und Optionen: beide Sprachen, Schlagwörter, Tippfehler.
 const STOP = new Set('wie was wo ist sind ich man mir mein meine den dem der die das des ein eine einen einer im in am an auf zu zum zur von mit fur und oder kann stelle stellen finde the a to of how do i where is my'.split(' '));
+// Was man mit einer Einstellung tut („zebra einschalten“), sagt nichts darüber, wo sie liegt
+const VERBS = new Set('andern andere andert einstellen einstelle einstellung einstellungen setzen festlegen wahlen auswahlen wechseln umstellen verstellen aktivieren aktiviere deaktivieren deaktiviere einschalten ausschalten anschalten abschalten schalten anmachen ausmachen menu menupunkt'.split(' '));
 // Symbole, nach denen man auch als Wort sucht
 const SPOKEN = { CP: 'cp', craw: 'craw', raw: 'raw' };
 
@@ -38,8 +40,11 @@ export function buildIndex(tabs, menu) {
     })(item, [], []);
   })));
   const list = [...entries.values()];
+  // Hier darf ein Bedienverb mitzählen: in Namen und Schlagwörtern, bei Optionen nur, wenn der volle Name dasteht.
+  // „ISO einstellen“ ist auch eine Tastenfunktion, gesucht ist damit aber die Einstellung selbst.
+  const named = { part: list.flatMap(e => [...e.title.list, ...e.tags.list]), whole: new Set(list.flatMap(e => e.options.flatMap(o => o.list)).filter(p => p.split(' ').length > 2)) };
   const vocabulary = new Set(list.flatMap(e => [e.title, e.tags, e.desc, e.trailWords, ...e.options].flatMap(f => f.words)));
-  return { list, vocabulary: [...vocabulary], entries };
+  return { list, vocabulary: [...vocabulary], entries, named };
 }
 
 // Wege zu einem Punkt je Modus: { photo?: Path, movie?: Path }
@@ -109,7 +114,9 @@ export function search(index, text, { mode = 'photo', limit = 30 } = {}) {
   if (!all.length) return [];
   // Füllwörter nur in ganzen Sätzen überlesen, sonst ginge „IS Modus“ verloren.
   const kept = all.length > 2 ? all.filter(w => !STOP.has(w)) : all;
-  const words = kept.length ? kept : all;
+  // Bedienverben zählen nur, wenn sie wirklich so im Menü stehen („Movie-Rot.info ändern“).
+  const topic = kept.filter(w => !VERBS.has(w)), phrase = kept.join(' ');
+  const words = topic.length && topic.length < kept.length && !index.named.whole.has(phrase) && !index.named.part.some(n => ` ${n} `.includes(` ${phrase} `)) ? topic : kept.length ? kept : all;
   const tokens = words.map(token => new Map(index.vocabulary.map(w => [w, likeness(token, w)]).filter(([, s]) => s > 0)));
   const queries = [all.join(' '), words.join(' ')];
   const run = strict => {

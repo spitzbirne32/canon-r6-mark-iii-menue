@@ -3,7 +3,7 @@ import { action, choice, info, menu, multi, page, range } from './dsl.mjs';
 const offOn = '*Aus ; Ein', enable = '*Aktivieren ; Deaktiv.', disable = '*Deaktiv. ; Aktivieren';
 
 const recordFunc = menu('Aufn.funkt.+Karte/Ordner ausw', [
-  choice('{still}/{mov} separat', disable, 'Bei „Aktivieren“ lassen sich Karten für Fotos und Movies getrennt festlegen.', { note: 'Ausgeschaltet sind einige Punkte darunter gemeinsam für Fotos und Movies.' }),
+  choice('{still}/{mov} separat', disable, 'Bei „Aktivieren“ teilt die Kamera selbst auf: Movies auf Karte 1, Fotos auf Karte 2.', { note: 'Aufnahmeoptionen und Kartenwahl für Fotos und Movies darunter sind dann gesperrt.' }),
   choice('{still} Aufn.opt.', '*Standard = Nur auf die gewählte Karte. ; Auto.Kartenumsch. = Wechselt zur zweiten Karte, wenn die erste voll ist. ; Separate Aufzeich = Verschiedene Bildqualität je Karte, zum Beispiel RAW auf 1 und JPEG auf 2. ; Mehrfachaufzeichn = Gleiches Bild auf beide Karten.', 'Wie Fotos auf zwei Karten verteilt werden.', { tags: 'backup, sicherung, zweite karte, raw und jpeg trennen, spiegeln' }),
   choice('{mov} Aufn.opt.', '*Standard = Nur auf die gewählte Karte. ; Relay-Aufnahme = Läuft auf der zweiten Karte weiter, wenn die erste voll ist. ; ~{card1}Haupt {card2}Proxy|{card1}Main {card2}Proxy = Zusätzlich kleine Dateien für den Schnitt. ; ~{card1}Haupt {card2}Sub|{card1}Main {card2}Sub ; Mehrfachaufzeichn = Gleicher Movie auf beide Karten.', 'Wie Movies auf zwei Karten verteilt werden.', { tags: 'proxy, relay, backup video' }),
   choice('{still} Aufn./Play', '~{card1}|{card1} ; *~{card2}|{card2}', 'Karte für Aufnahme und Wiedergabe von Fotos.', { tags: 'karte auswählen, kartenslot, slot, cfexpress, sd karte' }),
@@ -22,7 +22,7 @@ const fileName = menu('Dateiname', [
     action('Änderung Nutzereinstellung2', 'Drei Zeichen festlegen, die Kamera ergänzt die Bildgröße.'),
   ], 'Namen von Fotodateien.'),
   menu('Movies', [
-    info('Kameraindex', 'Ein Buchstabe pro Kamera, hilfreich bei mehreren Kameras.', { value: 'A_' }),
+    info('Kameraindex', 'Zwei Zeichen, an denen sich mehrere Kameras unterscheiden lassen.', { value: 'A_' }),
     info('Rollennummer', 'Nummer der Karte, zählt bei jeder neuen Karte weiter.', { value: '0001' }),
     info('Clip-Nummer', 'Laufende Nummer des Movies.', { value: '001' }),
     info('Benutzerdefiniert', 'Fünf eigene Zeichen.', { value: 'CANON' }),
@@ -92,7 +92,7 @@ const power = menu('Stromsparmodus', [
   choice('Bildschirm aus', '*~Deaktiv.|Disable', 'Wann der Bildschirm ausgeht.', { partial: true }),
   choice('Autom. Absch.', '*~30 Sek.|30 sec.', 'Wann sich die Kamera ausschaltet.', { partial: true, tags: 'automatische abschaltung, geht aus, schaltet sich aus' }),
   choice('Sucher aus', '*~1 Min.|1 min.', 'Wann der Sucher ausgeht.', { partial: true }),
-], 'Schaltet Bildschirm, Sucher und Kamera bei Nichtgebrauch ab.', { man: '8_0270', tags: 'akku sparen, auto power off, automatische abschaltung, standby, energiesparen, kamera geht aus' });
+], 'Schaltet Bildschirm, Sucher und Kamera bei Nichtgebrauch ab.', { man: '8_0270', tags: 'akku sparen, auto power off, automatische abschaltung, standby, energiesparen, kamera geht aus, display aus, display ausschalten, bildschirm ausschalten' });
 
 const resetCam = menu('Kam. zurücks.', [
   action('Einz. Einstell. zurücksetzen', 'Setzt nur ausgewählte Bereiche zurück, zum Beispiel C1 bis C3.'),
@@ -102,7 +102,7 @@ const customModes = menu('Indiv. Aufnahmemodus (C1-C3)', [
   menu('Einstellungen registrieren', ['C1', 'C2', 'C3'].map(c => action(`Individual-Aufnahmemodus: ${c}`, `Speichert die aktuellen Einstellungen auf ${c} am Modus-Wahlrad.`)), 'Aktuelle Einstellungen auf das Modus-Wahlrad legen.'),
   menu('Einstellungen löschen|Clear settings', ['C1', 'C2', 'C3'].map(c => action(`Individual-Aufnahmemodus: ${c}`, `Setzt ${c} auf den Auslieferungszustand zurück.`)), 'Speicherplatz leeren.'),
   choice('Auto-Aktualisier.', disable, 'Übernimmt Änderungen, die im Modus C1 bis C3 gemacht werden, dauerhaft.'),
-], 'Speichert komplette Kameraeinstellungen auf C1, C2 oder C3 am Modus-Wahlrad.', { man: '8_0290', tags: 'c1, c2, c3, custom modus, benutzereinstellung, eigene einstellungen speichern, preset' });
+], 'Speichert komplette Kameraeinstellungen auf C1, C2 oder C3 am Modus-Wahlrad.', { man: '8_0290', tags: 'c1, c2, c3, custom modus, benutzereinstellung, eigene einstellungen speichern, preset, individualmodus' });
 const camSettings = menu('Kam.-Einst.Karte speich./lad.', [action('Auf Karte speichern', 'Sichert Menü, Bedienung und C1 bis C3 als Datei.'), action('Von Karte laden', 'Übernimmt eine gesicherte Datei.')], 'Sichert alle Kameraeinstellungen auf der Karte, zum Beispiel vor einem Firmware-Update.', { man: '8_0300', note: 'Nur zwischen Kameras desselben Modells.', tags: 'backup, einstellungen sichern, exportieren' });
 
 const battery = info('Info Akkuladung', 'Zeigt Ladezustand, Auslösungen seit dem Laden und Zustand des Akkus. Mehrere Akkus lassen sich mit INFO registrieren.', { man: '8_0310', tags: 'akku, akkustand, akkuanzeige, batterie, akkuzustand, lp-e6p, prozent' });

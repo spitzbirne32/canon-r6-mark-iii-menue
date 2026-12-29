@@ -91,3 +91,17 @@ test('Erklärungen sind eigene Texte ohne Reste aus der Datenpflege', () => {
   each((n, where) => { if ([n.desc, n.note, n.de, n.en, ...(n.options ?? []).flatMap(o => [o.de, o.en, o.desc])].some(s => /TODO|\?\?|undefined|¦|\s{2}/.test(s ?? ''))) bad.push(where); });
   assert.deepEqual(bad, []);
 });
+
+test('Erklärungen, die dem Handbuch widersprachen, sagen jetzt dasselbe wie das Handbuch', () => {
+  const all = nodes => nodes.flatMap(n => [n, ...all(n.children ?? [])]);
+  const nodes = all(MENU.photo.flat().flatMap(p => p.items));
+  const text = name => { const n = nodes.find(x => x.de === name); return `${n.desc} ${n.note ?? ''}`; };
+  assert.match(text('{still}/{mov} separat'), /Movies auf Karte 1.*Fotos auf Karte 2.*gesperrt/); // 8_0030
+  assert.match(text('Kameraindex'), /Zwei Zeichen/); // 8_0060
+  assert.match(text('IS Modus'), /Objektiv.*ohne IS-Schalter/); // 4_0530
+  assert.doesNotMatch(text('IS Modus'), /Gehäuse/);
+  const advanced = nodes.find(n => n.de === 'Erweiterte Verbindung');
+  assert.match(advanced.desc, /direkt/); assert.match(advanced.children[0].desc, /[Dd]irekte WLAN-Verbindung/); // 7_0080
+  const hold = nodes.find(n => n.de === 'Rückschauzeit').options.find(o => o.de === 'Halten');
+  assert.match(hold.desc, /Stromsparmodus/); // 4_0590
+});

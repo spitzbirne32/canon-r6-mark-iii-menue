@@ -302,7 +302,7 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
     <kbd class="find-key" aria-hidden="true">/</kbd>
     <button type="button" class="find-clear" id="clear" aria-label="Suche leeren" data-icon="close" hidden></button>
     <div class="hits" id="hits-box" hidden>
-      <p class="hits-head" id="hits-head"></p>
+      <p class="hits-head" id="hits-head" aria-live="polite"></p>
       <ul id="hits" role="listbox" aria-label="Treffer"></ul>
     </div>
   </section>
@@ -1678,7 +1678,7 @@ const releaseNoCard = choice('Auslöser ohne Karte betätigen', enable, 'Bei „
 // ---------- Assistenz ----------
 const digitalIs = (extra = {}) => choice('{mov} Digital-IS', '*Aus ; Ein ; Erweitert = Stärker, mit deutlichem Beschnitt.', 'Zusätzliche elektronische Stabilisierung für Movies.', { note: 'Beschneidet das Bild. Nicht mit RAW-Movies.', tags: 'digital is, videostabilisierung', ...extra });
 const isMode = still => menu('IS (Bildstabilisator) Modus', [
-  choice('IS Modus', '*Ein ; Aus', 'Stabilisator im Gehäuse.', { note: 'Bei Objektiven mit IS-Schalter gilt der Schalter am Objektiv.' }),
+  choice('IS Modus', '*Ein ; Aus', 'Schaltet den Bildstabilisator im Objektiv ein oder aus.', { note: 'Erscheint nur mit IS-Objektiven ohne IS-Schalter. Hat das Objektiv einen Schalter, gilt dieser.' }),
   digitalIs(),
   ...(still
     ? [choice('Foto-Stabilisierung', '*Immer ; Nur Aufnahme = Nur während der Belichtung.', 'Wann beim Fotografieren stabilisiert wird.')]
@@ -1688,7 +1688,7 @@ const isMode = still => menu('IS (Bildstabilisator) Modus', [
 
 const meteringTimer = choice('Messtimer', '4 Sek. ; *8 Sek. ; 16 Sek. ; 30 Sek. ; 1 Min. ; 10 Min. ; 30 Min.', 'Wie lange Belichtungswerte nach dem Antippen des Auslösers angezeigt bleiben.', { man: '4_0580', tags: 'belichtungsmessung dauer' });
 const imageReview = menu('Bildrückschau', [
-  choice('Rückschauzeit', '~Aus|Off ; *2 Sek. ; 4 Sek. ; 8 Sek. ; Halten = Bis zur nächsten Bedienung.', 'Wie lange ein Foto nach der Aufnahme gezeigt wird.'),
+  choice('Rückschauzeit', '~Aus|Off ; *2 Sek. ; 4 Sek. ; 8 Sek. ; Halten = So lange, bis der Bildschirm nach der Zeit im Stromsparmodus ausgeht.', 'Wie lange ein Foto nach der Aufnahme gezeigt wird.'),
   choice('Sucheranzeige', disable, 'Zeigt die Rückschau auch im Sucher.'),
 ], 'Zeigt das Foto direkt nach der Aufnahme an.', { man: '4_0590', tags: 'bild nach aufnahme anzeigen, vorschau, review, rückschau ausschalten' });
 const highSpeedDisplay = choice('{shooting-high2}Schnellanzeige', 'Aktivieren ; *Deaktiv.', 'Wechselt bei schnellen Serien zwischen aufgenommenem Bild und Livebild, damit sich Motive leichter verfolgen lassen.', { man: '4_0600', note: 'Nur mit Reihenaufnahme „hohe Geschwindigkeit“. Nicht mit simuliertem optischem Sucher und nur bei bestimmten Einstellungen von „Simulation anzeigen“.' });
@@ -1977,7 +1977,7 @@ const erase = menu('Bilder löschen', acts(
   ['Alle Bilder im Ordner', 'Löscht alle ungeschützten Bilder des Ordners.'],
   ['Alle Bilder auf Karte', 'Löscht alle ungeschützten Bilder der Karte.'],
 ), 'Löscht mehrere Bilder auf einmal. Geschützte Bilder bleiben erhalten.', { man: '6_0110', tags: 'bild löschen, foto löschen, delete, entfernen, papierkorb' });
-const rotate = action('Fotos drehen', 'Dreht ein Foto bei jedem Druck auf SET weiter: 90°, 270°, 0°.', { man: '6_0120', tags: 'hochkant, rotieren' });
+const rotate = action('Fotos drehen', 'Dreht ein Foto bei jedem Druck auf SET weiter: 90°, 270°, 0°.', { man: '6_0120', tags: 'hochkant, rotieren, bilder drehen, bild drehen' });
 const rotateMovie = action('Movie-Rot.info ändern', 'Ändert, welche Seite eines Movies am Handy oder Computer oben ist.', { man: '6_0130', tags: 'video drehen, hochkant video' });
 const rating = menu('Bewertung', acts(
   ['Bilder auswählen', 'Einzelnen Bildern Sterne geben.'],
@@ -2114,7 +2114,7 @@ const ftp = menu('{ftp-server} Bilder zum FTP-Server übertr.', [
   ], 'Was wann gesendet wird.'),
 ], 'Sendet Bilder direkt an einen FTP-Server, zum Beispiel eine Redaktion oder das eigene NAS.', { man: '7_0070', tags: 'ftp, ftps, sftp, nas, server' });
 const advanced = menu('Erweiterte Verbindung', [
-  action('M. Smartphone verb.(Tablet)', 'Verbindung mit dem Smartphone über ein vorhandenes WLAN statt direkt.'),
+  action('M. Smartphone verb.(Tablet)', 'Direkte WLAN-Verbindung, um die Kamera mit der App Camera Connect zu steuern.'),
   menu('Camera Control API', [
     menu('Verbinden', [action('Mit Assistenten hinzufügen', 'Geführte Einrichtung.'), action('Manuell hinzufügen', 'Netzwerkdaten selbst eingeben.')], 'Verbindung für die API anlegen.'),
     action('Verbindungen prüfen/bearbeiten', 'Gespeicherte Verbindungen ändern.', { note: 'Abgeblendet, bis eine Verbindung besteht.' }),
@@ -2124,7 +2124,7 @@ const advanced = menu('Erweiterte Verbindung', [
     info('Portnummer (HTTPS)', 'Netzwerkport für verschlüsselten Zugriff.'),
     choice('HTTPS', enable, 'Verschlüsselt die Verbindung.'),
   ], 'Schnittstelle für eigene Programme, die die Kamera über das Netzwerk steuern.', { tags: 'ccapi, api, programmieren' }),
-], 'Verbindungen für besondere Fälle: Smartphone über ein bestehendes WLAN und die Programmierschnittstelle CCAPI.', { man: '7_0080', tags: 'ccapi, api, heimnetz' });
+], 'Verbindungen für besondere Fälle: Smartphone direkt per WLAN und die Programmierschnittstelle CCAPI.', { man: '7_0080', tags: 'ccapi, api, heimnetz' });
 
 const usbStream = action('{computer} USB (UVC/UAC)-Streaming', 'Macht die Kamera per USB zur Webcam für Videokonferenz oder Livestream.', { man: '7_0090', tags: 'webcam, zoom, teams, obs, streaming, uvc' });
 const hdmiStream = action('{computer} HDMI-Streaming', 'Gibt das Kamerabild über HDMI für einen Livestream aus.', { man: '7_0100', tags: 'capture card, obs, livestream' });
@@ -2172,7 +2172,7 @@ const { action, choice, info, menu, multi, page, range } = m2;
 const offOn = '*Aus ; Ein', enable = '*Aktivieren ; Deaktiv.', disable = '*Deaktiv. ; Aktivieren';
 
 const recordFunc = menu('Aufn.funkt.+Karte/Ordner ausw', [
-  choice('{still}/{mov} separat', disable, 'Bei „Aktivieren“ lassen sich Karten für Fotos und Movies getrennt festlegen.', { note: 'Ausgeschaltet sind einige Punkte darunter gemeinsam für Fotos und Movies.' }),
+  choice('{still}/{mov} separat', disable, 'Bei „Aktivieren“ teilt die Kamera selbst auf: Movies auf Karte 1, Fotos auf Karte 2.', { note: 'Aufnahmeoptionen und Kartenwahl für Fotos und Movies darunter sind dann gesperrt.' }),
   choice('{still} Aufn.opt.', '*Standard = Nur auf die gewählte Karte. ; Auto.Kartenumsch. = Wechselt zur zweiten Karte, wenn die erste voll ist. ; Separate Aufzeich = Verschiedene Bildqualität je Karte, zum Beispiel RAW auf 1 und JPEG auf 2. ; Mehrfachaufzeichn = Gleiches Bild auf beide Karten.', 'Wie Fotos auf zwei Karten verteilt werden.', { tags: 'backup, sicherung, zweite karte, raw und jpeg trennen, spiegeln' }),
   choice('{mov} Aufn.opt.', '*Standard = Nur auf die gewählte Karte. ; Relay-Aufnahme = Läuft auf der zweiten Karte weiter, wenn die erste voll ist. ; ~{card1}Haupt {card2}Proxy|{card1}Main {card2}Proxy = Zusätzlich kleine Dateien für den Schnitt. ; ~{card1}Haupt {card2}Sub|{card1}Main {card2}Sub ; Mehrfachaufzeichn = Gleicher Movie auf beide Karten.', 'Wie Movies auf zwei Karten verteilt werden.', { tags: 'proxy, relay, backup video' }),
   choice('{still} Aufn./Play', '~{card1}|{card1} ; *~{card2}|{card2}', 'Karte für Aufnahme und Wiedergabe von Fotos.', { tags: 'karte auswählen, kartenslot, slot, cfexpress, sd karte' }),
@@ -2191,7 +2191,7 @@ const fileName = menu('Dateiname', [
     action('Änderung Nutzereinstellung2', 'Drei Zeichen festlegen, die Kamera ergänzt die Bildgröße.'),
   ], 'Namen von Fotodateien.'),
   menu('Movies', [
-    info('Kameraindex', 'Ein Buchstabe pro Kamera, hilfreich bei mehreren Kameras.', { value: 'A_' }),
+    info('Kameraindex', 'Zwei Zeichen, an denen sich mehrere Kameras unterscheiden lassen.', { value: 'A_' }),
     info('Rollennummer', 'Nummer der Karte, zählt bei jeder neuen Karte weiter.', { value: '0001' }),
     info('Clip-Nummer', 'Laufende Nummer des Movies.', { value: '001' }),
     info('Benutzerdefiniert', 'Fünf eigene Zeichen.', { value: 'CANON' }),
@@ -2261,7 +2261,7 @@ const power = menu('Stromsparmodus', [
   choice('Bildschirm aus', '*~Deaktiv.|Disable', 'Wann der Bildschirm ausgeht.', { partial: true }),
   choice('Autom. Absch.', '*~30 Sek.|30 sec.', 'Wann sich die Kamera ausschaltet.', { partial: true, tags: 'automatische abschaltung, geht aus, schaltet sich aus' }),
   choice('Sucher aus', '*~1 Min.|1 min.', 'Wann der Sucher ausgeht.', { partial: true }),
-], 'Schaltet Bildschirm, Sucher und Kamera bei Nichtgebrauch ab.', { man: '8_0270', tags: 'akku sparen, auto power off, automatische abschaltung, standby, energiesparen, kamera geht aus' });
+], 'Schaltet Bildschirm, Sucher und Kamera bei Nichtgebrauch ab.', { man: '8_0270', tags: 'akku sparen, auto power off, automatische abschaltung, standby, energiesparen, kamera geht aus, display aus, display ausschalten, bildschirm ausschalten' });
 
 const resetCam = menu('Kam. zurücks.', [
   action('Einz. Einstell. zurücksetzen', 'Setzt nur ausgewählte Bereiche zurück, zum Beispiel C1 bis C3.'),
@@ -2271,7 +2271,7 @@ const customModes = menu('Indiv. Aufnahmemodus (C1-C3)', [
   menu('Einstellungen registrieren', ['C1', 'C2', 'C3'].map(c => action(`Individual-Aufnahmemodus: ${c}`, `Speichert die aktuellen Einstellungen auf ${c} am Modus-Wahlrad.`)), 'Aktuelle Einstellungen auf das Modus-Wahlrad legen.'),
   menu('Einstellungen löschen|Clear settings', ['C1', 'C2', 'C3'].map(c => action(`Individual-Aufnahmemodus: ${c}`, `Setzt ${c} auf den Auslieferungszustand zurück.`)), 'Speicherplatz leeren.'),
   choice('Auto-Aktualisier.', disable, 'Übernimmt Änderungen, die im Modus C1 bis C3 gemacht werden, dauerhaft.'),
-], 'Speichert komplette Kameraeinstellungen auf C1, C2 oder C3 am Modus-Wahlrad.', { man: '8_0290', tags: 'c1, c2, c3, custom modus, benutzereinstellung, eigene einstellungen speichern, preset' });
+], 'Speichert komplette Kameraeinstellungen auf C1, C2 oder C3 am Modus-Wahlrad.', { man: '8_0290', tags: 'c1, c2, c3, custom modus, benutzereinstellung, eigene einstellungen speichern, preset, individualmodus' });
 const camSettings = menu('Kam.-Einst.Karte speich./lad.', [action('Auf Karte speichern', 'Sichert Menü, Bedienung und C1 bis C3 als Datei.'), action('Von Karte laden', 'Übernimmt eine gesicherte Datei.')], 'Sichert alle Kameraeinstellungen auf der Karte, zum Beispiel vor einem Firmware-Update.', { man: '8_0300', note: 'Nur zwischen Kameras desselben Modells.', tags: 'backup, einstellungen sichern, exportieren' });
 
 const battery = info('Info Akkuladung', 'Zeigt Ladezustand, Auslösungen seit dem Laden und Zustand des Akkus. Mehrere Akkus lassen sich mit INFO registrieren.', { man: '8_0310', tags: 'akku, akkustand, akkuanzeige, batterie, akkuzustand, lp-e6p, prozent' });
@@ -2657,6 +2657,12 @@ function setValue(s, node, value) {
   save(s);
 }
 
+// Zieht die Markierung nach, wenn sich der Wert der offenen Ansicht von außen geändert hat
+function showValue(s) {
+  const { node } = screen(s);
+  if (node?.type === 'choice' || node?.type === 'range') s.cursor = getValue(s, node);
+}
+
 const isChanged = (s, node) => JSON.stringify(getValue(s, node)) !== JSON.stringify(node.def);
 
 function resetAll(s) {
@@ -2759,12 +2765,14 @@ function pressQuick(s) {
   return true;
 }
 
-return { createState, currentPage, openNodes, screen, getValue, setValue, isChanged, resetAll, setMode, move, open, back, jump, pathOf, pressInfo, pressColor, pressQuick };
+return { createState, currentPage, openNodes, screen, getValue, setValue, showValue, isChanged, resetAll, setMode, move, open, back, jump, pathOf, pressInfo, pressColor, pressQuick };
 })();
 // src/lib/search.mjs
 const m14 = (() => {
 // Suche über alle Menüpunkte und Optionen: beide Sprachen, Schlagwörter, Tippfehler.
 const STOP = new Set('wie was wo ist sind ich man mir mein meine den dem der die das des ein eine einen einer im in am an auf zu zum zur von mit fur und oder kann stelle stellen finde the a to of how do i where is my'.split(' '));
+// Was man mit einer Einstellung tut („zebra einschalten“), sagt nichts darüber, wo sie liegt
+const VERBS = new Set('andern andere andert einstellen einstelle einstellung einstellungen setzen festlegen wahlen auswahlen wechseln umstellen verstellen aktivieren aktiviere deaktivieren deaktiviere einschalten ausschalten anschalten abschalten schalten anmachen ausmachen menu menupunkt'.split(' '));
 // Symbole, nach denen man auch als Wort sucht
 const SPOKEN = { CP: 'cp', craw: 'craw', raw: 'raw' };
 
@@ -2803,8 +2811,11 @@ function buildIndex(tabs, menu) {
     })(item, [], []);
   })));
   const list = [...entries.values()];
+  // Hier darf ein Bedienverb mitzählen: in Namen und Schlagwörtern, bei Optionen nur, wenn der volle Name dasteht.
+  // „ISO einstellen“ ist auch eine Tastenfunktion, gesucht ist damit aber die Einstellung selbst.
+  const named = { part: list.flatMap(e => [...e.title.list, ...e.tags.list]), whole: new Set(list.flatMap(e => e.options.flatMap(o => o.list)).filter(p => p.split(' ').length > 2)) };
   const vocabulary = new Set(list.flatMap(e => [e.title, e.tags, e.desc, e.trailWords, ...e.options].flatMap(f => f.words)));
-  return { list, vocabulary: [...vocabulary], entries };
+  return { list, vocabulary: [...vocabulary], entries, named };
 }
 
 // Wege zu einem Punkt je Modus: { photo?: Path, movie?: Path }
@@ -2874,7 +2885,9 @@ function search(index, text, { mode = 'photo', limit = 30 } = {}) {
   if (!all.length) return [];
   // Füllwörter nur in ganzen Sätzen überlesen, sonst ginge „IS Modus“ verloren.
   const kept = all.length > 2 ? all.filter(w => !STOP.has(w)) : all;
-  const words = kept.length ? kept : all;
+  // Bedienverben zählen nur, wenn sie wirklich so im Menü stehen („Movie-Rot.info ändern“).
+  const topic = kept.filter(w => !VERBS.has(w)), phrase = kept.join(' ');
+  const words = topic.length && topic.length < kept.length && !index.named.whole.has(phrase) && !index.named.part.some(n => ` ${n} `.includes(` ${phrase} `)) ? topic : kept.length ? kept : all;
   const tokens = words.map(token => new Map(index.vocabulary.map(w => [w, likeness(token, w)]).filter(([, s]) => s > 0)));
   const queries = [all.join(' '), words.join(' ')];
   const run = strict => {
@@ -3243,9 +3256,10 @@ function stepList(steps, current) {
 function values(s, node, lang, marked) {
   if (node.type === 'range') return `<p>Bereich ${formatNumber(node, node.min)} bis ${formatNumber(node, node.max)}${node.unit ? ` ${node.unit.replace('± ', '')}` : ''}.</p>`;
   const all = node.options.map((o, i) => [o, i]);
-  const told = all.length > 12 ? all.filter(([o]) => o.desc) : all, rest = all.length - told.length;
   const now = [getValue(s, node)].flat();
-  return `<dl class="values">${told.map(([o, i]) => `<div${i === marked ? ' class="marked"' : ''}><dt>${rich(named(o[lang]))}${now.includes(i) ? '<em>eingestellt</em>' : ''}</dt>${o.desc ? `<dd>${rich(o.desc)}</dd>` : ''}</div>`).join('')}</dl>${rest ? `<p class="only">Dazu kommen ${rest} weitere Werte, deren Name für sich spricht.</p>` : ''}`;
+  // Lange Listen gekürzt: was erklärt, eingestellt oder gerade markiert ist
+  const told = all.length > 12 ? all.filter(([o, i]) => o.desc || now.includes(i) || i === marked) : all;
+  return `<dl class="values">${told.map(([o, i]) => `<div${i === marked ? ' class="marked"' : ''}><dt>${rich(named(o[lang]))}${now.includes(i) ? '<em>eingestellt</em>' : ''}</dt>${o.desc ? `<dd>${rich(o.desc)}</dd>` : ''}</div>`).join('')}</dl>${told.length < all.length ? `<p class="only">Insgesamt ${all.length} Werte, alle stehen auf dem Kamerabildschirm zur Auswahl.</p>` : ''}`;
 }
 
 const defaultText = (node, lang) => (node.type === 'range' ? formatNumber(node, node.def) : [node.def].flat().map(i => rich(named(node.options[i][lang]))).join(', ') || 'nichts ausgewählt');
@@ -3301,7 +3315,7 @@ function searchBox({ index, getMode, getLang, onPick }) {
     const text = input.value.trim();
     clear.hidden = !input.value;
     hits = text ? search(index, text, { mode: getMode(), limit: 40 }) : [];
-    active = Math.min(active, Math.max(hits.length - 1, 0));
+    active = text ? Math.min(Math.max(active, 0), Math.max(hits.length - 1, 0)) : -1; // ein Vorschlag ist erst nach einer Pfeiltaste markiert
     if (!text) head.textContent = 'Oft gesucht';
     else if (hits.length) head.textContent = hits.length === 1 ? '1 Treffer' : hits.length === 40 ? 'Die 40 besten Treffer' : `${hits.length} Treffer`;
     else head.textContent = `Nichts gefunden zu „${text}“. Ein anderes Wort hilft oft, zum Beispiel die Funktion statt des Namens.`;
@@ -3310,14 +3324,15 @@ function searchBox({ index, getMode, getLang, onPick }) {
   }
   function mark() {
     const options = [...list.children];
-    options.forEach((li, i) => li.setAttribute('aria-selected', String(Boolean(input.value.trim()) && i === active)));
-    const li = input.value.trim() ? options[active] : null;
+    options.forEach((li, i) => li.setAttribute('aria-selected', String(i === active)));
+    const li = options[active];
     if (li) input.setAttribute('aria-activedescendant', li.id); else input.removeAttribute('aria-activedescendant');
     if (!li) return;
     if (li.offsetTop < list.scrollTop) list.scrollTop = li.offsetTop;
     else if (li.offsetTop + li.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = li.offsetTop + li.offsetHeight - list.clientHeight;
   }
   const show = on => { box.hidden = !on; input.setAttribute('aria-expanded', String(on)); if (on) draw(); };
+  function suggest(text) { input.value = text; active = 0; draw(); }
   function pick(i) {
     const hit = hits[i];
     if (!hit) return;
@@ -3332,15 +3347,16 @@ function searchBox({ index, getMode, getLang, onPick }) {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
       if (box.hidden) return show(true);
-      if (hits.length) { active = (active + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; mark(); }
-    } else if (e.key === 'Enter') { e.preventDefault(); pick(active); }
+      const n = list.children.length;
+      if (n) { active = e.key === 'ArrowDown' ? (active + 1) % n : (Math.max(active, 0) - 1 + n) % n; mark(); }
+    } else if (e.key === 'Enter') { e.preventDefault(); if (input.value.trim()) pick(active); else if (active >= 0) suggest(COMMON[active]); }
     else if (e.key === 'Escape') { e.stopPropagation(); if (box.hidden || !input.value) { show(false); input.blur(); } else { input.value = ''; show(true); } }
   });
   // mousedown statt click, damit das Feld den Fokus nicht vorher verliert
   list.addEventListener('mousedown', e => e.preventDefault());
   list.addEventListener('click', e => {
     const li = e.target.closest('li');
-    if (li?.dataset.common) { input.value = li.dataset.common; active = 0; draw(); input.focus(); } else if (li) pick(Number(li.dataset.hit));
+    if (li?.dataset.common) { suggest(li.dataset.common); input.focus(); } else if (li) pick(Number(li.dataset.hit));
   });
   clear.addEventListener('click', () => { input.value = ''; input.focus(); show(true); });
   document.addEventListener('pointerdown', e => { if (!e.target.closest('.find')) show(false); });
@@ -3353,7 +3369,7 @@ return { searchBox };
 // src/ui/app.mjs
 const m0 = (() => {
 const { TABS, MENU } = m1;
-const { createState, setMode, move, open, back, jump, screen, currentPage, openNodes, setValue, resetAll, pathOf, pressInfo, pressQuick, pressColor } = m13;
+const { createState, setMode, move, open, back, jump, screen, currentPage, openNodes, setValue, resetAll, showValue, pathOf, pressInfo, pressQuick, pressColor } = m13;
 const { buildIndex, placesOf } = m14;
 const { route } = m15;
 const { plain } = m16;
@@ -3383,7 +3399,7 @@ function stepsTo(path) {
 }
 
 function draw({ focus = false } = {}) {
-  const inside = lcd.contains(document.activeElement);
+  const inside = lcd.contains(document.activeElement), turned = inside && document.activeElement.dataset.turn;
   lcd.lang = lang;
   drawScreen(lcd, s, lang);
   const path = trip?.path ?? pathOf(s), node = nodeAt(path), steps = stepsTo(path);
@@ -3391,7 +3407,10 @@ function draw({ focus = false } = {}) {
   drawPanel(slip, { s, node, path, places: placesOf(index, path.tab, node.id), steps, current: trip?.step ?? -1, playing: Boolean(trip?.timer), lang });
   if (stepFocus?.step) slip.querySelector(`[data-step="${stepFocus.step}"]`)?.focus({ preventScroll: true });
   else if (stepFocus && 'play' in stepFocus) slip.querySelector('[data-play]')?.focus({ preventScroll: true });
-  if (focus || inside) lcd.querySelector('[data-focus]').focus({ preventScroll: true });
+  // Der gedrückte Knopf kann mit dem Neuzeichnen verschwunden sein; dann bekommt der Zettel den Fokus
+  if (stepFocus && !slip.contains(document.activeElement)) slip.focus({ preventScroll: true });
+  // Pfeile am Regler behalten den Fokus, sonst würde das nächste Enter schon speichern
+  if (focus || inside) (lcd.querySelector(`[data-turn="${turned || '-'}"]`) ?? lcd.querySelector('[data-focus]')).focus({ preventScroll: true });
   light(trip && trip.step >= 0 ? steps[trip.step].control : null);
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === s.mode)));
   reset.hidden = !Object.keys(s.values).length;
@@ -3511,7 +3530,7 @@ slip.addEventListener('click', e => {
   if (d.step) { stopTrip(); trip = { path, step: -1, timer: 0 }; showStep(Number(d.step)); draw(); }
   else if ('play' in d) { if (trip?.timer) { clearTimeout(trip.timer); trip.timer = 0; draw(); } else play(); }
   else if ('elsewhere' in d) act(() => jump(s, placesOf(index, path.tab, nodeAt(path).id)[path.mode === 'photo' ? 'movie' : 'photo']));
-  else if ('default' in d) act(() => { const node = nodeAt(path); setValue(s, node, node.def); });
+  else if ('default' in d) act(() => { const node = nodeAt(path); setValue(s, node, node.def); showValue(s); });
 });
 const preview = e => { const step = e.target.closest?.('.step'); if (step && !trip) light(step.dataset.for); };
 slip.addEventListener('mouseover', preview);
@@ -3521,15 +3540,17 @@ slip.addEventListener('focusout', () => { if (!trip) light(null); });
 
 reset.addEventListener('click', () => {
   const before = s.values;
-  act(() => resetAll(s), 'Alle Werte stehen wieder auf Standard.');
+  act(() => { resetAll(s); showValue(s); }, 'Alle Werte stehen wieder auf Standard.');
   const undo = document.createElement('button');
   undo.type = 'button'; undo.className = 'link'; undo.textContent = 'Rückgängig';
   undo.addEventListener('click', () => { restore(before); });
   hint.append(' ', undo);
+  undo.focus({ preventScroll: true });
 });
 function restore(values) {
-  act(() => { s.values = values; }, 'Die eigenen Werte sind wieder da.');
+  act(() => { s.values = values; showValue(s); }, 'Die eigenen Werte sind wieder da.');
   try { store?.setItem('r6m3-menue.werte', JSON.stringify(values)); } catch { /* gilt dann bis zum Schließen */ }
+  reset.focus({ preventScroll: true });
 }
 
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {

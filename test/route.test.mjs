@@ -129,3 +129,25 @@ test('der Weg endet immer beim gesuchten Punkt', () => {
     (n.children ?? []).forEach(visit);
   })));
 });
+
+test('Registerkarte, Zeile und Umschalter werden genau benannt', () => {
+  const texts = (path, mode) => route(TABS, MENU, { sub: [], ...path }, mode, 'de').map(s => s.text);
+  const photo = texts({ mode: 'photo', tab: 4, page: 1, row: 2 }, 'movie');
+  assert.match(photo[0], /auf Foto stellen$/);
+  assert.match(photo[2], /, die 5\. Registerkarte$/);
+  assert.match(photo[4], /, 3\. Zeile$/);
+  assert.match(texts({ mode: 'movie', tab: 0, page: 0, row: 0 }, 'photo')[0], /auf Movie stellen$/);
+});
+
+test('ein Schritt mit INFO, Q oder Farbmodus-Taste zeigt danach das Geöffnete', () => {
+  let checked = 0;
+  for (const mode of ['photo', 'movie']) MENU[mode].forEach((pages, tab) => pages.forEach((p, page) => p.items.forEach((item, row) => {
+    (function visit(node, sub) {
+      for (const step of route(TABS, MENU, { mode, tab, page, row, sub }, mode, 'de')) {
+        if (['info', 'quick', 'color'].includes(step.control)) { checked++; assert.equal(step.at.open, true, `${node.id}: ${step.text}`); }
+      }
+      (node.children ?? []).forEach(c => visit(c, [...sub, c.id]));
+    })(item, []);
+  })));
+  assert.ok(checked > 20, `${checked} Schritte geprüft`);
+});
