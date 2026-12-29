@@ -11,6 +11,7 @@
 //   main: true   Schalter im Untermenü, dessen Wert die Zeile des Untermenüs zeigt
 //   dash: true   Zeile zeigt nur - (unverändert) oder * (geändert)
 //   quiet: true  Zeile zeigt keinen Wert
+// only: 'A+'     Punkt gibt es nur mit dieser Stellung des Modus-Wahlrads
 // {name} steht für ein Symbol, siehe src/ui/icons.mjs.
 import { EN } from './en.mjs';
 import { SHOT } from './screenshots.mjs';

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { TABS, MENU } from '../src/data/index.mjs';
 import { createState, setValue } from '../src/lib/menu.mjs';
 import { buildIndex, placesOf } from '../src/lib/search.mjs';
-import { parts, plain, SYMBOLS } from '../src/lib/symbols.mjs';
+import { named, parts, plain, SYMBOLS } from '../src/lib/symbols.mjs';
 import { valueText, formatNumber } from '../src/lib/values.mjs';
 import { drawn, icon, rich } from '../src/ui/icons.mjs';
 
@@ -24,6 +24,14 @@ test('Text mit Symbolen wird in Teile zerlegt und lässt sich vorlesen', () => {
   assert.equal(plain('{btn-afon} AF-Start-Taste'), 'AF-Start-Taste');
   assert.equal(plain('{btn-color} Farbmodustaste'), 'Farbmodustaste');
   for (const n of [...all('photo'), ...all('movie')]) assert.ok(plain(n.de).trim() && !/[{}]|undefined/.test(plain(n.de)), n.de);
+});
+
+test('besteht eine Bezeichnung nur aus Symbolen, steht außerhalb des Kamerabildschirms ihr Name dabei', () => {
+  assert.equal(named('{card1}'), '{card1} Karte 1');
+  assert.equal(named('{still}/{mov}'), '{still}/{mov} Foto/Movie');
+  assert.equal(named('{still}Datei-Nummer.'), '{still}Datei-Nummer.');
+  assert.equal(named('–'), '–');
+  assert.equal(named('{raw}'), '{raw}', 'das Symbol zeigt schon das Wort RAW');
 });
 
 test('ein Symbol bleibt in der Zeile seines Wortes', () => {
@@ -72,6 +80,8 @@ test('Hauptschalter, Strich für unverändert und Sternchen für geändert stehe
   assert.deepEqual(row('movie', 0, 7).slice(3), ['Aus', 'Aus'], 'Falschfarben, Zebra');
   assert.equal(row('photo', 0, 1)[0], '0', 'Beli.korr./AEB');
   assert.equal(row('photo', 0, 7)[3], '', 'Sucher-Anz.format');
+  assert.equal(row('photo', 0, 7)[6], 'nur in A+');
+  assert.equal(valueText(s, MENU.photo[0][7].items[6], 'en'), 'A+ only');
   assert.equal(row('photo', 3, 3)[1], '-', 'USB-Verbindungs-App wählen');
   assert.equal(row('movie', 0, 0)[0], '', 'Aufnahmemodus gilt nur auf SCN und S&F');
   assert.equal(row('movie', 0, 5)[0], 'Aus', 'Voraufnahmeeinst.');

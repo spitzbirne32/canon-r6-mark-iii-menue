@@ -1,5 +1,5 @@
 // Eigene, vereinfachte Zeichnungen der Symbole. Klasse „f“ füllt die Fläche statt der Linie.
-import { parts } from '../lib/symbols.mjs';
+import { parts, plain } from '../lib/symbols.mjs';
 
 const CAMERA = '<path class="f" fill-rule="evenodd" d="M4 7h3.2l1.6-2.4h6.4L16.8 7H20a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 7Zm8 2.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/>';
 const FILM = '<path class="f" d="M2.5 11h12.5v8H2.5zM16.5 14l5-3v8l-5-3zM6.2 5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM11.7 5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/>';
@@ -79,3 +79,6 @@ export const rich = text => text.split(/([^\s{}]*(?:\{[^}]+\})+ ?[^\s{}/-]*(?:-|
   const html = parts(piece).map(p => (p.symbol ? icon(p.symbol) : escape(p.text).replace(/\/(?=\p{L}{4})/gu, '/<wbr>'))).join('');
   return i % 2 && piece.replace(/\{[^}]+\}/g, '').trim() ? `<span class="tie">${html}</span>` : html;
 }).join('');
+
+// Dieselbe Bezeichnung als aria-label: ohne Zeichnungen, die Symbole beim Namen genannt
+export const spoken = text => escape(plain(text));

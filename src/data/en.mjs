@@ -524,6 +524,7 @@ export const EN = {
  "Konto bearbeiten": "Edit account",
  "Kontrast": "Contrast",
  "Kopfhörer": "Headphones",
+ "Kreativass.-Daten behalten": "Retain Creative Assist data",
  "Kreativassistent": "Creative Assist",
  "Kunstlicht": "Tungsten light",
  "L/R Augenerkenn.": "L/R eye detection",

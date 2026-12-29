@@ -17,6 +17,7 @@ const changed = (s, node) => ('def' in node && isChanged(s, node)) || (node.chil
 
 // quiet: Zeile ohne Wert, main: Hauptschalter des Untermenüs, dash: Sammlung, von der die Kamera nur zeigt, ob etwas geändert ist
 export function valueText(s, node, lang) {
+  if (node.only) return lang === 'de' ? `nur in ${node.only}` : `${node.only} only`;
   if (node.quiet) return '';
   if (node.dash || (node.type === 'multi' && !node.via)) return changed(s, node) ? '*' : '-';
   if (node.type !== 'menu') return own(s, node, lang);

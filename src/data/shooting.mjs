@@ -346,6 +346,7 @@ const isoMovie = menu('{mov}ISO-Empfindl. Einstellungen', [
 const slowShutter = choice('{mov} Langzeitautomatik', enable, 'Verlängert bei wenig Licht die Verschlusszeit automatisch. Das Bild wird heller, Bewegungen verwischen stärker.', { man: '4_0200', note: 'Wirkt bei Movie-Automatik und Bildraten von 50 oder 59,94 Bildern/s.', tags: 'slow shutter, dunkel filmen' });
 const autoLevel = choice('{mov}Aut.Wass.w.', 'Aktivieren ; *Deaktiv.', 'Hält den Horizont beim Filmen automatisch gerade.', { man: '4_0540', note: 'Digital-IS muss auf „Aus“ stehen.', tags: 'horizont, wasserwaage video, schiefes bild, horizontausgleich, auto level' });
 
+const keepAssist = choice('Kreativass.-Daten behalten', disable, 'Merkt sich die Effekte des Kreativassistenten für die nächsten Aufnahmen.', { man: '4_0780', only: 'A+', note: 'Erscheint nur, wenn das Modus-Wahlrad auf A+ steht. Sonst fehlt der Punkt im Kameramenü.', tags: 'vollautomatik, automatik, a+, kreativassistent speichern' });
 const recordingMode = choice('Aufnahmemodus', '~Movie mit glatter Haut|Smooth skin movie ; ~Movie für Nahaufnahme-Demos|Movie for close-up demos = Stellt auf Gegenstände scharf, die in die Kamera gehalten werden. ; ~Movie-IS-Modus|Movie IS mode ; ~HDR-Movie|HDR Movie ; *~{sf} Autom. Videobeli.|{sf} Movie auto exposure = Zeitlupe und Zeitraffer mit Automatik. ; ~S&F Tv|S&F Tv ; ~S&F Av|S&F Av ; ~S&F M|S&F M', 'Wählt das Motivprogramm (Wahlrad auf SCN) oder die Belichtungsart für Slow & Fast Motion (Wahlrad auf S&F).', { man: '4_0040', note: 'Nur wählbar, wenn das Modus-Wahlrad auf SCN oder S&F steht, sonst abgeblendet.', tags: 'zeitlupe, slow motion, slow and fast, s&f, scn', quiet: true });
 const openGate = choice('Open Gate', offOn, 'Filmt die ganze Sensorfläche im Format 3:2. Ideal, wenn später Quer- und Hochformat entstehen sollen.', { man: '4_0090', note: 'Formate RAW oder XF-HEVC S. Nicht mit beschnittenem Movie, HDMI-RAW, USB-Streaming oder RF-S-/EF-S-Objektiven.', tags: '3:2 video, 7k open gate, hochkant, ganzer sensor' });
 const movieCrop = choice('Movie beschneiden', disable, 'Filmt nur die Sensormitte; das Bild wirkt wie mit längerer Brennweite.', { man: '4_0100', tags: 'crop video, aps-c video, super 35' });
@@ -417,7 +418,7 @@ export const photo = [
   page('Verschied. Aufn.', [multiExposure, focusBracketing]),
   page('Blendensteuerung', [driveMode, preShooting, intervalTimer, bulbTimer, silentShutter, shutterMode, releaseNoCard]),
   page('Aufnahme-Assist.', [isMode(true), meteringTimer, imageReview, highSpeedDisplay, simulation, ovfSim, viewAssist]),
-  page('Aufnahme-Assist.', [shootingInfo(true), quickEdit('{still}Anpassung Schnelleinstellung', 'Fotografieren'), displayRate, vfFormat, mirror, autoOffTemp]),
+  page('Aufnahme-Assist.', [shootingInfo(true), quickEdit('{still}Anpassung Schnelleinstellung', 'Fotografieren'), displayRate, vfFormat, mirror, autoOffTemp, keepAssist]),
   page('Movie', [movieSize, movieFormat, soundRecording, audioFormat, audioSettings, audioStatus]),
   page('Movie', [isoMovie, slowShutter, autoLevel]),
 ];

@@ -34,7 +34,8 @@ for (const [mode, counts] of [['photo', [10, 7, 5, 4, 8, 5, 3, 1]], ['movie', [1
     expected.forEach((want, i) => {
       const got = MENU[mode][t][i];
       assert.deepEqual([got.de, got.en], [onScreen(want.de), onScreen(want.en)]);
-      assert.deepEqual(manualItems(got).map(n => [n.de, n.en]), want.items.map(it => [it.de, it.en]), `Seite ${i + 1}`);
+      // Was es nur in A+ gibt, nennt das Handbuch in einem Hinweis statt in der Liste der Seite
+      assert.deepEqual(manualItems(got).filter(n => !n.only).map(n => [n.de, n.en]), want.items.map(it => [it.de, it.en]), `Seite ${i + 1}`);
     });
   }));
 }

@@ -28,6 +28,23 @@ test('jede Untermenüebene hängt ein Paar aus Auswahl und SET an', () => {
   assert.match(steps[5].text, new RegExp(child.de)); assert.match(steps[5].text, /2\. Zeile/);
 });
 
+test('was es nur in A+ gibt, beginnt mit dem Modus-Wahlrad und nennt keine Nummern aus dem vollen Menü', () => {
+  const row = MENU.photo[0][7].items.findIndex(n => n.only === 'A+');
+  assert.equal(MENU.photo[0][7].items[row]?.de, 'Kreativass.-Daten behalten');
+  const steps = route(TABS, MENU, { mode: 'photo', tab: 0, page: 7, row, sub: [] }, 'movie', 'de');
+  assert.deepEqual(controls(steps), ['switch', 'mode', 'menu', 'dial2', 'main', 'dial1', 'set']);
+  assert.equal(steps[1].text, 'Modus-Wahlrad auf A+ stellen');
+  assert.doesNotMatch(steps[4].text + steps[5].text, /Seite \d|\d\. Zeile/);
+  assert.match(steps[4].text, /Aufnahme-Assist\./); assert.match(steps[5].text, /Kreativass\.-Daten behalten/);
+});
+
+test('der Weg nennt auch Punkte beim Namen, die auf der Kamera nur ein Symbol sind', () => {
+  const format = MENU.photo[4][0].items[4];
+  assert.equal(format.de, 'Karte formatieren');
+  const steps = route(TABS, MENU, { mode: 'photo', tab: 4, page: 0, row: 4, sub: [format.children[0].id] }, 'photo', 'de');
+  assert.match(steps.at(-2).text, /„\{card1\} Karte 1“, 1\. Zeile/);
+});
+
 test('ein Weg zu einer Option endet mit ihrer Auswahl', () => {
   const node = MENU.photo[0][5].items[0];
   const steps = route(TABS, MENU, { mode: 'photo', tab: 0, page: 5, row: 0, sub: [], option: 1 }, 'photo', 'de');

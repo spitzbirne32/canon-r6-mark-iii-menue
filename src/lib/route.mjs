@@ -1,9 +1,11 @@
 // Bedienschritte an der Kamera bis zu einem Menüpunkt oder einer Option.
 // Rückgabe: [{ control, text, at }]
-//   control  'switch' | 'menu' | 'dial2' | 'main' | 'dial1' | 'set' | 'info' | 'quick' | 'color' | 'here'
+//   control  'switch' | 'mode' | 'menu' | 'dial2' | 'main' | 'dial1' | 'set' | 'info' | 'quick' | 'color' | 'here'
 //   text     Anweisung auf Deutsch, Menünamen in der gewählten Menüsprache (können Symbole wie {still} enthalten)
 //   at       { path, open }: Bildschirm nach dem Schritt, also jump(path) und bei open zusätzlich open()
-const quote = name => `„${name}“`;
+import { named } from './symbols.mjs';
+
+const quote = name => `„${named(name)}“`;
 const KEY = {
   info: name => `INFO-Taste drücken: ${quote(name)}`,
   quick: name => `Q-Taste drücken: ${quote(name)}`,
@@ -12,7 +14,7 @@ const KEY = {
 
 export function route(tabs, menu, path, currentMode, lang = 'de') {
   const { mode, tab, page: pageNo, row, sub = [], option } = path;
-  const pages = menu[mode][tab], page = pages[pageNo];
+  const pages = menu[mode][tab], page = pages[pageNo], { only } = page.items[row];
   const steps = [];
   let here = { mode, tab: 0, page: 0, row: 0, sub: [] };
   const add = (control, text, change = {}, open = false) => {
@@ -25,12 +27,14 @@ export function route(tabs, menu, path, currentMode, lang = 'de') {
   };
 
   if (mode !== currentMode) add('switch', `Umschalter für Foto- und Movie-Aufnahme auf ${mode === 'movie' ? 'Movie' : 'Foto'} stellen`);
+  // Das Menü in A+ ist kürzer: Seiten- und Zeilennummern des vollen Menüs gelten dort nicht
+  if (only) add('mode', `Modus-Wahlrad auf ${only} stellen`);
   add('menu', 'MENU-Taste drücken');
   add('dial2', `Schnellwahlrad 2 drehen bis ${quote(tabs[tab][lang])}, die ${tab + 1}. Registerkarte`, { tab });
-  add('main', `Hauptwahlrad drehen bis Seite ${pageNo + 1} von ${pages.length}, ${quote(page[lang])}`, { page: pageNo });
+  add('main', `Hauptwahlrad drehen bis ${only ? 'zur Seite' : `Seite ${pageNo + 1} von ${pages.length},`} ${quote(page[lang])}`, { page: pageNo });
 
   let node = page.items[row], opened = false;
-  add('dial1', `Schnellwahlrad 1 drehen bis ${quote(node[lang])}, ${row + 1}. Zeile`, { row });
+  add('dial1', `Schnellwahlrad 1 drehen bis ${quote(node[lang])}${only ? '' : `, ${row + 1}. Zeile`}`, { row });
   sub.forEach((id, depth) => {
     if (!opened) enter(node);
     const index = node.children.findIndex(c => c.id === id), change = { sub: sub.slice(0, depth + 1) };

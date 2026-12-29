@@ -1,7 +1,7 @@
 // Suchfeld mit Trefferliste (Combobox: Pfeile, Enter, Esc)
 import { search } from '../lib/search.mjs';
-import { plain } from '../lib/symbols.mjs';
-import { rich } from './icons.mjs';
+import { named, plain } from '../lib/symbols.mjs';
+import { rich, spoken } from './icons.mjs';
 
 const COMMON = ['Augen-AF', 'Serienbild', 'Karte formatieren', 'Canon Log', 'Handy verbinden', 'Focus Stacking', 'Zebra', 'Tasten belegen'];
 const MODE = { photo: 'Foto', movie: 'Movie' };
@@ -19,7 +19,7 @@ export function searchBox({ index, getMode, getLang, onPick }) {
   };
   const item = (hit, i) => {
     const lang = getLang(), only = hit.modes.length === 1 ? `<span class="only-mode">nur ${MODE[hit.modes[0]]}</span>` : '';
-    return `<li role="option" id="hit-${i}" data-hit="${i}" aria-selected="${i === active}"><span class="hit-name">${rich(picked(hit)[lang])}${only}</span><span class="hit-path">${where(hit, lang)}</span></li>`;
+    return `<li role="option" id="hit-${i}" data-hit="${i}" aria-label="${spoken(picked(hit)[lang])}, ${where(hit, lang).replaceAll(' › ', ', ')}${hit.modes.length === 1 ? `, nur ${MODE[hit.modes[0]]}` : ''}" aria-selected="${i === active}"><span class="hit-name">${rich(named(picked(hit)[lang]))}${only}</span><span class="hit-path">${where(hit, lang)}</span></li>`;
   };
 
   function draw() {

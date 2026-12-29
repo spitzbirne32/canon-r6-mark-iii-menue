@@ -29,3 +29,10 @@ export function plain(text) {
   }
   return out.replace(/\s+/g, ' ').trim();
 }
+
+// Besteht die Bezeichnung nur aus Symbolen, kommt ihr Name dazu: {card1} → {card1} Karte 1.
+// Ausgenommen sind Symbole wie {raw}, die selbst schon das Wort zeigen.
+export function named(text) {
+  const onlySymbols = text.includes('{') && !/[\p{L}\d]/u.test(text.replace(/\{[^}]+\}/g, ''));
+  return onlySymbols && !/^[A-Z]+$/.test(plain(text)) ? `${text} ${plain(text)}` : text;
+}

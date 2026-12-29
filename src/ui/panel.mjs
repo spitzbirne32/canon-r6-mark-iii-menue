@@ -2,19 +2,20 @@
 import { TABS } from '../data/index.mjs';
 import { getValue, isChanged } from '../lib/menu.mjs';
 import { formatNumber } from '../lib/values.mjs';
-import { icon, rich } from './icons.mjs';
+import { named } from '../lib/symbols.mjs';
+import { icon, rich, spoken } from './icons.mjs';
 
 const MANUAL = 'https://cam.start.canon/de/C022/manual/html/';
 const WHERE = {
-  switch: 'oben links', menu: 'links neben dem Sucher', color: 'links neben der MENU-Taste', main: 'oben rechts, vorn beim Auslöser', dial2: 'oben rechts, hinten am Daumen',
+  switch: 'oben links', mode: 'oben rechts neben dem Sucher', menu: 'links neben dem Sucher', color: 'links neben der MENU-Taste', main: 'oben rechts, vorn beim Auslöser', dial2: 'oben rechts, hinten am Daumen',
   dial1: 'das Rad rechts neben dem Bildschirm', set: 'in der Mitte von Schnellwahlrad 1', info: 'rechts neben dem Bildschirm', quick: 'rechts neben der INFO-Taste',
 };
-const GLYPH = { switch: 'still', menu: 'MENU', color: 'COLOR', main: 'dial', dial2: 'dial2', dial1: 'sub-dial', set: 'SET', info: 'INFO', quick: 'Q', here: 'monitor' };
+const GLYPH = { switch: 'still', mode: 'A+', menu: 'MENU', color: 'COLOR', main: 'dial', dial2: 'dial2', dial1: 'sub-dial', set: 'SET', info: 'INFO', quick: 'Q', here: 'monitor' };
 const MODE = { photo: 'Foto', movie: 'Movie' };
 
 const glyph = ({ control, at }) => {
   const name = control === 'switch' && at.path.mode === 'movie' ? 'mov' : GLYPH[control];
-  return /^[A-Z]+$/.test(name) ? `<span class="cap cap-text">${name}</span>` : `<span class="cap">${icon(name)}</span>`;
+  return /^[A-Z]+\+?$/.test(name) ? `<span class="cap cap-text">${name}</span>` : `<span class="cap">${icon(name)}</span>`;
 };
 
 function stepList(steps, current) {
@@ -23,7 +24,7 @@ function stepList(steps, current) {
     const where = !seen.has(step.control) && WHERE[step.control];
     seen.add(step.control);
     const tab = step.control === 'dial2' ? `<span class="tabchip" data-tab="${TABS[step.at.path.tab].id}">${icon(`tab-${TABS[step.at.path.tab].id}`)}</span>` : '';
-    return `<li><button type="button" class="step" data-step="${i}" data-for="${step.control}" ${i === current ? 'aria-current="step"' : ''}>${glyph(step)}<span class="step-text"><span>${rich(step.text).replace(/(\d\.) (?=Zeile|Registerkarte)/, '$1&nbsp;')}${tab && `&nbsp;${tab}`}</span>${where ? `<small>${where}</small>` : ''}</span></button></li>`;
+    return `<li><button type="button" class="step" data-step="${i}" data-for="${step.control}" aria-label="Schritt ${i + 1}: ${spoken(step.text)}${where ? `, ${where}` : ''}" ${i === current ? 'aria-current="step"' : ''}>${glyph(step)}<span class="step-text"><span>${rich(step.text).replace(/(\d\.) (?=Zeile|Registerkarte)/, '$1&nbsp;')}${tab && `&nbsp;${tab}`}</span>${where ? `<small>${where}</small>` : ''}</span></button></li>`;
   }).join('');
 }
 
@@ -32,17 +33,17 @@ function values(s, node, lang, marked) {
   const all = node.options.map((o, i) => [o, i]);
   const told = all.length > 12 ? all.filter(([o]) => o.desc) : all, rest = all.length - told.length;
   const now = [getValue(s, node)].flat();
-  return `<dl class="values">${told.map(([o, i]) => `<div${i === marked ? ' class="marked"' : ''}><dt>${rich(o[lang])}${now.includes(i) ? '<em>eingestellt</em>' : ''}</dt>${o.desc ? `<dd>${rich(o.desc)}</dd>` : ''}</div>`).join('')}</dl>${rest ? `<p class="only">Dazu kommen ${rest} weitere Werte, deren Name für sich spricht.</p>` : ''}`;
+  return `<dl class="values">${told.map(([o, i]) => `<div${i === marked ? ' class="marked"' : ''}><dt>${rich(named(o[lang]))}${now.includes(i) ? '<em>eingestellt</em>' : ''}</dt>${o.desc ? `<dd>${rich(o.desc)}</dd>` : ''}</div>`).join('')}</dl>${rest ? `<p class="only">Dazu kommen ${rest} weitere Werte, deren Name für sich spricht.</p>` : ''}`;
 }
 
-const defaultText = (node, lang) => (node.type === 'range' ? formatNumber(node, node.def) : [node.def].flat().map(i => rich(node.options[i][lang])).join(', ') || 'nichts ausgewählt');
+const defaultText = (node, lang) => (node.type === 'range' ? formatNumber(node, node.def) : [node.def].flat().map(i => rich(named(node.options[i][lang]))).join(', ') || 'nichts ausgewählt');
 
 export function drawPanel(slip, { s, node, path, places, steps, current, playing, lang }) {
   const other = lang === 'de' ? 'en' : 'de', elsewhere = path.mode === 'photo' ? 'movie' : 'photo';
   const there = places[elsewhere];
   const moved = there && ['tab', 'page', 'row'].some(k => there[k] !== path[k]);
   slip.innerHTML = `
-    <h2>${rich(node[lang])}</h2>
+    <h2 aria-label="${spoken(node[lang])}">${rich(named(node[lang]))}</h2>
     ${node.de === node.en ? '' : `<p class="aka">${lang === 'de' ? 'Englisch' : 'Deutsch'}: <span lang="${other}">${rich(node[other])}</span></p>`}
     <p class="lead">${rich(node.desc)}</p>
     <div class="way-head"><h3>Weg an der Kamera</h3><button type="button" class="play" data-play aria-pressed="${playing}">${playing ? 'Anhalten' : 'Weg abspielen'}</button></div>

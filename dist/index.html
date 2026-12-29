@@ -169,6 +169,7 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .row-value.long { font-size: 0.86em; line-height: 1.15; }
 .camera .row-active .row-value { color: var(--lcd-type); }
 .row-on .row-name { color: var(--lcd-now); }
+.row-only .row-name { color: var(--lcd-dim); }
 .box { display: grid; place-items: center; width: 1.25em; height: 1.25em; border: 1.5px solid currentColor; border-radius: 2px; flex-shrink: 0; }
 .lcd-foot { display: flex; justify-content: space-between; align-items: center; height: 36px; padding-inline: 1.5%; font-size: 0.8em; }
 .lcd-foot button { display: flex; align-items: center; gap: var(--space-xs); min-height: 36px; padding-inline: var(--space-xs); }
@@ -887,6 +888,7 @@ const EN = {
  "Konto bearbeiten": "Edit account",
  "Kontrast": "Contrast",
  "Kopfhörer": "Headphones",
+ "Kreativass.-Daten behalten": "Retain Creative Assist data",
  "Kreativassistent": "Creative Assist",
  "Kunstlicht": "Tungsten light",
  "L/R Augenerkenn.": "L/R eye detection",
@@ -1366,6 +1368,7 @@ const m2 = (() => {
 //   main: true   Schalter im Untermenü, dessen Wert die Zeile des Untermenüs zeigt
 //   dash: true   Zeile zeigt nur - (unverändert) oder * (geändert)
 //   quiet: true  Zeile zeigt keinen Wert
+// only: 'A+'     Punkt gibt es nur mit dieser Stellung des Modus-Wahlrads
 // {name} steht für ein Symbol, siehe src/ui/icons.mjs.
 const { EN } = m3;
 const { SHOT } = m4;
@@ -1768,6 +1771,7 @@ const isoMovie = menu('{mov}ISO-Empfindl. Einstellungen', [
 const slowShutter = choice('{mov} Langzeitautomatik', enable, 'Verlängert bei wenig Licht die Verschlusszeit automatisch. Das Bild wird heller, Bewegungen verwischen stärker.', { man: '4_0200', note: 'Wirkt bei Movie-Automatik und Bildraten von 50 oder 59,94 Bildern/s.', tags: 'slow shutter, dunkel filmen' });
 const autoLevel = choice('{mov}Aut.Wass.w.', 'Aktivieren ; *Deaktiv.', 'Hält den Horizont beim Filmen automatisch gerade.', { man: '4_0540', note: 'Digital-IS muss auf „Aus“ stehen.', tags: 'horizont, wasserwaage video, schiefes bild, horizontausgleich, auto level' });
 
+const keepAssist = choice('Kreativass.-Daten behalten', disable, 'Merkt sich die Effekte des Kreativassistenten für die nächsten Aufnahmen.', { man: '4_0780', only: 'A+', note: 'Erscheint nur, wenn das Modus-Wahlrad auf A+ steht. Sonst fehlt der Punkt im Kameramenü.', tags: 'vollautomatik, automatik, a+, kreativassistent speichern' });
 const recordingMode = choice('Aufnahmemodus', '~Movie mit glatter Haut|Smooth skin movie ; ~Movie für Nahaufnahme-Demos|Movie for close-up demos = Stellt auf Gegenstände scharf, die in die Kamera gehalten werden. ; ~Movie-IS-Modus|Movie IS mode ; ~HDR-Movie|HDR Movie ; *~{sf} Autom. Videobeli.|{sf} Movie auto exposure = Zeitlupe und Zeitraffer mit Automatik. ; ~S&F Tv|S&F Tv ; ~S&F Av|S&F Av ; ~S&F M|S&F M', 'Wählt das Motivprogramm (Wahlrad auf SCN) oder die Belichtungsart für Slow & Fast Motion (Wahlrad auf S&F).', { man: '4_0040', note: 'Nur wählbar, wenn das Modus-Wahlrad auf SCN oder S&F steht, sonst abgeblendet.', tags: 'zeitlupe, slow motion, slow and fast, s&f, scn', quiet: true });
 const openGate = choice('Open Gate', offOn, 'Filmt die ganze Sensorfläche im Format 3:2. Ideal, wenn später Quer- und Hochformat entstehen sollen.', { man: '4_0090', note: 'Formate RAW oder XF-HEVC S. Nicht mit beschnittenem Movie, HDMI-RAW, USB-Streaming oder RF-S-/EF-S-Objektiven.', tags: '3:2 video, 7k open gate, hochkant, ganzer sensor' });
 const movieCrop = choice('Movie beschneiden', disable, 'Filmt nur die Sensormitte; das Bild wirkt wie mit längerer Brennweite.', { man: '4_0100', tags: 'crop video, aps-c video, super 35' });
@@ -1839,7 +1843,7 @@ const photo = [
   page('Verschied. Aufn.', [multiExposure, focusBracketing]),
   page('Blendensteuerung', [driveMode, preShooting, intervalTimer, bulbTimer, silentShutter, shutterMode, releaseNoCard]),
   page('Aufnahme-Assist.', [isMode(true), meteringTimer, imageReview, highSpeedDisplay, simulation, ovfSim, viewAssist]),
-  page('Aufnahme-Assist.', [shootingInfo(true), quickEdit('{still}Anpassung Schnelleinstellung', 'Fotografieren'), displayRate, vfFormat, mirror, autoOffTemp]),
+  page('Aufnahme-Assist.', [shootingInfo(true), quickEdit('{still}Anpassung Schnelleinstellung', 'Fotografieren'), displayRate, vfFormat, mirror, autoOffTemp, keepAssist]),
   page('Movie', [movieSize, movieFormat, soundRecording, audioFormat, audioSettings, audioStatus]),
   page('Movie', [isoMovie, slowShutter, autoLevel]),
 ];
@@ -2903,64 +2907,6 @@ function search(index, text, { mode = 'photo', limit = 30 } = {}) {
 
 return { normalize, buildIndex, placesOf, search };
 })();
-// src/lib/route.mjs
-const m15 = (() => {
-// Bedienschritte an der Kamera bis zu einem Menüpunkt oder einer Option.
-// Rückgabe: [{ control, text, at }]
-//   control  'switch' | 'menu' | 'dial2' | 'main' | 'dial1' | 'set' | 'info' | 'quick' | 'color' | 'here'
-//   text     Anweisung auf Deutsch, Menünamen in der gewählten Menüsprache (können Symbole wie {still} enthalten)
-//   at       { path, open }: Bildschirm nach dem Schritt, also jump(path) und bei open zusätzlich open()
-const quote = name => `„${name}“`;
-const KEY = {
-  info: name => `INFO-Taste drücken: ${quote(name)}`,
-  quick: name => `Q-Taste drücken: ${quote(name)}`,
-  color: name => `Farbmodus-Taste drücken: Parameter von ${quote(name)}`,
-};
-
-function route(tabs, menu, path, currentMode, lang = 'de') {
-  const { mode, tab, page: pageNo, row, sub = [], option } = path;
-  const pages = menu[mode][tab], page = pages[pageNo];
-  const steps = [];
-  let here = { mode, tab: 0, page: 0, row: 0, sub: [] };
-  const add = (control, text, change = {}, open = false) => {
-    here = { ...here, ...change };
-    steps.push({ control, text, at: { path: here, open } });
-  };
-  const enter = node => {
-    if (node.enter !== 'info') add('set', 'SET drücken', {}, true);
-    if (node.enter) add(node.enter, KEY[node.enter](node[lang]), {}, true);
-  };
-
-  if (mode !== currentMode) add('switch', `Umschalter für Foto- und Movie-Aufnahme auf ${mode === 'movie' ? 'Movie' : 'Foto'} stellen`);
-  add('menu', 'MENU-Taste drücken');
-  add('dial2', `Schnellwahlrad 2 drehen bis ${quote(tabs[tab][lang])}, die ${tab + 1}. Registerkarte`, { tab });
-  add('main', `Hauptwahlrad drehen bis Seite ${pageNo + 1} von ${pages.length}, ${quote(page[lang])}`, { page: pageNo });
-
-  let node = page.items[row], opened = false;
-  add('dial1', `Schnellwahlrad 1 drehen bis ${quote(node[lang])}, ${row + 1}. Zeile`, { row });
-  sub.forEach((id, depth) => {
-    if (!opened) enter(node);
-    const index = node.children.findIndex(c => c.id === id), change = { sub: sub.slice(0, depth + 1) };
-    node = node.children[index];
-    opened = Boolean(node.via);
-    if (node.via === 'direct') add('here', `${quote(node[lang])} auf diesem Bildschirm einstellen`, change);
-    else if (node.via) add(node.via, KEY[node.via](node[lang]), change, true);
-    else add('dial1', `Schnellwahlrad 1 drehen bis ${quote(node[lang])}, ${index + 1}. Zeile`, change);
-  });
-
-  if (option !== undefined) {
-    if (!opened) enter(node);
-    const name = quote(node.options[option][lang]);
-    if (node.via === 'direct') add('here', `${name} auswählen`, { option });
-    else add('dial1', `Schnellwahlrad 1 drehen bis ${name}`, { option });
-    add('set', 'SET drücken');
-  } else if (!opened) enter(node);
-  else if (node.via === 'direct') add('set', 'SET drücken');
-  return steps;
-}
-
-return { route };
-})();
 // src/lib/symbols.mjs
 const m16 = (() => {
 // Symbole in Menübezeichnungen stehen als {name}. Hier stehen ihre Namen zum Vorlesen,
@@ -2995,12 +2941,81 @@ function plain(text) {
   return out.replace(/\s+/g, ' ').trim();
 }
 
-return { SYMBOLS, parts, plain };
+// Besteht die Bezeichnung nur aus Symbolen, kommt ihr Name dazu: {card1} → {card1} Karte 1.
+// Ausgenommen sind Symbole wie {raw}, die selbst schon das Wort zeigen.
+function named(text) {
+  const onlySymbols = text.includes('{') && !/[\p{L}\d]/u.test(text.replace(/\{[^}]+\}/g, ''));
+  return onlySymbols && !/^[A-Z]+$/.test(plain(text)) ? `${text} ${plain(text)}` : text;
+}
+
+return { SYMBOLS, parts, plain, named };
+})();
+// src/lib/route.mjs
+const m15 = (() => {
+// Bedienschritte an der Kamera bis zu einem Menüpunkt oder einer Option.
+// Rückgabe: [{ control, text, at }]
+//   control  'switch' | 'mode' | 'menu' | 'dial2' | 'main' | 'dial1' | 'set' | 'info' | 'quick' | 'color' | 'here'
+//   text     Anweisung auf Deutsch, Menünamen in der gewählten Menüsprache (können Symbole wie {still} enthalten)
+//   at       { path, open }: Bildschirm nach dem Schritt, also jump(path) und bei open zusätzlich open()
+const { named } = m16;
+
+const quote = name => `„${named(name)}“`;
+const KEY = {
+  info: name => `INFO-Taste drücken: ${quote(name)}`,
+  quick: name => `Q-Taste drücken: ${quote(name)}`,
+  color: name => `Farbmodus-Taste drücken: Parameter von ${quote(name)}`,
+};
+
+function route(tabs, menu, path, currentMode, lang = 'de') {
+  const { mode, tab, page: pageNo, row, sub = [], option } = path;
+  const pages = menu[mode][tab], page = pages[pageNo], { only } = page.items[row];
+  const steps = [];
+  let here = { mode, tab: 0, page: 0, row: 0, sub: [] };
+  const add = (control, text, change = {}, open = false) => {
+    here = { ...here, ...change };
+    steps.push({ control, text, at: { path: here, open } });
+  };
+  const enter = node => {
+    if (node.enter !== 'info') add('set', 'SET drücken', {}, true);
+    if (node.enter) add(node.enter, KEY[node.enter](node[lang]), {}, true);
+  };
+
+  if (mode !== currentMode) add('switch', `Umschalter für Foto- und Movie-Aufnahme auf ${mode === 'movie' ? 'Movie' : 'Foto'} stellen`);
+  // Das Menü in A+ ist kürzer: Seiten- und Zeilennummern des vollen Menüs gelten dort nicht
+  if (only) add('mode', `Modus-Wahlrad auf ${only} stellen`);
+  add('menu', 'MENU-Taste drücken');
+  add('dial2', `Schnellwahlrad 2 drehen bis ${quote(tabs[tab][lang])}, die ${tab + 1}. Registerkarte`, { tab });
+  add('main', `Hauptwahlrad drehen bis ${only ? 'zur Seite' : `Seite ${pageNo + 1} von ${pages.length},`} ${quote(page[lang])}`, { page: pageNo });
+
+  let node = page.items[row], opened = false;
+  add('dial1', `Schnellwahlrad 1 drehen bis ${quote(node[lang])}${only ? '' : `, ${row + 1}. Zeile`}`, { row });
+  sub.forEach((id, depth) => {
+    if (!opened) enter(node);
+    const index = node.children.findIndex(c => c.id === id), change = { sub: sub.slice(0, depth + 1) };
+    node = node.children[index];
+    opened = Boolean(node.via);
+    if (node.via === 'direct') add('here', `${quote(node[lang])} auf diesem Bildschirm einstellen`, change);
+    else if (node.via) add(node.via, KEY[node.via](node[lang]), change, true);
+    else add('dial1', `Schnellwahlrad 1 drehen bis ${quote(node[lang])}, ${index + 1}. Zeile`, change);
+  });
+
+  if (option !== undefined) {
+    if (!opened) enter(node);
+    const name = quote(node.options[option][lang]);
+    if (node.via === 'direct') add('here', `${name} auswählen`, { option });
+    else add('dial1', `Schnellwahlrad 1 drehen bis ${name}`, { option });
+    add('set', 'SET drücken');
+  } else if (!opened) enter(node);
+  else if (node.via === 'direct') add('set', 'SET drücken');
+  return steps;
+}
+
+return { route };
 })();
 // src/ui/icons.mjs
 const m17 = (() => {
 // Eigene, vereinfachte Zeichnungen der Symbole. Klasse „f“ füllt die Fläche statt der Linie.
-const { parts } = m16;
+const { parts, plain } = m16;
 
 const CAMERA = '<path class="f" fill-rule="evenodd" d="M4 7h3.2l1.6-2.4h6.4L16.8 7H20a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 7Zm8 2.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/>';
 const FILM = '<path class="f" d="M2.5 11h12.5v8H2.5zM16.5 14l5-3v8l-5-3zM6.2 5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM11.7 5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/>';
@@ -3081,7 +3096,10 @@ const rich = text => text.split(/([^\s{}]*(?:\{[^}]+\})+ ?[^\s{}/-]*(?:-|\/(?!\p
   return i % 2 && piece.replace(/\{[^}]+\}/g, '').trim() ? `<span class="tie">${html}</span>` : html;
 }).join('');
 
-return { drawn, icon, rich };
+// Dieselbe Bezeichnung als aria-label: ohne Zeichnungen, die Symbole beim Namen genannt
+const spoken = text => escape(plain(text));
+
+return { drawn, icon, rich, spoken };
 })();
 // src/lib/values.mjs
 const m19 = (() => {
@@ -3104,6 +3122,7 @@ const changed = (s, node) => ('def' in node && isChanged(s, node)) || (node.chil
 
 // quiet: Zeile ohne Wert, main: Hauptschalter des Untermenüs, dash: Sammlung, von der die Kamera nur zeigt, ob etwas geändert ist
 function valueText(s, node, lang) {
+  if (node.only) return lang === 'de' ? `nur in ${node.only}` : `${node.only} only`;
   if (node.quiet) return '';
   if (node.dash || (node.type === 'multi' && !node.via)) return changed(s, node) ? '*' : '-';
   if (node.type !== 'menu') return own(s, node, lang);
@@ -3123,14 +3142,12 @@ const { TABS, MENU } = m1;
 const { currentPage, screen, getValue } = m13;
 const { valueText, formatNumber } = m19;
 const { plain } = m16;
-const { icon, rich } = m17;
-
-const attr = text => plain(text).replace(/"/g, '&quot;');
+const { icon, rich, spoken } = m17;
 
 function menuHead(s, lang) {
   const pages = MENU[s.mode][s.tab];
-  const tabs = TABS.map((t, i) => `<button type="button" class="tab tab-${t.id}" data-tab="${i}" ${i === s.tab ? 'aria-current="true"' : ''} aria-label="${attr(t[lang])}" title="${attr(t[lang])}">${icon(`tab-${t.id}`)}</button>`).join('');
-  const dashes = pages.map((p, i) => `<button type="button" data-page="${i}" ${i === s.page ? 'aria-current="true"' : ''} aria-label="Seite ${i + 1}: ${attr(p[lang])}" title="${attr(p[lang])}"></button>`).join('');
+  const tabs = TABS.map((t, i) => `<button type="button" class="tab tab-${t.id}" data-tab="${i}" ${i === s.tab ? 'aria-current="true"' : ''} aria-label="${spoken(t[lang])}" title="${spoken(t[lang])}">${icon(`tab-${t.id}`)}</button>`).join('');
+  const dashes = pages.map((p, i) => `<button type="button" data-page="${i}" ${i === s.page ? 'aria-current="true"' : ''} aria-label="Seite ${i + 1}: ${spoken(p[lang])}" title="${spoken(p[lang])}"></button>`).join('');
   return `<div class="lcd-tabs">${tabs}</div><div class="lcd-pages">${dashes}</div>
     <p class="lcd-page"><span>${rich(currentPage(s)[lang])}</span><span class="num">${s.page + 1}/${pages.length}</span></p>`;
 }
@@ -3144,8 +3161,8 @@ function rows(s, view, lang) {
     const right = value === undefined ? valueText(s, item, lang) : '';
     const box = Array.isArray(value) ? `<span class="box${on ? ' box-on' : ''}">${on ? icon('check') : ''}</span>` : '';
     const state = value === undefined ? '' : `aria-pressed="${on}"`;
-    return `<li><button type="button" class="row${active ? ' row-active' : ''}${value !== undefined && on ? ' row-on' : ''}" data-row="${i}" tabindex="${active ? 0 : -1}" ${active ? 'aria-current="true" data-focus' : ''} ${state}
-      aria-label="${attr(item[lang])}${right ? `: ${attr(right)}` : ''}">${box}<span class="row-name">${rich(item[lang])}</span>${right ? `<span class="row-value${plain(right).length > 20 ? ' long' : ''}">${rich(right)}</span>` : ''}</button></li>`;
+    return `<li><button type="button" class="row${active ? ' row-active' : ''}${value !== undefined && on ? ' row-on' : ''}${item.only ? ' row-only' : ''}" data-row="${i}" tabindex="${active ? 0 : -1}" ${active ? 'aria-current="true" data-focus' : ''} ${state}
+      aria-label="${spoken(item[lang])}${right ? `: ${spoken(right)}` : ''}">${box}<span class="row-name">${rich(item[lang])}</span>${right ? `<span class="row-value${plain(right).length > 20 ? ' long' : ''}">${rich(right)}</span>` : ''}</button></li>`;
   }).join('');
 }
 
@@ -3195,19 +3212,20 @@ const m20 = (() => {
 const { TABS } = m1;
 const { getValue, isChanged } = m13;
 const { formatNumber } = m19;
-const { icon, rich } = m17;
+const { named } = m16;
+const { icon, rich, spoken } = m17;
 
 const MANUAL = 'https://cam.start.canon/de/C022/manual/html/';
 const WHERE = {
-  switch: 'oben links', menu: 'links neben dem Sucher', color: 'links neben der MENU-Taste', main: 'oben rechts, vorn beim Auslöser', dial2: 'oben rechts, hinten am Daumen',
+  switch: 'oben links', mode: 'oben rechts neben dem Sucher', menu: 'links neben dem Sucher', color: 'links neben der MENU-Taste', main: 'oben rechts, vorn beim Auslöser', dial2: 'oben rechts, hinten am Daumen',
   dial1: 'das Rad rechts neben dem Bildschirm', set: 'in der Mitte von Schnellwahlrad 1', info: 'rechts neben dem Bildschirm', quick: 'rechts neben der INFO-Taste',
 };
-const GLYPH = { switch: 'still', menu: 'MENU', color: 'COLOR', main: 'dial', dial2: 'dial2', dial1: 'sub-dial', set: 'SET', info: 'INFO', quick: 'Q', here: 'monitor' };
+const GLYPH = { switch: 'still', mode: 'A+', menu: 'MENU', color: 'COLOR', main: 'dial', dial2: 'dial2', dial1: 'sub-dial', set: 'SET', info: 'INFO', quick: 'Q', here: 'monitor' };
 const MODE = { photo: 'Foto', movie: 'Movie' };
 
 const glyph = ({ control, at }) => {
   const name = control === 'switch' && at.path.mode === 'movie' ? 'mov' : GLYPH[control];
-  return /^[A-Z]+$/.test(name) ? `<span class="cap cap-text">${name}</span>` : `<span class="cap">${icon(name)}</span>`;
+  return /^[A-Z]+\+?$/.test(name) ? `<span class="cap cap-text">${name}</span>` : `<span class="cap">${icon(name)}</span>`;
 };
 
 function stepList(steps, current) {
@@ -3216,7 +3234,7 @@ function stepList(steps, current) {
     const where = !seen.has(step.control) && WHERE[step.control];
     seen.add(step.control);
     const tab = step.control === 'dial2' ? `<span class="tabchip" data-tab="${TABS[step.at.path.tab].id}">${icon(`tab-${TABS[step.at.path.tab].id}`)}</span>` : '';
-    return `<li><button type="button" class="step" data-step="${i}" data-for="${step.control}" ${i === current ? 'aria-current="step"' : ''}>${glyph(step)}<span class="step-text"><span>${rich(step.text).replace(/(\d\.) (?=Zeile|Registerkarte)/, '$1&nbsp;')}${tab && `&nbsp;${tab}`}</span>${where ? `<small>${where}</small>` : ''}</span></button></li>`;
+    return `<li><button type="button" class="step" data-step="${i}" data-for="${step.control}" aria-label="Schritt ${i + 1}: ${spoken(step.text)}${where ? `, ${where}` : ''}" ${i === current ? 'aria-current="step"' : ''}>${glyph(step)}<span class="step-text"><span>${rich(step.text).replace(/(\d\.) (?=Zeile|Registerkarte)/, '$1&nbsp;')}${tab && `&nbsp;${tab}`}</span>${where ? `<small>${where}</small>` : ''}</span></button></li>`;
   }).join('');
 }
 
@@ -3225,17 +3243,17 @@ function values(s, node, lang, marked) {
   const all = node.options.map((o, i) => [o, i]);
   const told = all.length > 12 ? all.filter(([o]) => o.desc) : all, rest = all.length - told.length;
   const now = [getValue(s, node)].flat();
-  return `<dl class="values">${told.map(([o, i]) => `<div${i === marked ? ' class="marked"' : ''}><dt>${rich(o[lang])}${now.includes(i) ? '<em>eingestellt</em>' : ''}</dt>${o.desc ? `<dd>${rich(o.desc)}</dd>` : ''}</div>`).join('')}</dl>${rest ? `<p class="only">Dazu kommen ${rest} weitere Werte, deren Name für sich spricht.</p>` : ''}`;
+  return `<dl class="values">${told.map(([o, i]) => `<div${i === marked ? ' class="marked"' : ''}><dt>${rich(named(o[lang]))}${now.includes(i) ? '<em>eingestellt</em>' : ''}</dt>${o.desc ? `<dd>${rich(o.desc)}</dd>` : ''}</div>`).join('')}</dl>${rest ? `<p class="only">Dazu kommen ${rest} weitere Werte, deren Name für sich spricht.</p>` : ''}`;
 }
 
-const defaultText = (node, lang) => (node.type === 'range' ? formatNumber(node, node.def) : [node.def].flat().map(i => rich(node.options[i][lang])).join(', ') || 'nichts ausgewählt');
+const defaultText = (node, lang) => (node.type === 'range' ? formatNumber(node, node.def) : [node.def].flat().map(i => rich(named(node.options[i][lang]))).join(', ') || 'nichts ausgewählt');
 
 function drawPanel(slip, { s, node, path, places, steps, current, playing, lang }) {
   const other = lang === 'de' ? 'en' : 'de', elsewhere = path.mode === 'photo' ? 'movie' : 'photo';
   const there = places[elsewhere];
   const moved = there && ['tab', 'page', 'row'].some(k => there[k] !== path[k]);
   slip.innerHTML = `
-    <h2>${rich(node[lang])}</h2>
+    <h2 aria-label="${spoken(node[lang])}">${rich(named(node[lang]))}</h2>
     ${node.de === node.en ? '' : `<p class="aka">${lang === 'de' ? 'Englisch' : 'Deutsch'}: <span lang="${other}">${rich(node[other])}</span></p>`}
     <p class="lead">${rich(node.desc)}</p>
     <div class="way-head"><h3>Weg an der Kamera</h3><button type="button" class="play" data-play aria-pressed="${playing}">${playing ? 'Anhalten' : 'Weg abspielen'}</button></div>
@@ -3255,8 +3273,8 @@ return { drawPanel };
 const m21 = (() => {
 // Suchfeld mit Trefferliste (Combobox: Pfeile, Enter, Esc)
 const { search } = m14;
-const { plain } = m16;
-const { rich } = m17;
+const { named, plain } = m16;
+const { rich, spoken } = m17;
 
 const COMMON = ['Augen-AF', 'Serienbild', 'Karte formatieren', 'Canon Log', 'Handy verbinden', 'Focus Stacking', 'Zebra', 'Tasten belegen'];
 const MODE = { photo: 'Foto', movie: 'Movie' };
@@ -3274,7 +3292,7 @@ function searchBox({ index, getMode, getLang, onPick }) {
   };
   const item = (hit, i) => {
     const lang = getLang(), only = hit.modes.length === 1 ? `<span class="only-mode">nur ${MODE[hit.modes[0]]}</span>` : '';
-    return `<li role="option" id="hit-${i}" data-hit="${i}" aria-selected="${i === active}"><span class="hit-name">${rich(picked(hit)[lang])}${only}</span><span class="hit-path">${where(hit, lang)}</span></li>`;
+    return `<li role="option" id="hit-${i}" data-hit="${i}" aria-label="${spoken(picked(hit)[lang])}, ${where(hit, lang).replaceAll(' › ', ', ')}${hit.modes.length === 1 ? `, nur ${MODE[hit.modes[0]]}` : ''}" aria-selected="${i === active}"><span class="hit-name">${rich(named(picked(hit)[lang]))}${only}</span><span class="hit-path">${where(hit, lang)}</span></li>`;
   };
 
   function draw() {

@@ -4,14 +4,12 @@ import { TABS, MENU } from '../data/index.mjs';
 import { currentPage, screen, getValue } from '../lib/menu.mjs';
 import { valueText, formatNumber } from '../lib/values.mjs';
 import { plain } from '../lib/symbols.mjs';
-import { icon, rich } from './icons.mjs';
-
-const attr = text => plain(text).replace(/"/g, '&quot;');
+import { icon, rich, spoken } from './icons.mjs';
 
 function menuHead(s, lang) {
   const pages = MENU[s.mode][s.tab];
-  const tabs = TABS.map((t, i) => `<button type="button" class="tab tab-${t.id}" data-tab="${i}" ${i === s.tab ? 'aria-current="true"' : ''} aria-label="${attr(t[lang])}" title="${attr(t[lang])}">${icon(`tab-${t.id}`)}</button>`).join('');
-  const dashes = pages.map((p, i) => `<button type="button" data-page="${i}" ${i === s.page ? 'aria-current="true"' : ''} aria-label="Seite ${i + 1}: ${attr(p[lang])}" title="${attr(p[lang])}"></button>`).join('');
+  const tabs = TABS.map((t, i) => `<button type="button" class="tab tab-${t.id}" data-tab="${i}" ${i === s.tab ? 'aria-current="true"' : ''} aria-label="${spoken(t[lang])}" title="${spoken(t[lang])}">${icon(`tab-${t.id}`)}</button>`).join('');
+  const dashes = pages.map((p, i) => `<button type="button" data-page="${i}" ${i === s.page ? 'aria-current="true"' : ''} aria-label="Seite ${i + 1}: ${spoken(p[lang])}" title="${spoken(p[lang])}"></button>`).join('');
   return `<div class="lcd-tabs">${tabs}</div><div class="lcd-pages">${dashes}</div>
     <p class="lcd-page"><span>${rich(currentPage(s)[lang])}</span><span class="num">${s.page + 1}/${pages.length}</span></p>`;
 }
@@ -25,8 +23,8 @@ function rows(s, view, lang) {
     const right = value === undefined ? valueText(s, item, lang) : '';
     const box = Array.isArray(value) ? `<span class="box${on ? ' box-on' : ''}">${on ? icon('check') : ''}</span>` : '';
     const state = value === undefined ? '' : `aria-pressed="${on}"`;
-    return `<li><button type="button" class="row${active ? ' row-active' : ''}${value !== undefined && on ? ' row-on' : ''}" data-row="${i}" tabindex="${active ? 0 : -1}" ${active ? 'aria-current="true" data-focus' : ''} ${state}
-      aria-label="${attr(item[lang])}${right ? `: ${attr(right)}` : ''}">${box}<span class="row-name">${rich(item[lang])}</span>${right ? `<span class="row-value${plain(right).length > 20 ? ' long' : ''}">${rich(right)}</span>` : ''}</button></li>`;
+    return `<li><button type="button" class="row${active ? ' row-active' : ''}${value !== undefined && on ? ' row-on' : ''}${item.only ? ' row-only' : ''}" data-row="${i}" tabindex="${active ? 0 : -1}" ${active ? 'aria-current="true" data-focus' : ''} ${state}
+      aria-label="${spoken(item[lang])}${right ? `: ${spoken(right)}` : ''}">${box}<span class="row-name">${rich(item[lang])}</span>${right ? `<span class="row-value${plain(right).length > 20 ? ' long' : ''}">${rich(right)}</span>` : ''}</button></li>`;
   }).join('');
 }
 
