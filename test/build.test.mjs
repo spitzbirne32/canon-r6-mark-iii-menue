@@ -26,5 +26,5 @@ test('die Seite lädt nichts nach und verweist nur auf Canons Handbuch', () => {
 });
 
 test('Sprache, Titel, Beschreibung und Hinweis ohne JavaScript sind da', () => {
-  for (const part of [/<html lang="de">/, /<title>[^<]{10,}<\/title>/, /<meta name="description" content="[^"]{30,}">/, /<meta name="viewport"/, /<noscript>/, /[Ii]noffiziell/]) assert.match(html, part);
+  for (const part of [/<html lang="de">/, /<title>[^<]{10,}<\/title>/, /<meta name="description" content="[^"]{30,}">/, /<title>[^<]+<\/title>\n<meta name="claude:search" content="[^"]{100,599}">/, /<meta name="viewport"/, /<noscript>/, /[Ii]noffiziell/]) assert.match(html, part);
 });
