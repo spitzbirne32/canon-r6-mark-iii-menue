@@ -1,0 +1,4865 @@
+{
+ "source": "https://cam.start.canon/de/C022/manual/html/",
+ "firmware": "1.1.0",
+ "pages": [
+  {
+   "mode": "photo",
+   "tab": "shooting",
+   "de": "Bildqual./-größe",
+   "en": "Image quality/size",
+   "items": [
+    {
+     "de": "Bildqualität",
+     "en": "Image quality",
+     "page": "UG-04_Shooting_0070"
+    },
+    {
+     "de": "Dual Pixel RAW",
+     "en": "Dual Pixel RAW",
+     "page": "UG-04_Shooting_0080"
+    },
+    {
+     "de": "{still}Ausschnitt-/Seitenverhältnis",
+     "en": "{still}Cropping/aspect ratio",
+     "page": "UG-04_Shooting_0110"
+    },
+    {
+     "de": "Digital-Telekonv.",
+     "en": "Digital tele-conv",
+     "page": "UG-04_Shooting_0130"
+    }
+   ]
+  },
+  {
+   "mode": "photo",
+   "tab": "shooting",
+   "de": "Belichtung",
+   "en": "Exposure",
+   "items": [
+    {
+     "de": "Beli.korr./AEB",
+     "en": "Expo.comp./AEB",
+     "page": "UG-04_Shooting_0160"
+    },
+    {
+     "de": "{still}ISO-Empfindl. Einstellungen",
+     "en": "{still}ISO speed settings",
+     "page": "UG-04_Shooting_0180"
+    },
+    {
+     "de": "Anti-Flacker-Aufn",
+     "en": "Anti-flicker shoot.",
+     "page": "UG-04_Shooting_0210"
+    },
+    {
+     "de": "HF-Anti-Flacker-Aufnahme",
+     "en": "HF anti-flicker shooting",
+     "page": "UG-04_Shooting_0220"
+    },
+    {
+     "de": "Steuerung externes Speedlite",
+     "en": "External Speedlite control",
+     "page": "UG-04_Shooting_0810"
+    },
+    {
+     "de": "Messmethode",
+     "en": "Metering mode",
+     "page": "UG-04_Shooting_0230"
+    },
+    {
+     "de": "Erkenn. Prio. AE während AF",
+     "en": "Detect priority AE while AF",
+     "page": "UG-04_Shooting_0240"
+    }
+   ]
+  },
+  {
+   "mode": "photo",
+   "tab": "shooting",
+   "de": "Farbe/Farbton/Dynam. Bereich",
+   "en": "Color/tone/Dynamic range",
+   "items": [
+    {
+     "de": "Farbmodus",
+     "en": "Color mode",
+     "page": "UG-04_Shooting_0260"
+    },
+    {
+     "de": "Farbraum",
+     "en": "Color space",
+     "page": "UG-04_Shooting_0270"
+    },
+    {
+     "de": "Klarheit",
+     "en": "Clarity",
+     "page": "UG-04_Shooting_0280"
+    },
+    {
+     "de": "{pic-style}HDR-Aufnahme (PQ)",
+     "en": "{pic-style}HDR shooting (PQ)",
+     "page": "UG-04_Shooting_0290"
+    },
+    {
+     "de": "{hdr-mode}HDR-Modus",
+     "en": "{hdr-mode}HDR Mode",
+     "page": "UG-04_Shooting_0310"
+    },
+    {
+     "de": "Autom. Belichtungsoptimierung",
+     "en": "Auto Lighting Optimizer",
+     "page": "UG-04_Shooting_0320"
+    },
+    {
+     "de": "Tonwert Priorität",
+     "en": "Highlight tone priority",
+     "page": "UG-04_Shooting_0330"
+    }
+   ]
+  },
+  {
+   "mode": "photo",
+   "tab": "shooting",
+   "de": "Weißabgleich/Qualitätskorrektur",
+   "en": "White balance/Quality correction",
+   "items": [
+    {
+     "de": "Weißabgleich-Einstellung",
+     "en": "White balance setting",
+     "page": null
+    },
+    {
+     "de": "ObjektivAberrationskorrektur",
+     "en": "Lens aberration correction",
+     "page": "UG-04_Shooting_0360"
+    },
+    {
+     "de": "Rauschred. bei Langzeitbel.",
+     "en": "Long exp. noise reduction",
+     "page": "UG-04_Shooting_0370"
+    },
+    {
+     "de": "High ISO Rauschreduzierung",
+     "en": "High ISO speed NR",
+     "page": "UG-04_Shooting_0380"
+    },
+    {
+     "de": "Staublöschungsdaten",
+     "en": "Dust Delete Data",
+     "page": "UG-04_Shooting_0390"
+    }
+   ]
+  },
+  {
+   "mode": "photo",
+   "tab": "shooting",
+   "de": "Verschied. Aufn.",
+   "en": "Various shooting",
+   "items": [
+    {
+     "de": "Mehrfachbelichtg.",
+     "en": "Multiple exposure",
+     "page": "UG-04_Shooting_0440"
+    },
+    {
+     "de": "Fokus-Bracketing",
+     "en": "Focus bracketing",
+     "page": "UG-04_Shooting_0450"
+    }
+   ]
+  },
+  {
+   "mode": "photo",
+   "tab": "shooting",
+   "de": "Blendensteuerung",
+   "en": "Shutter control",
+   "items": [
+    {
+     "de": "Betriebsart",
+     "en": "Drive mode",
+     "page": "UG-04_Shooting_0460"
+    },
+    {
+     "de": "Voraufnahme",
+     "en": "Pre-cont. shooting",
+     "page": "UG-04_Shooting_0410"
+    },
+    {
+     "de": "Intervall-Timer",
+     "en": "Interval timer",
+     "page": "UG-04_Shooting_0470"
+    },
+    {
+     "de": "Langzeitb.-Timer",
+     "en": "Bulb timer",
+     "page": "UG-04_Shooting_0480"
+    },
+    {
+     "de": "Funktion Leiser Auslöser",
+     "en": "Silent shutter function",
+     "page": "UG-04_Shooting_0490"
+    },
+    {
+     "de": "Auslöser-Modus",
+     "en": "Shutter mode",
+     "page": "UG-04_Shooting_0500"
+    },
+    {
+     "de": "Auslöser ohne Karte betätigen",
+     "en": "Release shutter without card",
+     "page": "UG-04_Shooting_0510"
+    }
+   ]
+  },
+  {
+   "mode": "photo",
+   "tab": "shooting",
+   "de": "Aufnahme-Assist.",
+   "en": "Assist shooting",
+   "items": [
+    {
+     "de": "IS (Bildstabilisator) Modus",
+     "en": "IS (Image Stabilizer) mode",
+     "page": "UG-04_Shooting_0530"
+    },
+    {
+     "de": "Messtimer",
+     "en": "Metering timer",
+     "page": "UG-04_Shooting_0580"
+    },
+    {
+     "de": "Bildrückschau",
+     "en": "Image review",
+     "page": "UG-04_Shooting_0590"
+    },
+    {
+     "de": "{shooting-high2}Schnellanzeige",
+     "en": "{shooting-high2}High speed display",
+     "page": "UG-04_Shooting_0600"
+    },
+    {
+     "de": "Simulation anzeigen",
+     "en": "Display simulation",
+     "page": "UG-04_Shooting_0610"
+    },
+    {
+     "de": "Opt.Sucher simul.",
+     "en": "OVF sim. view assist",
+     "page": "UG-04_Shooting_0620"
+    },
+    {
+     "de": "{still}{mov}{playback} HDR/C.Log View Assist.",
+     "en": "{still}{mov}{playback} HDR/C.Log View Assist.",
+     "page": "UG-04_Shooting_0630"
+    }
+   ]
+  },
+  {
+   "mode": "photo",
+   "tab": "shooting",
+   "de": "Aufnahme-Assist.",
+   "en": "Assist shooting",
+   "items": [
+    {
+     "de": "Anzeige Aufn.info",
+     "en": "Shooting info. disp.",
+     "page": "UG-04_Shooting_0660"
+    },
+    {
+     "de": "{still}Anpassung Schnelleinstellung",
+     "en": "{still}Quick Control customization",
+     "page": "UG-04_Shooting_0680"
+    },
+    {
+     "de": "{display-slash-finder} Display-Bildr. einst.",
+     "en": "{display-slash-finder} Display frame rate set.",
+     "page": "UG-04_Shooting_0690"
+    },
+    {
+     "de": "Sucher-Anz.format",
+     "en": "VF display format",
+     "page": "UG-04_Shooting_0700"
+    },
+    {
+     "de": "Display spiegeln",
+     "en": "Reverse display",
+     "page": "UG-04_Shooting_0710"
+    },
+    {
+     "de": "Autom.Absch.Temp.",
+     "en": "Auto pwr off temp.",
+     "page": "UG-04_Shooting_0720"
+    }
+   ]
+  },
+  {
+   "mode": "photo",
+   "tab": "shooting",
+   "de": "Movie",
+   "en": "Movie",
+   "items": [
+    {
+     "de": "Movie-Aufn.größe",
+     "en": "Movie rec. size",
+     "page": "UG-04_Shooting_0050"
+    },
+    {
+     "de": "Movie-Aufn.format",
+     "en": "Movie rec. format",
+     "page": "UG-04_Shooting_0060"
+    },
+    {
+     "de": "Tonaufnahme",
+     "en": "Sound recording",
+     "page": "UG-04_Shooting_0140#Shooting_0140_1"
+    },
+    {
+     "de": "Audioformat",
+     "en": "Audio format",
+     "page": "UG-04_Shooting_0140#Shooting_0140_2"
+    },
+    {
+     "de": "Audioeinst.",
+     "en": "Audio settings",
+     "page": "UG-04_Shooting_0140#Shooting_0140_3"
+    },
+    {
+     "de": "Audiostatus",
+     "en": "Audio Status",
+     "page": "UG-04_Shooting_0140#Shooting_0140_10"
+    }
+   ]
+  },
+  {
+   "mode": "photo",
+   "tab": "shooting",
+   "de": "Movie",
+   "en": "Movie",
+   "items": [
+    {
+     "de": "{mov}ISO-Empfindl. Einstellungen",
+     "en": "{mov}ISO speed settings",
+     "page": "UG-04_Shooting_0170"
+    },
+    {
+     "de": "{mov} Langzeitautomatik",
+     "en": "{mov} Auto slow shutter",
+     "page": "UG-04_Shooting_0200"
+    },
+    {
+     "de": "{mov}Aut.Wass.w.",
+     "en": "{mov} Auto level",
+     "page": "UG-04_Shooting_0540"
+    }
+   ]
+  },
+  {
+   "mode": "movie",
+   "tab": "shooting",
+   "de": "Aufnahmemodus/Bildqual./-größe",
+   "en": "Shooting mode/Image quality/size",
+   "items": [
+    {
+     "de": "Aufnahmemodus",
+     "en": "Shooting mode",
+     "page": "UG-04_Shooting_0040"
+    },
+    {
+     "de": "Movie-Aufn.größe",
+     "en": "Movie rec. size",
+     "page": "UG-04_Shooting_0050"
+    },
+    {
+     "de": "Movie-Aufn.format",
+     "en": "Movie rec. format",
+     "page": "UG-04_Shooting_0060"
+    },
+    {
+     "de": "Open Gate",
+     "en": "Open Gate",
+     "page": "UG-04_Shooting_0090"
+    },
+    {
+     "de": "Movie beschneiden",
+     "en": "Movie cropping",
+     "page": "UG-04_Shooting_0100"
+    },
+    {
+     "de": "Digitalzoom",
+     "en": "Digital zoom",
+     "page": "UG-04_Shooting_0120"
+    }
+   ]
+  },
+  {
+   "mode": "movie",
+   "tab": "shooting",
+   "de": "Tonaufnahmeeinst.",
+   "en": "Sound-rec. settings",
+   "items": [
+    {
+     "de": "Tonaufnahme",
+     "en": "Sound recording",
+     "page": "UG-04_Shooting_0140#Shooting_0140_1"
+    },
+    {
+     "de": "Audioformat",
+     "en": "Audio format",
+     "page": "UG-04_Shooting_0140#Shooting_0140_2"
+    },
+    {
+     "de": "Audioeinst.",
+     "en": "Audio settings",
+     "page": "UG-04_Shooting_0140#Shooting_0140_3"
+    },
+    {
+     "de": "Audiostatus",
+     "en": "Audio Status",
+     "page": "UG-04_Shooting_0140#Shooting_0140_10"
+    }
+   ]
+  },
+  {
+   "mode": "movie",
+   "tab": "shooting",
+   "de": "Belichtung",
+   "en": "Exposure",
+   "items": [
+    {
+     "de": "Belichtungskorr.",
+     "en": "Exposure comp.",
+     "page": "UG-04_Shooting_0150"
+    },
+    {
+     "de": "{mov}ISO-Empfindl. Einstellungen",
+     "en": "{mov}ISO speed settings",
+     "page": "UG-04_Shooting_0170"
+    },
+    {
+     "de": "HF-Anti-Flacker-Aufnahme",
+     "en": "HF anti-flicker shooting",
+     "page": "UG-04_Shooting_0220"
+    },
+    {
+     "de": "{mov}Av 1/8-Einst.stuf.",
+     "en": "{mov}Av 1/8-stop incr.",
+     "page": "UG-04_Shooting_0190"
+    },
+    {
+     "de": "{mov} Langzeitautomatik",
+     "en": "{mov} Auto slow shutter",
+     "page": "UG-04_Shooting_0200"
+    },
+    {
+     "de": "Erkenn. Prio. AE während AF",
+     "en": "Detect priority AE while AF",
+     "page": "UG-04_Shooting_0240"
+    }
+   ]
+  },
+  {
+   "mode": "movie",
+   "tab": "shooting",
+   "de": "Farbe/Farbton/Dynam. Bereich",
+   "en": "Color/tone/Dynamic range",
+   "items": [
+    {
+     "de": "Farbmodus",
+     "en": "Color mode",
+     "page": "UG-04_Shooting_0260"
+    },
+    {
+     "de": "Klarheit",
+     "en": "Clarity",
+     "page": "UG-04_Shooting_0280"
+    },
+    {
+     "de": "{pic-style}HDR-Aufnahme (PQ)",
+     "en": "{pic-style}HDR shooting (PQ)",
+     "page": "UG-04_Shooting_0290"
+    },
+    {
+     "de": "{hdr-movie-shooting}HDR-Movie-Modus",
+     "en": "{hdr-movie-shooting}HDR Movie Mode",
+     "page": "UG-04_Shooting_0300"
+    },
+    {
+     "de": "Autom. Belichtungsoptimierung",
+     "en": "Auto Lighting Optimizer",
+     "page": "UG-04_Shooting_0320"
+    },
+    {
+     "de": "Tonwert Priorität",
+     "en": "Highlight tone priority",
+     "page": "UG-04_Shooting_0330"
+    }
+   ]
+  },
+  {
+   "mode": "movie",
+   "tab": "shooting",
+   "de": "Weißabgleich/Qualitätskorrektur",
+   "en": "White balance/Quality correction",
+   "items": [
+    {
+     "de": "Weißabgleich-Einstellung",
+     "en": "White balance setting",
+     "page": null
+    },
+    {
+     "de": "ObjektivAberrationskorrektur",
+     "en": "Lens aberration correction",
+     "page": "UG-04_Shooting_0360"
+    },
+    {
+     "de": "High ISO Rauschreduzierung",
+     "en": "High ISO speed NR",
+     "page": "UG-04_Shooting_0380"
+    }
+   ]
+  },
+  {
+   "mode": "movie",
+   "tab": "shooting",
+   "de": "Verschied. Aufn./Blendensteuerung",
+   "en": "Various shooting/Shutter control",
+   "items": [
+    {
+     "de": "Voraufnahmeeinst.",
+     "en": "Pre-recording set.",
+     "page": "UG-04_Shooting_0400"
+    },
+    {
+     "de": "Zeitraffer-Movie",
+     "en": "Time-lapse movie",
+     "page": "UG-04_Shooting_0420"
+    },
+    {
+     "de": "Movie-Selbstausl.",
+     "en": "Movie self-timer",
+     "page": "UG-04_Shooting_0430"
+    }
+   ]
+  },
+  {
+   "mode": "movie",
+   "tab": "shooting",
+   "de": "Aufnahme-Assist.",
+   "en": "Assist shooting",
+   "items": [
+    {
+     "de": "Tally-Lampe",
+     "en": "Tally lamp",
+     "page": "UG-04_Shooting_0520"
+    },
+    {
+     "de": "IS (Bildstabilisator) Modus",
+     "en": "IS (Image Stabilizer) mode",
+     "page": "UG-04_Shooting_0530"
+    },
+    {
+     "de": "{mov}Aut.Wass.w.",
+     "en": "{mov} Auto level",
+     "page": "UG-04_Shooting_0540"
+    },
+    {
+     "de": "Aufn.anzeige vergr.",
+     "en": "Mag. rec. display",
+     "page": "UG-04_Shooting_0570"
+    },
+    {
+     "de": "Messtimer",
+     "en": "Metering timer",
+     "page": "UG-04_Shooting_0580"
+    }
+   ]
+  },
+  {
+   "mode": "movie",
+   "tab": "shooting",
+   "de": "Aufnahme-Assist.",
+   "en": "Assist shooting",
+   "items": [
+    {
+     "de": "Metadaten",
+     "en": "Metadata",
+     "page": "UG-04_Shooting_0550"
+    },
+    {
+     "de": "Timecode",
+     "en": "Time code",
+     "page": "UG-04_Shooting_0560"
+    },
+    {
+     "de": "{still}{mov}{playback} HDR/C.Log View Assist.",
+     "en": "{still}{mov}{playback} HDR/C.Log View Assist.",
+     "page": "UG-04_Shooting_0630"
+    },
+    {
+     "de": "Falschfarb.Einst.",
+     "en": "False color set.",
+     "page": "UG-04_Shooting_0640"
+    },
+    {
+     "de": "Zebra-Einstellungen",
+     "en": "Zebra settings",
+     "page": "UG-04_Shooting_0650"
+    }
+   ]
+  },
+  {
+   "mode": "movie",
+   "tab": "shooting",
+   "de": "Aufnahme-Assist.",
+   "en": "Assist shooting",
+   "items": [
+    {
+     "de": "Anzeige Aufn.info",
+     "en": "Shooting info. disp.",
+     "page": "UG-04_Shooting_0660"
+    },
+    {
+     "de": "Schnellsteuerung",
+     "en": "Quick Ctrl screen",
+     "page": "UG-04_Shooting_0670"
+    },
+    {
+     "de": "{mov}Anpassung Schnelleinstellung{q1}",
+     "en": "{mov}Quick Control customization{q1}",
+     "page": "UG-04_Shooting_0680"
+    },
+    {
+     "de": "Sucher-Anz.format",
+     "en": "VF display format",
+     "page": "UG-04_Shooting_0700"
+    },
+    {
+     "de": "Display spiegeln",
+     "en": "Reverse display",
+     "page": "UG-04_Shooting_0710"
+    }
+   ]
+  },
+  {
+   "mode": "movie",
+   "tab": "shooting",
+   "de": "Aufnahme-Assist./HDMI",
+   "en": "Assist shooting/HDMI",
+   "items": [
+    {
+     "de": "Autom.Absch.Temp.",
+     "en": "Auto pwr off temp.",
+     "page": "UG-04_Shooting_0720"
+    },
+    {
+     "de": "Standby: Low Res",
+     "en": "Standby: Low res.",
+     "page": "UG-04_Shooting_0730"
+    },
+    {
+     "de": "Ausschaltwarnhinweis",
+     "en": "Shutdown warning guidance",
+     "page": "UG-04_Shooting_0740"
+    },
+    {
+     "de": "HDMI-Anzeige",
+     "en": "HDMI display",
+     "page": "UG-04_Shooting_0750"
+    },
+    {
+     "de": "HDMI-RAW-Ausgabe",
+     "en": "HDMI RAW output",
+     "page": "UG-04_Shooting_0760"
+    },
+    {
+     "de": "HDMI-Ausgabeber. f. C. Log",
+     "en": "HDMI output range for C. Log",
+     "page": "UG-04_Shooting_0770"
+    }
+   ]
+  },
+  {
+   "mode": "photo",
+   "tab": "af",
+   "de": "AF-Funkt./-Bereich",
+   "en": "AF operation/area",
+   "items": [
+    {
+     "de": "AF-Betrieb",
+     "en": "AF operation",
+     "page": "UG-05_AF-Drive_0040"
+    },
+    {
+     "de": "AF-Bereich",
+     "en": "AF area",
+     "page": "UG-05_AF-Drive_0060"
+    },
+    {
+     "de": "Nachf. ges. Ber. Servo-AF",
+     "en": "Whole area tracking Servo AF",
+     "page": "UG-05_AF-Drive_0060#AF-Drive_0060_3"
+    },
+    {
+     "de": "Fokussiermodus",
+     "en": "Focus mode",
+     "page": "UG-05_AF-Drive_0060#AF-Drive_0060_7"
+    },
+    {
+     "de": "Movie-Servo-AF",
+     "en": "Movie Servo AF",
+     "page": "UG-05_AF-Drive_0050"
+    }
+   ]
+  },
+  {
+   "mode": "photo",
+   "tab": "af",
+   "de": "Motiverkennung",
+   "en": "Subject detection",
+   "items": [
+    {
+     "de": "Motiv z. Erkennen",
+     "en": "Subject to detect",
+     "page": "UG-05_AF-Drive_0060#AF-Drive_0060_4"
+    },
+    {
+     "de": "Augenerkennung",
+     "en": "Eye detection",
+     "page": "UG-05_AF-Drive_0060#AF-Drive_0060_5"
+    },
+    {
+     "de": "Pers.-Priorität registrieren",
+     "en": "Register people priority",
+     "page": "UG-05_AF-Drive_0080"
+    }
+   ]
+  },
+  {
+   "mode": "photo",
+   "tab": "af",
+   "de": "Servo-AF-Charakt.",
+   "en": "Servo AF character.",
+   "items": [
+    {
+     "de": "Case Auto",
+     "en": "Case Auto",
+     "page": "UG-05_AF-Drive_0090#AF-Drive_0090_1"
+    },
+    {
+     "de": "Case Auto Charakter.",
+     "en": "Case Auto character.",
+     "page": "UG-05_AF-Drive_0090#AF-Drive_0090_1-1"
+    },
+    {
+     "de": "Case Manuell",
+     "en": "Case Manual",
+     "page": "UG-05_AF-Drive_0090#AF-Drive_0090_2"
+    },
+    {
+     "de": "AI Servo Reaktion",
+     "en": "Tracking sensitivity",
+     "page": "UG-05_AF-Drive_0090#AF-Drive_0090_2-1"
+    },
+    {
+     "de": "Nachführ Beschl/Verzög",
+     "en": "Accel./decel. tracking",
+     "page": "UG-05_AF-Drive_0090#AF-Drive_0090_2-2"
+    }
+   ]
+  },
+  {
+   "mode": "photo",
+   "tab": "af",
+   "de": "AF-Funkt. anpassen",
+   "en": "Customize AF operation",
+   "items": [
+    {
+     "de": "Servo Priorität 1. Bild",
+     "en": "Servo 1st image priority",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_2-1"
+    },
+    {
+     "de": "One-Shot AF Prior.Auslösung",
+     "en": "One-Shot AF release prior.",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_2-2"
+    },
+    {
+     "de": "Vorschau AF",
+     "en": "Preview AF",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_2-3"
+    },
+    {
+     "de": "Schärfens. wenn AF unmögl.",
+     "en": "Lens drive when AF impossible",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_1-1"
+    },
+    {
+     "de": "AF-Hilfslicht Aussendung",
+     "en": "AF-assist beam firing",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_2-4"
+    }
+   ]
+  },
+  {
+   "mode": "photo",
+   "tab": "af",
+   "de": "Angep. Bedienelem.",
+   "en": "Customized controls",
+   "items": [
+    {
+     "de": "AF-Ber. begrenzen",
+     "en": "Limit AF areas",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_3-1"
+    },
+    {
+     "de": "AF-Messfeld Ausrichtung",
+     "en": "Orientation linked AF point",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_4-1"
+    },
+    {
+     "de": "Zu erkenn. Motiv eingrenzen",
+     "en": "Limit subject to detect",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_3-2"
+    },
+    {
+     "de": "L/R Augenerkenn.",
+     "en": "L/R eye detection",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_3-3"
+    }
+   ]
+  },
+  {
+   "mode": "photo",
+   "tab": "af",
+   "de": "In Bezug auf MF",
+   "en": "MF related",
+   "items": [
+    {
+     "de": "Einst. für MF Peaking",
+     "en": "MF peaking settings",
+     "page": "UG-05_AF-Drive_0070#AF-Drive_0070_1"
+    },
+    {
+     "de": "Fokusassistent",
+     "en": "Focus guide",
+     "page": "UG-05_AF-Drive_0070#AF-Drive_0070_2"
+    },
+    {
+     "de": "Objektiv Electronic MF",
+     "en": "Lens electronic MF",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_5-1"
+    },
+    {
+     "de": "{shutterbtn-halfpress}-Taste: MF-Vergröß. löschen",
+     "en": "{shutterbtn-halfpress} button: clear MF Magnify",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_6-1"
+    }
+   ]
+  },
+  {
+   "mode": "photo",
+   "tab": "af",
+   "de": "Versch. Einst./Versch. Einst.",
+   "en": "Various settings/Various settings",
+   "items": [
+    {
+     "de": "Registr./abr. AF-Einstellungen",
+     "en": "Register/recall AF-related settings",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_8-1"
+    }
+   ]
+  },
+  {
+   "mode": "movie",
+   "tab": "af",
+   "de": "AF-Funkt./-Bereich",
+   "en": "AF operation/area",
+   "items": [
+    {
+     "de": "Movie-Servo-AF",
+     "en": "Movie Servo AF",
+     "page": "UG-05_AF-Drive_0050"
+    },
+    {
+     "de": "AF-Bereich",
+     "en": "AF area",
+     "page": "UG-05_AF-Drive_0060#AF-Drive_0060_1"
+    },
+    {
+     "de": "Fokussiermodus",
+     "en": "Focus mode",
+     "page": "UG-05_AF-Drive_0060#AF-Drive_0060_7"
+    }
+   ]
+  },
+  {
+   "mode": "movie",
+   "tab": "af",
+   "de": "Motiverkennung",
+   "en": "Subject detection",
+   "items": [
+    {
+     "de": "Motiv z. Erkennen",
+     "en": "Subject to detect",
+     "page": "UG-05_AF-Drive_0060#AF-Drive_0060_4"
+    },
+    {
+     "de": "Augenerkennung",
+     "en": "Eye detection",
+     "page": "UG-05_AF-Drive_0060#AF-Drive_0060_5"
+    },
+    {
+     "de": "Pers.-Priorität registrieren",
+     "en": "Register people priority",
+     "page": "UG-05_AF-Drive_0080"
+    },
+    {
+     "de": "Motiv-Umschaltempfindlichkeit",
+     "en": "Subject switching sensitivity",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_9-1"
+    }
+   ]
+  },
+  {
+   "mode": "movie",
+   "tab": "af",
+   "de": "Servo-AF-Charakt.",
+   "en": "Servo AF character.",
+   "items": [
+    {
+     "de": "AF für Nahaufnahme-Demos",
+     "en": "AF for close-up demos",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_10-2"
+    },
+    {
+     "de": "Movie-Servo-AF Geschwind.",
+     "en": "Movie Servo AF speed",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_10-1"
+    }
+   ]
+  },
+  {
+   "mode": "movie",
+   "tab": "af",
+   "de": "AF-Funkt. anpassen",
+   "en": "Customize AF operation",
+   "items": [
+    {
+     "de": "Schärfens. wenn AF unmögl.",
+     "en": "Lens drive when AF impossible",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_1-1"
+    }
+   ]
+  },
+  {
+   "mode": "movie",
+   "tab": "af",
+   "de": "Angep. Bedienelem.",
+   "en": "Customized controls",
+   "items": [
+    {
+     "de": "AF-Ber. begrenzen",
+     "en": "Limit AF areas",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_3-1"
+    },
+    {
+     "de": "Zu erkenn. Motiv eingrenzen",
+     "en": "Limit subject to detect",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_3-2"
+    },
+    {
+     "de": "L/R Augenerkenn.",
+     "en": "L/R eye detection",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_3-3"
+    }
+   ]
+  },
+  {
+   "mode": "movie",
+   "tab": "af",
+   "de": "In Bezug auf MF",
+   "en": "MF related",
+   "items": [
+    {
+     "de": "Einst. für MF Peaking",
+     "en": "MF peaking settings",
+     "page": "UG-05_AF-Drive_0070#AF-Drive_0070_1"
+    },
+    {
+     "de": "Fokusassistent",
+     "en": "Focus guide",
+     "page": "UG-05_AF-Drive_0070#AF-Drive_0070_2"
+    },
+    {
+     "de": "Objektiv Electronic MF",
+     "en": "Lens electronic MF",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_5-1"
+    },
+    {
+     "de": "Motivverfolgung nach Fokus.",
+     "en": "Track after Focusing",
+     "page": "UG-05_AF-Drive_0100#AF-Drive_0100_7-1"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "playback",
+   "de": "Dateifunktion",
+   "en": "File operation",
+   "items": [
+    {
+     "de": "Bilder schützen",
+     "en": "Protect images",
+     "page": "UG-06_Playback_0100"
+    },
+    {
+     "de": "Bilder löschen",
+     "en": "Erase images",
+     "page": "UG-06_Playback_0110"
+    },
+    {
+     "de": "Fotos drehen",
+     "en": "Rotate stills",
+     "page": "UG-06_Playback_0120"
+    },
+    {
+     "de": "Movie-Rot.info ändern",
+     "en": "Change mov rotate info",
+     "page": "UG-06_Playback_0130"
+    },
+    {
+     "de": "Bewertung",
+     "en": "Rating",
+     "page": "UG-06_Playback_0140"
+    },
+    {
+     "de": "Schützen beim Bewerten",
+     "en": "Protect when setting the rating",
+     "page": "UG-06_Playback_0150"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "playback",
+   "de": "Dateifunktion",
+   "en": "File operation",
+   "items": [
+    {
+     "de": "{still} Bildkopie",
+     "en": "{still} Image copy",
+     "page": "UG-06_Playback_0160"
+    },
+    {
+     "de": "Druckauftrag",
+     "en": "Print order",
+     "page": "UG-06_Playback_0170"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "playback",
+   "de": "Bildverarbeitung",
+   "en": "Image processing",
+   "items": [
+    {
+     "de": "RAW-Bildbearbeitung",
+     "en": "RAW image processing",
+     "page": "UG-06_Playback_0180"
+    },
+    {
+     "de": "Kreativassistent",
+     "en": "Creative Assist",
+     "page": "UG-06_Playback_0190"
+    },
+    {
+     "de": "Schnelleinst. RAW-Verarbeit.",
+     "en": "Quick Control RAW processing",
+     "page": "UG-06_Playback_0200"
+    },
+    {
+     "de": "Größe ändern",
+     "en": "Resize",
+     "page": "UG-06_Playback_0210"
+    },
+    {
+     "de": "Ausschnitt",
+     "en": "Cropping",
+     "page": "UG-06_Playback_0220"
+    },
+    {
+     "de": "Umwandlung HEIF→JPEG",
+     "en": "HEIF→JPEG conversion",
+     "page": "UG-06_Playback_0230"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "playback",
+   "de": "Wiederg.meth.",
+   "en": "Playback method",
+   "items": [
+    {
+     "de": "Diaschau",
+     "en": "Slide show",
+     "page": "UG-06_Playback_0240"
+    },
+    {
+     "de": "Suchkrit. f. Bilder festlegen",
+     "en": "Set image search conditions",
+     "page": "UG-06_Playback_0250"
+    },
+    {
+     "de": "Anz.v. Betrachtet",
+     "en": "View from last seen",
+     "page": "UG-06_Playback_0260"
+    },
+    {
+     "de": "Vergrößerung",
+     "en": "Magnification",
+     "page": "UG-06_Playback_0040"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "playback",
+   "de": "Versch. Einst.",
+   "en": "Various settings",
+   "items": [
+    {
+     "de": "Auf d. Infobildschirm wiedergeb.",
+     "en": "Playback information display",
+     "page": "UG-06_Playback_0270"
+    },
+    {
+     "de": "Überbelicht.warn.",
+     "en": "Highlight alert",
+     "page": "UG-06_Playback_0280"
+    },
+    {
+     "de": "AF-Feldanzeige",
+     "en": "AF point disp.",
+     "page": "UG-06_Playback_0290"
+    },
+    {
+     "de": "Wiedergaberaster",
+     "en": "Playback grid",
+     "page": "UG-06_Playback_0300"
+    },
+    {
+     "de": "Movie Wg.-Zähler",
+     "en": "Movie play count",
+     "page": "UG-06_Playback_0310"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "network",
+   "de": "Netzwerkfunktion",
+   "en": "Network function",
+   "items": [
+    {
+     "de": "{smartphone} M. Smartphone verb.(Tablet)",
+     "en": "{smartphone} Connect to smartphone(tablet)",
+     "page": "UG-07_Network_0030"
+    },
+    {
+     "de": "{remote-ctrl} Mit drahtlos.Fernbed.verbind.",
+     "en": "{remote-ctrl} Connect to Wireless Remote",
+     "page": "UG-07_Network_0040"
+    },
+    {
+     "de": "{computer} Mit EOS Utility verbinden",
+     "en": "{computer} Connect to EOS Utility",
+     "page": "UG-07_Network_0050"
+    },
+    {
+     "de": "{wifi-web-cloud} Hochladen zu image.canon",
+     "en": "{wifi-web-cloud} Upload to image.canon",
+     "page": "UG-07_Network_0060"
+    },
+    {
+     "de": "{ftp-server} Bilder zum FTP-Server übertr.",
+     "en": "{ftp-server} Transfer images to FTP server",
+     "page": "UG-07_Network_0070"
+    },
+    {
+     "de": "Erweiterte Verbindung",
+     "en": "Advanced connection",
+     "page": "UG-07_Network_0080"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "network",
+   "de": "Livestreaming",
+   "en": "Live streaming",
+   "items": [
+    {
+     "de": "{computer} USB (UVC/UAC)-Streaming",
+     "en": "{computer} USB (UVC/UAC) streaming",
+     "page": "UG-07_Network_0090"
+    },
+    {
+     "de": "{computer} HDMI-Streaming",
+     "en": "{computer} HDMI streaming",
+     "page": "UG-07_Network_0100"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "network",
+   "de": "Netzwerkeinst.",
+   "en": "Network settings",
+   "items": [
+    {
+     "de": "Flugzeugmodus",
+     "en": "Airplane mode",
+     "page": "UG-07_Network_0110"
+    },
+    {
+     "de": "WLAN-Einstellungen",
+     "en": "Wi-Fi settings",
+     "page": "UG-07_Network_0120"
+    },
+    {
+     "de": "Bluetooth-Einstell.",
+     "en": "Bluetooth settings",
+     "page": "UG-07_Network_0130"
+    },
+    {
+     "de": "Kameraname",
+     "en": "Camera name",
+     "page": "UG-07_Network_0140"
+    },
+    {
+     "de": "Fehlerdetails",
+     "en": "Error details",
+     "page": "UG-07_Network_0150"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "network",
+   "de": "Versch. Einst.",
+   "en": "Various settings",
+   "items": [
+    {
+     "de": "GPS-Geräteeinstellungen",
+     "en": "GPS device settings",
+     "page": "UG-07_Network_0170"
+    },
+    {
+     "de": "USB-Verbindungs-App wählen",
+     "en": "Choose USB connection app",
+     "page": "UG-07_Network_0180"
+    },
+    {
+     "de": "Komm.-Einst.a. Karte speich./lad.",
+     "en": "Save/load comm. settings on card",
+     "page": "UG-07_Network_0190"
+    },
+    {
+     "de": "Kommunikat.einst. zurücksetzen",
+     "en": "Reset communication settings",
+     "page": "UG-07_Network_0200"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "setup",
+   "de": "Datei-/Karteneinstellung",
+   "en": "File/card setting",
+   "items": [
+    {
+     "de": "Aufn.funkt.+Karte/Ordner ausw",
+     "en": "Record func+card/folder sel.",
+     "page": "UG-08_Set-up_0030"
+    },
+    {
+     "de": "{still}Datei-Nummer.",
+     "en": "{still}File numbering",
+     "page": "UG-08_Set-up_0040"
+    },
+    {
+     "de": "{mov} Clip-Nummer",
+     "en": "{mov} Clip Number",
+     "page": "UG-08_Set-up_0050"
+    },
+    {
+     "de": "Dateiname",
+     "en": "File name",
+     "page": "UG-08_Set-up_0060"
+    },
+    {
+     "de": "Karte formatieren",
+     "en": "Format card",
+     "page": "UG-08_Set-up_0070"
+    },
+    {
+     "de": "Autom. Drehen",
+     "en": "Auto rotate",
+     "page": "UG-08_Set-up_0080"
+    },
+    {
+     "de": "{mov}Rot.info. hinz.",
+     "en": "Add {mov} rotate info",
+     "page": "UG-08_Set-up_0090"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "setup",
+   "de": "Land/Region/Hinweise",
+   "en": "Country/Area/Guidance",
+   "items": [
+    {
+     "de": "Datum/Zeit/-zone",
+     "en": "Date/Time/Zone",
+     "page": "UG-08_Set-up_0100"
+    },
+    {
+     "de": "Sprache{language}",
+     "en": "Language{language}",
+     "page": "UG-08_Set-up_0110"
+    },
+    {
+     "de": "Systemfrequenz",
+     "en": "System frequency",
+     "page": "UG-08_Set-up_0120"
+    },
+    {
+     "de": "Hilfetextgröße",
+     "en": "Help text size",
+     "page": "UG-08_Set-up_0130#Set-up_0130_1"
+    },
+    {
+     "de": "Erläuterungen",
+     "en": "Feature guide",
+     "page": "UG-08_Set-up_0140"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "setup",
+   "de": "Audioeinst.",
+   "en": "Audio settings",
+   "items": [
+    {
+     "de": "Piep-Ton",
+     "en": "Beep",
+     "page": "UG-08_Set-up_0150"
+    },
+    {
+     "de": "Lautstärke",
+     "en": "Volume",
+     "page": "UG-08_Set-up_0160"
+    },
+    {
+     "de": "Audioüberwachung",
+     "en": "Audio monitor",
+     "page": "UG-08_Set-up_0170"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "setup",
+   "de": "Anzeige anpassen",
+   "en": "Customize display",
+   "items": [
+    {
+     "de": "Bildschirmhelligkeit",
+     "en": "Screen brightness",
+     "page": "UG-08_Set-up_0180"
+    },
+    {
+     "de": "Sucherhelligkeit",
+     "en": "Viewfinder brightness",
+     "page": "UG-08_Set-up_0190"
+    },
+    {
+     "de": "Bildschirm-/Sucherfarbton",
+     "en": "Screen/viewfinder color tone",
+     "page": "UG-08_Set-up_0200"
+    },
+    {
+     "de": "Sucherfarbton-Feinabstimmung",
+     "en": "Fine-tune VF color tone",
+     "page": "UG-08_Set-up_0200"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "setup",
+   "de": "Anzeige anpassen",
+   "en": "Customize display",
+   "items": [
+    {
+     "de": "Bildschirm-/Sucheranzeige",
+     "en": "Screen/viewfinder display",
+     "page": "UG-08_Set-up_0220"
+    },
+    {
+     "de": "UI-Vergrößerung",
+     "en": "UI magnification",
+     "page": "UG-08_Set-up_0230"
+    },
+    {
+     "de": "HDMI-Auflösung",
+     "en": "HDMI resolution",
+     "page": "UG-08_Set-up_0240"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "setup",
+   "de": "Versch. Einst.",
+   "en": "Various settings",
+   "items": [
+    {
+     "de": "Auslöser bei Abschaltung",
+     "en": "Shutter at shutdown",
+     "page": "UG-08_Set-up_0250"
+    },
+    {
+     "de": "Sensorreinigung",
+     "en": "Sensor cleaning",
+     "page": "UG-08_Set-up_0260"
+    },
+    {
+     "de": "Kennwort verwalten",
+     "en": "Manage password",
+     "page": "UG-08_Set-up_0340"
+    },
+    {
+     "de": "Stromsparmodus",
+     "en": "Power saving",
+     "page": "UG-08_Set-up_0270"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "setup",
+   "de": "Zurücksetzen/Alle Einstellungen",
+   "en": "Reset/All settings",
+   "items": [
+    {
+     "de": "Kam. zurücks.",
+     "en": "Reset camera",
+     "page": "UG-08_Set-up_0280"
+    },
+    {
+     "de": "Indiv. Aufnahmemodus (C1-C3)",
+     "en": "Custom shooting mode (C1-C3)",
+     "page": "UG-08_Set-up_0290"
+    },
+    {
+     "de": "Kam.-Einst.Karte speich./lad.",
+     "en": "Save/load cam settings on card",
+     "page": "UG-08_Set-up_0300"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "setup",
+   "de": "Versch. Einst.",
+   "en": "Various settings",
+   "items": [
+    {
+     "de": "Info Akkuladung",
+     "en": "Battery info.",
+     "page": "UG-08_Set-up_0310"
+    },
+    {
+     "de": "Copyright-Informationen",
+     "en": "Copyright information",
+     "page": "UG-08_Set-up_0320"
+    },
+    {
+     "de": "Protokoll anzeigen",
+     "en": "Show log",
+     "page": "UG-08_Set-up_0330#Set-up_0330_1"
+    },
+    {
+     "de": "URL für Handbuch/Software",
+     "en": "Manual/software URL",
+     "page": "UG-08_Set-up_0330#Set-up_0330_2"
+    },
+    {
+     "de": "Anzeige Zertifizierungs-Logo",
+     "en": "Certification Logo Display",
+     "page": "UG-08_Set-up_0330#Set-up_0330_3"
+    },
+    {
+     "de": "Firmware",
+     "en": "Firmware",
+     "page": "UG-08_Set-up_0330#Set-up_0330_4"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "customize",
+   "de": "Angepasste Bedienelemente bei Aufn.",
+   "en": "Customized controls when shooting",
+   "items": [
+    {
+     "de": "Tasten für Aufn. anpassen",
+     "en": "Customize buttons for shooting",
+     "page": "UG-09_Customize_0030#Customize_0030_1-1"
+    },
+    {
+     "de": "Auslöserfunktion für Movies",
+     "en": "Shutter btn function for movies",
+     "page": "UG-09_Customize_0030#Customize_0030_1-2"
+    },
+    {
+     "de": "Wahlräd./St.-ring anpassen",
+     "en": "Customize dials/control ring",
+     "page": "UG-09_Customize_0030#Customize_0030_1-3"
+    },
+    {
+     "de": "{dial}{dial2}{sub-dial} Richtung für Einst.Tv/Av",
+     "en": "{dial}{dial2}{sub-dial} direction to set Tv/Av",
+     "page": "UG-09_Customize_0030#Customize_0030_1-4"
+    },
+    {
+     "de": "{controlring} Richtung für Einst.Tv/Av",
+     "en": "{controlring} direction to set Tv/Av",
+     "page": "UG-09_Customize_0030#Customize_0030_1-5"
+    },
+    {
+     "de": "{dial}/{dial2} bei Aufn. umschalten",
+     "en": "Switch {dial}/{dial2} when shooting",
+     "page": "UG-09_Customize_0030#Customize_0030_1-6"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "customize",
+   "de": "Angepasste Bedienelemente bei Aufn. (Fotoaufnahmen)",
+   "en": "Customized controls when shooting (still photo shooting)",
+   "items": [
+    {
+     "de": "Touch-Auslöser",
+     "en": "Touch Shutter",
+     "page": "UG-09_Customize_0030#Customize_0030_1-7"
+    },
+    {
+     "de": "Multifunktionssperre",
+     "en": "Multi function lock",
+     "page": "UG-09_Customize_0030#Customize_0030_1-8"
+    },
+    {
+     "de": "Objektiv Geschw. opt. Zoom",
+     "en": "Lens optical zoom speed",
+     "page": "UG-09_Customize_0030#Customize_0030_1-9"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "customize",
+   "de": "Angepasste Bedienelemente bei Aufn. (Movie-Aufnahmen)",
+   "en": "Customized controls when shooting (movie recording)",
+   "items": [
+    {
+     "de": "Multifunktionssperre",
+     "en": "Multi function lock",
+     "page": "UG-09_Customize_0030#Customize_0030_1-8"
+    },
+    {
+     "de": "Objektiv Geschw. opt. Zoom",
+     "en": "Lens optical zoom speed",
+     "page": "UG-09_Customize_0030#Customize_0030_1-9"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "customize",
+   "de": "Angepasste Bedienelemente bei Aufn.",
+   "en": "Customized controls when shooting",
+   "items": [
+    {
+     "de": "Touch & Drag AF-Einstell.",
+     "en": "Touch & drag AF settings",
+     "page": "UG-09_Customize_0030#Customize_0030_1-10"
+    },
+    {
+     "de": "Auswahlsteuerung AF-Bereich",
+     "en": "AF area selection control",
+     "page": "UG-09_Customize_0030#Customize_0030_1-11"
+    },
+    {
+     "de": "{multi-controller-menu} Empfindlichk.-AF-Messfeldw.",
+     "en": "{multi-controller-menu} sensitivity- AF pt select",
+     "page": "UG-09_Customize_0030#Customize_0030_1-12"
+    },
+    {
+     "de": "Fokus-/Steuerungsring",
+     "en": "Focus/control ring",
+     "page": "UG-09_Customize_0030#Customize_0030_1-13"
+    },
+    {
+     "de": "Fokusring-Drehung",
+     "en": "Focus ring rotation",
+     "page": "UG-09_Customize_0030#Customize_0030_1-14"
+    },
+    {
+     "de": "RF Obj. MF Fokusringempfindl.",
+     "en": "RF lens MF focus ring sensitivity",
+     "page": "UG-09_Customize_0030#Customize_0030_1-15"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "customize",
+   "de": "Angepasste Bedienelem. bei Wiederg.",
+   "en": "Customized controls when playback",
+   "items": [
+    {
+     "de": "Tasten für Wiederg. anp.",
+     "en": "Customize buttons for playback",
+     "page": "UG-09_Customize_0030#Customize_0030_2-1"
+    },
+    {
+     "de": "Bildsprung mit {dial}",
+     "en": "Image jump w/{dial}",
+     "page": "UG-09_Customize_0030#Customize_0030_2-2"
+    },
+    {
+     "de": "Bildsprung m.{assigned-button}+{sub-dial}",
+     "en": "Img jump w/{assigned-button}+{sub-dial}",
+     "page": "UG-09_Customize_0030#Customize_0030_2-3"
+    },
+    {
+     "de": "{dial}/{dial2} bei Wiederg. umschalten",
+     "en": "Switch {dial}/{dial2} during playback",
+     "page": "UG-09_Customize_0030#Customize_0030_2-4"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "customize",
+   "de": "Angep. Bedienelem./Zurücksetzen",
+   "en": "Customized controls/Reset",
+   "items": [
+    {
+     "de": "Touch-Steuerung",
+     "en": "Touch control",
+     "page": "UG-09_Customize_0030#Customize_0030_3-1"
+    },
+    {
+     "de": "Alle angep. Bedienelem. lösch.",
+     "en": "Clear all customized controls",
+     "page": "UG-09_Customize_0030#Customize_0030_3-2"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "custom",
+   "de": "Belichtung C.Fn",
+   "en": "Exposure C.Fn",
+   "items": [
+    {
+     "de": "Einstellstufen",
+     "en": "Exposure level increments",
+     "page": "UG-10_Custom_0030#Custom_0030_1-1"
+    },
+    {
+     "de": "ISO-Einstellstufen",
+     "en": "ISO speed setting increments",
+     "page": "UG-10_Custom_0030#Custom_0030_1-2"
+    },
+    {
+     "de": "Empf.v.Mess./ISO Auto-Limit",
+     "en": "Speed from metering/ISO Auto",
+     "page": "UG-10_Custom_0030#Custom_0030_1-3"
+    },
+    {
+     "de": "Automatisches Bracketingende",
+     "en": "Bracketing auto cancel",
+     "page": "UG-10_Custom_0030#Custom_0030_1-4"
+    },
+    {
+     "de": "Bracketing-Sequenz",
+     "en": "Bracketing sequence",
+     "page": "UG-10_Custom_0030#Custom_0030_1-5"
+    },
+    {
+     "de": "Anzahl Belichtungsreihenaufn.",
+     "en": "Number of bracketed shots",
+     "page": "UG-10_Custom_0030#Custom_0030_1-6"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "custom",
+   "de": "Belichtung C.Fn",
+   "en": "Exposure C.Fn",
+   "items": [
+    {
+     "de": "Safety Shift",
+     "en": "Safety shift",
+     "page": "UG-10_Custom_0030#Custom_0030_1-7"
+    },
+    {
+     "de": "Selbe Belicht.f.neue Blende",
+     "en": "Same expo. for new aperture",
+     "page": "UG-10_Custom_0030#Custom_0030_1-8"
+    },
+    {
+     "de": "Messmeth. AE-Speich. n. Fokus",
+     "en": "AE lock meter. mode after focus",
+     "page": "UG-10_Custom_0030#Custom_0030_1-9"
+    },
+    {
+     "de": "Einst.Verschlusszeitenbereich",
+     "en": "Set shutter speed range",
+     "page": "UG-10_Custom_0030#Custom_0030_1-10"
+    },
+    {
+     "de": "Einstellung Blendenbereich",
+     "en": "Set aperture range",
+     "page": "UG-10_Custom_0030#Custom_0030_1-11"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "custom",
+   "de": "Sonstige C.Fn/Zurücksetzen",
+   "en": "Other C.Fn/Reset",
+   "items": [
+    {
+     "de": "Schneidedaten hinzufügen",
+     "en": "Add cropping information",
+     "page": "UG-10_Custom_0030#Custom_0030_2-1"
+    },
+    {
+     "de": "Standard-Löschoption",
+     "en": "Default Erase option",
+     "page": "UG-10_Custom_0030#Custom_0030_2-2"
+    },
+    {
+     "de": "Ohne Objektiv auslösen",
+     "en": "Release shutter w/o lens",
+     "page": "UG-10_Custom_0030#Custom_0030_2-3"
+    },
+    {
+     "de": "Obj. b. Abschalt. einziehen",
+     "en": "Retract lens on power off",
+     "page": "UG-10_Custom_0030#Custom_0030_2-4"
+    },
+    {
+     "de": "IPTC-Informationen hinzufügen",
+     "en": "Add IPTC information",
+     "page": "UG-10_Custom_0030#Custom_0030_2-5"
+    },
+    {
+     "de": "Alle C.Fn löschen",
+     "en": "Clear all Custom Func. (C.Fn)",
+     "page": "UG-10_Custom_0030#Custom_0030_2-6"
+    }
+   ]
+  },
+  {
+   "mode": "both",
+   "tab": "mymenu",
+   "de": "Verw. Mein Menü",
+   "en": "My Menu management",
+   "items": [
+    {
+     "de": "Registerkarte My Menu hinzuf.",
+     "en": "Add My Menu tab",
+     "page": "UG-10_Custom_0050#Custom_0050_1"
+    },
+    {
+     "de": "Alle Reg.karten My Menu lösch",
+     "en": "Delete all My Menu tabs",
+     "page": "UG-10_Custom_0050#Custom_0050_4"
+    },
+    {
+     "de": "Alle Positionen löschen",
+     "en": "Delete all items",
+     "page": "UG-10_Custom_0050#Custom_0050_4"
+    },
+    {
+     "de": "Menüanzeige",
+     "en": "Menu display",
+     "page": "UG-10_Custom_0050#Custom_0050_5"
+    }
+   ]
+  }
+ ],
+ "terms": {
+  "–": [
+   "–"
+  ],
+  "{computer} HDMI-Streaming": [
+   "{computer} HDMI streaming"
+  ],
+  "{computer} Mit EOS Utility verbinden": [
+   "{computer} Connect to EOS Utility"
+  ],
+  "{computer} USB (UVC/UAC)-Streaming": [
+   "{computer} USB (UVC/UAC) streaming"
+  ],
+  "{controlring} Richtung für Einst.Tv/Av": [
+   "{controlring} direction to set Tv/Av"
+  ],
+  "{dial}{dial2}{sub-dial} Richtung für Einst.Tv/Av": [
+   "{dial}{dial2}{sub-dial} direction to set Tv/Av"
+  ],
+  "{dial}/{dial2} bei Aufn. umschalten": [
+   "Switch {dial}/{dial2} when shooting"
+  ],
+  "{dial}/{dial2} bei Wiederg. umschalten": [
+   "Switch {dial}/{dial2} during playback"
+  ],
+  "{display-slash-finder} Display-Bildr. einst.": [
+   "{display-slash-finder} Display frame rate set."
+  ],
+  "{ftp-server} Bilder zum FTP-Server übertr.": [
+   "{ftp-server} Transfer images to FTP server"
+  ],
+  "{hdr-mode}HDR-Mod.-Aufn.": [
+   "{hdr-mode}HDR Mode shoot."
+  ],
+  "{hdr-mode}HDR-Modus": [
+   "{hdr-mode}HDR Mode"
+  ],
+  "{hdr-movie-shooting}HDR-Movie-Modus": [
+   "{hdr-movie-shooting}HDR Movie Mode"
+  ],
+  "{mov} Aufn./Play": [
+   "{mov} Record/play"
+  ],
+  "{mov} Aufn.opt.": [
+   "{mov} Rec options"
+  ],
+  "{mov} Clip-Nummer": [
+   "{mov} Clip Number"
+  ],
+  "{mov} Digital-IS": [
+   "{mov} Digital IS"
+  ],
+  "{mov} Langzeitautomatik": [
+   "{mov} Auto slow shutter"
+  ],
+  "{mov}Anpassung Schnelleinstellung{q1}": [
+   "{mov}Quick Control customization{q1}"
+  ],
+  "{mov}Aut.Wass.w.": [
+   "{mov} Auto level"
+  ],
+  "{mov}Av 1/8-Einst.stuf.": [
+   "{mov}Av 1/8-stop incr."
+  ],
+  "{mov}ISO-Empfindl. Einstellungen": [
+   "{mov}ISO speed settings"
+  ],
+  "{mov}Rot.info. hinz.": [
+   "Add {mov} rotate info"
+  ],
+  "{multi-controller-menu} Empfindlichk.-AF-Messfeldw.": [
+   "{multi-controller-menu} sensitivity- AF pt select"
+  ],
+  "{pic-style}HDR-Aufnahme (PQ)": [
+   "{pic-style}HDR shooting (PQ)",
+   "PQ"
+  ],
+  "{remote-ctrl} Mit drahtlos.Fernbed.verbind.": [
+   "{remote-ctrl} Connect to Wireless Remote"
+  ],
+  "{shooting-high2}Schnellanzeige": [
+   "{shooting-high2}High speed display"
+  ],
+  "{shutterbtn-halfpress}-Taste: MF-Vergröß. löschen": [
+   "{shutterbtn-halfpress} button: clear MF Magnify"
+  ],
+  "{smartphone} M. Smartphone verb.(Tablet)": [
+   "{smartphone} Connect to smartphone(tablet)"
+  ],
+  "{still} Aufn./Play": [
+   "{still} Record/play"
+  ],
+  "{still} Aufn.opt.": [
+   "{still} Rec options"
+  ],
+  "{still} Bildkopie": [
+   "{still} Image copy"
+  ],
+  "{still}{mov}{playback} HDR/C.Log View Assist.": [
+   "{still}{mov}{playback} HDR/C.Log View Assist."
+  ],
+  "{still}/{mov} separat": [
+   "{still}/{mov} separate"
+  ],
+  "{still}Anpassung Schnelleinstellung": [
+   "{still}Quick Control customization"
+  ],
+  "{still}Ausschnitt-/Seitenverhältnis": [
+   "{still}Cropping/aspect ratio"
+  ],
+  "{still}Datei-Nummer.": [
+   "{still}File numbering"
+  ],
+  "{still}ISO-Empfindl. Einstellungen": [
+   "{still}ISO speed settings"
+  ],
+  "{time-lapse}Max. für Auto": [
+   "{time-lapse}Max for Auto"
+  ],
+  "{wifi-web-cloud} Hochladen zu image.canon": [
+   "{wifi-web-cloud} Upload to image.canon"
+  ],
+  "1,6x (Ausschnitt)": [
+   "1.6x (crop)"
+  ],
+  "1:1 (Seitenverhältnis)": [
+   "1:1 (aspect ratio)"
+  ],
+  "1000 Nits": [
+   "1000 nits"
+  ],
+  "1080i": [
+   "1080i"
+  ],
+  "1080p": [
+   "1080p"
+  ],
+  "16:9 (Seitenverhältnis)": [
+   "16:9 (aspect ratio)"
+  ],
+  "4:3 (Seitenverhältnis)": [
+   "4:3 (aspect ratio)"
+  ],
+  "802.1X-Authentifizierung": [
+   "802.1X authentication"
+  ],
+  "AAC/16bit/2CH": [
+   "AAC/16bit/2CH"
+  ],
+  "Abbruch": [
+   "Cancel"
+  ],
+  "Abrufen": [
+   "Recall"
+  ],
+  "AccentRed": [
+   "AccentRed"
+  ],
+  "Activate": [
+   "Activate"
+  ],
+  "Additiv": [
+   "Additive"
+  ],
+  "Adobe RGB": [
+   "Adobe RGB"
+  ],
+  "AE-Speicherung": [
+   "AE lock"
+  ],
+  "AE-Speicherung (b. gedr. Taste)": [
+   "AE lock (while button pressed)"
+  ],
+  "AE-Speicherung (halten)": [
+   "AE lock (hold)"
+  ],
+  "AE-Speicherung, AF-Stopp": [
+   "AE lock, AF stop"
+  ],
+  "AE-Speicherung/FE-Speicherung": [
+   "AE lock/FE lock"
+  ],
+  "AF": [
+   "AF"
+  ],
+  "AF auf erkanntes Motiv": [
+   "Customize buttons for shooting",
+   "AF on detected subject"
+  ],
+  "AF Augenerkennung": [
+   "Eye Detection AF"
+  ],
+  "AF flexible Zone 1": [
+   "Flexible Zone AF 1"
+  ],
+  "AF flexible Zone 2": [
+   "Flexible Zone AF 2"
+  ],
+  "AF flexible Zone 3": [
+   "Flexible Zone AF 3"
+  ],
+  "AF für Nahaufnahme-Demos": [
+   "AF for close-up demos",
+   "AF for Close-up Demos"
+  ],
+  "AF gesamter Bereich": [
+   "Whole area AF"
+  ],
+  "AF-Ber. begrenzen": [
+   "Limit AF areas"
+  ],
+  "AF-Bereich": [
+   "AF area",
+   "AF Area",
+   "AF Range"
+  ],
+  "AF-Bereich auswählen": [
+   "Select AF area"
+  ],
+  "AF-Betrieb": [
+   "AF operation",
+   "AF Operation"
+  ],
+  "AF-Feld zentrieren": [
+   "Set AF point to center"
+  ],
+  "AF-Feldanzeige": [
+   "AF point disp."
+  ],
+  "AF-Funkt. anpassen": [
+   "Customize AF operation"
+  ],
+  "AF-Funkt./-Bereich": [
+   "AF operation/area"
+  ],
+  "AF-Hilfslicht Aussendung": [
+   "AF-assist beam firing"
+  ],
+  "AF-Messfeld Ausrichtung": [
+   "Orientation linked AF point"
+  ],
+  "AF-Messfeldwahl": [
+   "AF point selection",
+   "AF Point Selection"
+  ],
+  "AF-Nachf. ges. Ber. start./stopp.": [
+   "Start/stop whole area AF tracking"
+  ],
+  "AF-Stopp": [
+   "AF stop"
+  ],
+  "AI Focus AF": [
+   "AI Focus AF"
+  ],
+  "AI Servo Reaktion": [
+   "Tracking sensitivity"
+  ],
+  "Aktivieren": [
+   "Enable"
+  ],
+  "Alle angep. Bedienelem. lösch.": [
+   "Clear all customized controls"
+  ],
+  "Alle auf Karte löschen": [
+   "Clear all on card"
+  ],
+  "Alle auf Karte markieren": [
+   "Mark all on card"
+  ],
+  "Alle Bild.auf Karte ungeschützt": [
+   "Unprotect all images on card"
+  ],
+  "Alle Bild.im Ordner ungeschützt": [
+   "Unprotect all images in folder"
+  ],
+  "Alle Bilder": [
+   "All images"
+  ],
+  "Alle Bilder auf Karte": [
+   "All images on card"
+  ],
+  "Alle Bilder im Ordner": [
+   "All images in folder"
+  ],
+  "Alle C.Fn löschen": [
+   "Clear all Custom Func. (C.Fn)"
+  ],
+  "Alle Elemente löschen": [
+   "Clear all items"
+  ],
+  "Alle im Ordner löschen": [
+   "Clear all in folder"
+  ],
+  "Alle im Ordner markieren": [
+   "Mark all in folder"
+  ],
+  "Alle Positionen löschen": [
+   "Delete all items"
+  ],
+  "Alle reg. Personen löschen": [
+   "Delete all registered people"
+  ],
+  "Alle Reg.karten My Menu lösch": [
+   "Delete all My Menu tabs"
+  ],
+  "Alle Speedlite C.Fn´s lösch.": [
+   "Clear all Speedlite C.Fn's"
+  ],
+  "An (One-Shot→vergrößern)": [
+   "Enable (One-Shot→magnify)"
+  ],
+  "An (Tatsächliche Größe)": [
+   "Enable (actual size)"
+  ],
+  "Angep. Bedienelem.": [
+   "Customized controls"
+  ],
+  "Angep. Bedienelem./Zurücksetzen": [
+   "Customized controls/Reset"
+  ],
+  "Angepasste Bedienelem. bei Wiederg.": [
+   "Customized controls when playback"
+  ],
+  "Angepasste Bedienelemente bei Aufn.": [
+   "Customized controls when shooting"
+  ],
+  "Anpassbare Steuerung": [
+   "Control Customization",
+   "Control customization"
+  ],
+  "Anti-Flacker-Aufn": [
+   "Anti-flicker shoot."
+  ],
+  "Anw. Def. 1": [
+   "User Def. 1"
+  ],
+  "Anw. Def. 3": [
+   "User Def. 3"
+  ],
+  "Anwender Bit-Typ": [
+   "User Bit Type"
+  ],
+  "Anz.v. Betrachtet": [
+   "View from last seen"
+  ],
+  "Anzahl Belichtg.": [
+   "No. of exposures"
+  ],
+  "Anzahl Belichtungsreihenaufn.": [
+   "Number of bracketed shots"
+  ],
+  "Anzahl der Bilder": [
+   "Number of shots"
+  ],
+  "Anzeige 1": [
+   "Display 1",
+   "Display 2"
+  ],
+  "Anzeige 2": [
+   "Display 2",
+   "Quick Ctrl screen"
+  ],
+  "Anzeige anpassen": [
+   "Customize display"
+  ],
+  "Anzeige Aufn.info": [
+   "Shooting info. disp."
+  ],
+  "Anzeige Zertifizierungs-Logo": [
+   "Certification Logo Display"
+  ],
+  "Anzeigedauer": [
+   "Display time"
+  ],
+  "Area": [
+   "Area"
+  ],
+  "Area A Revision Level": [
+   "Area A Revision Level"
+  ],
+  "Area A Revision Phase": [
+   "Area A Revision Phase"
+  ],
+  "Area A Setting Area": [
+   "Area A Setting Area"
+  ],
+  "Area A Setting Chroma": [
+   "Area A Setting Chroma"
+  ],
+  "Area A Setting Phase": [
+   "Area A Setting Phase"
+  ],
+  "Area A Setting Y Level": [
+   "Area A Setting Y Level"
+  ],
+  "Area B Revision Level": [
+   "Area B Revision Level"
+  ],
+  "Area B Revision Phase": [
+   "Area B Revision Phase"
+  ],
+  "Area B Setting Area": [
+   "Area B Setting Area"
+  ],
+  "Area B Setting Chroma": [
+   "Area B Setting Chroma"
+  ],
+  "Area B Setting Phase": [
+   "Area B Setting Phase"
+  ],
+  "Area B Setting Y Level": [
+   "Area B Setting Y Level"
+  ],
+  "Audio-Rauschreduz.": [
+   "Audio noise reduc."
+  ],
+  "Audioeinst.": [
+   "Audio settings"
+  ],
+  "Audioformat": [
+   "Audio format",
+   "Audio Format"
+  ],
+  "Audiostatus": [
+   "Audio Status"
+  ],
+  "Audioüberwachung": [
+   "Audio monitor",
+   "Audio Monitor",
+   "Audio monitoring"
+  ],
+  "Auf d. Infobildschirm wiedergeb.": [
+   "Playback information display"
+  ],
+  "Auf gespeich. AF-Funkt.schalten": [
+   "Switch to registered AF func."
+  ],
+  "Auf Kamerazeit": [
+   "Set to camera time"
+  ],
+  "Auf Karte speichern": [
+   "Save to card"
+  ],
+  "Auf Werkseinstellungen setzen": [
+   "Factory reset"
+  ],
+  "Aufgen. Audio (mit Rauschred.)": [
+   "Recorded audio (NR applied)"
+  ],
+  "Aufn.-Überw. CH": [
+   "Shoot. monitor CH"
+  ],
+  "Aufn.anz. vergr. umsch.": [
+   "Toggle rec. disp. mag."
+  ],
+  "Aufn.anzeige vergr.": [
+   "Mag. rec. display"
+  ],
+  "Aufn.funkt.+Karte/Ordner ausw": [
+   "Record func+card/folder sel."
+  ],
+  "Aufn.funktion registr./aufrufen": [
+   "Register/recall shooting func"
+  ],
+  "Aufn.schwerpunkt": [
+   "Recording emphasis"
+  ],
+  "Aufnahme": [
+   "Shooting"
+  ],
+  "Aufnahme mod.": [
+   "Recording mode"
+  ],
+  "Aufnahme RAW+HEIF": [
+   "Shooting RAW+HEIF"
+  ],
+  "Aufnahme RAW+JPEG": [
+   "Shooting RAW+JPEG"
+  ],
+  "Aufnahme-Assist.": [
+   "Assist shooting"
+  ],
+  "Aufnahme-Assist./HDMI": [
+   "Assist shooting/HDMI"
+  ],
+  "Aufnahmebefehl": [
+   "Rec Command"
+  ],
+  "Aufnahmebereich": [
+   "Shooting area"
+  ],
+  "Aufnahmemodus": [
+   "Shooting mode",
+   "Recording Mode",
+   "Shooting Mode"
+  ],
+  "Aufnahmemodus/Bildqual./-größe": [
+   "Shooting mode/Image quality/size"
+  ],
+  "Aufnahmepegel": [
+   "Recording Level",
+   "Rec. level"
+  ],
+  "Aufnahmezeit": [
+   "Rec time",
+   "Recording time"
+  ],
+  "Augenerkennung": [
+   "Eye detection",
+   "Eye Detection"
+  ],
+  "Aus": [
+   "Off",
+   "Disable"
+  ],
+  "Ausgew.Elem.in Fv-Mod. zurückset.": [
+   "Reset selected item in Fv mode"
+  ],
+  "Auslöser bei Abschaltung": [
+   "Shutter at shutdown"
+  ],
+  "Auslöser ohne Karte betätigen": [
+   "Release shutter without card"
+  ],
+  "Auslöser-Modus": [
+   "Shutter mode"
+  ],
+  "Auslöserfunktion für Movies": [
+   "Shutter btn function for movies"
+  ],
+  "Auslösung": [
+   "Release"
+  ],
+  "Ausschaltwarnhinweis": [
+   "Shutdown warning guidance",
+   "Shutdown Warning Guidance"
+  ],
+  "Ausschnitt": [
+   "Cropping"
+  ],
+  "Auswahl Weißabgleich": [
+   "White balance selection"
+  ],
+  "Auswahl Weißabgleich (dabei wird Messtaste gehalten)": [
+   "White balance selection (while holding metering button)"
+  ],
+  "Auswahlsteuerung AF-Bereich": [
+   "AF area selection control"
+  ],
+  "Auto": [
+   "Auto"
+  ],
+  "Auto 1 ({vari-angle}: nur Bildschirm)": [
+   "Auto 1 ({vari-angle}: only screen)"
+  ],
+  "Auto 2 ({vari-angle}: Auto-Umschalten)": [
+   "Auto 2 ({vari-angle}: auto switching)"
+  ],
+  "Auto Bildabgleich": [
+   "Auto Image Align"
+  ],
+  "Auto reset": [
+   "Auto reset"
+  ],
+  "Auto-Aktualisier.": [
+   "Auto update set."
+  ],
+  "Auto-Bereich": [
+   "Auto range"
+  ],
+  "Auto: Priorität Umgeb.": [
+   "Auto: Ambience priority"
+  ],
+  "Auto: Priorität Weiß": [
+   "Auto: White priority"
+  ],
+  "Auto.Absch.Bilds.": [
+   "Screen auto off"
+  ],
+  "Auto.Kartenumsch.": [
+   "Auto switch card"
+  ],
+  "Autofokus": [
+   "Autofocus"
+  ],
+  "Autom.": [
+   "Auto"
+  ],
+  "Autom. Absch.": [
+   "Auto power off"
+  ],
+  "Autom. Belicht.": [
+   "Auto exposure"
+  ],
+  "Autom. Belichtungsoptimierung": [
+   "Auto Lighting Optimizer"
+  ],
+  "Autom. Drehen": [
+   "Auto rotate"
+  ],
+  "Autom. Übertragung": [
+   "Automatic transfer"
+  ],
+  "Autom.Absch.Temp.": [
+   "Auto pwr off temp."
+  ],
+  "Autom.Reinigung{clean-now}": [
+   "Auto cleaning{clean-now}"
+  ],
+  "Automatic": [
+   "Automatic"
+  ],
+  "Automatisch": [
+   "Auto"
+  ],
+  "Automatisch senden": [
+   "Auto send"
+  ],
+  "Automatisches Bracketingende": [
+   "Bracketing auto cancel"
+  ],
+  "AWB-Reaktion": [
+   "AWB Response",
+   "AWB response"
+  ],
+  "AWB-Sperre": [
+   "AWB lock"
+  ],
+  "B-G": [
+   "B-G"
+  ],
+  "B-R": [
+   "B-R"
+  ],
+  "Bei Akkuladung (hohe Leistung)": [
+   "When charging battery (high power)"
+  ],
+  "Beide": [
+   "Both"
+  ],
+  "Beli.korr./AEB": [
+   "Expo.comp./AEB"
+  ],
+  "Belicht.korr.(Tst.halt.,{dial}dreh.)": [
+   "Expo comp (hold btn, turn {dial})"
+  ],
+  "Belichtung": [
+   "Exposure"
+  ],
+  "Belichtung + Schärfentiefe": [
+   "Exposure+DOF"
+  ],
+  "Belichtung C.Fn": [
+   "Exposure C.Fn"
+  ],
+  "Belichtungsglättung": [
+   "Exposure smoothing"
+  ],
+  "Belichtungskorr.": [
+   "Exposure comp."
+  ],
+  "Belichtungskorrektur": [
+   "Exposure Compensation",
+   "Exposure compensation"
+  ],
+  "Belichtungskorrektur (dabei wird Messtaste gehalten)": [
+   "Exposure compensation (while holding metering button)"
+  ],
+  "Belichtungssperre aufheben": [
+   "Release AE Lock"
+  ],
+  "Benutzerdefiniert": [
+   "User defined"
+  ],
+  "Bereich": [
+   "Range"
+  ],
+  "Bereich auswählen": [
+   "Select range"
+  ],
+  "Betriebsart": [
+   "Drive mode",
+   "Drive Mode"
+  ],
+  "Beugungskorrektur": [
+   "Diffraction correction",
+   "Diffraction Correction"
+  ],
+  "Beweg. Motiv": [
+   "Moving sub."
+  ],
+  "Bewertung": [
+   "Rating"
+  ],
+  "Bewertung (Bildsprung m.{assigned-button}+{sub-dial})": [
+   "Rating (image jump w/{assigned-button}+{sub-dial})"
+  ],
+  "Bildausw./üb.tr. (EOS Utility)": [
+   "Image sel./transfer (EOS Utility)"
+  ],
+  "Bildausw./übertr. (FTP-Serv.)": [
+   "Image sel./transfer (FTP Server)"
+  ],
+  "Bildauswahl Mehrfachbelichtung": [
+   "Select image for multi. expo."
+  ],
+  "Bildauswahl/übertr.": [
+   "Image sel./transfer"
+  ],
+  "Bilder auswählen": [
+   "Select images",
+   "Selecting images"
+  ],
+  "Bilder auswählen und löschen": [
+   "Select and erase images"
+  ],
+  "Bilder bei Wiedergabe vergrößern": [
+   "Magnify images during playback"
+  ],
+  "Bilder entsprechend der angegeb. Zahl überspringen": [
+   "Jump images by the specified number"
+  ],
+  "Bilder löschen": [
+   "Erase images"
+  ],
+  "Bilder nach Bewertung anzeigen": [
+   "Display by image rating"
+  ],
+  "Bilder schützen": [
+   "Protect images"
+  ],
+  "Bilder z. Smartphone senden": [
+   "Send images to smartphone"
+  ],
+  "Bilder zum FTP-Server übertr.": [
+   "Transfer images to FTP server"
+  ],
+  "Bildqual./-größe": [
+   "Image quality/size"
+  ],
+  "Bildqualität": [
+   "Image quality"
+  ],
+  "Bildrückschau": [
+   "Image review"
+  ],
+  "Bilds.-Info-Einst": [
+   "Screen info. settings"
+  ],
+  "Bildsch.mitte": [
+   "Screen center"
+  ],
+  "Bildschirm": [
+   "Screen"
+  ],
+  "Bildschirm aus": [
+   "Screen off"
+  ],
+  "Bildschirm-/Sucheranzeige": [
+   "Screen/viewfinder display"
+  ],
+  "Bildschirm-/Sucherfarbton": [
+   "Screen/viewfinder color tone"
+  ],
+  "Bildschirm-Dimmer": [
+   "Screen dimmer"
+  ],
+  "Bildschirmhelligkeit": [
+   "Screen brightness",
+   "Screen Brightness"
+  ],
+  "Bildschirmhelligkeit max. (temp.)": [
+   "Maximize screen brightness (temp)"
+  ],
+  "Bildsprung m.{assigned-button}+{sub-dial}": [
+   "Img jump w/{assigned-button}+{sub-dial}"
+  ],
+  "Bildsprung mit {dial}": [
+   "Image jump w/{dial}"
+  ],
+  "Bildstil": [
+   "Picture Style"
+  ],
+  "Bildstil (dabei wird Messtaste gehalten)": [
+   "Picture Style (while holding metering button)"
+  ],
+  "Bildsuche": [
+   "Image search"
+  ],
+  "Bildverarbeitung": [
+   "Image processing"
+  ],
+  "Bildwahl": [
+   "Sel.Image"
+  ],
+  "Bildwiedergabe": [
+   "Image replay",
+   "Image Playback"
+  ],
+  "Black": [
+   "Black"
+  ],
+  "Black Gamma": [
+   "Black Gamma"
+  ],
+  "Blendeneinstellung im M-Modus": [
+   "Aperture setting in M mode"
+  ],
+  "Blendensteuerung": [
+   "Shutter control"
+  ],
+  "Blendenwert ändern": [
+   "Change aperture value"
+  ],
+  "Blendenwert ändern (dabei wird Messtaste gehalten)": [
+   "Change aperture value (while holding metering button)"
+  ],
+  "Blitz C.Fn Einstellungen": [
+   "Flash C.Fn settings"
+  ],
+  "Blitzbelichtungs-Bracketing": [
+   "Flash exposure bracketing"
+  ],
+  "Blitzbelichtungskorr./-leistung (dabei wird Messtaste gehalten)": [
+   "Flash exposure comp./output (while holding metering button)"
+  ],
+  "Blitzbelichtungskorrektur": [
+   "Flash exposure compensation"
+  ],
+  "Blitzeinstellungen löschen": [
+   "Clear flash settings"
+  ],
+  "Blitzfunktion Einstellungen": [
+   "Flash function settings",
+   "Flash Function Settings"
+  ],
+  "Blitzmodus": [
+   "Flash mode"
+  ],
+  "Blitzzündung": [
+   "Flash Firing",
+   "Flash firing"
+  ],
+  "Bluetooth": [
+   "Bluetooth"
+  ],
+  "Bluetooth-Adresse": [
+   "Bluetooth address"
+  ],
+  "Bluetooth-Einstell.": [
+   "Bluetooth settings"
+  ],
+  "Bracketing-Sequenz": [
+   "Bracketing sequence"
+  ],
+  "Brennweite": [
+   "Focal Length",
+   "Focal length"
+  ],
+  "BrightAmber": [
+   "BrightAmber"
+  ],
+  "BrightWhite": [
+   "BrightWhite"
+  ],
+  "BT.2100": [
+   "BT.2100"
+  ],
+  "BT.709 Standard / BT.709": [
+   "BT.709 Standard / BT.709"
+  ],
+  "Camera Control API": [
+   "Camera Control API"
+  ],
+  "Canon 709 / BT.709": [
+   "Canon 709 / BT.709"
+  ],
+  "Canon Log 2 / C.Gamut": [
+   "Canon Log 2 / C.Gamut"
+  ],
+  "Canon Log 3 / C.Gamut": [
+   "Canon Log 3 / C.Gamut"
+  ],
+  "Canon-App(s) für iPhone": [
+   "Canon app(s) for iPhone"
+  ],
+  "Case Auto": [
+   "Case Auto"
+  ],
+  "Case Auto Charakter.": [
+   "Case Auto character."
+  ],
+  "Case Manuell": [
+   "Case Manual"
+  ],
+  "CH1/CH2": [
+   "CH1/CH2"
+  ],
+  "CH3/CH4": [
+   "CH3/CH4"
+  ],
+  "Chroma": [
+   "Chroma"
+  ],
+  "ClearAmber": [
+   "ClearAmber"
+  ],
+  "ClearLightBlue": [
+   "ClearLightBlue"
+  ],
+  "ClearPurple": [
+   "ClearPurple"
+  ],
+  "Clip": [
+   "Clip"
+  ],
+  "Clip-Nummer": [
+   "Clip Number",
+   "Clip number"
+  ],
+  "Color Correction": [
+   "Color Correction"
+  ],
+  "Color Matrix": [
+   "Color Matrix"
+  ],
+  "Color Matrix Tuning": [
+   "Color Matrix Tuning"
+  ],
+  "Copyright-Info anzeigen": [
+   "Display copyright info."
+  ],
+  "Copyright-Info löschen": [
+   "Delete copyright information"
+  ],
+  "Copyright-Informationen": [
+   "Copyright information",
+   "Copyright Information"
+  ],
+  "Coring Level": [
+   "Coring Level"
+  ],
+  "Custom Picture": [
+   "Custom Picture"
+  ],
+  "Custom WB": [
+   "Custom White Balance"
+  ],
+  "Dämpfung": [
+   "Attenuator"
+  ],
+  "Dasselbe für vertik./horiz.": [
+   "Same for both vert/horiz"
+  ],
+  "Datei {CP} auswählen": [
+   "Select {CP} File"
+  ],
+  "Datei {CP} bearb.": [
+   "Edit {CP} File"
+  ],
+  "Datei {CP} hinzuf.": [
+   "Add {CP} File"
+  ],
+  "Datei {CP} speichern": [
+   "Save {CP} File"
+  ],
+  "Datei-/Karteneinstellung": [
+   "File/card setting"
+  ],
+  "Datei-Nr.": [
+   "File No."
+  ],
+  "Dateifunktion": [
+   "File operation"
+  ],
+  "Dateiname": [
+   "File name",
+   "File Naming",
+   "File Name"
+  ],
+  "Dateityp (1)": [
+   "Type of file (1)"
+  ],
+  "Dateityp (2)": [
+   "Type of file (2)"
+  ],
+  "Datum": [
+   "Date"
+  ],
+  "Datum/Zeit/-zone": [
+   "Date/Time/Zone"
+  ],
+  "Deaktiv.": [
+   "Disable"
+  ],
+  "Deaktivieren": [
+   "Disable"
+  ],
+  "Detail Frequency": [
+   "Detail Frequency"
+  ],
+  "Detaileinstellungen": [
+   "Detail settings"
+  ],
+  "Diaschau": [
+   "Slide show",
+   "Slide Show"
+  ],
+  "Dig. Objektivoptimierung": [
+   "Digital Lens Optimizer"
+  ],
+  "Digital-Telekonv.": [
+   "Digital tele-conv"
+  ],
+  "Digital-Telekonverter": [
+   "Digital tele-converter"
+  ],
+  "Digitalzoom": [
+   "Digital zoom",
+   "Digital Zoom"
+  ],
+  "Direktauswahl AF-Bereich": [
+   "Direct AF area selection"
+  ],
+  "Direktauswahl AF-Feld": [
+   "Direct AF point selection"
+  ],
+  "Direktauswahl Motiv z. Erkennen": [
+   "Direct select of sub to detect"
+  ],
+  "Direktübertragung": [
+   "Set up direct transfer"
+  ],
+  "Display spiegeln": [
+   "Reverse display"
+  ],
+  "Drop Frame": [
+   "Drop Frame",
+   "Drop frame"
+  ],
+  "Druckauftrag": [
+   "Print order"
+  ],
+  "Drucklayout": [
+   "Print type"
+  ],
+  "Dual Pixel RAW": [
+   "Dual Pixel RAW"
+  ],
+  "Dunkel": [
+   "Dark"
+  ],
+  "Dyn. Bereich": [
+   "Dynamic range"
+  ],
+  "Dynamikbereich": [
+   "Dynamic range"
+  ],
+  "E-TTL 1. Aufn.": [
+   "E-TTL 1st shot"
+  ],
+  "E-TTL II-Blitzmessung": [
+   "E-TTL II Flash Metering",
+   "E-TTL II flash metering"
+  ],
+  "E-TTL jede Aufn.": [
+   "E-TTL each shot"
+  ],
+  "E-TTL-Balance": [
+   "E-TTL Balance"
+  ],
+  "Echtzeit-Audio (ohne Rauschred.)": [
+   "Real-time audio (without NR)"
+  ],
+  "Effect Level": [
+   "Effect Level"
+  ],
+  "Ein": [
+   "On"
+  ],
+  "Ein (Nachführrahmen)": [
+   "On (Tracking Frame)"
+  ],
+  "Ein:Fkt/Strg": [
+   "On:Func/Ctrl"
+  ],
+  "Ein:Reih.aufn": [
+   "On:ContShtng"
+  ],
+  "Ein{computer}": [
+   "On{computer}"
+  ],
+  "Ein{still}{computer}": [
+   "On{still}{computer}"
+  ],
+  "Eingegebene Daten löschen": [
+   "Clear entered information"
+  ],
+  "Einrichtungsassistent": [
+   "Setup wizard"
+  ],
+  "Einst. für MF Peaking": [
+   "MF peaking settings"
+  ],
+  "Einst.Kamera-Internetverb.löschen": [
+   "Clear camera web link settings"
+  ],
+  "Einst.Verschlusszeitenbereich": [
+   "Set shutter speed range"
+  ],
+  "Einstell. löschen": [
+   "Clear settings"
+  ],
+  "Einstell.bestätigen": [
+   "Confirm settings"
+  ],
+  "Einstellstufen": [
+   "Exposure level increments"
+  ],
+  "Einstellung": [
+   "Set-up",
+   "Set up"
+  ],
+  "Einstellung Blendenbereich": [
+   "Set aperture range"
+  ],
+  "Einstellungen löschen": [
+   "Delete settings",
+   "Clear settings"
+  ],
+  "Einstellungen registrieren": [
+   "Register settings"
+  ],
+  "Einstellungen zurücksetzen": [
+   "Reset settings"
+  ],
+  "Einz. Einstell. zurücksetzen": [
+   "Reset individual settings"
+  ],
+  "Einzelbildaufnahmen": [
+   "Single shooting"
+  ],
+  "Einzelfeld AF": [
+   "1-point AF"
+  ],
+  "El.Wasserw. Größe": [
+   "Electronic level size"
+  ],
+  "Elek.1.Verschl.": [
+   "Elec. 1st-curtain"
+  ],
+  "Elektronisch": [
+   "Electronic"
+  ],
+  "Empf. Tv für HF-Anti-Flckr-Auf.": [
+   "Recom. Tv for HF anti-flicker shoot"
+  ],
+  "Empf. Tv-Einst.": [
+   "Recommend Tv sett."
+  ],
+  "Empf.v.Mess./ISO Auto-Limit": [
+   "Speed from metering/ISO Auto"
+  ],
+  "Empfindlichkeit": [
+   "Level"
+  ],
+  "Energiesparmodus": [
+   "Power saving",
+   "Power Saving"
+  ],
+  "Enger Bereich": [
+   "Narrow Range"
+  ],
+  "Entsperren bei gedrückter Taste": [
+   "Unlock while button pressed"
+  ],
+  "Erkenn. Prio. AE während AF": [
+   "Detect priority AE while AF"
+  ],
+  "Erläuterungen": [
+   "Feature guide"
+  ],
+  "Erweitert": [
+   "Enhanced"
+  ],
+  "Erweiterte Verbindung": [
+   "Advanced connection"
+  ],
+  "ETTL {arrows-left-right} M": [
+   "ETTL {arrows-left-right} M"
+  ],
+  "Externes Mikrofon": [
+   "External microphone"
+  ],
+  "Fahrzeuge": [
+   "Vehicles"
+  ],
+  "Falschfarb.Einst.": [
+   "False color set."
+  ],
+  "Falschfarben": [
+   "False color"
+  ],
+  "Falschfarbenindex": [
+   "False color index"
+  ],
+  "Farbe": [
+   "Color"
+  ],
+  "Farbe/Farbton/Dynam. Bereich": [
+   "Color/tone/Dynamic range"
+  ],
+  "Farbfehlerkorrektur": [
+   "Chromatic aberr corr"
+  ],
+  "Farbfilter": [
+   "Color filter",
+   "Color Filter"
+  ],
+  "Farbmodus": [
+   "Color mode",
+   "Color Mode"
+  ],
+  "Farbraum": [
+   "Color space",
+   "Color Space"
+  ],
+  "Farbsättigung": [
+   "Saturation"
+  ],
+  "Farbtemperatur auswählen": [
+   "Select color temperature"
+  ],
+  "Farbtemperatur auswählen (dabei wird Messtaste gehalten)": [
+   "Select color temperature (while holding metering button)"
+  ],
+  "Farbton": [
+   "Color tone"
+  ],
+  "FE-Speicherung": [
+   "FE Lock",
+   "FE lock"
+  ],
+  "Fehlerdetails": [
+   "Error details",
+   "Error Details"
+  ],
+  "Feindetail": [
+   "Fine Detail"
+  ],
+  "Feinheit": [
+   "Fineness"
+  ],
+  "Fest 1. Bild": [
+   "Fixed 1st frame"
+  ],
+  "Filtereffekt": [
+   "Filter effect"
+  ],
+  "Firmware": [
+   "Firmware"
+  ],
+  "Flicker-Erkennung": [
+   "Flicker detection"
+  ],
+  "Flugzeugmodus": [
+   "Airplane mode",
+   "Airplane Mode"
+  ],
+  "Flüssig": [
+   "Smooth"
+  ],
+  "Focus-Breathing-Korrektur": [
+   "Focus breathing correction"
+  ],
+  "Fokus": [
+   "Focus"
+  ],
+  "Fokus-/Steuerungsring": [
+   "Focus/control ring"
+  ],
+  "Fokus-/Steuerungsring umschalten": [
+   "Switch focus/control ring"
+  ],
+  "Fokus-Abstufung": [
+   "Focus increment"
+  ],
+  "Fokus-Bracketing": [
+   "Focus bracketing",
+   "Focus Bracketing"
+  ],
+  "Fokus-Voreinstellung registr.": [
+   "Register focus preset"
+  ],
+  "Fokus-Voreinstellung wiederg.": [
+   "Playback focus preset"
+  ],
+  "Fokusassistent": [
+   "Focus guide"
+  ],
+  "Fokusring-Drehung": [
+   "Focus ring rotation"
+  ],
+  "Fokussiermodus": [
+   "Focus mode"
+  ],
+  "Fortlaufend": [
+   "Continuously"
+  ],
+  "Fotoimport/Fernbedienung": [
+   "Photo Import/Remote Control"
+  ],
+  "Fotos": [
+   "Stills"
+  ],
+  "Fotos drehen": [
+   "Rotate stills"
+  ],
+  "Fr. Sp.platz Karte (%) Anz.": [
+   "Card free space (%) display"
+  ],
+  "Frame Correlation": [
+   "Frame Correlation"
+  ],
+  "Free Run": [
+   "Free run"
+  ],
+  "FTP-Server": [
+   "FTP server"
+  ],
+  "FTP-Übertragungseinstellungen": [
+   "FTP transfer settings"
+  ],
+  "Funktion Leiser Auslöser": [
+   "Silent shutter function"
+  ],
+  "G-B": [
+   "G-B"
+  ],
+  "G-R": [
+   "G-R"
+  ],
+  "G:Grün": [
+   "G:Green"
+  ],
+  "Gain": [
+   "Gain"
+  ],
+  "Gamma/Color Space": [
+   "Gamma/Color Space"
+  ],
+  "Gerät ausschalten": [
+   "Power off"
+  ],
+  "Gerät bearbeiten/löschen": [
+   "Edit/delete device"
+  ],
+  "Gerät für Verbindung hinzufügen": [
+   "Add a device to connect to"
+  ],
+  "Gering": [
+   "Low"
+  ],
+  "Geschlossen": [
+   "Closed"
+  ],
+  "Geschw.-Prior. synch.": [
+   "Sync speed priority"
+  ],
+  "Geschwind.stufe": [
+   "Speed level"
+  ],
+  "Gitteranzeige": [
+   "Grid display"
+  ],
+  "Gleiche Priorität": [
+   "Equal priority"
+  ],
+  "GPS-Empfänger": [
+   "GPS receiver"
+  ],
+  "GPS-Gerät wählen": [
+   "Select GPS device"
+  ],
+  "GPS-Geräteeinstellungen": [
+   "GPS device settings",
+   "GPS Device Settings"
+  ],
+  "Groß": [
+   "Large"
+  ],
+  "Größ. JPEG": [
+   "Larger JPEG"
+  ],
+  "Größe ändern": [
+   "Resize"
+  ],
+  "Größe zum Senden": [
+   "Size to send"
+  ],
+  "Größte Blende": [
+   "Max. aperture"
+  ],
+  "Halb drücken": [
+   "Half-press"
+  ],
+  "Halten": [
+   "Hold"
+  ],
+  "HDMI": [
+   "HDMI"
+  ],
+  "HDMI-Anzeige": [
+   "HDMI display"
+  ],
+  "HDMI-Auflösung": [
+   "HDMI resolution",
+   "HDMI Resolution"
+  ],
+  "HDMI-Ausgabeber. f. C. Log": [
+   "HDMI output range for C. Log"
+  ],
+  "HDMI-RAW-Ausgabe": [
+   "HDMI RAW output",
+   "HDMI RAW Output"
+  ],
+  "HDR fortsetzen": [
+   "Continuous HDR"
+  ],
+  "HDR PQ": [
+   "HDR PQ"
+  ],
+  "HDR-Movie-Aufn.": [
+   "HDR Movie Record."
+  ],
+  "HEIF größer": [
+   "Larger HEIF"
+  ],
+  "HEIF kleiner": [
+   "SmallerHEIF"
+  ],
+  "Hell": [
+   "Bright"
+  ],
+  "Hell.-Info-Format": [
+   "Bright info format"
+  ],
+  "Helligkeit": [
+   "Brightness"
+  ],
+  "Helligkeits-Info": [
+   "Brightness info"
+  ],
+  "HF-Anti-Flacker-Aufnahme": [
+   "HF anti-flicker shooting"
+  ],
+  "Hi-Speed-Synchronisation": [
+   "High-speed synchronization"
+  ],
+  "High ISO Rauschreduzierung": [
+   "High ISO speed NR",
+   "High ISO Speed Noise Reduction"
+  ],
+  "Hilfetextgröße": [
+   "Help text size"
+  ],
+  "Histogramm": [
+   "Histogram",
+   "Histogram disp"
+  ],
+  "Histogramm-Einstellung": [
+   "Histogram setting"
+  ],
+  "HLG / BT.2020": [
+   "HLG / BT.2020"
+  ],
+  "HLG Color": [
+   "HLG Color"
+  ],
+  "Hoch": [
+   "High"
+  ],
+  "Hot Shoe Eingang": [
+   "Hot shoe input"
+  ],
+  "HTTPS": [
+   "HTTPS"
+  ],
+  "Hue": [
+   "Hue"
+  ],
+  "Immer": [
+   "Always"
+  ],
+  "In Bezug auf MF": [
+   "MF related"
+  ],
+  "Index": [
+   "Index"
+  ],
+  "Indiv. Aufnahmemodus (C1-C3)": [
+   "Custom shooting mode (C1-C3)"
+  ],
+  "Individual-Aufnahmemodus: C1": [
+   "Custom shooting mode: C1"
+  ],
+  "Individual-Aufnahmemodus: C2": [
+   "Custom shooting mode: C2"
+  ],
+  "Individual-Aufnahmemodus: C3": [
+   "Custom shooting mode: C3"
+  ],
+  "Individualfunktionen": [
+   "Custom Functions"
+  ],
+  "Info Akkuladung": [
+   "Battery info.",
+   "Battery Information"
+  ],
+  "Infotaste": [
+   "Info button",
+   "Info Button"
+  ],
+  "Integral": [
+   "Average"
+  ],
+  "Internes Mikrofon": [
+   "Built-in microphone"
+  ],
+  "Intervall": [
+   "Interval"
+  ],
+  "Intervall-Timer": [
+   "Interval timer"
+  ],
+  "IPTC-Informationen hinzufügen": [
+   "Add IPTC information"
+  ],
+  "IS (Bildstabilisator) Modus": [
+   "IS (Image Stabilizer) mode"
+  ],
+  "IS Modus": [
+   "IS mode"
+  ],
+  "ISO einst.(Tst. halt.,{dial}dreh.)": [
+   "Set ISO speed(hold btn,turn{dial})"
+  ],
+  "ISO-Bereich": [
+   "ISO speed range"
+  ],
+  "ISO-Einstellstufen": [
+   "ISO speed setting increments"
+  ],
+  "ISO-Empfindl./Verschl.zeit": [
+   "ISO speed/Shutter speed"
+  ],
+  "ISO-Empfindlichk.": [
+   "ISO speed"
+  ],
+  "ISO-Empfindlichkeit": [
+   "ISO speed",
+   "ISO Speed"
+  ],
+  "ISO-Empfindlichkeit einstellen": [
+   "Set ISO speed"
+  ],
+  "ISO-Empfindlichkeit einstellen (dabei wird Messtaste gehalten)": [
+   "Set ISO speed (while holding metering button)"
+  ],
+  "Jede Aufn.": [
+   "Every shot"
+  ],
+  "Jedes Bild": [
+   "Each frame"
+  ],
+  "Jetzt reinigen{clean-now}": [
+   "Clean now{clean-now}"
+  ],
+  "Kam. zurücks.": [
+   "Reset camera"
+  ],
+  "Kam.-Einst.Karte speich./lad.": [
+   "Save/load cam settings on card"
+  ],
+  "Kamera": [
+   "Camera"
+  ],
+  "Kameraindex": [
+   "Camera index"
+  ],
+  "Kameraname": [
+   "Camera name",
+   "Camera Name"
+  ],
+  "Karte formatieren": [
+   "Format card"
+  ],
+  "Keine": [
+   "None"
+  ],
+  "Keine Funktion (deaktiviert)": [
+   "No function (disabled)"
+  ],
+  "Kennwort ändern": [
+   "Change password"
+  ],
+  "Kennwort verwalten": [
+   "Manage password"
+  ],
+  "Kennwortabfr.": [
+   "Pword. request"
+  ],
+  "Kino-Zoom (Tele)": [
+   "Cinema zoom (to tele)"
+  ],
+  "Kino-Zoom (Weitwinkel)": [
+   "Cinema zoom (to wide)"
+  ],
+  "Klarheit": [
+   "Clarity"
+  ],
+  "Klein": [
+   "Small"
+  ],
+  "Klein. JPEG": [
+   "SmallerJPEG"
+  ],
+  "Kleinste Blende": [
+   "Min. aperture"
+  ],
+  "Knee": [
+   "Knee"
+  ],
+  "Komm.-Einst.a. Karte speich./lad.": [
+   "Save/load comm. settings on card"
+  ],
+  "Kommunikat.einst. zurücksetzen": [
+   "Reset communication settings"
+  ],
+  "Kommunikationsfunktionen": [
+   "Communication Functions",
+   "Communication functions"
+  ],
+  "Konto bearbeiten": [
+   "Edit account"
+  ],
+  "Kontrast": [
+   "Contrast"
+  ],
+  "Kopfhörer": [
+   "Headphones"
+  ],
+  "Kreativassistent": [
+   "Creative Assist"
+  ],
+  "Kunstlicht": [
+   "Tungsten light"
+  ],
+  "L/R Augenerkenn.": [
+   "L/R eye detection"
+  ],
+  "Land/Region/Hinweise": [
+   "Country/Area/Guidance"
+  ],
+  "Landschaft": [
+   "Landscape"
+  ],
+  "Längste Verschl.zeit": [
+   "Min. shutter spd."
+  ],
+  "Langzeitb.-Timer": [
+   "Bulb timer"
+  ],
+  "Langzeitsyncr.": [
+   "Slow synchro"
+  ],
+  "Lautst.Auslöser": [
+   "Shutter volume"
+  ],
+  "Lautstärke": [
+   "Volume"
+  ],
+  "Layout bearbeiten": [
+   "Edit layout"
+  ],
+  "Leuchtstoff": [
+   "White fluorescent light"
+  ],
+  "Level": [
+   "Level"
+  ],
+  "Limit": [
+   "Limit"
+  ],
+  "Linie": [
+   "Line"
+  ],
+  "Livestreaming": [
+   "Live streaming"
+  ],
+  "Look File einrichten": [
+   "Look File Setup"
+  ],
+  "Look-Datei": [
+   "Look File"
+  ],
+  "Löschen": [
+   "Delete",
+   "Erase"
+  ],
+  "Low Key Saturation": [
+   "Low Key Saturation"
+  ],
+  "LPCM/24bit/4CH": [
+   "LPCM/24bit/4CH"
+  ],
+  "M. Smartphone verb.(Tablet)": [
+   "Connect to smartphone(tablet)"
+  ],
+  "MAC-Adresse": [
+   "MAC address"
+  ],
+  "Man. Einst.": [
+   "Manual setting"
+  ],
+  "Man. HF-Anti-Flacker-Aufn.(Tv)": [
+   "Manual HF anti-flicker shoot(Tv)"
+  ],
+  "Man. reset": [
+   "Manual reset"
+  ],
+  "Manuell": [
+   "Manual",
+   "Custom"
+  ],
+  "Manuell hinzufügen": [
+   "Add manually"
+  ],
+  "Manuelle Einstellung": [
+   "Manual setting",
+   "Manual Setting",
+   "Manual input setting"
+  ],
+  "Manuelle Reinigung": [
+   "Cleaning Manually",
+   "Clean manually"
+  ],
+  "Manueller Blitz": [
+   "Manual flash"
+  ],
+  "Master Black Blue": [
+   "Master Black Blue"
+  ],
+  "Master Black Green": [
+   "Master Black Green"
+  ],
+  "Master Black Red": [
+   "Master Black Red"
+  ],
+  "Master Pedestal": [
+   "Master Pedestal"
+  ],
+  "Max. für Auto": [
+   "Max for Auto"
+  ],
+  "Maximum": [
+   "Maximum"
+  ],
+  "Mechanisch": [
+   "Mechanical"
+  ],
+  "Mehrere": [
+   "Multiple"
+  ],
+  "Mehrf (Gesicht)": [
+   "Eval (FacePrty)"
+  ],
+  "Mehrf.bel. forts.": [
+   "Continue Mult-exp"
+  ],
+  "Mehrfachaufzeichn": [
+   "Rec. to multiple"
+  ],
+  "Mehrfachbel. Strg": [
+   "Multi-expos ctrl"
+  ],
+  "Mehrfachbelichtg.": [
+   "Multiple exposure"
+  ],
+  "Mehrfeld": [
+   "Evaluative"
+  ],
+  "Mehrfeldmessung": [
+   "Evaluative metering"
+  ],
+  "Menüanzeige": [
+   "Menu display"
+  ],
+  "Messg+{mov}-Servo-AF": [
+   "Meter.+{mov} Servo AF"
+  ],
+  "Messg+One-Shot AF": [
+   "Meter.+One-Shot AF"
+  ],
+  "Messmeth. AE-Speich. n. Fokus": [
+   "AE lock meter. mode after focus"
+  ],
+  "Messmethode": [
+   "Metering mode",
+   "Metering Mode"
+  ],
+  "Messtimer": [
+   "Metering timer",
+   "Metering Timer"
+  ],
+  "Messung Start": [
+   "Metering start"
+  ],
+  "Messung und AF Start": [
+   "Metering and AF start"
+  ],
+  "Metadaten": [
+   "Metadata"
+  ],
+  "Metadateneinst. löschen": [
+   "Clear Metadata settings"
+  ],
+  "MF": [
+   "MF"
+  ],
+  "Minimum": [
+   "Minimum"
+  ],
+  "Mit Assistenten hinzufügen": [
+   "Add with wizard"
+  ],
+  "Mit Drehungsgrad verknüpft": [
+   "Linked to rotation degree"
+  ],
+  "Mittenbetonte Messung": [
+   "Center-weighted average"
+  ],
+  "Monochrom": [
+   "Monochrome"
+  ],
+  "Motiv z. Erkennen": [
+   "Subject to detect"
+  ],
+  "Motiv-Umschaltempfindlichkeit": [
+   "Subject switching sensitivity"
+  ],
+  "Motiverkennung": [
+   "Subject detection"
+  ],
+  "Motiverkennung AF": [
+   "Subj. detect. AF"
+  ],
+  "Motivnachf. IS": [
+   "Subj. track. IS"
+  ],
+  "Motivverfolgung nach Fokus.": [
+   "Track after Focusing"
+  ],
+  "Mov-Aufn.Start/Stop": [
+   "Start/stop mov rec"
+  ],
+  "Movie": [
+   "Movie"
+  ],
+  "Movie Aufn-Zähler": [
+   "Movie rec count"
+  ],
+  "Movie beschneiden": [
+   "Movie cropping",
+   "Movie Cropping"
+  ],
+  "Movie Wg.-Zähler": [
+   "Movie play count"
+  ],
+  "Movie-Aufn.format": [
+   "Movie rec. format"
+  ],
+  "Movie-Aufn.größe": [
+   "Movie rec. size"
+  ],
+  "Movie-Rot.info ändern": [
+   "Change mov rotate info"
+  ],
+  "Movie-Selbstausl.": [
+   "Movie self-timer"
+  ],
+  "Movie-Servo-AF": [
+   "Movie Servo AF"
+  ],
+  "Movie-Servo-AF Geschwind.": [
+   "Movie Servo AF speed"
+  ],
+  "Movie-Servo-AF unterbrechen": [
+   "Pause Movie Servo AF"
+  ],
+  "Movies": [
+   "Movies"
+  ],
+  "Multifunktionssperre": [
+   "Multi function lock"
+  ],
+  "My Menu": [
+   "My Menu"
+  ],
+  "N:Kein": [
+   "N:None"
+  ],
+  "Nach Aufn. z. Smartphone senden": [
+   "Send to smartphone after shot"
+  ],
+  "Nach One-Shot deaktivieren": [
+   "Disable after One-Shot"
+  ],
+  "Nachf. ges. Ber. Servo-AF": [
+   "Whole area tracking Servo AF"
+  ],
+  "Nachführ Beschl/Verzög": [
+   "Accel./decel. tracking"
+  ],
+  "Natürlich": [
+   "Faithful"
+  ],
+  "Netzwerkeinst.": [
+   "Network settings"
+  ],
+  "Netzwerkfunktion": [
+   "Network function"
+  ],
+  "Neutral": [
+   "Neutral"
+  ],
+  "News Metad. hinzuf.": [
+   "Add News Metadata"
+  ],
+  "News Metadaten": [
+   "News Metadata"
+  ],
+  "News Metadaten-Status": [
+   "News Metadata status"
+  ],
+  "Niedrig": [
+   "Low"
+  ],
+  "Noise Reduction": [
+   "Noise Reduction"
+  ],
+  "Normal": [
+   "Normal"
+  ],
+  "Normale Anzeige": [
+   "Normal display"
+  ],
+  "Nummerierung": [
+   "Numbering"
+  ],
+  "Nur 1 Aufn.": [
+   "1 shot only"
+  ],
+  "Nur Aufnahme": [
+   "Only for shot"
+  ],
+  "Nur Ergebnis": [
+   "Result only"
+  ],
+  "Nur HDR-Bld.": [
+   "HDR img only"
+  ],
+  "Nur HEIF": [
+   "HEIF only"
+  ],
+  "Nur JPEG": [
+   "JPEG only"
+  ],
+  "Nur Messung": [
+   "Metering only"
+  ],
+  "Nur RAW": [
+   "RAW only"
+  ],
+  "Nur Reg.karte My Menu anz.": [
+   "Display only My Menu tab"
+  ],
+  "Nutzerauthent.": [
+   "User authentic."
+  ],
+  "Obj. b. Abschalt. einziehen": [
+   "Retract lens on power off"
+  ],
+  "Objektiv Electronic MF": [
+   "Lens electronic MF"
+  ],
+  "Objektiv Geschw. opt. Zoom": [
+   "Lens optical zoom speed"
+  ],
+  "Objektiv-Info anzg.": [
+   "Lens info display"
+  ],
+  "ObjektivAberrationskorrektur": [
+   "Lens aberration correction"
+  ],
+  "Offen": [
+   "Open"
+  ],
+  "Ohne Objektiv auslösen": [
+   "Release shutter w/o lens"
+  ],
+  "One-Shot AF": [
+   "One-Shot AF"
+  ],
+  "One-Shot AF {arrows-left-right} Servo AF": [
+   "One-Shot AF {arrows-left-right} Servo AF"
+  ],
+  "One-Shot AF Prior.Auslösung": [
+   "One-Shot AF release prior."
+  ],
+  "One-Shot→aktiv. (vergröß.)": [
+   "One-Shot→enabled (magnify)"
+  ],
+  "One-Shot→aktiviert": [
+   "One-Shot→enabled"
+  ],
+  "One-touch Bildqualität": [
+   "One-touch image quality setting"
+  ],
+  "One-touch Bildqualität (halten)": [
+   "One-touch image quality (hold)"
+  ],
+  "Open Gate": [
+   "Open Gate"
+  ],
+  "Opt.Sucher simul.": [
+   "OVF sim. view assist"
+  ],
+  "Or:Orange": [
+   "Or:Orange"
+  ],
+  "Ordner": [
+   "Folder",
+   "Folders"
+  ],
+  "Ordner erstellen": [
+   "Create folder"
+  ],
+  "Other Functions": [
+   "Other Functions"
+  ],
+  "Over 100%": [
+   "Over 100%"
+  ],
+  "PaleTeal&Orange": [
+   "PaleTeal&Orange"
+  ],
+  "Peaking": [
+   "Peaking"
+  ],
+  "Pers. auf Bild auf Karte reg": [
+   "Reg. people from image on card"
+  ],
+  "Pers. fotografieren und reg.": [
+   "Photograph people and register"
+  ],
+  "Pers.-Priorität registrieren": [
+   "Register people priority"
+  ],
+  "Personen": [
+   "People"
+  ],
+  "Phase": [
+   "Phase"
+  ],
+  "Piep-Ton": [
+   "Beep",
+   "Beeps"
+  ],
+  "Piepton pro {time-lapse}": [
+   "Beep per {time-lapse} taken"
+  ],
+  "Point": [
+   "Point"
+  ],
+  "Portnummer (HTTP)": [
+   "Port no. (HTTP)"
+  ],
+  "Portnummer (HTTPS)": [
+   "Port no. (HTTPS)"
+  ],
+  "Porträt": [
+   "Portrait"
+  ],
+  "Pos. ausw.": [
+   "Sel. position"
+  ],
+  "Pos.-Methode": [
+   "Positioning method"
+  ],
+  "Position halten": [
+   "Maintain position"
+  ],
+  "PQ / BT.2020": [
+   "PQ / BT.2020"
+  ],
+  "Press": [
+   "Press"
+  ],
+  "Prio. reg. Pers. ändern/löschen": [
+   "Change/del. priority of reg. people"
+  ],
+  "Prior. Umgebung": [
+   "Ambience priority"
+  ],
+  "Priorität Blitz": [
+   "Flash priority"
+  ],
+  "Production Camera": [
+   "Production Camera"
+  ],
+  "Protokoll anzeigen": [
+   "Show log"
+  ],
+  "Quellbild. speich": [
+   "Save source imgs"
+  ],
+  "R-B": [
+   "R-B"
+  ],
+  "R-G": [
+   "R-G"
+  ],
+  "R:Rot": [
+   "R:Red"
+  ],
+  "Range": [
+   "Range"
+  ],
+  "Rauschred. bei Langzeitbel.": [
+   "Long exp. noise reduction"
+  ],
+  "RAW": [
+   "RAW"
+  ],
+  "RAW-Bildbearbeitung": [
+   "RAW image processing",
+   "RAW Image Processing"
+  ],
+  "Record Run": [
+   "Rec run"
+  ],
+  "Reg.-Daten auf Karte speichern": [
+   "Save registration data on card"
+  ],
+  "Reg.-Daten auf Karte speichern/lad.": [
+   "Save/load registered data on card"
+  ],
+  "Registerkarte My Menu hinzuf.": [
+   "Add My Menu tab"
+  ],
+  "Registr.": [
+   "Register"
+  ],
+  "Registr./abr. AF-Einstellungen": [
+   "Register/recall AF-related settings"
+  ],
+  "Reihenauf.": [
+   "Continuous"
+  ],
+  "Reihenaufnahme mit hoher Geschwindigkeit": [
+   "High-speed continuous shooting"
+  ],
+  "Reihenaufnahme mit hoher Geschwindigkeit +": [
+   "High-speed continuous shooting +"
+  ],
+  "Relay-Aufnahme": [
+   "Relay recording"
+  ],
+  "RetroGreen": [
+   "RetroGreen"
+  ],
+  "RF Obj. MF Fokusringempfindl.": [
+   "RF lens MF focus ring sensitivity"
+  ],
+  "RGB": [
+   "RGB"
+  ],
+  "Rollennummer": [
+   "Reel Number"
+  ],
+  "Rückschauzeit": [
+   "Review duration",
+   "Image Review",
+   "Review Duration"
+  ],
+  "Safety Shift": [
+   "Safety shift"
+  ],
+  "Saturation": [
+   "Saturation"
+  ],
+  "Schärfe": [
+   "Sharpness"
+  ],
+  "Schärfens. wenn AF unmögl.": [
+   "Lens drive when AF impossible"
+  ],
+  "Schärfensuche fortfahren": [
+   "Continue focus search"
+  ],
+  "Schärfensuche stoppen": [
+   "Stop focus search"
+  ],
+  "Schärfentiefe-Kontrolle": [
+   "Depth-of-Field Preview",
+   "Depth-of-field preview"
+  ],
+  "Schatten": [
+   "Shade"
+  ],
+  "Schattenausgleich": [
+   "Shadow comp."
+  ],
+  "Schneidedaten hinzufügen": [
+   "Add cropping information"
+  ],
+  "Schnellblitz Gruppensteuerung": [
+   "Quick flash group control",
+   "Customize buttons for shooting"
+  ],
+  "Schnelleinst. RAW-Verarbeit.": [
+   "Quick Control RAW processing"
+  ],
+  "Schnelleinstellungsbildschirm": [
+   "Quick Control screen",
+   "Quick Control Screen"
+  ],
+  "Schnellsteuerung": [
+   "Quick Ctrl screen",
+   "Display 1"
+  ],
+  "Schutz aufh.": [
+   "Unprotect"
+  ],
+  "Schützen": [
+   "Protect"
+  ],
+  "Schützen (Bildsprung m.{assigned-button}+{sub-dial})": [
+   "Protect (image jump w/{assigned-button}+{sub-dial})"
+  ],
+  "Schützen beim Bewerten": [
+   "Protect when setting the rating"
+  ],
+  "Schwelle": [
+   "Threshold"
+  ],
+  "Seitenverh.marker-Einstell.": [
+   "Aspect marker setting"
+  ],
+  "Selbe Belicht.f.neue Blende": [
+   "Same expo. for new aperture"
+  ],
+  "Select Area": [
+   "Select Area"
+  ],
+  "Selektivmessung": [
+   "Partial metering"
+  ],
+  "Sensorreinigung": [
+   "Sensor cleaning",
+   "Sensor Cleaning"
+  ],
+  "Separ. AF-Feld: nur Feld": [
+   "Separate AF pts: Pt only"
+  ],
+  "Separ.AF-Fld:Bereich+Feld": [
+   "Separate AF pts: Area+pt"
+  ],
+  "Separate Aufzeich": [
+   "Rec. separately"
+  ],
+  "Separate HEIFs": [
+   "Separate HEIFs"
+  ],
+  "Separate JPEGs": [
+   "Separate JPEGs"
+  ],
+  "Sepiatone": [
+   "Sepiatone"
+  ],
+  "Servo Priorität 1. Bild": [
+   "Servo 1st image priority"
+  ],
+  "Servo-AF": [
+   "Servo AF"
+  ],
+  "Servo-AF-Charakt.": [
+   "Servo AF character."
+  ],
+  "Set up": [
+   "Set up"
+  ],
+  "Setup": [
+   "Set up"
+  ],
+  "Sharpness": [
+   "Sharpness"
+  ],
+  "Shockless WB": [
+   "Shockless WB"
+  ],
+  "Simulation anzeigen": [
+   "Display simulation"
+  ],
+  "Skin Detail": [
+   "Skin Detail"
+  ],
+  "Slope": [
+   "Slope"
+  ],
+  "Smartphone": [
+   "Smartphone"
+  ],
+  "Sonstige C.Fn/Zurücksetzen": [
+   "Other C.Fn/Reset"
+  ],
+  "Spatial Filter": [
+   "Spatial Filter"
+  ],
+  "Spot-Erkennung": [
+   "Spot detection"
+  ],
+  "Spotmessung": [
+   "Spot metering"
+  ],
+  "Sprache{language}": [
+   "Language{language}"
+  ],
+  "sRGB": [
+   "sRGB"
+  ],
+  "Stammzertifikat": [
+   "Set root certif",
+   "Root certificate"
+  ],
+  "Stammzertifikat löschen": [
+   "Delete root certificate"
+  ],
+  "Stammzertifikat v. Karte laden": [
+   "Load root certif from card"
+  ],
+  "Stammzertifikat-Details anz.": [
+   "View root certificate details"
+  ],
+  "Standard": [
+   "Standard",
+   "Default"
+  ],
+  "Standard-Löschoption": [
+   "Default Erase option"
+  ],
+  "Standby": [
+   "Standby"
+  ],
+  "Standby: Low Res": [
+   "Standby: Low res."
+  ],
+  "Stärke": [
+   "Strength"
+  ],
+  "Start": [
+   "Start"
+  ],
+  "Startzeit-Einstellung": [
+   "Start Time Setting"
+  ],
+  "Status": [
+   "Status"
+  ],
+  "Staublöschungsdaten": [
+   "Dust Delete Data"
+  ],
+  "Steuerung externes Speedlite": [
+   "External Speedlite control"
+  ],
+  "StoryBlue": [
+   "StoryBlue"
+  ],
+  "StoryMagenta": [
+   "StoryMagenta"
+  ],
+  "StoryTeal&Orange": [
+   "StoryTeal&Orange"
+  ],
+  "Stromsparmodus": [
+   "Power saving"
+  ],
+  "Sucher": [
+   "Viewfinder"
+  ],
+  "Sucher aus": [
+   "Viewfinder off"
+  ],
+  "Sucher-Anz.format": [
+   "VF display format"
+  ],
+  "Sucher-Info/Einstellungen ändern": [
+   "VF info/toggle settings"
+  ],
+  "Sucheranzeige": [
+   "Viewfinder Display",
+   "Viewfinder display"
+  ],
+  "Sucherfarbton-Feinabstimmung": [
+   "Fine-tune VF color tone"
+  ],
+  "Sucherhelligkeit": [
+   "Viewfinder brightness",
+   "Viewfinder Brightness"
+  ],
+  "Suchkrit. f. Bilder festlegen": [
+   "Set image search conditions"
+  ],
+  "Systemfrequenz": [
+   "System frequency",
+   "System Frequency"
+  ],
+  "Tageslicht": [
+   "Daylight"
+  ],
+  "Tally-Lampe": [
+   "Tally lamp",
+   "Tally Lamp"
+  ],
+  "Tasten für Aufn. anpassen": [
+   "Customize buttons for shooting",
+   "Quick flash group control",
+   "AF on detected subject"
+  ],
+  "Tasten für Wiederg. anp.": [
+   "Customize buttons for playback"
+  ],
+  "TastyCool": [
+   "TastyCool"
+  ],
+  "TastyWarm": [
+   "TastyWarm"
+  ],
+  "Through": [
+   "Through"
+  ],
+  "Tiefenkomb.Schnitt": [
+   "Crop depth comp."
+  ],
+  "Tiefenkombinaton": [
+   "Depth composite"
+  ],
+  "Tiere": [
+   "Animals"
+  ],
+  "Timecode": [
+   "Time code",
+   "Time Code"
+  ],
+  "Tonaufnahme": [
+   "Sound recording",
+   "Sound Recording",
+   "Sound rec."
+  ],
+  "Tonaufnahmeeinst.": [
+   "Sound-rec. settings"
+  ],
+  "Tonpegel": [
+   "Volume"
+  ],
+  "Tonungseffekt": [
+   "Toning effect"
+  ],
+  "Tonwert Priorität": [
+   "Highlight tone priority",
+   "Highlight Tone Priority"
+  ],
+  "Touch & Drag AF": [
+   "Touch & drag AF"
+  ],
+  "Touch & Drag AF-Einstell.": [
+   "Touch & drag AF settings"
+  ],
+  "Touch-Auslöser": [
+   "Touch Shutter"
+  ],
+  "Touch-Steuerung": [
+   "Touch control"
+  ],
+  "Tv/Av/{exp-com}/ISO in Fv.Mod. zurückset.": [
+   "Reset Tv/Av/{exp-com}/ISO in Fv mode"
+  ],
+  "Überbelicht.warn.": [
+   "Highlight alert"
+  ],
+  "Übertragen mit SET": [
+   "Transfer with SET"
+  ],
+  "Uhrzeit": [
+   "Time"
+  ],
+  "UI-Vergrößerung": [
+   "UI magnification",
+   "UI Magnification"
+  ],
+  "Umbenennen": [
+   "Rename"
+  ],
+  "Umwandlung HEIF→JPEG": [
+   "HEIF→JPEG conversion"
+  ],
+  "URL für Handbuch/Software": [
+   "Manual/software URL"
+  ],
+  "USB-Verbindungs-App wählen": [
+   "Choose USB connection app"
+  ],
+  "UVC/UAC-Streaming": [
+   "UVC/UAC streaming"
+  ],
+  "Variab. SA-Betrag": [
+   "SA variable amount"
+  ],
+  "Verbinden": [
+   "Connect",
+   "Connecting"
+  ],
+  "Verbinden mit": [
+   "Connect to"
+  ],
+  "Verbindungen prüfen/bearbeiten": [
+   "Check/edit connections"
+  ],
+  "Verbindungsinformationen löschen": [
+   "Delete connection information"
+  ],
+  "Vergrößern/Verkleinern": [
+   "Magnify/Reduce"
+  ],
+  "Vergrößerte Position": [
+   "Magnified position"
+  ],
+  "Vergrößerung": [
+   "Magnification"
+  ],
+  "Vergrößerung(ca.)": [
+   "Magnificatn (apx)"
+  ],
+  "Versch. Einst.": [
+   "Various settings"
+  ],
+  "Verschied. Aufn.": [
+   "Various shooting"
+  ],
+  "Verschied. Aufn./Blendensteuerung": [
+   "Various shooting/Shutter control"
+  ],
+  "Verschluss-Synchronisation": [
+   "Shutter synchronization"
+  ],
+  "Verschlusszeit": [
+   "Shutter speed",
+   "Shutter Speed"
+  ],
+  "Verschlusszeit ändern": [
+   "Change shutter speed"
+  ],
+  "Verschlusszeit ändern (dabei wird Messtaste gehalten)": [
+   "Change shutter speed (while holding metering button)"
+  ],
+  "Verschlusszeit/Blende": [
+   "Shutter speed/Aperture"
+  ],
+  "Verschlusszeiteinstell. M-Modus": [
+   "Shutter speed setting in M mode"
+  ],
+  "Verw. Mein Menü": [
+   "My Menu management"
+  ],
+  "Verzeichnisstruktur": [
+   "Directory structure"
+  ],
+  "Verzeichnungskorr.": [
+   "Distortion correction"
+  ],
+  "Video": [
+   "Video"
+  ],
+  "Vignettierungskorr.": [
+   "Peripheral illum corr"
+  ],
+  "Vivid": [
+   "Vivid"
+  ],
+  "Voll drücken": [
+   "Fully-press"
+  ],
+  "Vollen Bereich priorisieren": [
+   "Prioritize Full Range"
+  ],
+  "Vollformat": [
+   "Full-frame"
+  ],
+  "Von Karte laden": [
+   "Load from card"
+  ],
+  "Von Karte laden (hinzufügen)": [
+   "Load from card (add)"
+  ],
+  "Von Karte laden (überschr.)": [
+   "Load from card (overwrite)"
+  ],
+  "Von Mitte": [
+   "From center"
+  ],
+  "Von Reg.karte My Menu anz.": [
+   "Display from My Menu tab"
+  ],
+  "Voraufnahme": [
+   "Pre-cont. shooting",
+   "Pre-Continuous Shooting",
+   "Pre-recording"
+  ],
+  "Voraufnahmeeinst.": [
+   "Pre-recording set."
+  ],
+  "Vorschau AF": [
+   "Preview AF"
+  ],
+  "Wahl{folder}": [
+   "Sel.{folder}"
+  ],
+  "Wahlräd./St.-ring anpassen": [
+   "Customize dials/control ring"
+  ],
+  "Wahlradfunktionen einstellen": [
+   "Dial function settings"
+  ],
+  "Waveform-Einstellung": [
+   "Waveform setting"
+  ],
+  "WB-Korr.einst.": [
+   "WB Shift/Bkt."
+  ],
+  "WB-Korrektur": [
+   "WB correction"
+  ],
+  "Weißabgleich": [
+   "White balance"
+  ],
+  "Weißabgleich-Einstellung": [
+   "White balance setting"
+  ],
+  "Weißabgleich/Qualitätskorrektur": [
+   "White balance/Quality correction"
+  ],
+  "Wenn Kamera eingeschaltet ist": [
+   "When camera is turned on"
+  ],
+  "Wf.-Monitor": [
+   "Wave. monitor"
+  ],
+  "Wie Benutzerdef. Taste b. Aufn.": [
+   "Same as Custom. Button when shoot."
+  ],
+  "Wiederg.meth.": [
+   "Playback method"
+  ],
+  "Wiederg.überw. CH": [
+   "Playback monitor CH"
+  ],
+  "Wiedergabe": [
+   "Play",
+   "Playback"
+  ],
+  "Wiedergaberaster": [
+   "Playback grid",
+   "Playback Grid"
+  ],
+  "Wiederholen": [
+   "Repeat"
+  ],
+  "Windfilter": [
+   "Wind Filter",
+   "Wind filter"
+  ],
+  "WLAN": [
+   "Wi-Fi"
+  ],
+  "WLAN-Einstellungen": [
+   "Wi-Fi settings",
+   "Wi-Fi Settings"
+  ],
+  "WLAN-Freq. band": [
+   "Wi-Fi freq. band"
+  ],
+  "WLAN/Bluetooth-Verbindung": [
+   "Wi-Fi/Bluetooth connection"
+  ],
+  "Wolkig": [
+   "Cloudy"
+  ],
+  "XF-AVC S YCC420 8bit": [
+   "XF-AVC S YCC420 8bit"
+  ],
+  "XF-AVC S YCC422 10bit": [
+   "XF-AVC S YCC422 10bit"
+  ],
+  "XF-HEVC S YCC420 10bit": [
+   "XF-HEVC S YCC420 10bit"
+  ],
+  "XF-HEVC S YCC422 10bit": [
+   "XF-HEVC S YCC422 10bit"
+  ],
+  "Y Level": [
+   "Y Level"
+  ],
+  "Ye:Gelb": [
+   "Ye:Yellow"
+  ],
+  "Zebra": [
+   "Zebra"
+  ],
+  "Zebra 1": [
+   "Zebra 1"
+  ],
+  "Zebra 1+2": [
+   "Zebra 1+2"
+  ],
+  "Zebra 2": [
+   "Zebra 2"
+  ],
+  "Zebra-1-Stufe": [
+   "Zebra 1 level"
+  ],
+  "Zebra-2-Stufe": [
+   "Zebra 2 level"
+  ],
+  "Zebra-Einstellungen": [
+   "Zebra settings",
+   "Zebra Settings"
+  ],
+  "Zebra-Muster": [
+   "Zebra pattern"
+  ],
+  "Zeitraffer": [
+   "Time-lapse"
+  ],
+  "Zeitraffer-Movie": [
+   "Time-lapse movie"
+  ],
+  "Zielserver vertrauen": [
+   "Trust target server"
+  ],
+  "Zu erkenn. Motiv eingrenzen": [
+   "Limit subject to detect"
+  ],
+  "Zu übertrag. Bilder": [
+   "Images to transfer"
+  ],
+  "Zurücksetzen": [
+   "Reset"
+  ],
+  "Zurücksetzen/Alle Einstellungen": [
+   "Reset/All settings"
+  ],
+  "Zwisch. Ausschn./Seitenv. umsch.": [
+   "Switch between crop/aspect"
+  ]
+ },
+ "files": [
+  "UG-00_Before_0010",
+  "UG-00_Before_0020",
+  "UG-00_Before_0030",
+  "UG-00_Before_0040",
+  "UG-00_Before_0050",
+  "UG-00_Before_0060",
+  "UG-00_Before_0070",
+  "UG-00_Before_0080",
+  "UG-00_Before_0090",
+  "UG-00_Before_0100",
+  "UG-00_Before_0110",
+  "UG-00_Before_0120",
+  "UG-00_Before_0130",
+  "UG-01_Preparations_0010",
+  "UG-01_Preparations_0020",
+  "UG-01_Preparations_0030",
+  "UG-01_Preparations_0040",
+  "UG-01_Preparations_0050",
+  "UG-01_Preparations_0060",
+  "UG-01_Preparations_0070",
+  "UG-01_Preparations_0080",
+  "UG-01_Preparations_0090",
+  "UG-01_Preparations_0100",
+  "UG-01_Preparations_0110",
+  "UG-01_Preparations_0120",
+  "UG-01_Preparations_0130",
+  "UG-01_Preparations_0140",
+  "UG-02_ShootingStill_0010",
+  "UG-02_ShootingStill_0020",
+  "UG-02_ShootingStill_0030",
+  "UG-02_ShootingStill_0040",
+  "UG-02_ShootingStill_0050",
+  "UG-02_ShootingStill_0060",
+  "UG-02_ShootingStill_0070",
+  "UG-02_ShootingStill_0080",
+  "UG-02_ShootingStill_0090",
+  "UG-02_ShootingStill_0100",
+  "UG-02_ShootingStill_0110",
+  "UG-02_ShootingStill_0120",
+  "UG-02_ShootingStill_0130",
+  "UG-02_ShootingStill_0140",
+  "UG-02_ShootingStill_0150",
+  "UG-02_ShootingStill_0160",
+  "UG-02_ShootingStill_0170",
+  "UG-02_ShootingStill_0180",
+  "UG-02_ShootingStill_0190",
+  "UG-02_ShootingStill_0200",
+  "UG-02_ShootingStill_0210",
+  "UG-02_ShootingStill_0220",
+  "UG-02_ShootingStill_0230",
+  "UG-02_ShootingStill_0240",
+  "UG-02_ShootingStill_0250",
+  "UG-03_ShootingMovie_0010",
+  "UG-03_ShootingMovie_0020",
+  "UG-03_ShootingMovie_0030",
+  "UG-03_ShootingMovie_0040",
+  "UG-03_ShootingMovie_0050",
+  "UG-03_ShootingMovie_0060",
+  "UG-03_ShootingMovie_0070",
+  "UG-03_ShootingMovie_0080",
+  "UG-03_ShootingMovie_0090",
+  "UG-03_ShootingMovie_0100",
+  "UG-03_ShootingMovie_0110",
+  "UG-03_ShootingMovie_0120",
+  "UG-03_ShootingMovie_0130",
+  "UG-04_Shooting_0010",
+  "UG-04_Shooting_0020",
+  "UG-04_Shooting_0030",
+  "UG-04_Shooting_0040",
+  "UG-04_Shooting_0050",
+  "UG-04_Shooting_0060",
+  "UG-04_Shooting_0070",
+  "UG-04_Shooting_0080",
+  "UG-04_Shooting_0090",
+  "UG-04_Shooting_0100",
+  "UG-04_Shooting_0110",
+  "UG-04_Shooting_0120",
+  "UG-04_Shooting_0130",
+  "UG-04_Shooting_0140",
+  "UG-04_Shooting_0150",
+  "UG-04_Shooting_0160",
+  "UG-04_Shooting_0170",
+  "UG-04_Shooting_0180",
+  "UG-04_Shooting_0190",
+  "UG-04_Shooting_0200",
+  "UG-04_Shooting_0210",
+  "UG-04_Shooting_0220",
+  "UG-04_Shooting_0230",
+  "UG-04_Shooting_0240",
+  "UG-04_Shooting_0250",
+  "UG-04_Shooting_0260",
+  "UG-04_Shooting_0270",
+  "UG-04_Shooting_0280",
+  "UG-04_Shooting_0290",
+  "UG-04_Shooting_0300",
+  "UG-04_Shooting_0310",
+  "UG-04_Shooting_0320",
+  "UG-04_Shooting_0330",
+  "UG-04_Shooting_0340",
+  "UG-04_Shooting_0350",
+  "UG-04_Shooting_0360",
+  "UG-04_Shooting_0370",
+  "UG-04_Shooting_0380",
+  "UG-04_Shooting_0390",
+  "UG-04_Shooting_0400",
+  "UG-04_Shooting_0410",
+  "UG-04_Shooting_0420",
+  "UG-04_Shooting_0430",
+  "UG-04_Shooting_0440",
+  "UG-04_Shooting_0450",
+  "UG-04_Shooting_0460",
+  "UG-04_Shooting_0470",
+  "UG-04_Shooting_0480",
+  "UG-04_Shooting_0490",
+  "UG-04_Shooting_0500",
+  "UG-04_Shooting_0510",
+  "UG-04_Shooting_0520",
+  "UG-04_Shooting_0530",
+  "UG-04_Shooting_0540",
+  "UG-04_Shooting_0550",
+  "UG-04_Shooting_0560",
+  "UG-04_Shooting_0570",
+  "UG-04_Shooting_0580",
+  "UG-04_Shooting_0590",
+  "UG-04_Shooting_0600",
+  "UG-04_Shooting_0610",
+  "UG-04_Shooting_0620",
+  "UG-04_Shooting_0630",
+  "UG-04_Shooting_0640",
+  "UG-04_Shooting_0650",
+  "UG-04_Shooting_0660",
+  "UG-04_Shooting_0670",
+  "UG-04_Shooting_0680",
+  "UG-04_Shooting_0690",
+  "UG-04_Shooting_0700",
+  "UG-04_Shooting_0710",
+  "UG-04_Shooting_0720",
+  "UG-04_Shooting_0730",
+  "UG-04_Shooting_0740",
+  "UG-04_Shooting_0750",
+  "UG-04_Shooting_0760",
+  "UG-04_Shooting_0770",
+  "UG-04_Shooting_0780",
+  "UG-04_Shooting_0790",
+  "UG-04_Shooting_0800",
+  "UG-04_Shooting_0810",
+  "UG-04_Shooting_0820",
+  "UG-05_AF-Drive_0010",
+  "UG-05_AF-Drive_0020",
+  "UG-05_AF-Drive_0030",
+  "UG-05_AF-Drive_0040",
+  "UG-05_AF-Drive_0050",
+  "UG-05_AF-Drive_0060",
+  "UG-05_AF-Drive_0070",
+  "UG-05_AF-Drive_0080",
+  "UG-05_AF-Drive_0090",
+  "UG-05_AF-Drive_0100",
+  "UG-05_AF-Drive_0120",
+  "UG-05_AF-Drive_0130",
+  "UG-05_AF-Drive_0140",
+  "UG-05_AF-Drive_0150",
+  "UG-06_Playback_0010",
+  "UG-06_Playback_0020",
+  "UG-06_Playback_0030",
+  "UG-06_Playback_0040",
+  "UG-06_Playback_0050",
+  "UG-06_Playback_0060",
+  "UG-06_Playback_0070",
+  "UG-06_Playback_0080",
+  "UG-06_Playback_0090",
+  "UG-06_Playback_0100",
+  "UG-06_Playback_0110",
+  "UG-06_Playback_0120",
+  "UG-06_Playback_0130",
+  "UG-06_Playback_0140",
+  "UG-06_Playback_0150",
+  "UG-06_Playback_0160",
+  "UG-06_Playback_0170",
+  "UG-06_Playback_0180",
+  "UG-06_Playback_0190",
+  "UG-06_Playback_0200",
+  "UG-06_Playback_0210",
+  "UG-06_Playback_0220",
+  "UG-06_Playback_0230",
+  "UG-06_Playback_0240",
+  "UG-06_Playback_0250",
+  "UG-06_Playback_0260",
+  "UG-06_Playback_0270",
+  "UG-06_Playback_0280",
+  "UG-06_Playback_0290",
+  "UG-06_Playback_0300",
+  "UG-06_Playback_0310",
+  "UG-07_Network_0010",
+  "UG-07_Network_0020",
+  "UG-07_Network_0030",
+  "UG-07_Network_0040",
+  "UG-07_Network_0050",
+  "UG-07_Network_0060",
+  "UG-07_Network_0070",
+  "UG-07_Network_0080",
+  "UG-07_Network_0090",
+  "UG-07_Network_0100",
+  "UG-07_Network_0110",
+  "UG-07_Network_0120",
+  "UG-07_Network_0130",
+  "UG-07_Network_0140",
+  "UG-07_Network_0150",
+  "UG-07_Network_0160",
+  "UG-07_Network_0170",
+  "UG-07_Network_0180",
+  "UG-07_Network_0190",
+  "UG-07_Network_0200",
+  "UG-07_Network_0210",
+  "UG-07_Network_0220",
+  "UG-07_Network_0230",
+  "UG-07_Network_0240",
+  "UG-07_Network_0250",
+  "UG-07_Network_0260",
+  "UG-07_Network_0270",
+  "UG-08_Set-up_0010",
+  "UG-08_Set-up_0020",
+  "UG-08_Set-up_0030",
+  "UG-08_Set-up_0040",
+  "UG-08_Set-up_0050",
+  "UG-08_Set-up_0060",
+  "UG-08_Set-up_0070",
+  "UG-08_Set-up_0080",
+  "UG-08_Set-up_0090",
+  "UG-08_Set-up_0100",
+  "UG-08_Set-up_0110",
+  "UG-08_Set-up_0120",
+  "UG-08_Set-up_0130",
+  "UG-08_Set-up_0140",
+  "UG-08_Set-up_0150",
+  "UG-08_Set-up_0160",
+  "UG-08_Set-up_0170",
+  "UG-08_Set-up_0180",
+  "UG-08_Set-up_0190",
+  "UG-08_Set-up_0200",
+  "UG-08_Set-up_0210",
+  "UG-08_Set-up_0220",
+  "UG-08_Set-up_0230",
+  "UG-08_Set-up_0240",
+  "UG-08_Set-up_0250",
+  "UG-08_Set-up_0260",
+  "UG-08_Set-up_0270",
+  "UG-08_Set-up_0280",
+  "UG-08_Set-up_0290",
+  "UG-08_Set-up_0300",
+  "UG-08_Set-up_0310",
+  "UG-08_Set-up_0320",
+  "UG-08_Set-up_0330",
+  "UG-08_Set-up_0340",
+  "UG-09_Customize_0010",
+  "UG-09_Customize_0020",
+  "UG-09_Customize_0030",
+  "UG-10_Custom_0010",
+  "UG-10_Custom_0020",
+  "UG-10_Custom_0030",
+  "UG-10_Custom_0040",
+  "UG-10_Custom_0050",
+  "UG-11_Reference_0010",
+  "UG-11_Reference_0020",
+  "UG-11_Reference_0030",
+  "UG-11_Reference_0040",
+  "UG-11_Reference_0050",
+  "UG-11_Reference_0060",
+  "UG-11_Reference_0070",
+  "UG-11_Reference_0080",
+  "UG-11_Reference_0090",
+  "UG-12_License_0010"
+ ]
+}
