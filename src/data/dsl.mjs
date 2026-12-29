@@ -7,6 +7,10 @@
 //   via 'direct'          steht ohne weiteren Schritt auf dem Bildschirm des übergeordneten Punkts
 //   via 'info' | 'quick'  wird dort mit der INFO- bzw. Q-Taste erreicht
 //   enter 'info'|'color'  der Punkt selbst öffnet sich mit INFO bzw. der Farbmodus-Taste statt mit SET
+// Wert in der Menüzeile (siehe lib/values.mjs):
+//   main: true   Schalter im Untermenü, dessen Wert die Zeile des Untermenüs zeigt
+//   dash: true   Zeile zeigt nur - (unverändert) oder * (geändert)
+//   quiet: true  Zeile zeigt keinen Wert
 // {name} steht für ein Symbol, siehe src/ui/icons.mjs.
 import { EN } from './en.mjs';
 import { SHOT } from './screenshots.mjs';

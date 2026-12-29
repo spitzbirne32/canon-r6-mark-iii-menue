@@ -87,6 +87,10 @@ test('jeder Knoten hat einen vollständigen Weg in beiden Sprachen', () => {
   })));
 });
 
+test('Werte auf einem gemeinsamen Bildschirm nennen kein Rad, weil es je nach Feld ein anderes ist', () => {
+  assert.deepEqual(way('shooting.bildqualitaet.raw', 1), ['dial1', 'set', 'here', 'here', 'set']);
+});
+
 // ---- Was der Bildschirm nach jedem Schritt zeigt ----
 const play = path => {
   const s = createState(MENU);

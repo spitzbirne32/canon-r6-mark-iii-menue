@@ -80,3 +80,8 @@ for (const mode of ['photo', 'movie']) test(`Alltagssuchen treffen unter den ers
   const bad = Object.entries(EVERYDAY[mode]).filter(([q, want]) => !search(index, q, { mode, limit: 3 }).some(h => [h.node, ...h.trail].some(n => normalize(n.de) === normalize(want))));
   assert.deepEqual(bad.map(([q, want]) => `${q} → ${want}, gefunden: ${names(q, mode, 3).join(' | ')}`), []);
 });
+
+test('eine Funktion, die sich auf viele Tasten legen lässt, erscheint nur einmal', () => {
+  const hits = search(index, 'augen af', { mode: 'photo', limit: 40 }).filter(h => h.option !== undefined).map(h => h.trail.at(-1).de + '/' + h.node.options[h.option].de);
+  assert.equal(new Set(hits).size, hits.length, hits.join(' | '));
+});

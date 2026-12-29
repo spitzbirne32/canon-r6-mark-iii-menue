@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menüfinder für die Canon EOS R6 Mark III</title>
+<meta name="description" content="Kameramenü der EOS R6 Mark III zum Durchklicken und Durchsuchen, mit dem Weg zu jeder Einstellung.">
+<style>
+/* STYLE */
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Menüfinder für die EOS R6 Mark III</h1>
+  <div class="choice" role="group" aria-label="Menüsprache der Kamera">
+    <span class="choice-name">Kameramenü auf</span>
+    <button type="button" data-lang="de" aria-pressed="true">Deutsch</button>
+    <button type="button" data-lang="en" aria-pressed="false">Englisch</button>
+  </div>
+</header>
+
+<noscript><p class="noscript">Diese Seite braucht JavaScript, um das Kameramenü nachzubilden. Das Menü steht auch in Canons Benutzerhandbuch.</p></noscript>
+
+<main class="bench">
+  <section class="find" role="search">
+    <label class="visually-hidden" for="q">Einstellung suchen</label>
+    <span class="find-icon" data-icon="search"></span>
+    <input id="q" name="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+      placeholder="Suchen, z. B. Augen-AF" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list">
+    <kbd class="find-key" aria-hidden="true">/</kbd>
+    <button type="button" class="find-clear" id="clear" aria-label="Suche leeren" data-icon="close" hidden></button>
+    <div class="hits" id="hits-box" hidden>
+      <p class="hits-head" id="hits-head"></p>
+      <ul id="hits" role="listbox" aria-label="Treffer"></ul>
+    </div>
+  </section>
+
+  <section class="camera" id="camera" aria-label="Nachgebildete Kamerarückseite">
+    <div class="deck-left">
+      <div class="mode" data-key="switch" role="group" aria-label="Umschalter für Foto- und Movie-Aufnahme">
+        <button type="button" data-mode="photo" aria-pressed="true"><span data-icon="still"></span>Foto</button>
+        <button type="button" data-mode="movie" aria-pressed="false"><span data-icon="mov"></span>Movie</button>
+      </div>
+      <button type="button" class="key key-color" data-key="color" aria-label="Farbmodus-Taste">COLOR</button>
+      <button type="button" class="key" data-key="menu" aria-label="MENU-Taste, zurück">MENU</button>
+    </div>
+    <div class="deck-top">
+      <div class="wheel" data-key="main" role="group" aria-label="Hauptwahlrad, blättert die Seiten">
+        <div class="wheel-body"><span class="wheel-face"></span>
+          <button type="button" data-turn="page-" aria-label="Vorige Seite" data-icon="left"></button>
+          <button type="button" data-turn="page+" aria-label="Nächste Seite" data-icon="right"></button></div>
+        <p>Hauptwahlrad <span>Seite</span></p>
+      </div>
+      <div class="wheel" data-key="dial2" role="group" aria-label="Schnellwahlrad 2, wechselt die Registerkarte">
+        <div class="wheel-body"><span class="wheel-face"></span>
+          <button type="button" data-turn="tab-" aria-label="Vorige Registerkarte" data-icon="left"></button>
+          <button type="button" data-turn="tab+" aria-label="Nächste Registerkarte" data-icon="right"></button></div>
+        <p>Schnellwahlrad 2 <span>Registerkarte</span></p>
+      </div>
+    </div>
+    <div class="lcd" id="lcd" data-key="here"></div>
+    <div class="deck-side">
+      <div class="pair">
+        <button type="button" class="key" data-key="info" aria-label="INFO-Taste, Erklärung">INFO</button>
+        <button type="button" class="key" data-key="quick" aria-label="Q-Taste">Q</button>
+      </div>
+      <div class="ring" data-key="dial1" role="group" aria-label="Schnellwahlrad 1, wählt die Zeile">
+        <span class="ring-face"></span>
+        <button type="button" class="ring-up" data-turn="row-" aria-label="Vorige Zeile" data-icon="up"></button>
+        <button type="button" class="ring-down" data-turn="row+" aria-label="Nächste Zeile" data-icon="down"></button>
+        <button type="button" class="ring-set" data-key="set" aria-label="SET, öffnen und bestätigen">SET</button>
+      </div>
+      <p>Schnellwahlrad 1 <span>Zeile</span></p>
+    </div>
+  </section>
+
+  <div class="below">
+    <p class="hint" id="hint" role="status"></p>
+    <button type="button" class="quiet" id="reset" hidden>Eigene Werte zurücksetzen</button>
+  </div>
+
+  <aside class="slip" id="slip" tabindex="-1" aria-label="Weg und Erklärung"></aside>
+</main>
+
+<footer class="foot">
+  <p>Inoffizielle Hilfe, kein Angebot von Canon. Aufbau und Bezeichnungen nach Canons <a href="https://cam.start.canon/de/C022/manual/html/index.html" target="_blank" rel="noopener noreferrer">Benutzerhandbuch der EOS R6 Mark III</a> ab Firmware 1.1.0, die Erklärungen sind selbst geschrieben.</p>
+  <p>Gezeigt wird das volle Menü der Kreativ-Programme. In A+ und SCN blendet die Kamera einen Teil der Punkte aus. Eingestellte Werte bleiben nur in diesem Browser gespeichert.</p>
+</footer>
+
+<script>
+/* SCRIPT */
+</script>
+</body>
+</html>

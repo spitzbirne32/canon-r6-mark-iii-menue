@@ -11,7 +11,7 @@ const recordFunc = menu('Aufn.funkt.+Karte/Ordner ausw', [
   action('~{still}Ordner|{still}Folder', 'Ordner wählen, neu anlegen oder umbenennen. Der erste Ordner heißt 100EOSR6.', { tags: 'ordner erstellen, neuer ordner' }),
 ], 'Legt fest, auf welche der beiden Karten und in welchen Ordner gespeichert wird.', { man: '8_0030', tags: 'speicherkarte, zwei karten, dual slot, backup, karte wechseln, cfexpress, sd, ordner' });
 const fileNumber = menu('{still}Datei-Nummer.', [
-  choice('Nummerierung', '*Reihenauf. = Zählt über Karten und Ordner hinweg weiter. ; Auto reset = Beginnt bei jeder neuen Karte und jedem neuen Ordner bei 0001.', 'Wie Dateinummern vergeben werden.'),
+  choice('Nummerierung', '*Reihenauf. = Zählt über Karten und Ordner hinweg weiter. ; Auto reset = Beginnt bei jeder neuen Karte und jedem neuen Ordner bei 0001.', 'Wie Dateinummern vergeben werden.', { main: true }),
   action('Man. reset', 'Legt einen neuen Ordner an und beginnt wieder bei 0001.'),
 ], 'Vierstellige Nummer im Dateinamen von Fotos.', { man: '8_0040', tags: 'dateinummer, zähler' });
 const clipNumber = choice('{mov} Clip-Nummer', '*Reihenauf. ; Auto reset', 'Wie Movie-Dateien nummeriert werden.', { man: '8_0050' });
@@ -40,7 +40,7 @@ const dateTime = menu('Datum/Zeit/-zone', [
   choice('^Datumsformat|Date format', '*~TT/MM/JJ|dd/mm/yy ; ~MM/TT/JJ|mm/dd/yy ; ~JJ/MM/TT|yy/mm/dd', 'Reihenfolge von Tag, Monat und Jahr.', { via: 'direct' }),
   choice('^Sommerzeit|Daylight saving time', offOn.replace('*Aus', '*~Aus|Off').replace('Ein', '~Ein|On'), 'Stellt die Uhr eine Stunde vor.', { tags: 'sommerzeit, winterzeit, zeitumstellung', via: 'direct' }),
   action('~Zone/Zeitunterschied|Zone/Time difference', 'Eigene Zeitzone wählen. Ist der Ort nicht dabei, lässt sich der Zeitunterschied zu UTC eingeben.', { tags: 'zeitzone, urlaub, reise', via: 'direct' }),
-], 'Datum, Uhrzeit, Zeitzone und Sommerzeit.', { man: '8_0100', tags: 'uhrzeit, uhr, datum einstellen, sommerzeit, zeitzone, winterzeit' });
+], 'Datum, Uhrzeit, Zeitzone und Sommerzeit.', { man: '8_0100', tags: 'uhrzeit, uhr, datum einstellen, sommerzeit, zeitzone, winterzeit', quiet: true });
 const language = choice('Sprache{language}', '~English|English ; *~Deutsch|Deutsch ; ~Français|Français', 'Sprache des Kameramenüs. Die Kamera bietet viele weitere Sprachen.', { man: '8_0110', partial: true, tags: 'language, englisch, deutsch' });
 const systemFreq = choice('Systemfrequenz', '~59.94Hz:NTSC|59.94Hz:NTSC = Nordamerika, Japan. ; *~50.00Hz:PAL|50.00Hz:PAL = Europa.', 'Bestimmt, welche Bildraten beim Filmen wählbar sind (25/50/100/150 oder 30/60/120/180).', { man: '8_0120', tags: 'pal, ntsc, 60 fps, 30 fps, 120 fps, 60p, 120p, bildrate fehlt' });
 const helpSize = choice('Hilfetextgröße', '*Klein ; Standard', 'Schriftgröße der Hilfe, die INFO im Menü öffnet.', { man: '8_0130#Set-up_0130_1' });
@@ -71,7 +71,7 @@ const vfBrightness = menu('Sucherhelligkeit', [
   range('Manuell', [1, 5, 3], 'Fester Helligkeitswert.', { via: 'direct' }),
 ], 'Helligkeit des elektronischen Suchers.', { man: '8_0190', tags: 'evf helligkeit' });
 const tone = choice('Bildschirm-/Sucherfarbton', '~1 = Warmer Farbton. ; *~2 = Standard ; ~3 = Kühler Farbton 1. ; ~4 = Kühler Farbton 2.'.replace(/~(\d)/g, '~$1|$1'), 'Farbton von Bildschirm und Sucher. Fotos ändern sich dadurch nicht.', { man: '8_0200', tags: 'display farbe, warm, kühl' });
-const toneFine = menu('Sucherfarbton-Feinabstimmung', [range('^Verschiebung B–A|Shift B–A', [-7, 7, 0], 'Blau oder Bernstein betonen.', { via: 'direct' }), range('^Verschiebung M–G|Shift M–G', [-7, 7, 0], 'Magenta oder Grün betonen.', { via: 'direct' })], 'Gleicht Sucher und Bildschirm farblich genauer an.', { man: '8_0210' });
+const toneFine = menu('Sucherfarbton-Feinabstimmung', [range('^Verschiebung B–A|Shift B–A', [-7, 7, 0], 'Blau oder Bernstein betonen.', { via: 'direct' }), range('^Verschiebung M–G|Shift M–G', [-7, 7, 0], 'Magenta oder Grün betonen.', { via: 'direct' })], 'Gleicht Sucher und Bildschirm farblich genauer an.', { man: '8_0210', dash: true, note: 'Den Zahlenbereich nennt das Handbuch nicht; ±7 ist hier angenommen.' });
 const screenVf = choice('Bildschirm-/Sucheranzeige', '*Auto 1 ({vari-angle}: nur Bildschirm) = Bei ausgeklapptem Bildschirm bleibt nur dieser an. ; Auto 2 ({vari-angle}: Auto-Umschalten) = Wechselt immer am Augensensor. ; Sucher ; Bildschirm', 'Wann Sucher oder Bildschirm benutzt wird.', { man: '8_0220', tags: 'augensensor, sucher umschalten, evf, sucher bleibt schwarz, display bleibt schwarz' });
 const uiZoom = choice('UI-Vergrößerung', 'Aktivieren ; *Deaktiv.', 'Vergrößert Menüs per Doppeltipp mit zwei Fingern.', { man: '8_0230', tags: 'schrift größer, menü vergrößern, bedienungshilfe' });
 const hdmiRes = choice('HDMI-Auflösung', '*Autom. ; 1080p ; 1080i', 'Auflösung für Fernseher oder Monitor.', { man: '8_0240', tags: 'fernseher, tv, externer monitor, kein bild hdmi' });

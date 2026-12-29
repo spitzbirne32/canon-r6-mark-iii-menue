@@ -48,7 +48,7 @@ const print = menu('Druckauftrag', [
 const rawEdit = menu('RAW-Bildbearbeitung', [action('Bilder auswählen', 'Ein oder mehrere RAW-Bilder wählen, danach Helligkeit, Weißabgleich, Bildstil und mehr anpassen und als JPEG oder HEIF speichern.'), action('Bereich auswählen', 'Mehrere aufeinanderfolgende RAW-Bilder gemeinsam entwickeln.')],
   'Entwickelt RAW-Fotos in der Kamera zu JPEG oder HEIF. Das RAW bleibt unverändert.', { man: '6_0180', note: 'Nur für RAW- und CRAW-Bilder dieser Kamera.', tags: 'raw entwickeln, raw konvertieren, raw zu jpeg' });
 const creative = action('Kreativassistent', 'Wendet fertige Looks mit wenigen Reglern auf ein RAW an und speichert ein JPEG.', { man: '6_0190', tags: 'filter, look, effekte' });
-const quickRaw = choice('Schnelleinst. RAW-Verarbeit.', '*Kreativassistent ; RAW-Bildbearbeitung', 'Welche Art der RAW-Entwicklung die Taste Q bei der Wiedergabe anbietet.', { man: '6_0200' });
+const quickRaw = choice('Schnelleinst. RAW-Verarbeit.', '*Kreativassistent ; RAW-Bildbearbeitung', 'Welche Art der RAW-Entwicklung die Taste Q bei der Wiedergabe anbietet.', { man: '6_0200', quiet: true });
 const resize = action('Größe ändern', 'Speichert eine kleinere Kopie eines JPEG oder HEIF.', { man: '6_0210', tags: 'verkleinern, resize' });
 const crop = action('Ausschnitt', 'Schneidet ein JPEG oder HEIF zu und speichert es als neues Bild. Neigung lässt sich um bis zu 10° korrigieren.', { man: '6_0220', tags: 'zuschneiden, crop, begradigen' });
 const heif = menu('Umwandlung HEIF→JPEG', acts(['Bilder auswählen', 'Einzelne HEIF-Bilder umwandeln.'], ['Bereich auswählen', 'Mehrere aufeinanderfolgende HEIF-Bilder umwandeln.']), 'Erzeugt aus HEIF-Bildern JPEG-Kopien.', { man: '6_0230', tags: 'heic, konvertieren' });

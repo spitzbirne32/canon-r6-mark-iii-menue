@@ -29,7 +29,7 @@ const people = menu('Pers.-Priorität registrieren', [
     action('Von Karte laden (überschr.)', 'Ersetzt die vorhandenen Personen.'),
     action('Von Karte laden (hinzufügen)', 'Ergänzt die vorhandenen Personen.'),
   ], 'Personen sichern oder auf eine andere Kamera übertragen.'),
-], 'Speichert Gesichter von Personen, auf die bevorzugt scharf gestellt wird.', { man: '5_0080', note: 'Funktioniert, wenn als Motiv „Personen“ oder „Automatisch“ gewählt ist.', tags: 'gesicht registrieren, gesichter, hochzeit, person bevorzugen, register people priority' });
+], 'Speichert Gesichter von Personen, auf die bevorzugt scharf gestellt wird.', { man: '5_0080', note: 'Funktioniert, wenn als Motiv „Personen“ oder „Automatisch“ gewählt ist.', tags: 'gesicht registrieren, gesichter, hochzeit, person bevorzugen, register people priority', quiet: true });
 const switching = range('Motiv-Umschaltempfindlichkeit', [1, 5, 3], 'Wie schnell der Fokus beim Filmen auf ein anderes Motiv wechselt. 1 bleibt lange dran, 5 wechselt sofort.', { man: '5_0100#AF-Drive_0100_9-1', tags: 'fokus springt, motivwechsel' });
 
 const caseAuto = menu('Case Auto', [
@@ -54,7 +54,7 @@ const limitSubjects = multi('Zu erkenn. Motiv eingrenzen', '*Automatisch ; *Pers
 const limitEyes = multi('L/R Augenerkenn.', '*Deaktiv. ; *Auto ; *Rechtes Auge ; *Linkes Auge', 'Nur angehakte Einstellungen der Augenerkennung stehen zur Wahl.', { man: '5_0100#AF-Drive_0100_3-3' });
 
 const peaking = menu('Einst. für MF Peaking', [
-  choice('Peaking', onOff, 'Schaltet die farbigen Kanten ein.'),
+  choice('Peaking', onOff, 'Schaltet die farbigen Kanten ein.', { main: true }),
   choice('Empfindlichkeit', '*~Hoch|High', 'Wie leicht eine Kante als scharf gilt.', { partial: true }),
   choice('Farbe', '*~Rot|Red', 'Farbe der Markierung.', { partial: true }),
 ], 'Färbt scharfe Kanten beim manuellen Fokussieren ein.', { man: '5_0070#AF-Drive_0070_1', tags: 'focus peaking, kantenanhebung, manueller fokus' });

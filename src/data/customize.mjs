@@ -33,7 +33,7 @@ function buttons(mode) {
     return choice(name, list.map(([, cells, label]) => (isDefault(cells[i]) ? '*' : '') + label).join(' ; '), desc, { ...(tags && { tags }) });
   }).filter(Boolean);
 }
-const shootingButtons = mode => menu('Tasten für Aufn. anpassen', buttons(mode), 'Belegt fast jede Taste der Kamera mit einer anderen Funktion.', { man: '9_0030#Customize_0030_1-1', id: `customize.tasten-${mode}`, tags: 'tastenbelegung, taste belegen, custom button, back button fokus, back button focus, tasten ändern, tasten umbelegen' });
+const shootingButtons = mode => menu('Tasten für Aufn. anpassen', buttons(mode), 'Belegt fast jede Taste der Kamera mit einer anderen Funktion.', { man: '9_0030#Customize_0030_1-1', id: `customize.tasten-${mode}`, tags: 'tastenbelegung, taste belegen, custom button, back button fokus, back button focus, tasten ändern, tasten umbelegen', dash: true });
 
 const movieShutter = menu('Auslöserfunktion für Movies', [
   choice('Halb drücken', 'Messg+{mov}-Servo-AF ; Messg+One-Shot AF ; *Nur Messung', 'Was der halb gedrückte Auslöser beim Filmen tut.'),
@@ -50,7 +50,7 @@ const dials = menu('Wahlräd./St.-ring anpassen', [
   choice('^{dial2} Schnellwahlrad 2|{dial2} Quick Control Dial 2', pick([M_TV, M_AV, ISO, ...dialCommon], ISO), 'Oberes Rad auf der Rückseite.', { tags: 'iso rad' }),
   choice('^{sub-dial} Schnellwahlrad 1|{sub-dial} Quick Control Dial 1', pick([M_TV, M_AV, ISO, ...dialCommon], M_AV), 'Großes Rad auf der Rückseite.'),
   choice('^{controlring} Steuerungsring|{controlring} Control ring', pick([...held, 'Verschlusszeit ändern', 'Blendenwert ändern', ISO, ...dialCommon.filter(x => x !== 'Direktauswahl AF-Feld')], held[3]), 'Ring am RF-Objektiv oder am Adapter.', { tags: 'objektivring, control ring' }),
-], 'Belegt Wahlräder und den Steuerungsring am Objektiv.', { man: '9_0030#Customize_0030_1-3', tags: 'wahlrad belegen, rad ändern, steuerungsring, control ring, objektivring' });
+], 'Belegt Wahlräder und den Steuerungsring am Objektiv.', { man: '9_0030#Customize_0030_1-3', tags: 'wahlrad belegen, rad ändern, steuerungsring, control ring, objektivring', dash: true });
 const direction = '*Normal ; Umgekehrt';
 const dialDirection = choice('{dial}{dial2}{sub-dial} Richtung für Einst.Tv/Av', direction, 'Drehrichtung der Wahlräder für Zeit und Blende umkehren.', { man: '9_0030#Customize_0030_1-4', id: 'customize.richtung-raeder', tags: 'drehrichtung, umgekehrt, wahlrad richtung' });
 const ringDirection = choice('{controlring} Richtung für Einst.Tv/Av', direction, 'Drehrichtung des Steuerungsrings für Zeit und Blende umkehren.', { man: '9_0030#Customize_0030_1-5', id: 'customize.richtung-ring', tags: 'drehrichtung, umgekehrt' });
@@ -62,7 +62,7 @@ const zoomSide = name => menu(name, [choice('Zoomgeschwind.', '~Schnell|Fast ; ~
 const zoomSpeed = menu('Objektiv Geschw. opt. Zoom', [zoomSide('Standby'), zoomSide('Aufnahme')], 'Tempo bei Objektiven mit Motorzoom oder Zoomadapter.', { man: '9_0030#Customize_0030_1-9', note: 'Nur mit unterstütztem Objektiv.', tags: 'power zoom, motorzoom, pz' });
 
 const touchDrag = menu('Touch & Drag AF-Einstell.', [
-  choice('Touch & Drag AF', disable, 'Schaltet die Funktion ein.'),
+  choice('Touch & Drag AF', disable, 'Schaltet die Funktion ein.', { main: true }),
   choice('Pos.-Methode', '~Absolut|Absolute = Feld springt an die berührte Stelle. ; *~Relativ|Relative = Feld bewegt sich wie ein Mauszeiger.', 'Wie das Feld dem Finger folgt.'),
   choice('Akt. Touch-Ber.', '~Ges. Display|Whole panel ; *~Rechts|Right ; ~Links|Left ; ~Oben|Top ; ~Unten|Bottom ; ~O. rechts|Top right', 'Welcher Teil des Bildschirms reagiert. Verhindert Eingaben mit der Nase.', { partial: true }),
   range('Rel. Empfindlich.', [-1, 1, 0], 'Tempo bei relativer Bewegung.'),
@@ -80,7 +80,7 @@ const playButtons = menu('Tasten für Wiederg. anp.', [
   choice('^{btn-dof} Schärfentiefe-Prüftaste|{btn-dof} Depth-of-field preview button', pick([...playFns, same, none], same), 'Taste vorn neben dem Objektiv.'),
   choice('^{btn-color} Farbmodus-/Bewertungstaste|{btn-color} Color mode/rating button', pick([...playFns, none], 'Bewertung'), 'Taste neben dem Bildschirm.'),
   choice('^{btn-set} Einstelltaste|{btn-set} Set button', pick([...playFns, none], none), 'Taste in der Mitte von Schnellwahlrad 1.'),
-], 'Belegt vier Tasten für die Wiedergabe neu.', { man: '9_0030#Customize_0030_2-1', tags: 'tastenbelegung wiedergabe, löschen taste' });
+], 'Belegt vier Tasten für die Wiedergabe neu.', { man: '9_0030#Customize_0030_2-1', tags: 'tastenbelegung wiedergabe, löschen taste', dash: true });
 const jumps = ['^Bild für Bild|One image at a time', '10 Bilder überspringen', 'Bilder entsprechend der angegeb. Zahl überspringen', '^Nach Datum|By date', '^Nach Ordner|By folder', 'Zum ersten Bild der Szene springen (Reihenaufnahme)', '^Nur Movies|Movies only', '^Nur Fotos|Stills only', '^Nur geschützte Bilder|Protected images only', 'Bilder nach Bewertung anzeigen'];
 const jumpDial = choice('Bildsprung mit {dial}', pick(jumps, jumps[1]), 'Wie weit das Hauptwahlrad bei der Wiedergabe springt.', { man: '9_0030#Customize_0030_2-2', id: 'customize.bildsprung-rad', tags: 'bilder überspringen, blättern' });
 const jumpButton = choice('Bildsprung m.{assigned-button}+{sub-dial}', pick(jumps, jumps[5]), 'Zweite Sprungart: belegte Taste halten und Schnellwahlrad 1 drehen.', { man: '9_0030#Customize_0030_2-3', id: 'customize.bildsprung-taste', note: 'Dazu muss eine Taste mit „Schützen“ oder „Bewertung“ samt Bildsprung belegt sein.', tags: 'serie überspringen, serienbilder durchblättern' });

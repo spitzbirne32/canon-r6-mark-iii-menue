@@ -43,7 +43,9 @@ export function route(tabs, menu, path, currentMode, lang = 'de') {
 
   if (option !== undefined) {
     if (!opened) enter(node);
-    add('dial1', `Schnellwahlrad 1 drehen bis ${quote(node.options[option][lang])}`, { option });
+    const name = quote(node.options[option][lang]);
+    if (node.via === 'direct') add('here', `${name} auswählen`, { option });
+    else add('dial1', `Schnellwahlrad 1 drehen bis ${name}`, { option });
     add('set', 'SET drücken');
   } else if (!opened) enter(node);
   else if (node.via === 'direct') add('set', 'SET drücken');

@@ -11,9 +11,9 @@ const both = pages => ({ photo: pages, movie: pages });
 const SOURCE = { shooting, af, playback: both(playback), network: both(network), setup: both(setup), customize, custom: both(customPages), mymenu: both(myMenuPages) };
 
 export const TABS = [
-  ['shooting', 'Aufnahme', '#c8102e'], ['af', 'Autofokus', '#b5179e'], ['playback', 'Wiedergabe', '#1f6fd6'], ['network', 'Kommunikationsfunktionen', '#7a3fc0'],
-  ['setup', 'Einstellung', '#b98a00'], ['customize', 'Anpassbare Steuerung', '#5c7f10'], ['custom', 'Individualfunktionen', '#d2620f'], ['mymenu', 'My Menu|My Menu', '#1f8a4c'],
-].map(([id, name, color]) => ({ id, ...label(name), color }));
+  ['shooting', 'Aufnahme'], ['af', 'Autofokus'], ['playback', 'Wiedergabe'], ['network', 'Kommunikationsfunktionen'],
+  ['setup', 'Einstellung'], ['customize', 'Anpassbare Steuerung'], ['custom', 'Individualfunktionen'], ['mymenu', 'My Menu|My Menu'],
+].map(([id, name]) => ({ id, ...label(name) }));
 
 const build = mode => TABS.map(({ id }) => SOURCE[id][mode].map(page => ({ ...page, items: finish(page.items, id) })));
 export const MENU = { photo: build('photo'), movie: build('movie') };

@@ -39,8 +39,11 @@ export function buildIndex(tabs, menu) {
   })));
   const list = [...entries.values()];
   const vocabulary = new Set(list.flatMap(e => [e.title, e.tags, e.desc, e.trailWords, ...e.options].flatMap(f => f.words)));
-  return { list, vocabulary: [...vocabulary] };
+  return { list, vocabulary: [...vocabulary], entries };
 }
+
+// Wege zu einem Punkt je Modus: { photo?: Path, movie?: Path }
+export const placesOf = (index, tab, id) => index.entries.get(`${tab}/${id}`).paths;
 
 // Kleinster Editierabstand zwischen dem Suchwort und einem Anfang des Worts, höchstens max
 function prefixDistance(token, word, max) {
@@ -128,5 +131,13 @@ export function search(index, text, { mode = 'photo', limit = 30 } = {}) {
   });
   // Gibt es denselben Punkt auch im aktuellen Modus, genügt dieser.
   const here = new Set(hits.filter(h => h.modes.includes(mode)).map(twin));
-  return hits.filter(h => h.score > 0.5 && (h.modes.includes(mode) || !here.has(twin(h)))).sort((a, b) => b.score - a.score || a.order - b.order).slice(0, limit).map(({ order, ...hit }) => hit);
+  // Dieselbe Option bei mehreren Geschwistern (eine Funktion für viele Tasten) steht nur einmal da, beim besten Treffer.
+  const seen = new Set();
+  const repeated = ({ option, node, trail, path }) => {
+    if (option === undefined || trail.length < 2) return false;
+    const key = `${path.tab}/${trail.at(-1).id}/${node.options[option].de}`;
+    return seen.has(key) || !seen.add(key);
+  };
+  return hits.filter(h => h.score > 0.5 && (h.modes.includes(mode) || !here.has(twin(h)))).sort((a, b) => b.score - a.score || a.order - b.order)
+    .filter(h => !repeated(h)).slice(0, limit).map(({ order, ...hit }) => hit);
 }

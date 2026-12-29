@@ -22,7 +22,7 @@ const teleconverter = choice('Digital-Telekonv.', '*Aus ; ~2.0x|2.0x ; ~4.0x|4.0
 
 // ---------- Belichtung ----------
 const aeb = menu('Beli.korr./AEB', [
-  range('^Belichtungskorrektur|Exposure compensation', [-3, 3, 0, 1 / 3], 'Mit Schnellwahlrad 1 dunkler oder heller stellen.', { unit: 'Stufen', via: 'direct' }),
+  range('^Belichtungskorrektur|Exposure compensation', [-3, 3, 0, 1 / 3], 'Mit Schnellwahlrad 1 dunkler oder heller stellen.', { unit: 'Stufen', via: 'direct', main: true }),
   range('^AEB-Bereich|AEB range', [0, 3, 0, 1 / 3], 'Mit dem Hauptwahlrad den Abstand der Belichtungsreihe festlegen. 0 bedeutet keine Reihe.', { unit: '± Stufen', via: 'direct' }),
 ], 'Hellt Fotos auf oder dunkelt sie ab (bis ±3 Stufen) und stellt Belichtungsreihen ein, bei denen dasselbe Motiv unterschiedlich hell aufgenommen wird.',
   { man: '4_0160', tags: 'belichtungskorrektur, belichtungsreihe, bracketing, aeb, heller, dunkler, ev' });
@@ -151,7 +151,7 @@ const hdrPq = choice('{pic-style}HDR-Aufnahme (PQ)', '*Deaktiv. ; HDR PQ', 'Nimm
 const limitBrightness = desc => choice('Limit max.Helligk.', '*Deaktiv. ; 1000 Nits', desc, { note: 'Nur bei eingeschaltetem HDR PQ.' });
 
 const hdrMode = menu('{hdr-mode}HDR-Modus', [
-  choice('{hdr-mode}HDR-Mod.-Aufn.', '*Aus ; Beweg. Motiv = Eine Auslösung, geeignet für Bewegung. ; Dyn. Bereich = Drei Aufnahmen, größter Dynamikumfang.', 'Art der HDR-Aufnahme.'),
+  choice('{hdr-mode}HDR-Mod.-Aufn.', '*Aus ; Beweg. Motiv = Eine Auslösung, geeignet für Bewegung. ; Dyn. Bereich = Drei Aufnahmen, größter Dynamikumfang.', 'Art der HDR-Aufnahme.', { main: true }),
   choice('Dynamikbereich', '*Autom. = Richtet sich nach dem Motiv.', 'Wie stark der Dynamikumfang erweitert wird.', { note: 'Nur bei „Dyn. Bereich“.', partial: true }),
   limitBrightness('Begrenzt die maximale Helligkeit auf etwa 1000 Nits.'),
   choice('HDR fortsetzen', '*Nur 1 Aufn. = Danach schaltet sich HDR ab. ; Jede Aufn.', 'HDR für ein Bild oder dauerhaft.'),
@@ -160,7 +160,7 @@ const hdrMode = menu('{hdr-mode}HDR-Modus', [
 ], 'Verbindet mehrere Belichtungen zu einem Foto mit mehr Zeichnung in Lichtern und Schatten.', { man: '4_0310', note: 'Nicht zusammen mit Dual Pixel RAW und einigen anderen Funktionen.', tags: 'hdr, dynamikumfang' });
 
 const hdrMovie = menu('{hdr-movie-shooting}HDR-Movie-Modus', [
-  choice('HDR-Movie-Aufn.', disable, 'Schaltet HDR-Movies ein.'),
+  choice('HDR-Movie-Aufn.', disable, 'Schaltet HDR-Movies ein.', { main: true }),
   choice('Schattenausgleich', '^OFF|OFF ; *~Standard|Standard ; ^Hoch|High', 'Hellt dunkle Bereiche auf.'),
   range('Farbsättigung', [0, 4, 0], 'Gesamte Farbintensität.'),
   limitBrightness('Begrenzt die maximale Helligkeit auf etwa 1000 Nits.'),
@@ -178,7 +178,7 @@ const highlightTone = menu('Tonwert Priorität', [
 
 // ---------- Weißabgleich und Korrekturen ----------
 const wbOptions = '*Auto: Priorität Umgeb. = Behält warmes Kunstlicht etwas bei. ; Auto: Priorität Weiß = Neutrales Weiß auch bei Kunstlicht. ; Tageslicht = ca. 5200 K ; Schatten = ca. 7000 K ; Wolkig = ca. 6000 K ; Kunstlicht = ca. 3200 K ; Leuchtstoff = ca. 4000 K ; ~Blitz|Flash = Richtet sich nach dem Blitzgerät. ; ~Manuell|Custom = Nutzt das mit „Custom WB“ gemessene Weiß. ; ~Farbtemperatur1|Color temp1 = 2500–10000 K ; ~Farbtemperatur2|Color temp2 = 2500–10000 K ; ~Farbtemperatur3|Color temp3 = 2500–10000 K ; ~Farbtemperatur4|Color temp4 = 2500–10000 K';
-const whiteBalance = choice('Weißabgleich', wbOptions, 'Gleicht die Lichtfarbe aus, damit Weiß weiß wirkt.', { tags: 'awb, kelvin, farbtemperatur, lichtfarbe' });
+const whiteBalance = choice('Weißabgleich', wbOptions, 'Gleicht die Lichtfarbe aus, damit Weiß weiß wirkt.', { tags: 'awb, kelvin, farbtemperatur, lichtfarbe', main: true });
 const customWb = action('Custom WB', 'Foto einer weißen oder grauen Fläche wählen; die Kamera übernimmt daraus den Weißabgleich.', { tags: 'manueller weißabgleich, graukarte' });
 const wbShift = [
   range('^Verschiebung B–A|Shift B–A', [-9, 9, 0], 'Blau (B) oder Bernstein (A) betonen.', { via: 'direct' }),
@@ -307,7 +307,7 @@ const quickEdit = (name, mode) => menu(name, [
 ], `Passt an, was die Taste Q beim ${mode} zeigt.`, { man: '4_0680', tags: 'q taste, q-menü, quick menü, schnellmenü, quick control' });
 
 const displayRate = choice('{display-slash-finder} Display-Bildr. einst.', '*Stromsparend ; Flüssig = Höhere Bildrate, höherer Verbrauch.', 'Bildrate von Bildschirm und Sucher.', { man: '4_0690', tags: '120 fps sucher, sucher bildrate, flüssige anzeige, akku sparen' });
-const vfFormat = choice('Sucher-Anz.format', '*Anzeige 1 ; Anzeige 2', 'Wählt eine von zwei Anordnungen für Bild und Angaben im Sucher.', { man: '4_0700', tags: 'brille, sucher kleiner, sucheranzeige' });
+const vfFormat = choice('Sucher-Anz.format', '*Anzeige 1 ; Anzeige 2', 'Wählt eine von zwei Anordnungen für Bild und Angaben im Sucher.', { man: '4_0700', tags: 'brille, sucher kleiner, sucheranzeige', quiet: true });
 const mirror = choice('Display spiegeln', '*Ein ; Aus', 'Spiegelt das Bild, wenn der Bildschirm nach vorn gedreht ist.', { man: '4_0710', tags: 'selfie, vlog, spiegelverkehrt' });
 const autoOffTemp = choice('Autom.Absch.Temp.', '*Standard ; Hoch = Längere Aufnahmen möglich, Gehäuse kann heiß werden.', 'Temperatur, bei der sich die Kamera zum Schutz abschaltet.', { man: '4_0720', note: 'Bei „Hoch“ die Kamera auf ein Stativ stellen und nicht dauerhaft in der Hand halten.', tags: 'überhitzung, überhitzen, hitze, temperatur, abschalten' });
 
@@ -346,18 +346,18 @@ const isoMovie = menu('{mov}ISO-Empfindl. Einstellungen', [
 const slowShutter = choice('{mov} Langzeitautomatik', enable, 'Verlängert bei wenig Licht die Verschlusszeit automatisch. Das Bild wird heller, Bewegungen verwischen stärker.', { man: '4_0200', note: 'Wirkt bei Movie-Automatik und Bildraten von 50 oder 59,94 Bildern/s.', tags: 'slow shutter, dunkel filmen' });
 const autoLevel = choice('{mov}Aut.Wass.w.', 'Aktivieren ; *Deaktiv.', 'Hält den Horizont beim Filmen automatisch gerade.', { man: '4_0540', note: 'Digital-IS muss auf „Aus“ stehen.', tags: 'horizont, wasserwaage video, schiefes bild, horizontausgleich, auto level' });
 
-const recordingMode = choice('Aufnahmemodus', '~Movie mit glatter Haut|Smooth skin movie ; ~Movie für Nahaufnahme-Demos|Movie for close-up demos = Stellt auf Gegenstände scharf, die in die Kamera gehalten werden. ; ~Movie-IS-Modus|Movie IS mode ; ~HDR-Movie|HDR Movie ; *~{sf} Autom. Videobeli.|{sf} Movie auto exposure = Zeitlupe und Zeitraffer mit Automatik. ; ~S&F Tv|S&F Tv ; ~S&F Av|S&F Av ; ~S&F M|S&F M', 'Wählt das Motivprogramm (Wahlrad auf SCN) oder die Belichtungsart für Slow & Fast Motion (Wahlrad auf S&F).', { man: '4_0040', note: 'Nur wählbar, wenn das Modus-Wahlrad auf SCN oder S&F steht, sonst abgeblendet.', tags: 'zeitlupe, slow motion, slow and fast, s&f, scn' });
+const recordingMode = choice('Aufnahmemodus', '~Movie mit glatter Haut|Smooth skin movie ; ~Movie für Nahaufnahme-Demos|Movie for close-up demos = Stellt auf Gegenstände scharf, die in die Kamera gehalten werden. ; ~Movie-IS-Modus|Movie IS mode ; ~HDR-Movie|HDR Movie ; *~{sf} Autom. Videobeli.|{sf} Movie auto exposure = Zeitlupe und Zeitraffer mit Automatik. ; ~S&F Tv|S&F Tv ; ~S&F Av|S&F Av ; ~S&F M|S&F M', 'Wählt das Motivprogramm (Wahlrad auf SCN) oder die Belichtungsart für Slow & Fast Motion (Wahlrad auf S&F).', { man: '4_0040', note: 'Nur wählbar, wenn das Modus-Wahlrad auf SCN oder S&F steht, sonst abgeblendet.', tags: 'zeitlupe, slow motion, slow and fast, s&f, scn', quiet: true });
 const openGate = choice('Open Gate', offOn, 'Filmt die ganze Sensorfläche im Format 3:2. Ideal, wenn später Quer- und Hochformat entstehen sollen.', { man: '4_0090', note: 'Formate RAW oder XF-HEVC S. Nicht mit beschnittenem Movie, HDMI-RAW, USB-Streaming oder RF-S-/EF-S-Objektiven.', tags: '3:2 video, 7k open gate, hochkant, ganzer sensor' });
 const movieCrop = choice('Movie beschneiden', disable, 'Filmt nur die Sensormitte; das Bild wirkt wie mit längerer Brennweite.', { man: '4_0100', tags: 'crop video, aps-c video, super 35' });
 const digitalZoom = choice('Digitalzoom', offOn, 'Stufenloser digitaler Zoom von 1- bis 10-fach beim Filmen.', { man: '4_0120', note: 'Nur in Full HD mit 25 oder 29,97 Bildern/s und langsamer.', tags: 'zoom video, 10x' });
 const exposureComp = range('Belichtungskorr.', [-3, 3, 0, 1 / 3], 'Macht Movies heller oder dunkler.', { man: '4_0150', unit: 'Stufen', tags: 'belichtungskorrektur, heller, dunkler' });
 const av18 = choice('{mov}Av 1/8-Einst.stuf.', disable, 'Stellt die Blende in feinen Achtelstufen ein, damit Helligkeitssprünge beim Filmen nicht auffallen.', { man: '4_0190', note: 'Mit RF-Objektiven in den Movie-Modi M, Av, S&F M und S&F Av.', tags: 'blende stufenlos, achtel' });
 const preRecording = menu('Voraufnahmeeinst.', [
-  choice('Voraufnahme|Pre-recording', offOn, 'Nimmt ständig einige Sekunden im Voraus auf.'),
+  choice('Voraufnahme|Pre-recording', offOn, 'Nimmt ständig einige Sekunden im Voraus auf.', { main: true }),
   choice('Aufnahmezeit|Recording time', '3 Sek. ; *5 Sek.', 'Wie viele Sekunden vor dem Start mitgespeichert werden.'),
 ], 'Der Movie beginnt 3 oder 5 Sekunden, bevor die Aufnahmetaste gedrückt wurde.', { man: '4_0400', tags: 'pre recording, vorher aufnehmen, vorlauf' });
 const timelapse = menu('Zeitraffer-Movie', [
-  choice('Zeitraffer', disable, 'Schaltet den Zeitraffer ein.'),
+  choice('Zeitraffer', disable, 'Schaltet den Zeitraffer ein.', { main: true }),
   info('Intervall', 'Abstand zwischen den Bildern.', { value: '00:00:03' }),
   range('Anzahl Aufn.', [2, 3600, 300], 'Anzahl der Einzelbilder; daraus ergibt sich die Länge des Movies.'),
   choice('Movie-Aufn.größe', '~4K-U|4K-U ; *~FHD|FHD', 'Auflösung des Zeitraffers.', { partial: true }),
@@ -393,16 +393,16 @@ const timecode = menu('Timecode', [
   choice('Anwender Bit-Typ', '*Man. Einst. ; Uhrzeit ; Datum', 'Acht zusätzliche Zeichen, die mit dem Movie gespeichert werden.'),
 ], 'Zeitstempel zum Synchronisieren mehrerer Kameras und Tonrekorder.', { man: '4_0560', tags: 'tc, synchronisieren' });
 const falseColor = menu('Falschfarb.Einst.', [
-  choice('Falschfarben', onOff, 'Färbt Helligkeitsbereiche beim Filmen ein.', { note: 'Dann nicht verfügbar: Zebra, Farbfilter, automatische Belichtungsoptimierung, View Assist, HDR-Movie, MF-Peaking.' }),
+  choice('Falschfarben', onOff, 'Färbt Helligkeitsbereiche beim Filmen ein.', { note: 'Dann nicht verfügbar: Zebra, Farbfilter, automatische Belichtungsoptimierung, View Assist, HDR-Movie, MF-Peaking.', main: true }),
   info('Falschfarbenindex', 'Rot: überstrahlt. Gelb: knapp darunter. Rosa: eine Stufe über 18 % Grau. Grün: 18 % Grau. Blau: knapp über Schwarz. Violett: abgesoffen.'),
 ], 'Zeigt die Belichtung als Farbkarte, um Lichter und Hauttöne genau einzustellen.', { man: '4_0640', tags: 'false color, belichtung prüfen' });
 const zebra = menu('Zebra-Einstellungen', [
-  choice('Zebra', offOn, 'Schaltet das Streifenmuster ein.'),
+  choice('Zebra', offOn, 'Schaltet das Streifenmuster ein.', { main: true }),
   choice('Zebra-Muster', '*Zebra 1 = Streifen bei einer bestimmten Helligkeit. ; Zebra 2 = Streifen ab einer Helligkeit. ; Zebra 1+2', 'Welches Muster angezeigt wird.'),
   range('Zebra-1-Stufe', [5, 95, 70, 5], 'Helligkeit für Zebra 1, jeweils ±5 %.', { unit: '%' }),
   range('Zebra-2-Stufe', [50, 100, 100, 5], 'Schwelle für Zebra 2.', { unit: '%' }),
 ], 'Streifenmuster auf Bereichen, die eine gewählte Helligkeit erreichen.', { man: '4_0650', tags: 'überbelichtung video, streifen, zebra' });
-const quickScreens = multi('Schnellsteuerung', '*~Anzeige 1 ({q1})|Display 1 ({q1}) ; ~Anzeige 2 ({q2})|Display 2 ({q2})', 'Welche Schnelleinstellungs-Anzeigen die Taste Q beim Filmen bietet.', { man: '4_0670', note: 'Mindestens eine Anzeige muss ausgewählt bleiben.', tags: 'q taste, quick control' });
+const quickScreens = multi('Schnellsteuerung', '*~Anzeige 1 ({q1})|Display 1 ({q1}) ; ~Anzeige 2 ({q2})|Display 2 ({q2})', 'Welche Schnelleinstellungs-Anzeigen die Taste Q beim Filmen bietet.', { quiet: true, man: '4_0670', note: 'Mindestens eine Anzeige muss ausgewählt bleiben.', tags: 'q taste, quick control' });
 const lowRes = choice('Standby: Low Res', 'Aus ; *Ein', 'Zeigt im Standby ein geringer aufgelöstes Livebild. Das spart Strom und hält die Kamera kühler.', { man: '4_0730', tags: 'überhitzung, hitze, akku sparen' });
 const offWarning = choice('Ausschaltwarnhinweis', 'Aus ; *Ein', 'Zeigt beim Einschalten einen Hinweis, wenn sich die Kamera mit den gewählten Movie-Einstellungen wegen Hitze automatisch abschalten könnte.', { man: '4_0740', tags: 'überhitzung, hitze, warnung' });
 const hdmiDisplay = choice('HDMI-Anzeige', '*^Kamera + Monitor, Menü auf der Kamera|Camera + monitor, menu on camera ; ^Kamera + Monitor, Menü auf dem Monitor|Camera + monitor, menu on monitor ; ^Nur Monitor|Monitor only = Kamerabildschirm bleibt dunkel.', 'Wo Livebild, Wiedergabe und Menü bei angeschlossenem HDMI-Gerät erscheinen.', { man: '4_0750', tags: 'externer monitor, hdmi ausgabe, clean hdmi, atomos' });
