@@ -26,7 +26,7 @@ const utility = menu('{computer} Mit EOS Utility verbinden', [
 const imageCanon = menu('{wifi-web-cloud} Hochladen zu image.canon', [
   menu('Automatisch senden', [
     choice('Automatisch senden', 'Deaktiv. ; *Aktivieren', 'Lädt Bilder selbstständig hoch.'),
-    multi('^Zeitpunkt|Timing', '*Bei Akkuladung (hohe Leistung) ; *Wenn Kamera eingeschaltet ist', 'Wann automatisch hochgeladen wird.'),
+    multi('^Zeitpunkt|Timing', '*Bei Akkuladung (hohe Leistung) ; *Wenn Kamera eingeschaltet ist', 'Wann automatisch hochgeladen wird.', { via: 'direct' }),
   ], 'Automatischer Versand in die Cloud.'),
   choice('Movie(s) z. Vers.', '*~Keins|None', 'Welche Movies hochgeladen werden.', { partial: true }),
   choice('Foto(s) z. Versend.', '*~Alle|All', 'Welche Fotos hochgeladen werden.', { partial: true }),

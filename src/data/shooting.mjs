@@ -4,16 +4,16 @@ const onOff = 'Ein ; *Aus', offOn = '*Aus ; Ein', enable = '*Aktivieren ; Deakti
 
 // ---------- Bildqualität und Größe ----------
 const imageQuality = menu('Bildqualität', [
-  choice('RAW|RAW', '*– ; {raw} = Volle Sensordaten für die Bearbeitung am Computer. ; {craw} = Kompaktes RAW: kleinere Datei, in der Praxis kaum schlechter.', 'Wird mit dem Hauptwahlrad gewählt. „–“ speichert kein RAW.'),
-  choice('^JPEG/HEIF|JPEG/HEIF', '– ; *{fine}L = 32,3 Megapixel, feine Kompression. ; {normal}L = 32,3 Megapixel, stärkere Kompression. ; {fine}M ; {normal}M ; {fine}S1 ; {normal}S1 ; ~S2|S2 = Kleinste Bildgröße.', 'Wird mit Schnellwahlrad 1 gewählt. Bei eingeschaltetem HDR PQ entsteht statt JPEG eine HEIF-Datei.'),
+  choice('RAW|RAW', '*– ; {raw} = Volle Sensordaten für die Bearbeitung am Computer. ; {craw} = Kompaktes RAW: kleinere Datei, in der Praxis kaum schlechter.', 'Wird mit dem Hauptwahlrad gewählt. „–“ speichert kein RAW.', { via: 'direct' }),
+  choice('^JPEG/HEIF|JPEG/HEIF', '– ; *{fine}L = 32,3 Megapixel, feine Kompression. ; {normal}L = 32,3 Megapixel, stärkere Kompression. ; {fine}M ; {normal}M ; {fine}S1 ; {normal}S1 ; ~S2|S2 = Kleinste Bildgröße.', 'Wird mit Schnellwahlrad 1 gewählt. Bei eingeschaltetem HDR PQ entsteht statt JPEG eine HEIF-Datei.', { via: 'direct' }),
 ], 'Legt Dateiformat, Pixelanzahl und Kompression der Fotos fest. RAW und JPEG/HEIF lassen sich einzeln oder zusammen aufnehmen.', { man: '4_0070', tags: 'raw, craw, jpeg, jpg, heif, heic, auflösung, megapixel, dateiformat, bildgröße, foto format' });
 
 const dualPixelRaw = choice('Dual Pixel RAW', disable, 'Speichert im RAW zusätzliche Informationen aus den geteilten Pixeln, die sich später in der Canon-Software auswerten lassen.',
   { man: '4_0080', note: 'Wirkt nur bei Aufnahme in RAW oder CRAW. Nicht zusammen mit schnellen Reihenaufnahmen, Mehrfachbelichtung, Fokus-Bracketing oder HDR-Modus.', tags: 'dpraw' });
 
 const cropAspect = menu('{still}Ausschnitt-/Seitenverhältnis', [
-  choice('^Format|Format', '*Vollformat = Ganze Sensorfläche, 3:2. ; 1,6x (Ausschnitt) = Mittlerer Bereich wie bei einer APS-C-Kamera. ; 1:1 (Seitenverhältnis) = Quadrat ; 4:3 (Seitenverhältnis) ; 16:9 (Seitenverhältnis)', 'Auswahl von Bildausschnitt oder Seitenverhältnis.'),
-  choice('Aufnahmebereich', '*Maskiert = Bereich außerhalb wird schwarz. ; Umrandet = Bereich außerhalb bleibt sichtbar, der Bildrand wird als Linie gezeigt.', 'Mit INFO erreichbar: bestimmt, wie der nicht aufgenommene Bereich angezeigt wird.'),
+  choice('^Format|Format', '*Vollformat = Ganze Sensorfläche, 3:2. ; 1,6x (Ausschnitt) = Mittlerer Bereich wie bei einer APS-C-Kamera. ; 1:1 (Seitenverhältnis) = Quadrat ; 4:3 (Seitenverhältnis) ; 16:9 (Seitenverhältnis)', 'Auswahl von Bildausschnitt oder Seitenverhältnis.', { via: 'direct' }),
+  choice('Aufnahmebereich', '*Maskiert = Bereich außerhalb wird schwarz. ; Umrandet = Bereich außerhalb bleibt sichtbar, der Bildrand wird als Linie gezeigt.', 'Mit INFO erreichbar: bestimmt, wie der nicht aufgenommene Bereich angezeigt wird.', { via: 'info' }),
 ], 'Wählt, welcher Teil des Sensors aufgenommen wird: Vollformat, 1,6-facher Ausschnitt oder ein anderes Seitenverhältnis.',
   { man: '4_0110', note: 'Mit RF-S- und EF-S-Objektiven gilt automatisch der 1,6-fache Ausschnitt.', tags: 'crop, aps-c, quadratisch, 16:9, 4:3, 1:1, bildformat, zuschneiden, aspect ratio' });
 
@@ -22,20 +22,20 @@ const teleconverter = choice('Digital-Telekonv.', '*Aus ; ~2.0x|2.0x ; ~4.0x|4.0
 
 // ---------- Belichtung ----------
 const aeb = menu('Beli.korr./AEB', [
-  range('^Belichtungskorrektur|Exposure compensation', [-3, 3, 0, 1 / 3], 'Mit Schnellwahlrad 1 dunkler oder heller stellen.', { unit: 'Stufen' }),
-  range('^AEB-Bereich|AEB range', [0, 3, 0, 1 / 3], 'Mit dem Hauptwahlrad den Abstand der Belichtungsreihe festlegen. 0 bedeutet keine Reihe.', { unit: '± Stufen' }),
+  range('^Belichtungskorrektur|Exposure compensation', [-3, 3, 0, 1 / 3], 'Mit Schnellwahlrad 1 dunkler oder heller stellen.', { unit: 'Stufen', via: 'direct' }),
+  range('^AEB-Bereich|AEB range', [0, 3, 0, 1 / 3], 'Mit dem Hauptwahlrad den Abstand der Belichtungsreihe festlegen. 0 bedeutet keine Reihe.', { unit: '± Stufen', via: 'direct' }),
 ], 'Hellt Fotos auf oder dunkelt sie ab (bis ±3 Stufen) und stellt Belichtungsreihen ein, bei denen dasselbe Motiv unterschiedlich hell aufgenommen wird.',
   { man: '4_0160', tags: 'belichtungskorrektur, belichtungsreihe, bracketing, aeb, heller, dunkler, ev' });
 
 const isoStill = menu('{still}ISO-Empfindl. Einstellungen', [
   choice('ISO-Empfindlichk.', '*~Automatisch|Auto ; ~100|100 ; ~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800 ; ~25600|25600 ; ~51200|51200 ; ~64000|64000', 'Fester ISO-Wert oder Automatik. Hier in ganzen Stufen, auf der Kamera auch in Dritteln.', { tags: 'iso einstellen' }),
   menu('ISO-Bereich', [
-    choice('Minimum', '~L(50)|L(50) ; *~100|100 ; ~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800 ; ~25600|25600 ; ~51200|51200', 'Kleinster Wert, der manuell gewählt werden kann.'),
-    choice('Maximum', '~100|100 ; ~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800 ; ~25600|25600 ; ~51200|51200 ; *~64000|64000 ; ~H(102400)|H(102400)', 'Größter Wert, der manuell gewählt werden kann. H erweitert den Bereich.'),
+    choice('Minimum', '~L(50)|L(50) ; *~100|100 ; ~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800 ; ~25600|25600 ; ~51200|51200', 'Kleinster Wert, der manuell gewählt werden kann.', { via: 'direct' }),
+    choice('Maximum', '~100|100 ; ~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800 ; ~25600|25600 ; ~51200|51200 ; *~64000|64000 ; ~H(102400)|H(102400)', 'Größter Wert, der manuell gewählt werden kann. H erweitert den Bereich.', { via: 'direct' }),
   ], 'Grenzen für die manuell einstellbaren ISO-Werte. Standard ist 100 bis 64000, erweiterbar auf 50 und 102400.', { tags: 'iso erweitern, iso 50, iso 102400' }),
   menu('Auto-Bereich', [
-    choice('Minimum', '*~100|100 ; ~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800 ; ~25600|25600 ; ~51200|51200', 'Untere Grenze der ISO-Automatik.'),
-    choice('Maximum', '~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; *~12800|12800 ; ~25600|25600 ; ~51200|51200 ; ~64000|64000', 'Obere Grenze der ISO-Automatik. Ein kleinerer Wert hält das Rauschen niedrig.', { tags: 'auto iso limit, max iso' }),
+    choice('Minimum', '*~100|100 ; ~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800 ; ~25600|25600 ; ~51200|51200', 'Untere Grenze der ISO-Automatik.', { via: 'direct' }),
+    choice('Maximum', '~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; *~12800|12800 ; ~25600|25600 ; ~51200|51200 ; ~64000|64000', 'Obere Grenze der ISO-Automatik. Ein kleinerer Wert hält das Rauschen niedrig.', { tags: 'auto iso limit, max iso', via: 'direct' }),
   ], 'Grenzen, in denen die ISO-Automatik wählen darf. Standard ist 100 bis 12800.', { tags: 'auto iso, iso automatik begrenzen, iso limit' }),
   menu('Längste Verschl.zeit', [
     range('Auto', [-3, 3, 0], 'Kamera richtet sich nach der Brennweite; hier lässt sie sich langsamer (−) oder schneller (+) einstellen.', { unit: 'Stufen' }),
@@ -131,18 +131,18 @@ const cpFiles = ['C1: Canon 709', 'C2: Canon Log 2', 'C3: Canon Log 3', 'C4: PQ'
   .map((name, i) => `${i ? '' : '*'}~${name}|${name}`).join(' ; ');
 const colorMode = menu('Farbmodus', [
   menu('Bildstil', [
-    choice('~Bildstil|Picture Style', '*Auto = Passt den Look an die Szene an. ; Standard ; Porträt = Weiche Haut. ; Landschaft = Kräftiges Blau und Grün. ; Feindetail ; Neutral = Zurückhaltend, gut zum Bearbeiten. ; Natürlich ; Monochrom = Schwarzweiß. ; Anw. Def. 1 ; ~Anw. Def. 2|User Def. 2 ; Anw. Def. 3', 'Grundlook für Fotos und Movies.', { id: 'shooting.farbmodus.bildstil.stil', tags: 'schwarzweiß, schwarz weiß, sw, look' }),
-    menu('Detaileinst.', styleDetails, 'Mit INFO erreichbar: Schärfe, Kontrast, Sättigung und Farbton des gewählten Bildstils.', { tags: 'schärfe, kontrast, sättigung' }),
-  ], 'Fertige Looks, die sich im Detail anpassen lassen.', { tags: 'picture style, picture styles' }),
+    choice('~Bildstil|Picture Style', '*Auto = Passt den Look an die Szene an. ; Standard ; Porträt = Weiche Haut. ; Landschaft = Kräftiges Blau und Grün. ; Feindetail ; Neutral = Zurückhaltend, gut zum Bearbeiten. ; Natürlich ; Monochrom = Schwarzweiß. ; Anw. Def. 1 ; ~Anw. Def. 2|User Def. 2 ; Anw. Def. 3', 'Grundlook für Fotos und Movies.', { id: 'shooting.farbmodus.bildstil.stil', tags: 'schwarzweiß, schwarz weiß, sw, look', via: 'direct' }),
+    menu('Detaileinst.', styleDetails, 'Mit INFO erreichbar: Schärfe, Kontrast, Sättigung und Farbton des gewählten Bildstils.', { tags: 'schärfe, kontrast, sättigung', via: 'info' }),
+  ], 'Fertige Looks, die sich im Detail anpassen lassen.', { enter: 'info', tags: 'picture style, picture styles' }),
   menu('Farbfilter', [
-    choice('~Farbfilter|Color filter', '*StoryTeal&Orange ; StoryMagenta ; StoryBlue ; PaleTeal&Orange ; RetroGreen ; Sepiatone ; AccentRed ; TastyWarm ; TastyCool ; BrightAmber ; BrightWhite ; ClearLightBlue ; ClearPurple ; ClearAmber', '14 vorgefertigte Farbstimmungen.', { id: 'shooting.farbmodus.farbfilter.filter' }),
-  ], 'Stilisierte Farbstimmungen für Fotos und Movies.', { tags: 'filter, look, teal orange' }),
+    choice('~Farbfilter|Color filter', '*StoryTeal&Orange ; StoryMagenta ; StoryBlue ; PaleTeal&Orange ; RetroGreen ; Sepiatone ; AccentRed ; TastyWarm ; TastyCool ; BrightAmber ; BrightWhite ; ClearLightBlue ; ClearPurple ; ClearAmber', '14 vorgefertigte Farbstimmungen.', { id: 'shooting.farbmodus.farbfilter.filter', via: 'direct' }),
+  ], 'Stilisierte Farbstimmungen für Fotos und Movies.', { enter: 'info', tags: 'filter, look, teal orange' }),
   menu('Custom Picture', [
     choice('Datei {CP} auswählen', cpFiles, 'Sechs Vorgaben (Canon 709, Canon Log 2 und 3, PQ, HLG, BT.709) und 14 freie Plätze.', { tags: 'clog, c-log, canon log, log, hlg, pq' }),
     customPictureEdit,
     menu('Datei {CP} speichern', [action('Auf Karte speichern', 'Schreibt die Datei auf die Speicherkarte.'), action('Von Karte laden', 'Lädt eine Custom-Picture-Datei von der Karte.')], 'Einstellungen sichern oder auf eine andere R6 Mark III übertragen.'),
     info('Status', 'Zeigt die Einstellungen der gewählten Datei.'),
-  ], 'Bildeinstellungen wie bei Canons Cinema-Kameras, einschließlich Canon Log 2 und 3.', { tags: 'clog, c-log, canon log, canon log 2, canon log 3, log, cinema, color grading' }),
+  ], 'Bildeinstellungen wie bei Canons Cinema-Kameras, einschließlich Canon Log 2 und 3.', { enter: 'info', tags: 'clog, c-log, canon log, canon log 2, canon log 3, log, cinema, color grading' }),
 ], 'Wählt, wie Farben entstehen: über Bildstil, Farbfilter oder Custom Picture. INFO öffnet die Details der gewählten Art.', { man: '4_0260', tags: 'bildstil, picture style, farbfilter, custom picture, canon log, c-log, log, look, schwarzweiß' });
 
 const colorSpace = choice('Farbraum', '*sRGB ; Adobe RGB = Größerer Farbumfang für Druckvorstufe, wirkt ohne Farbmanagement blass.', 'Umfang der darstellbaren Farben in JPEG-Fotos.', { man: '4_0270', tags: 'srgb, adobe rgb' });
@@ -167,13 +167,13 @@ const hdrMovie = menu('{hdr-movie-shooting}HDR-Movie-Modus', [
 ], 'Movies mit erhaltener Zeichnung in kontrastreichen Szenen.', { man: '4_0300', note: 'ISO wird dabei automatisch zwischen 400 und 12800 gewählt.', tags: 'hdr video, dynamikumfang' });
 
 const alo = menu('Autom. Belichtungsoptimierung', [
-  choice('~Stärke|Level', 'Deaktiv. ; Gering ; *Standard ; ~Stark|High', 'Stärke der Aufhellung.', { id: 'shooting.alo.staerke' }),
-  choice('~Deakt. im Modus: M o. B|Disabled in M or B modes', '~Nein|No ; *~Ja|Yes', 'Mit INFO umschaltbar: schaltet die Optimierung in M und B automatisch ab.'),
+  choice('~Stärke|Level', 'Deaktiv. ; Gering ; *Standard ; ~Stark|High', 'Stärke der Aufhellung.', { id: 'shooting.alo.staerke', via: 'direct' }),
+  choice('~Deakt. im Modus: M o. B|Disabled in M or B modes', '~Nein|No ; *~Ja|Yes', 'Mit INFO umschaltbar: schaltet die Optimierung in M und B automatisch ab.', { via: 'info' }),
 ], 'Hellt zu dunkle oder kontrastreiche Bilder automatisch auf.', { man: '4_0320', tags: 'alo, auto lighting optimizer, schatten aufhellen', id: 'shooting.alo' });
 
 const highlightTone = menu('Tonwert Priorität', [
-  choice('~Tonwert Priorität|Highlight tone priority', '*Deaktiv. ; Aktivieren = D+ ; Erweitert = D+2, noch stärker.', 'Stärke des Lichterschutzes.', { id: 'shooting.tonwert.stufe' }),
-  choice('~Für HDR PQ: D+ verwend.|For HDR PQ, use D+', '~Nein|No ; *~Ja|Yes', 'Nutzt D+ automatisch bei HDR PQ.'),
+  choice('~Tonwert Priorität|Highlight tone priority', '*Deaktiv. ; Aktivieren = D+ ; Erweitert = D+2, noch stärker.', 'Stärke des Lichterschutzes.', { id: 'shooting.tonwert.stufe', via: 'direct' }),
+  choice('~Für HDR PQ: D+ verwend.|For HDR PQ, use D+', '~Nein|No ; *~Ja|Yes', 'Nutzt D+ automatisch bei HDR PQ.', { via: 'quick' }),
 ], 'Bewahrt Zeichnung in hellen Bereichen, zum Beispiel in Wolken oder Hochzeitskleidern.', { man: '4_0330', note: 'Kleinster ISO-Wert ist dann 200.', tags: 'htp, lichter schützen, ausgefressene lichter, d+', id: 'shooting.tonwert' });
 
 // ---------- Weißabgleich und Korrekturen ----------
@@ -181,12 +181,12 @@ const wbOptions = '*Auto: Priorität Umgeb. = Behält warmes Kunstlicht etwas be
 const whiteBalance = choice('Weißabgleich', wbOptions, 'Gleicht die Lichtfarbe aus, damit Weiß weiß wirkt.', { tags: 'awb, kelvin, farbtemperatur, lichtfarbe' });
 const customWb = action('Custom WB', 'Foto einer weißen oder grauen Fläche wählen; die Kamera übernimmt daraus den Weißabgleich.', { tags: 'manueller weißabgleich, graukarte' });
 const wbShift = [
-  range('^Verschiebung B–A|Shift B–A', [-9, 9, 0], 'Blau (B) oder Bernstein (A) betonen.'),
-  range('^Verschiebung M–G|Shift M–G', [-9, 9, 0], 'Magenta (M) oder Grün (G) betonen.'),
+  range('^Verschiebung B–A|Shift B–A', [-9, 9, 0], 'Blau (B) oder Bernstein (A) betonen.', { via: 'direct' }),
+  range('^Verschiebung M–G|Shift M–G', [-9, 9, 0], 'Magenta (M) oder Grün (G) betonen.', { via: 'direct' }),
 ];
 const wbExtra = { man: '4_0340', tags: 'wb, awb, kelvin, farbtemperatur, farbstich, graukarte, manueller weißabgleich' };
 const wbStill = menu('Weißabgleich-Einstellung', [whiteBalance, customWb,
-  menu('WB-Korr.einst.', [...wbShift, range('^Bracketing|Bracketing', [0, 3, 0], 'Drei Bilder mit verschiedener Farbabstimmung aus einer Aufnahme.')], 'Feinkorrektur und Weißabgleichsreihe.'),
+  menu('WB-Korr.einst.', [...wbShift, range('^Bracketing|Bracketing', [0, 3, 0], 'Drei Bilder mit verschiedener Farbabstimmung aus einer Aufnahme.', { via: 'direct' })], 'Feinkorrektur und Weißabgleichsreihe.'),
 ], 'Alles rund um den Weißabgleich: Voreinstellungen, Messung einer weißen Fläche und Feinkorrektur.', wbExtra);
 const wbMovie = menu('Weißabgleich-Einstellung', [whiteBalance, customWb,
   menu('WB-Korrektur', wbShift, 'Feinkorrektur für Movies.'),
@@ -234,14 +234,14 @@ const driveMode = choice('Betriebsart', '*Einzelbildaufnahmen ; Reihenaufnahme m
 const preShooting = choice('Voraufnahme', disable, 'Speichert bei schnellen Serien auch Bilder, die kurz vor dem vollen Durchdrücken entstanden sind.', { man: '4_0410', note: 'Nur mit Reihenaufnahme „hohe Geschwindigkeit +“, elektronischem Verschluss und ohne Blitz.', tags: 'pre capture, pre-shooting, vorher aufnehmen, raw burst' });
 
 const intervalTimer = menu('Intervall-Timer', [
-  choice('Intervall-Timer', disable, 'Schaltet den Timer ein.'),
-  info('Intervall', 'Abstand zwischen den Aufnahmen, von 00:00:01 bis 99:59:59. Standard ist 00:00:10.', { value: '00:00:10' }),
-  info('Anzahl Aufn.', 'Anzahl der Aufnahmen, 1 bis 9999 oder unbegrenzt (Standard).', { value: 'Unbegrenzt' }),
+  choice('Intervall-Timer', disable, 'Schaltet den Timer ein.', { via: 'direct' }),
+  info('Intervall', 'Abstand zwischen den Aufnahmen, von 00:00:01 bis 99:59:59. Standard ist 00:00:10.', { value: '00:00:10', via: 'info' }),
+  info('Anzahl Aufn.', 'Anzahl der Aufnahmen, 1 bis 9999 oder unbegrenzt (Standard).', { value: 'Unbegrenzt', via: 'info' }),
 ], 'Löst in festen Abständen automatisch aus. Die Werte öffnet INFO.', { man: '4_0470', tags: 'zeitraffer foto, timelapse, intervallaufnahme, astro' });
 
 const bulbTimer = menu('Langzeitb.-Timer', [
-  choice('Langzeitb.-Timer', disable, 'Schaltet den Timer ein.'),
-  info('Belicht.zeit', 'Gewünschte Belichtungsdauer in Stunden, Minuten und Sekunden.', { value: '00:00:01' }),
+  choice('Langzeitb.-Timer', disable, 'Schaltet den Timer ein.', { via: 'direct' }),
+  info('Belicht.zeit', 'Gewünschte Belichtungsdauer in Stunden, Minuten und Sekunden.', { value: '00:00:01', via: 'info' }),
 ], 'Stellt die Dauer einer Langzeitbelichtung vorher ein, ohne den Auslöser zu halten.', { man: '4_0480', note: 'Nur im Modus B (Bulb), sonst abgeblendet.', tags: 'bulb, langzeitbelichtung, nachtaufnahme, astro' });
 
 const silentShutter = choice('Funktion Leiser Auslöser', onOff, 'Schaltet Auslösegeräusch, Piepton, Blitz und AF-Hilfslicht gemeinsam ab.', { man: '4_0490', note: 'Nutzt den elektronischen Verschluss; schnelle Bewegungen können verzerrt erscheinen.', tags: 'lautlos, geräuschlos, leise, stumm, silent' });
@@ -313,9 +313,9 @@ const autoOffTemp = choice('Autom.Absch.Temp.', '*Standard ; Hoch = Längere Auf
 
 // ---------- Movie ----------
 const movieSize = menu('Movie-Aufn.größe', [
-  choice('^Auflösung|Resolution', '~4K-D Fine|4K-D Fine = Aus Übertastung, höchste Detailtreue. ; ~4K-D|4K-D = 4096×2160 ; ~4K-U Fine|4K-U Fine = Aus Übertastung, höchste Detailtreue. ; ~4K-U|4K-U = 3840×2160 ; ~2K-D|2K-D = 2048×1080 ; *~FHD|FHD = 1920×1080', 'Bildgröße des Movies. Bei RAW stattdessen 6960×3672.', { note: 'Fine-Formate nicht mit „Movie beschneiden“ und nicht mit RF-S-/EF-S-Objektiven.', tags: '4k, 7k, full hd, uhd, auflösung' }),
-  choice('^Bildrate|Frame rate', '~150.0P|150.0P ; ~100.0P|100.0P ; ~50.00P|50.00P ; *~25.00P|25.00P ; ~24.00P|24.00P', 'Bilder pro Sekunde bei Systemfrequenz PAL. Bei NTSC: 179.8, 119.9, 59.94, 29.97, 24.00 und 23.98.', { note: 'Welche Bildrate möglich ist, hängt von Auflösung und Format ab.', tags: 'fps, 50p, 25p, 100p, 60p, 120p, zeitlupe' }),
-  choice('^Kompression|Compression', '~Intra High|Intra High ; ~Intra Standard|Intra Standard ; ~Intra Light|Intra Light ; *~Standard Long GOP|Standard Long GOP ; ~Light Long GOP|Light Long GOP', 'Intra lässt sich leichter schneiden, Long GOP spart Speicherplatz.', { tags: 'bitrate, all-i, ipb' }),
+  choice('^Auflösung|Resolution', '~4K-D Fine|4K-D Fine = Aus Übertastung, höchste Detailtreue. ; ~4K-D|4K-D = 4096×2160 ; ~4K-U Fine|4K-U Fine = Aus Übertastung, höchste Detailtreue. ; ~4K-U|4K-U = 3840×2160 ; ~2K-D|2K-D = 2048×1080 ; *~FHD|FHD = 1920×1080', 'Bildgröße des Movies. Bei RAW stattdessen 6960×3672.', { note: 'Fine-Formate nicht mit „Movie beschneiden“ und nicht mit RF-S-/EF-S-Objektiven.', tags: '4k, 7k, full hd, uhd, auflösung', via: 'direct' }),
+  choice('^Bildrate|Frame rate', '~150.0P|150.0P ; ~100.0P|100.0P ; ~50.00P|50.00P ; *~25.00P|25.00P ; ~24.00P|24.00P', 'Bilder pro Sekunde bei Systemfrequenz PAL. Bei NTSC: 179.8, 119.9, 59.94, 29.97, 24.00 und 23.98.', { note: 'Welche Bildrate möglich ist, hängt von Auflösung und Format ab.', tags: 'fps, 50p, 25p, 100p, 60p, 120p, zeitlupe', via: 'direct' }),
+  choice('^Kompression|Compression', '~Intra High|Intra High ; ~Intra Standard|Intra Standard ; ~Intra Light|Intra Light ; *~Standard Long GOP|Standard Long GOP ; ~Light Long GOP|Light Long GOP', 'Intra lässt sich leichter schneiden, Long GOP spart Speicherplatz.', { tags: 'bitrate, all-i, ipb', via: 'direct' }),
 ], 'Auflösung, Bildrate und Kompression von Movies.', { man: '4_0050', tags: '4k, 7k, full hd, uhd, fps, bildrate, auflösung, video qualität, 50p, 25p, 100p, 60p, 120p, 24 fps, 25 fps, 50 fps, 60 fps, 100 fps, 120 fps' });
 const movieFormat = choice('Movie-Aufn.format', 'RAW = 7K-Rohdaten, sehr große Dateien. ; XF-HEVC S YCC422 10bit = H.265, viel Spielraum für Farbkorrektur. ; XF-HEVC S YCC420 10bit ; XF-AVC S YCC422 10bit = H.264, 10 bit. ; *XF-AVC S YCC420 8bit = H.264, läuft auf fast allen Geräten.', 'Dateiformat und Farbtiefe von Movies.', { man: '4_0060', note: 'RAW nicht mit Digital-IS, „Movie beschneiden“, USB-Streaming oder RF-S-/EF-S-Objektiven. 8 bit nicht mit HDR PQ.', tags: 'codec, h.264, h.265, hevc, mp4, 10 bit, 422, raw video, cinema raw light' });
 const soundRecording = choice('Tonaufnahme', '*Ein ; Aus', 'Nimmt zu Movies Ton auf.', { man: '4_0140#Shooting_0140_1', tags: 'ton, audio, ton aus, stumm' });
@@ -337,8 +337,8 @@ const audioStatus = info('Audiostatus', 'Übersicht über Kanäle, Pegel und Fil
 const isoMovie = menu('{mov}ISO-Empfindl. Einstellungen', [
   choice('ISO-Empfindlichk.', '*~Automatisch|Auto ; ~100|100 ; ~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800 ; ~25600|25600', 'Fester ISO-Wert oder Automatik.', { note: 'Nur im Movie-Modus M, sonst abgeblendet.' }),
   menu('ISO-Bereich', [
-    choice('Minimum', '*~100|100 ; ~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800', 'Kleinster manuell wählbarer Wert.'),
-    choice('Maximum', '~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800 ; *~25600|25600 ; ~H(51200)|H(51200) ; ~H(102400)|H(102400)', 'Größter manuell wählbarer Wert.'),
+    choice('Minimum', '*~100|100 ; ~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800', 'Kleinster manuell wählbarer Wert.', { via: 'direct' }),
+    choice('Maximum', '~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800 ; *~25600|25600 ; ~H(51200)|H(51200) ; ~H(102400)|H(102400)', 'Größter manuell wählbarer Wert.', { via: 'direct' }),
   ], 'Grenzen für manuell einstellbare ISO-Werte. Standard ist 100 bis 25600.'),
   choice('Max. für Auto', '~6400|6400 ; ~12800|12800 ; *~25600|25600 ; ~H(51200)|H(51200) ; ~H(102400)|H(102400)', 'Obere Grenze der ISO-Automatik bei Movies.', { tags: 'auto iso limit video' }),
   choice('{time-lapse}Max. für Auto', '~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; *~12800|12800 ; ~25600|25600', 'Obere Grenze der ISO-Automatik bei Zeitraffer-Movies.'),

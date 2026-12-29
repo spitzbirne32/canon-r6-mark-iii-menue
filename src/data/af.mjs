@@ -34,11 +34,11 @@ const switching = range('Motiv-Umschaltempfindlichkeit', [1, 5, 3], 'Wie schnell
 
 const caseAuto = menu('Case Auto', [
   range('Case Auto Charakter.', [-1, 1, 0], 'Reaktion insgesamt langsamer (−) oder schneller (+).', { man: '5_0090#AF-Drive_0090_1-1' }),
-], 'Kamera passt die Nachführung selbst an die Bewegung des Motivs an. Diese Karte ist ab Werk aktiv.', { man: '5_0090#AF-Drive_0090_1', cases: true, tags: 'servo case, nachführung, sport, case a' });
+], 'Kamera passt die Nachführung selbst an die Bewegung des Motivs an. Diese Karte ist ab Werk aktiv.', { man: '5_0090#AF-Drive_0090_1', enter: 'color', cases: true, tags: 'servo case, nachführung, sport, case a' });
 const caseManual = menu('Case Manuell', [
   range('AI Servo Reaktion', [-2, 2, 0], 'Minus hält am Motiv fest, wenn etwas davor vorbeizieht. Plus wechselt schnell auf ein neues Motiv.', { man: '5_0090#AF-Drive_0090_2-1', tags: 'tracking sensitivity, fokus bleibt nicht' }),
   range('Nachführ Beschl/Verzög', [-2, 2, 0], 'Plus für Motive, die plötzlich starten, stoppen oder die Richtung wechseln.', { man: '5_0090#AF-Drive_0090_2-2', tags: 'accel decel, beschleunigung' }),
-], 'Reaktion und Nachführung der Servo-Verfolgung selbst einstellen.', { man: '5_0090#AF-Drive_0090_2', cases: true, tags: 'servo case, nachführung, sport, case m' });
+], 'Reaktion und Nachführung der Servo-Verfolgung selbst einstellen.', { man: '5_0090#AF-Drive_0090_2', enter: 'color', cases: true, tags: 'servo case, nachführung, sport, case m' });
 const closeUp = choice('AF für Nahaufnahme-Demos', offOn, 'Stellt auf Gegenstände scharf, die nah vor die Kamera gehalten werden.', { man: '5_0100#AF-Drive_0100_10-2', tags: 'produktvideo, vlog, review, gegenstand' });
 const servoSpeed = range('Movie-Servo-AF Geschwind.', [1, 10, 7], 'Wie schnell der Fokus beim Filmen wechselt. Kleine Werte ergeben weiche Schärfeverlagerungen.', { man: '5_0100#AF-Drive_0100_10-1', tags: 'fokusgeschwindigkeit, schärfeverlagerung' });
 

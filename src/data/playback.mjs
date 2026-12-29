@@ -26,8 +26,8 @@ const rating = menu('Bewertung', acts(
   ['Alle Bilder auf Karte', 'Bewertet die ganze Karte.'],
 ), 'Vergibt ein bis fünf Sterne, um Favoriten später leichter zu finden.', { man: '6_0140', tags: 'sterne, rating, favoriten' });
 const protectRated = menu('Schützen beim Bewerten', [
-  choice('Schützen beim Bewerten', offOn, 'Schaltet die Funktion ein.'),
-  multi('Detaileinstellungen', '*^1 Stern|1 star ; *^2 Sterne|2 stars ; *^3 Sterne|3 stars ; *^4 Sterne|4 stars ; *^5 Sterne|5 stars', 'Mit INFO erreichbar: bei welchen Bewertungen der Schutz gesetzt wird.'),
+  choice('Schützen beim Bewerten', offOn, 'Schaltet die Funktion ein.', { via: 'direct' }),
+  multi('Detaileinstellungen', '*^1 Stern|1 star ; *^2 Sterne|2 stars ; *^3 Sterne|3 stars ; *^4 Sterne|4 stars ; *^5 Sterne|5 stars', 'Mit INFO erreichbar: bei welchen Bewertungen der Schutz gesetzt wird.', { via: 'info' }),
 ], 'Schützt Bilder automatisch, sobald sie bewertet werden.', { man: '6_0150' });
 const copy = menu('{still} Bildkopie', acts(
   ['Bildwahl', 'Einzelne Bilder kopieren.'], ['Bereich', 'Mehrere aufeinanderfolgende Bilder kopieren.'],
@@ -71,8 +71,8 @@ const magnify = menu('Vergrößerung', [
 ], 'Wie stark und an welcher Stelle Bilder bei der Wiedergabe vergrößert werden.', { man: '6_0040', tags: 'zoom, lupe, schärfe prüfen, 100 prozent, reinzoomen' });
 
 const infoScreens = menu('Auf d. Infobildschirm wiedergeb.', [
-  multi('^Ansichten|Screens', Array.from({ length: 10 }, (_, i) => `*~Ansicht ${i + 1}|Screen ${i + 1}`).join(' ; '), 'Welche Ansichten die INFO-Taste bei der Wiedergabe durchschaltet.'),
-  choice('Histogramm', '*Helligkeit ; RGB', 'Mit INFO umschaltbar: Art des Histogramms.'),
+  multi('^Ansichten|Screens', Array.from({ length: 10 }, (_, i) => `*~Ansicht ${i + 1}|Screen ${i + 1}`).join(' ; '), 'Welche Ansichten die INFO-Taste bei der Wiedergabe durchschaltet.', { via: 'direct' }),
+  choice('Histogramm', '*Helligkeit ; RGB', 'Mit INFO umschaltbar: Art des Histogramms.', { via: 'info' }),
 ], 'Bestimmt, welche Informationen bei der Wiedergabe angezeigt werden.', { man: '6_0270', tags: 'histogramm wiedergabe, bildinfos, exif' });
 const highlight = choice('Überbelicht.warn.', disable, 'Lässt überbelichtete Bereiche bei der Wiedergabe blinken.', { man: '6_0280', tags: 'highlight alert, blinken, ausgefressen, blinkies' });
 const afDisplay = choice('AF-Feldanzeige', disable, 'Zeigt bei der Wiedergabe in Rot, worauf scharf gestellt wurde.', { man: '6_0290', tags: 'fokuspunkt anzeigen, rotes feld' });

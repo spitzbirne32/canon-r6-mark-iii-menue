@@ -3,6 +3,10 @@
 //   Vorsatz ~  steht nur auf einem Handbuch-Screenshot, nicht im Handbuchtext
 //   Vorsatz ^  erscheint auf der Kamera nur als Symbol; Benennung nach der Teileliste
 // Optionen:    'A ; *B = Erklärung' – mit ; getrennt, * markiert den Standardwert bzw. gesetzte Häkchen.
+// Zugang:      Unterpunkte öffnet normalerweise SET. Ausnahmen:
+//   via 'direct'          steht ohne weiteren Schritt auf dem Bildschirm des übergeordneten Punkts
+//   via 'info' | 'quick'  wird dort mit der INFO- bzw. Q-Taste erreicht
+//   enter 'info'|'color'  der Punkt selbst öffnet sich mit INFO bzw. der Farbmodus-Taste statt mit SET
 // {name} steht für ein Symbol, siehe src/ui/icons.mjs.
 import { EN } from './en.mjs';
 import { SHOT } from './screenshots.mjs';

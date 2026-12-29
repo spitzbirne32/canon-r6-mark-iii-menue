@@ -36,10 +36,10 @@ const autoRotate = choice('Autom. Drehen', '*Ein{still}{computer} = Dreht auf Ka
 const rotateInfo = choice('{mov}Rot.info. hinz.', 'Aktivieren ; *Deaktiv.', 'Speichert in Movies, welche Seite oben ist, damit Hochkant-Videos am Handy richtig stehen.', { man: '8_0090', tags: 'hochkant video, vertikal, reels, tiktok' });
 
 const dateTime = menu('Datum/Zeit/-zone', [
-  action('^Datum und Uhrzeit|Date and time', 'Tag, Monat, Jahr, Stunde, Minute und Sekunde einstellen.', { tags: 'uhr stellen, uhrzeit, datum' }),
-  choice('^Datumsformat|Date format', '*~TT/MM/JJ|dd/mm/yy ; ~MM/TT/JJ|mm/dd/yy ; ~JJ/MM/TT|yy/mm/dd', 'Reihenfolge von Tag, Monat und Jahr.'),
-  choice('^Sommerzeit|Daylight saving time', offOn.replace('*Aus', '*~Aus|Off').replace('Ein', '~Ein|On'), 'Stellt die Uhr eine Stunde vor.', { tags: 'sommerzeit, winterzeit, zeitumstellung' }),
-  action('~Zone/Zeitunterschied|Zone/Time difference', 'Eigene Zeitzone wählen. Ist der Ort nicht dabei, lässt sich der Zeitunterschied zu UTC eingeben.', { tags: 'zeitzone, urlaub, reise' }),
+  action('^Datum und Uhrzeit|Date and time', 'Tag, Monat, Jahr, Stunde, Minute und Sekunde einstellen.', { tags: 'uhr stellen, uhrzeit, datum', via: 'direct' }),
+  choice('^Datumsformat|Date format', '*~TT/MM/JJ|dd/mm/yy ; ~MM/TT/JJ|mm/dd/yy ; ~JJ/MM/TT|yy/mm/dd', 'Reihenfolge von Tag, Monat und Jahr.', { via: 'direct' }),
+  choice('^Sommerzeit|Daylight saving time', offOn.replace('*Aus', '*~Aus|Off').replace('Ein', '~Ein|On'), 'Stellt die Uhr eine Stunde vor.', { tags: 'sommerzeit, winterzeit, zeitumstellung', via: 'direct' }),
+  action('~Zone/Zeitunterschied|Zone/Time difference', 'Eigene Zeitzone wählen. Ist der Ort nicht dabei, lässt sich der Zeitunterschied zu UTC eingeben.', { tags: 'zeitzone, urlaub, reise', via: 'direct' }),
 ], 'Datum, Uhrzeit, Zeitzone und Sommerzeit.', { man: '8_0100', tags: 'uhrzeit, uhr, datum einstellen, sommerzeit, zeitzone, winterzeit' });
 const language = choice('Sprache{language}', '~English|English ; *~Deutsch|Deutsch ; ~Français|Français', 'Sprache des Kameramenüs. Die Kamera bietet viele weitere Sprachen.', { man: '8_0110', partial: true, tags: 'language, englisch, deutsch' });
 const systemFreq = choice('Systemfrequenz', '~59.94Hz:NTSC|59.94Hz:NTSC = Nordamerika, Japan. ; *~50.00Hz:PAL|50.00Hz:PAL = Europa.', 'Bestimmt, welche Bildraten beim Filmen wählbar sind (25/50/100/150 oder 30/60/120/180).', { man: '8_0120', tags: 'pal, ntsc, 60 fps, 30 fps, 120 fps, 60p, 120p, bildrate fehlt' });
@@ -67,11 +67,11 @@ const audioMonitor = menu('Audioüberwachung', [
 
 const screenBrightness = range('Bildschirmhelligkeit', [1, 7, 4], 'Helligkeit des Bildschirms.', { man: '8_0180', tags: 'display heller, display dunkler, monitor helligkeit' });
 const vfBrightness = menu('Sucherhelligkeit', [
-  choice('~Sucherhelligkeit|Viewfinder brightness', '*~Autom.|Auto ; ~Manuell|Manual', 'Automatik oder fester Wert.', { id: 'setup.sucherhelligkeit.art' }),
-  range('Manuell', [1, 5, 3], 'Fester Helligkeitswert.'),
+  choice('~Sucherhelligkeit|Viewfinder brightness', '*~Autom.|Auto ; ~Manuell|Manual', 'Automatik oder fester Wert.', { id: 'setup.sucherhelligkeit.art', via: 'direct' }),
+  range('Manuell', [1, 5, 3], 'Fester Helligkeitswert.', { via: 'direct' }),
 ], 'Helligkeit des elektronischen Suchers.', { man: '8_0190', tags: 'evf helligkeit' });
 const tone = choice('Bildschirm-/Sucherfarbton', '~1 = Warmer Farbton. ; *~2 = Standard ; ~3 = Kühler Farbton 1. ; ~4 = Kühler Farbton 2.'.replace(/~(\d)/g, '~$1|$1'), 'Farbton von Bildschirm und Sucher. Fotos ändern sich dadurch nicht.', { man: '8_0200', tags: 'display farbe, warm, kühl' });
-const toneFine = menu('Sucherfarbton-Feinabstimmung', [range('^Verschiebung B–A|Shift B–A', [-7, 7, 0], 'Blau oder Bernstein betonen.'), range('^Verschiebung M–G|Shift M–G', [-7, 7, 0], 'Magenta oder Grün betonen.')], 'Gleicht Sucher und Bildschirm farblich genauer an.', { man: '8_0210' });
+const toneFine = menu('Sucherfarbton-Feinabstimmung', [range('^Verschiebung B–A|Shift B–A', [-7, 7, 0], 'Blau oder Bernstein betonen.', { via: 'direct' }), range('^Verschiebung M–G|Shift M–G', [-7, 7, 0], 'Magenta oder Grün betonen.', { via: 'direct' })], 'Gleicht Sucher und Bildschirm farblich genauer an.', { man: '8_0210' });
 const screenVf = choice('Bildschirm-/Sucheranzeige', '*Auto 1 ({vari-angle}: nur Bildschirm) = Bei ausgeklapptem Bildschirm bleibt nur dieser an. ; Auto 2 ({vari-angle}: Auto-Umschalten) = Wechselt immer am Augensensor. ; Sucher ; Bildschirm', 'Wann Sucher oder Bildschirm benutzt wird.', { man: '8_0220', tags: 'augensensor, sucher umschalten, evf, sucher bleibt schwarz, display bleibt schwarz' });
 const uiZoom = choice('UI-Vergrößerung', 'Aktivieren ; *Deaktiv.', 'Vergrößert Menüs per Doppeltipp mit zwei Fingern.', { man: '8_0230', tags: 'schrift größer, menü vergrößern, bedienungshilfe' });
 const hdmiRes = choice('HDMI-Auflösung', '*Autom. ; 1080p ; 1080i', 'Auflösung für Fernseher oder Monitor.', { man: '8_0240', tags: 'fernseher, tv, externer monitor, kein bild hdmi' });

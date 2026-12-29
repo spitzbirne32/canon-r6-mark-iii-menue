@@ -68,6 +68,8 @@ test('Knoten sind vollständig und in sich stimmig', () => {
     if (n.type === 'range' && !(n.min < n.max && n.min <= n.def && n.def <= n.max && n.step > 0)) bad.push(`${where}: Zahlenbereich`);
     if (n.type === 'menu' && !n.children?.length) bad.push(`${where}: leeres Untermenü`);
     if (n.type !== 'menu' && n.children) bad.push(`${where}: Kinder ohne Untermenü`);
+    if (n.via && !(['direct', 'info', 'quick'].includes(n.via) && n.id.split('.').length > 2)) bad.push(`${where}: Zugang ${n.via}`);
+    if (n.enter && !(['info', 'color'].includes(n.enter) && n.type === 'menu')) bad.push(`${where}: Zugang ${n.enter}`);
     if (n.options && new Set(n.options.map(o => o.de)).size !== n.options.length) bad.push(`${where}: Option doppelt`);
   });
   assert.deepEqual(bad, []);
