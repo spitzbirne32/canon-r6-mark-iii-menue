@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { TABS, MENU } from '../src/data/index.mjs';
 import { route } from '../src/lib/route.mjs';
+import { createState, jump, open, screen, openNodes, currentPage } from '../src/lib/menu.mjs';
 
 const controls = steps => steps.map(s => s.control);
 
@@ -34,11 +35,10 @@ test('ein Weg zu einer Option endet mit ihrer Auswahl', () => {
   assert.match(steps.at(-2).text, new RegExp(node.options[1].de.replace(/[+]/g, '\\+')));
 });
 
-test('auf Englisch stehen englische Bezeichnungen, ohne deutsche Reste', () => {
-  const steps = route(TABS, MENU, { mode: 'movie', tab: 0, page: 5, row: 0, sub: [] }, 'photo', 'en');
-  const all = steps.map(s => s.text).join(' ');
-  assert.match(all, /page 6 of 10/i);
-  assert.doesNotMatch(all, /Seite|Zeile|Registerkarte|drücken|wählen/);
+test('mit englischer Menüsprache stehen im deutschen Weg die englischen Bezeichnungen', () => {
+  const text = route(TABS, MENU, { mode: 'photo', tab: 0, page: 5, row: 0, sub: [] }, 'photo', 'en').map(s => s.text).join('\n');
+  for (const part of [/„Shooting“/, /„Drive mode“/, /Seite 6 von 10/]) assert.match(text, part);
+  assert.doesNotMatch(text, /Aufnahme|Betriebsart/);
 });
 
 test('jede Zeile jeder Seite liefert vollständige Texte', () => {
@@ -83,6 +83,28 @@ test('jeder Knoten hat einen vollständigen Weg in beiden Sprachen', () => {
     for (const lang of ['de', 'en']) for (const s of route(TABS, MENU, locate(mode, n.id), mode, lang)) {
       assert.ok(s.text.length > 4 && !/undefined|null|NaN/.test(s.text), `${n.id}: ${s.text}`);
     }
+    (n.children ?? []).forEach(visit);
+  })));
+});
+
+// ---- Was der Bildschirm nach jedem Schritt zeigt ----
+const play = path => {
+  const s = createState(MENU);
+  return route(TABS, MENU, path, path.mode, 'de').map(({ at }) => { jump(s, at.path); if (at.open) open(s); return s.stack.length + ':' + (screen(s).node?.id ?? `${s.tab}/${s.page}/${s.row}`) + '@' + screen(s).cursor; });
+};
+
+test('jeder Schritt kennt den Bildschirm danach', () => {
+  const path = locate('photo', 'shooting.weissabgleich-einstellung.wb-korr-einst');
+  assert.deepEqual(play(path), ['0:0/0/0@0', '0:0/0/0@0', '0:0/3/0@0', '0:0/3/0@0', '1:shooting.weissabgleich-einstellung@0', '1:shooting.weissabgleich-einstellung@2', '2:shooting.weissabgleich-einstellung.wb-korr-einst@0']);
+});
+
+test('der Weg endet immer beim gesuchten Punkt', () => {
+  for (const mode of ['photo', 'movie']) MENU[mode].forEach(pages => pages.forEach(p => p.items.forEach(function visit(n) {
+    const path = locate(mode, n.id), s = createState(MENU);
+    const { at } = route(TABS, MENU, path, mode, 'de').at(-1);
+    jump(s, at.path); if (at.open) open(s);
+    const reached = [...openNodes(s), screen(s).node ? screen(s).items[screen(s).cursor] : currentPage(s).items[s.row]].filter(Boolean).map(x => x.id);
+    assert.ok(reached.includes(n.id), `${mode} ${n.id}: ${reached}`);
     (n.children ?? []).forEach(visit);
   })));
 });

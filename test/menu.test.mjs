@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MENU } from '../src/data/index.mjs';
-import { createState, setMode, move, open, back, jump, screen, getValue, setValue, isChanged, resetAll } from '../src/lib/menu.mjs';
+import { createState, setMode, move, open, back, jump, screen, getValue, setValue, isChanged, resetAll, pathOf, pressInfo, pressQuick, pressColor } from '../src/lib/menu.mjs';
 
 const memory = (start = {}) => {
   const data = { ...start };
@@ -80,13 +80,13 @@ test('MENU verwirft eine noch nicht bestätigte Auswahl', () => {
 
 test('Häkchen werden umgeschaltet, ohne die Ansicht zu verlassen', () => {
   const s = createState(MENU), node = find('photo', 'af.ber-begrenzen') ?? find('photo', MENU.photo[1].flatMap(p => p.items).find(n => n.type === 'multi').id);
-  jump(s, pathOf('photo', node)); open(s); open(s);
+  jump(s, pathTo('photo', node.id)); open(s); open(s);
   assert.deepEqual([s.stack.at(-1), getValue(s, node).includes(0)], [node.id, !node.def.includes(0)]);
 });
 
 test('Regler bleiben im erlaubten Bereich und werden mit SET übernommen', () => {
   const s = createState(MENU), node = find('movie', MENU.movie[1].flatMap(p => p.items).find(n => n.type === 'range').id);
-  jump(s, pathOf('movie', node)); open(s); assert.equal(s.cursor, node.def);
+  jump(s, pathTo('movie', node.id)); open(s); assert.equal(s.cursor, node.def);
   for (let i = 0; i < 50; i++) move(s, 'row+');
   assert.equal(s.cursor, node.max);
   open(s); assert.equal(getValue(s, node), node.max);
@@ -141,9 +141,64 @@ test('kaputter oder gesperrter Speicher führt zu Standardwerten statt zum Abstu
   resetAll(s); assert.equal(getValue(s, node), node.def);
 });
 
-function pathOf(mode, target) {
-  for (const [tab, pages] of MENU[mode].entries()) for (const [page, p] of pages.entries()) for (const [r, n] of p.items.entries()) {
-    const sub = (function dig(node) { if (node.id === target.id) return []; for (const c of node.children ?? []) { const d = dig(c); if (d) return [c.id, ...d]; } })(n);
-    if (sub) return { mode, tab, page, row: r, sub };
+// ---- Weg zum markierten Punkt ----
+const pathTo = (mode, id) => {
+  for (const [tab, pages] of MENU[mode].entries()) for (const [page, p] of pages.entries()) for (const [row, n] of p.items.entries()) {
+    const sub = (function dig(node) { if (node.id === id) return []; for (const c of node.children ?? []) { const d = dig(c); if (d) return [c.id, ...d]; } })(n);
+    if (sub) return { mode, tab, page, row, sub };
   }
-}
+  throw new Error(`${id} fehlt`);
+};
+
+test('pathOf nennt genau den Weg, zu dem jump gesprungen ist', () => {
+  const s = createState(MENU);
+  for (const path of [
+    { mode: 'photo', tab: 1, page: 2, row: 0, sub: [] },
+    pathTo('photo', 'shooting.farbmodus.bildstil.detaileinst.kontrast'),
+    { ...pathTo('movie', 'shooting.movie-aufn-groesse.bildrate'), option: 1 },
+  ]) { jump(s, path); assert.deepEqual(pathOf(s), path); }
+});
+
+test('pathOf bleibt beim Punkt selbst, wenn Regler, Vorgang oder Untermenü offen sind', () => {
+  const s = createState(MENU);
+  for (const type of ['range', 'action', 'info']) {
+    const node = MENU.photo.flat().flatMap(p => p.items).flatMap(n => n.children ?? []).find(n => n.type === type);
+    const path = pathTo('photo', node.id);
+    jump(s, path); open(s);
+    assert.deepEqual(pathOf(s), path, node.id);
+  }
+});
+
+// ---- INFO, Q und Farbmodus-Taste ----
+test('INFO öffnet, was an der Kamera nur über INFO erreichbar ist, sonst nichts', () => {
+  const s = createState(MENU);
+  jump(s, pathTo('photo', 'shooting.farbmodus.bildstil'));
+  assert.equal(pressInfo(s), true);
+  assert.equal(screen(s).node.id, 'shooting.farbmodus.bildstil');
+  assert.equal(pressInfo(s), true, 'zweites INFO: Detaileinstellungen');
+  assert.equal(screen(s).node.id, 'shooting.farbmodus.bildstil.detaileinst');
+  jump(s, pathTo('photo', 'shooting.alo.staerke'));
+  assert.equal(pressInfo(s), true);
+  assert.equal(screen(s).node.id, 'shooting.alo.deakt-im-modus-m-o-b');
+  jump(s, { mode: 'photo', tab: 0, page: 5, row: 0, sub: [] });
+  assert.equal(pressInfo(s), false);
+  assert.deepEqual(s.stack, []);
+});
+
+test('Q wechselt auf der Menüseite die Registerkarte und schaltet bei Tonwert Priorität auf D+', () => {
+  const s = createState(MENU);
+  assert.equal(pressQuick(s), true); assert.equal(s.tab, 1);
+  jump(s, pathTo('photo', 'shooting.tonwert.stufe'));
+  assert.equal(pressQuick(s), true);
+  assert.equal(screen(s).node.id, 'shooting.tonwert.fuer-hdr-pq-d+-verwend');
+  jump(s, pathTo('photo', 'shooting.alo.staerke'));
+  assert.equal(pressQuick(s), false);
+});
+
+test('die Farbmodus-Taste öffnet nur die Parameter der Cases', () => {
+  const s = createState(MENU);
+  assert.equal(pressColor(s), false);
+  jump(s, pathTo('photo', 'af.case-manuell'));
+  assert.equal(pressColor(s), true);
+  assert.equal(screen(s).node.id, 'af.case-manuell');
+});

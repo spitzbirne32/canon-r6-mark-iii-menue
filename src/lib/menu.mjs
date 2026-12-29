@@ -121,3 +121,37 @@ export function jump(s, { mode, tab, page, row, sub = [], option }) {
   if (option !== undefined) s.cursor = option;
   else back(s);
 }
+
+// Weg zu dem, was gerade markiert ist; Umkehrung von jump
+export function pathOf(s) {
+  const { node, items, cursor } = screen(s);
+  const path = { mode: s.mode, tab: s.tab, page: s.page, row: s.row, sub: s.stack.slice(1) };
+  if (node?.type === 'menu' && items.length) path.sub.push(items[cursor].id);
+  if (node?.options) path.option = cursor;
+  return path;
+}
+
+// Unterpunkt der offenen Ansicht öffnen, den die Kamera nur über INFO oder Q zeigt
+function openVia(s, via) {
+  const { node, items } = screen(s);
+  const index = node?.type === 'menu' ? items.findIndex(n => n.via === via) : -1;
+  if (index < 0) return false;
+  s.cursor = index;
+  open(s);
+  return true;
+}
+function openWith(s, key) {
+  const { node, items, cursor } = screen(s);
+  if ((node && node.type !== 'menu') || items[cursor]?.enter !== key) return false;
+  open(s);
+  return true;
+}
+
+// INFO, Q und Farbmodus-Taste; false, wenn die Taste an dieser Stelle nichts öffnet
+export const pressInfo = s => openWith(s, 'info') || openVia(s, 'info');
+export const pressColor = s => openWith(s, 'color');
+export function pressQuick(s) {
+  if (s.stack.length) return openVia(s, 'quick');
+  move(s, 'tab+');
+  return true;
+}

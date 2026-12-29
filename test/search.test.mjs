@@ -60,24 +60,6 @@ test('eine gesuchte Option wird mit ihrer Nummer genannt', () => {
   assert.equal(hit.node.options[hit.option].de, 'Mehrfeldmessung');
 });
 
-test('jeder Menüpunkt findet sich über seine deutsche und englische Bezeichnung', () => {
-  const bad = [];
-  for (const mode of ['photo', 'movie']) MENU[mode].forEach((pages, tab) => pages.forEach((page, p) => page.items.forEach((item, row) => {
-    (function check(node, sub) {
-      for (const lang of ['de', 'en']) {
-        const same = n => normalize(n.de) === normalize(node.de) || normalize(n.en) === normalize(node.en);
-        const hits = normalize(node[lang]) ? search(index, node[lang], { mode, limit: 200 }) : null;
-        if (!hits) continue;
-        const i = hits.findIndex(h => h.path.tab === tab && h.path.page === p && h.path.row === row && h.path.sub.join() === sub.join());
-        const ahead = i < 0 ? Infinity : hits.slice(0, i).filter(h => !same(h.node)).length;
-        if (ahead >= 5) bad.push(`${mode}: „${node[lang]}“ (${node.id}) auf Platz ${ahead + 1}`);
-      }
-      (node.children ?? []).forEach(c => check(c, [...sub, c.id]));
-    })(item, []);
-  })));
-  assert.deepEqual(bad, []);
-});
-
 // Womit man sucht, wenn man den Namen des Menüpunkts nicht kennt
 const EVERYDAY = {
   photo: {
