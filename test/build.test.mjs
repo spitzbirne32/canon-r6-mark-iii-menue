@@ -19,10 +19,14 @@ test('das Skript ist eine Datei ohne Module und syntaktisch gültig', () => {
 });
 
 test('die Seite lädt nichts nach und verweist nur auf Canons Handbuch', () => {
-  assert.doesNotMatch(html, /<(link|img|iframe|script)[^>]+(src|href)=/i);
+  assert.doesNotMatch(html, /<(link|img|iframe|script)[^>]+(src|href)=(?!"data:)/i);
   assert.doesNotMatch(html, /\bfetch\(|XMLHttpRequest|@import|import\(/);
   const hosts = new Set([...html.matchAll(/https?:\/\/([^/"'`\s)]+)/g)].map(m => m[1]));
   assert.deepEqual([...hosts].filter(h => h !== 'www.w3.org'), ['cam.start.canon']);
+});
+
+test('das Symbol für den Browser-Tab steckt in der Datei, sonst fragt der Browser vergeblich nach favicon.ico', () => {
+  assert.match(html, /<link rel="icon" href="data:image\/svg\+xml,[^"<>#]+">/);
 });
 
 test('Sprache, Titel, Beschreibung und Hinweis ohne JavaScript sind da', () => {
