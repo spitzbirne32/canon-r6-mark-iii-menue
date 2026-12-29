@@ -1,0 +1,11 @@
+{
+  "name": "canon-r6-mark-iii-menue",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}
