@@ -32,3 +32,7 @@ test('das Symbol für den Browser-Tab steckt in der Datei, sonst fragt der Brows
 test('Sprache, Titel, Beschreibung und Hinweis ohne JavaScript sind da', () => {
   for (const part of [/<html lang="de">/, /<title>[^<]{10,}<\/title>/, /<meta name="description" content="[^"]{30,}">/, /<title>[^<]+<\/title>\n<meta name="claude:search" content="[^"]{100,599}">/, /<meta name="viewport"/, /<noscript>/, /[Ii]noffiziell/]) assert.match(html, part);
 });
+
+test('Trefferzahl und „Nichts gefunden“ werden Screenreadern gemeldet', () => {
+  assert.match(html, /<p [^>]*id="hits-head"[^>]*aria-live="polite"/);
+});

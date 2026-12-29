@@ -17,7 +17,7 @@ const erase = menu('Bilder löschen', acts(
   ['Alle Bilder im Ordner', 'Löscht alle ungeschützten Bilder des Ordners.'],
   ['Alle Bilder auf Karte', 'Löscht alle ungeschützten Bilder der Karte.'],
 ), 'Löscht mehrere Bilder auf einmal. Geschützte Bilder bleiben erhalten.', { man: '6_0110', tags: 'bild löschen, foto löschen, delete, entfernen, papierkorb' });
-const rotate = action('Fotos drehen', 'Dreht ein Foto bei jedem Druck auf SET weiter: 90°, 270°, 0°.', { man: '6_0120', tags: 'hochkant, rotieren' });
+const rotate = action('Fotos drehen', 'Dreht ein Foto bei jedem Druck auf SET weiter: 90°, 270°, 0°.', { man: '6_0120', tags: 'hochkant, rotieren, bilder drehen, bild drehen' });
 const rotateMovie = action('Movie-Rot.info ändern', 'Ändert, welche Seite eines Movies am Handy oder Computer oben ist.', { man: '6_0130', tags: 'video drehen, hochkant video' });
 const rating = menu('Bewertung', acts(
   ['Bilder auswählen', 'Einzelnen Bildern Sterne geben.'],

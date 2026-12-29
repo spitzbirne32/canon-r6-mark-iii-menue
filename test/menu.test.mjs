@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MENU } from '../src/data/index.mjs';
-import { createState, setMode, move, open, back, jump, screen, getValue, setValue, isChanged, resetAll, pathOf, pressInfo, pressQuick, pressColor } from '../src/lib/menu.mjs';
+import { createState, setMode, move, open, back, jump, screen, getValue, setValue, isChanged, resetAll, showValue, pathOf, pressInfo, pressQuick, pressColor } from '../src/lib/menu.mjs';
 
 const memory = (start = {}) => {
   const data = { ...start };
@@ -201,4 +201,54 @@ test('die Farbmodus-Taste öffnet nur die Parameter der Cases', () => {
   jump(s, pathTo('photo', 'af.case-manuell'));
   assert.equal(pressColor(s), true);
   assert.equal(screen(s).node.id, 'af.case-manuell');
+});
+
+test('Blättern innerhalb einer Registerkarte geht genau eine Seite weiter und zurück', () => {
+  const s = createState(MENU);
+  move(s, 'page+'); assert.deepEqual(at(s), [0, 1, 0]);
+  move(s, 'page+'); assert.deepEqual(at(s), [0, 2, 0]);
+  move(s, 'page-'); move(s, 'page-'); assert.deepEqual(at(s), [0, 0, 0]);
+});
+
+test('MENU meldet, ob es noch eine Ebene zurückging', () => {
+  const s = createState(MENU);
+  open(s);
+  assert.equal(back(s), true);
+  assert.equal(back(s), false);
+});
+
+test('gespeicherte Werte an den Rändern des Reglers gelten, solche daneben nicht', () => {
+  const node = find('photo', 'shooting.farbmodus.bildstil.detaileinst.kontrast'), key = 'r6m3-menue.werte';
+  const stored = v => getValue(createState(MENU, memory({ [key]: JSON.stringify({ [node.id]: v }) })), node);
+  assert.deepEqual([node.min, node.max].map(stored), [node.min, node.max]);
+  assert.deepEqual([node.min - 1, node.max + 1, String(node.max)].map(stored), [node.def, node.def, node.def]);
+});
+
+test('bei Häkchen bleibt auch die erste Option gespeichert', () => {
+  const node = MENU.photo.flat().flatMap(p => p.items).flatMap(n => [n, ...(n.children ?? [])]).find(n => n.type === 'multi'), store = memory();
+  setValue(createState(MENU, store), node, [1, 0]);
+  assert.deepEqual(getValue(createState(MENU, store), node), [0, 1]);
+});
+
+test('ein offener Regler und eine offene Auswahl zeigen den Wert, der von außen gesetzt wurde', () => {
+  for (const [id, value] of [['shooting.farbmodus.bildstil.detaileinst.kontrast', 2], [MENU.photo[0][5].items[0].id, 3]]) {
+    const s = createState(MENU), node = find('photo', id);
+    setValue(s, node, value);
+    jump(s, pathTo('photo', id)); open(s);
+    assert.equal(screen(s).cursor, value, id);
+    resetAll(s); showValue(s);
+    assert.equal(screen(s).cursor, node.def, id);
+    open(s);
+    assert.equal(isChanged(s, node), false, 'SET speichert den alten Wert nicht wieder');
+  }
+});
+
+test('showValue lässt die Markierung in Menüs und Häkchenlisten stehen', () => {
+  const s = createState(MENU);
+  jump(s, { mode: 'photo', tab: 0, page: 3, row: 0, sub: [MENU.photo[0][3].items[0].children[1].id] });
+  showValue(s);
+  assert.equal(s.cursor, 1);
+  const fresh = createState(MENU);
+  showValue(fresh);
+  assert.deepEqual(at(fresh), [0, 0, 0]);
 });

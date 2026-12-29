@@ -31,9 +31,10 @@ function stepList(steps, current) {
 function values(s, node, lang, marked) {
   if (node.type === 'range') return `<p>Bereich ${formatNumber(node, node.min)} bis ${formatNumber(node, node.max)}${node.unit ? ` ${node.unit.replace('± ', '')}` : ''}.</p>`;
   const all = node.options.map((o, i) => [o, i]);
-  const told = all.length > 12 ? all.filter(([o]) => o.desc) : all, rest = all.length - told.length;
   const now = [getValue(s, node)].flat();
-  return `<dl class="values">${told.map(([o, i]) => `<div${i === marked ? ' class="marked"' : ''}><dt>${rich(named(o[lang]))}${now.includes(i) ? '<em>eingestellt</em>' : ''}</dt>${o.desc ? `<dd>${rich(o.desc)}</dd>` : ''}</div>`).join('')}</dl>${rest ? `<p class="only">Dazu kommen ${rest} weitere Werte, deren Name für sich spricht.</p>` : ''}`;
+  // Lange Listen gekürzt: was erklärt, eingestellt oder gerade markiert ist
+  const told = all.length > 12 ? all.filter(([o, i]) => o.desc || now.includes(i) || i === marked) : all;
+  return `<dl class="values">${told.map(([o, i]) => `<div${i === marked ? ' class="marked"' : ''}><dt>${rich(named(o[lang]))}${now.includes(i) ? '<em>eingestellt</em>' : ''}</dt>${o.desc ? `<dd>${rich(o.desc)}</dd>` : ''}</div>`).join('')}</dl>${told.length < all.length ? `<p class="only">Insgesamt ${all.length} Werte, alle stehen auf dem Kamerabildschirm zur Auswahl.</p>` : ''}`;
 }
 
 const defaultText = (node, lang) => (node.type === 'range' ? formatNumber(node, node.def) : [node.def].flat().map(i => rich(named(node.options[i][lang]))).join(', ') || 'nichts ausgewählt');

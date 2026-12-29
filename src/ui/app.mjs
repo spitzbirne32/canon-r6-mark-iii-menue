@@ -1,5 +1,5 @@
 import { TABS, MENU } from '../data/index.mjs';
-import { createState, setMode, move, open, back, jump, screen, currentPage, openNodes, setValue, resetAll, pathOf, pressInfo, pressQuick, pressColor } from '../lib/menu.mjs';
+import { createState, setMode, move, open, back, jump, screen, currentPage, openNodes, setValue, resetAll, showValue, pathOf, pressInfo, pressQuick, pressColor } from '../lib/menu.mjs';
 import { buildIndex, placesOf } from '../lib/search.mjs';
 import { route } from '../lib/route.mjs';
 import { plain } from '../lib/symbols.mjs';
@@ -29,7 +29,7 @@ function stepsTo(path) {
 }
 
 function draw({ focus = false } = {}) {
-  const inside = lcd.contains(document.activeElement);
+  const inside = lcd.contains(document.activeElement), turned = inside && document.activeElement.dataset.turn;
   lcd.lang = lang;
   drawScreen(lcd, s, lang);
   const path = trip?.path ?? pathOf(s), node = nodeAt(path), steps = stepsTo(path);
@@ -37,7 +37,10 @@ function draw({ focus = false } = {}) {
   drawPanel(slip, { s, node, path, places: placesOf(index, path.tab, node.id), steps, current: trip?.step ?? -1, playing: Boolean(trip?.timer), lang });
   if (stepFocus?.step) slip.querySelector(`[data-step="${stepFocus.step}"]`)?.focus({ preventScroll: true });
   else if (stepFocus && 'play' in stepFocus) slip.querySelector('[data-play]')?.focus({ preventScroll: true });
-  if (focus || inside) lcd.querySelector('[data-focus]').focus({ preventScroll: true });
+  // Der gedrückte Knopf kann mit dem Neuzeichnen verschwunden sein; dann bekommt der Zettel den Fokus
+  if (stepFocus && !slip.contains(document.activeElement)) slip.focus({ preventScroll: true });
+  // Pfeile am Regler behalten den Fokus, sonst würde das nächste Enter schon speichern
+  if (focus || inside) (lcd.querySelector(`[data-turn="${turned || '-'}"]`) ?? lcd.querySelector('[data-focus]')).focus({ preventScroll: true });
   light(trip && trip.step >= 0 ? steps[trip.step].control : null);
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === s.mode)));
   reset.hidden = !Object.keys(s.values).length;
@@ -157,7 +160,7 @@ slip.addEventListener('click', e => {
   if (d.step) { stopTrip(); trip = { path, step: -1, timer: 0 }; showStep(Number(d.step)); draw(); }
   else if ('play' in d) { if (trip?.timer) { clearTimeout(trip.timer); trip.timer = 0; draw(); } else play(); }
   else if ('elsewhere' in d) act(() => jump(s, placesOf(index, path.tab, nodeAt(path).id)[path.mode === 'photo' ? 'movie' : 'photo']));
-  else if ('default' in d) act(() => { const node = nodeAt(path); setValue(s, node, node.def); });
+  else if ('default' in d) act(() => { const node = nodeAt(path); setValue(s, node, node.def); showValue(s); });
 });
 const preview = e => { const step = e.target.closest?.('.step'); if (step && !trip) light(step.dataset.for); };
 slip.addEventListener('mouseover', preview);
@@ -167,15 +170,17 @@ slip.addEventListener('focusout', () => { if (!trip) light(null); });
 
 reset.addEventListener('click', () => {
   const before = s.values;
-  act(() => resetAll(s), 'Alle Werte stehen wieder auf Standard.');
+  act(() => { resetAll(s); showValue(s); }, 'Alle Werte stehen wieder auf Standard.');
   const undo = document.createElement('button');
   undo.type = 'button'; undo.className = 'link'; undo.textContent = 'Rückgängig';
   undo.addEventListener('click', () => { restore(before); });
   hint.append(' ', undo);
+  undo.focus({ preventScroll: true });
 });
 function restore(values) {
-  act(() => { s.values = values; }, 'Die eigenen Werte sind wieder da.');
+  act(() => { s.values = values; showValue(s); }, 'Die eigenen Werte sind wieder da.');
   try { store?.setItem('r6m3-menue.werte', JSON.stringify(values)); } catch { /* gilt dann bis zum Schließen */ }
+  reset.focus({ preventScroll: true });
 }
 
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
