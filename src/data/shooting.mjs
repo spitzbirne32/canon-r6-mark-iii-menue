@@ -41,7 +41,7 @@ const isoStill = menu('{still}ISO-Empfindl. Einstellungen', [
     range('Auto', [-3, 3, 0], 'Kamera richtet sich nach der Brennweite; hier lässt sie sich langsamer (−) oder schneller (+) einstellen.', { unit: 'Stufen' }),
     choice('Manuell', '~1/8000|1/8000 ; ~1/4000|1/4000 ; ~1/2000|1/2000 ; ~1/1000|1/1000 ; ~1/500|1/500 ; ~1/250|1/250 ; *~1/125|1/125 ; ~1/60|1/60 ; ~1/30|1/30 ; ~1/15|1/15 ; ~1/8|1/8 ; ~1/4|1/4 ; ~0"5|0"5 ; ~1"|1"', 'Feste Zeit, die die ISO-Automatik möglichst nicht unterschreitet.', { note: 'Der vorgewählte Wert ist ein Beispiel; das Handbuch nennt keinen Standardwert.' }),
   ], 'Verhindert, dass bei ISO-Automatik in P und Av zu lange Verschlusszeiten entstehen.', { tags: 'mindestverschlusszeit, minimale verschlusszeit, längste belichtungszeit, min shutter speed' }),
-], 'Alle ISO-Einstellungen für Fotos: Wert, erlaubter Bereich, Grenzen der Automatik und längste Verschlusszeit.', { man: '4_0180', tags: 'iso, auto iso, lichtempfindlichkeit, rauschen' });
+], 'Alle ISO-Einstellungen für Fotos: Wert, erlaubter Bereich, Grenzen der Automatik und längste Verschlusszeit.', { man: '4_0180', tags: 'iso, auto iso, iso auto, iso automatik, lichtempfindlichkeit, rauschen' });
 
 const antiFlicker = choice('Anti-Flacker-Aufn', disable, 'Löst bei flackerndem Kunstlicht genau dann aus, wenn die Lampe am hellsten ist. Bilder einer Serie werden dadurch gleichmäßig hell.', { man: '4_0210', note: 'Für 100 oder 120 Hz Flackern (übliche Leuchtstofflampen). Gegen schnell flackernde LED hilft die HF-Anti-Flacker-Aufnahme.', tags: 'flimmern, flackern, kunstlicht, leuchtstoffröhre, sporthalle, banding' });
 

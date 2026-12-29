@@ -37,7 +37,7 @@ function draw({ focus = false } = {}) {
   drawPanel(slip, { s, node, path, places: placesOf(index, path.tab, node.id), steps, current: trip?.step ?? -1, playing: Boolean(trip?.timer), lang });
   if (stepFocus?.step) slip.querySelector(`[data-step="${stepFocus.step}"]`)?.focus({ preventScroll: true });
   else if (stepFocus && 'play' in stepFocus) slip.querySelector('[data-play]')?.focus({ preventScroll: true });
-  if (focus || inside) (lcd.querySelector('.row-active') ?? lcd.querySelector('.lcd-body button') ?? lcd.querySelector('.lcd-foot button'))?.focus({ preventScroll: true });
+  if (focus || inside) lcd.querySelector('[data-focus]').focus({ preventScroll: true });
   light(trip && trip.step >= 0 ? steps[trip.step].control : null);
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === s.mode)));
   reset.hidden = !Object.keys(s.values).length;
@@ -141,7 +141,9 @@ const KEYS = { ArrowUp: 'row-', ArrowDown: 'row+', ArrowLeft: 'page-', ArrowRigh
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input')) return;
   if (e.key === '/') { e.preventDefault(); box.focus(); return; }
-  if (!camera.contains(e.target)) return;
+  // Direkt nach dem Laden hat noch nichts den Fokus: Die Pfeiltasten bedienen dann gleich den Kamerabildschirm
+  if (e.target === document.body && e.key.startsWith('Arrow')) lcd.querySelector('[data-focus]').focus({ preventScroll: true });
+  else if (!camera.contains(e.target)) return;
   let dir = KEYS[e.key];
   if (dir && screen(s).node?.type === 'range') dir = { ArrowLeft: 'row-', ArrowRight: 'row+', ArrowUp: 'row+', ArrowDown: 'row-' }[e.key];
   if (dir) { e.preventDefault(); turn(dir); } else if (e.key === 'Escape') { e.preventDefault(); PRESS.menu(); }

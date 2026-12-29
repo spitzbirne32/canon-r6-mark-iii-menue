@@ -40,9 +40,9 @@ const dateTime = menu('Datum/Zeit/-zone', [
   choice('^Datumsformat|Date format', '*~TT/MM/JJ|dd/mm/yy ; ~MM/TT/JJ|mm/dd/yy ; ~JJ/MM/TT|yy/mm/dd', 'Reihenfolge von Tag, Monat und Jahr.', { via: 'direct' }),
   choice('^Sommerzeit|Daylight saving time', offOn.replace('*Aus', '*~Aus|Off').replace('Ein', '~Ein|On'), 'Stellt die Uhr eine Stunde vor.', { tags: 'sommerzeit, winterzeit, zeitumstellung', via: 'direct' }),
   action('~Zone/Zeitunterschied|Zone/Time difference', 'Eigene Zeitzone wählen. Ist der Ort nicht dabei, lässt sich der Zeitunterschied zu UTC eingeben.', { tags: 'zeitzone, urlaub, reise', via: 'direct' }),
-], 'Datum, Uhrzeit, Zeitzone und Sommerzeit.', { man: '8_0100', tags: 'uhrzeit, uhr, datum einstellen, sommerzeit, zeitzone, winterzeit', quiet: true });
+], 'Datum, Uhrzeit, Zeitzone und Sommerzeit.', { man: '8_0100', tags: 'uhrzeit, uhr, datum, zeit, datum einstellen, sommerzeit, zeitzone, winterzeit', quiet: true });
 const language = choice('Sprache{language}', '~English|English ; *~Deutsch|Deutsch ; ~Français|Français', 'Sprache des Kameramenüs. Die Kamera bietet viele weitere Sprachen.', { man: '8_0110', partial: true, tags: 'language, englisch, deutsch' });
-const systemFreq = choice('Systemfrequenz', '~59.94Hz:NTSC|59.94Hz:NTSC = Nordamerika, Japan. ; *~50.00Hz:PAL|50.00Hz:PAL = Europa.', 'Bestimmt, welche Bildraten beim Filmen wählbar sind (25/50/100/150 oder 30/60/120/180).', { man: '8_0120', tags: 'pal, ntsc, 60 fps, 30 fps, 120 fps, 60p, 120p, bildrate fehlt' });
+const systemFreq = choice('Systemfrequenz', '~59.94Hz:NTSC|59.94Hz:NTSC = Nordamerika, Japan. ; *~50.00Hz:PAL|50.00Hz:PAL = Europa.', 'Bestimmt, welche Bildraten beim Filmen wählbar sind (25/50/100/150 oder 30/60/120/180).', { man: '8_0120', tags: 'pal, ntsc, netzfrequenz, 50 hz, 60 hz, 60 fps, 30 fps, 120 fps, 60p, 120p, bildrate fehlt' });
 const helpSize = choice('Hilfetextgröße', '*Klein ; Standard', 'Schriftgröße der Hilfe, die INFO im Menü öffnet.', { man: '8_0130#Set-up_0130_1' });
 const explain = choice('Erläuterungen', '*Aktivieren ; Deaktivieren', 'Zeigt kurze Erklärungen, wenn das Modus-Wahlrad gedreht wird.', { man: '8_0140', tags: 'modus guide, hinweise ausschalten, tipps' });
 

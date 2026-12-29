@@ -23,7 +23,7 @@ function stepList(steps, current) {
     const where = !seen.has(step.control) && WHERE[step.control];
     seen.add(step.control);
     const tab = step.control === 'dial2' ? `<span class="tabchip" data-tab="${TABS[step.at.path.tab].id}">${icon(`tab-${TABS[step.at.path.tab].id}`)}</span>` : '';
-    return `<li><button type="button" class="step" data-step="${i}" data-for="${step.control}" ${i === current ? 'aria-current="step"' : ''}>${glyph(step)}<span class="step-text"><span>${rich(step.text)}${tab && `&nbsp;${tab}`}</span>${where ? `<small>${where}</small>` : ''}</span></button></li>`;
+    return `<li><button type="button" class="step" data-step="${i}" data-for="${step.control}" ${i === current ? 'aria-current="step"' : ''}>${glyph(step)}<span class="step-text"><span>${rich(step.text).replace(/(\d\.) (?=Zeile|Registerkarte)/, '$1&nbsp;')}${tab && `&nbsp;${tab}`}</span>${where ? `<small>${where}</small>` : ''}</span></button></li>`;
   }).join('');
 }
 

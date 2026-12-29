@@ -81,6 +81,16 @@ for (const mode of ['photo', 'movie']) test(`Alltagssuchen treffen unter den ers
   assert.deepEqual(bad.map(([q, want]) => `${q} → ${want}, gefunden: ${names(q, mode, 3).join(' | ')}`), []);
 });
 
+test('kurze Suchwörter führen zuerst zum Hauptpunkt', () => {
+  const first = { datum: 'Datum/Zeit/-zone', zeit: 'Datum/Zeit/-zone', netzfrequenz: 'Systemfrequenz', pal: 'Systemfrequenz', flimmern: 'Anti-Flacker-Aufn', iso: '{still}ISO-Empfindl. Einstellungen', 'iso auto': '{still}ISO-Empfindl. Einstellungen', lautstärke: 'Lautstärke' };
+  for (const [q, want] of Object.entries(first)) assert.equal(search(index, q, { mode: 'photo' })[0]?.node.de, want, q);
+});
+
+test('getrennt geschriebene Wörter finden das zusammengesetzte', () => {
+  const pairs = { 'netz frequenz': 'netzfrequenz', 'weiß abgleich': 'weißabgleich', 'piep ton': 'piepton', 'zeit raffer': 'zeitraffer' };
+  for (const [split, whole] of Object.entries(pairs)) assert.equal(names(split)[0], names(whole)[0], split);
+});
+
 test('eine Funktion, die sich auf viele Tasten legen lässt, erscheint nur einmal', () => {
   const hits = search(index, 'augen af', { mode: 'photo', limit: 40 }).filter(h => h.option !== undefined).map(h => h.trail.at(-1).de + '/' + h.node.options[h.option].de);
   assert.equal(new Set(hits).size, hits.length, hits.join(' | '));

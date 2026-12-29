@@ -1,4 +1,5 @@
-// Zeichnet den Kamerabildschirm: Menüseite, Untermenü, Auswahl, Regler, Vorgang oder Anzeige
+// Zeichnet den Kamerabildschirm: Menüseite, Untermenü, Auswahl, Regler, Vorgang oder Anzeige.
+// data-focus trägt der Knopf, den Enter an der Tastatur auslösen soll: die markierte Zeile, sonst SET.
 import { TABS, MENU } from '../data/index.mjs';
 import { currentPage, screen, getValue } from '../lib/menu.mjs';
 import { valueText, formatNumber } from '../lib/values.mjs';
@@ -24,7 +25,7 @@ function rows(s, view, lang) {
     const right = value === undefined ? valueText(s, item, lang) : '';
     const box = Array.isArray(value) ? `<span class="box${on ? ' box-on' : ''}">${on ? icon('check') : ''}</span>` : '';
     const state = value === undefined ? '' : `aria-pressed="${on}"`;
-    return `<li><button type="button" class="row${active ? ' row-active' : ''}${value !== undefined && on ? ' row-on' : ''}" data-row="${i}" tabindex="${active ? 0 : -1}" ${active ? 'aria-current="true"' : ''} ${state}
+    return `<li><button type="button" class="row${active ? ' row-active' : ''}${value !== undefined && on ? ' row-on' : ''}" data-row="${i}" tabindex="${active ? 0 : -1}" ${active ? 'aria-current="true" data-focus' : ''} ${state}
       aria-label="${attr(item[lang])}${right ? `: ${attr(right)}` : ''}">${box}<span class="row-name">${rich(item[lang])}</span>${right ? `<span class="row-value${plain(right).length > 20 ? ' long' : ''}">${rich(right)}</span>` : ''}</button></li>`;
   }).join('');
 }
@@ -46,11 +47,12 @@ function body(s, view, lang) {
 
 export function drawScreen(lcd, s, lang) {
   const view = screen(s), { node } = view, list = lcd.querySelector('.rows');
+  const set = node && !view.items?.length ? `data-focus aria-label="SET OK${node.type === 'range' ? `: ${formatNumber(node, view.cursor)}` : ''}"` : '';
   const place = `${s.mode}/${s.tab}/${s.page}/${s.stack.join('/')}`;
   const scroll = lcd.dataset.place === place && list ? list.scrollTop : 0;
   const head = node ? `<p class="lcd-title">${rich(node[lang])}</p>` : menuHead(s, lang);
   const foot = node
-    ? `<button type="button" data-press="menu"><b>MENU</b>${icon('back')}</button>${node.type === 'menu' ? '' : `<button type="button" data-press="set"><b>SET</b>${node.type === 'multi' ? icon('check') : 'OK'}</button>`}`
+    ? `<button type="button" data-press="menu"><b>MENU</b>${icon('back')}</button>${node.type === 'menu' ? '' : `<button type="button" data-press="set" ${set}><b>SET</b>${node.type === 'multi' ? icon('check') : 'OK'}</button>`}`
     : `<button type="button" data-press="info"><b>INFO</b>Hilfe</button><button type="button" data-press="set"><b>SET</b>OK</button>`;
   lcd.innerHTML = `${head}<div class="lcd-body">${body(s, view, lang)}</div><div class="lcd-foot">${foot}</div>`;
   lcd.dataset.place = place;
