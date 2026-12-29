@@ -105,7 +105,7 @@ const customModes = menu('Indiv. Aufnahmemodus (C1-C3)', [
 ], 'Speichert komplette Kameraeinstellungen auf C1, C2 oder C3 am Modus-Wahlrad.', { man: '8_0290', tags: 'c1, c2, c3, custom modus, benutzereinstellung, eigene einstellungen speichern, preset' });
 const camSettings = menu('Kam.-Einst.Karte speich./lad.', [action('Auf Karte speichern', 'Sichert Menü, Bedienung und C1 bis C3 als Datei.'), action('Von Karte laden', 'Übernimmt eine gesicherte Datei.')], 'Sichert alle Kameraeinstellungen auf der Karte, zum Beispiel vor einem Firmware-Update.', { man: '8_0300', note: 'Nur zwischen Kameras desselben Modells.', tags: 'backup, einstellungen sichern, exportieren' });
 
-const battery = info('Info Akkuladung', 'Zeigt Ladezustand, Auslösungen seit dem Laden und Zustand des Akkus. Mehrere Akkus lassen sich mit INFO registrieren.', { man: '8_0310', tags: 'akku, akkustand, batterie, akkuzustand, lp-e6p, prozent' });
+const battery = info('Info Akkuladung', 'Zeigt Ladezustand, Auslösungen seit dem Laden und Zustand des Akkus. Mehrere Akkus lassen sich mit INFO registrieren.', { man: '8_0310', tags: 'akku, akkustand, akkuanzeige, batterie, akkuzustand, lp-e6p, prozent' });
 const copyright = menu('Copyright-Informationen', [
   info('Copyright-Info anzeigen', 'Zeigt die gespeicherten Angaben.'),
   action('Name des Autors eingeben', 'Name wird in jedes Bild geschrieben.'),

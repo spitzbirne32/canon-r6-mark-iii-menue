@@ -30,12 +30,12 @@ export const customPages = [
     menu('Einst.Verschlusszeitenbereich', [
       menu('Mechan.Verschl./elek.1.Verschl.', [speeds('Langsamste Zeit', '30"', '1/4000'), speeds('Schnellste Zeit', '1/8000', '15"')], 'Bereich für mechanischen Verschluss und elektronischen ersten Vorhang.'),
       menu('Elektronisch', [speeds('Langsamste Zeit', '30"', '1/8000'), speeds('Schnellste Zeit', '1/16000', '15"')], 'Bereich für den elektronischen Verschluss.'),
-    ], 'Begrenzt die wählbaren Verschlusszeiten.', { man: at('1-10'), tags: 'verschlusszeit begrenzen' }),
+    ], 'Begrenzt die wählbaren Verschlusszeiten.', { man: at('1-10'), tags: 'verschlusszeit begrenzen, schnellster verschluss, kürzeste verschlusszeit, 1/16000' }),
     menu('Einstellung Blendenbereich', [stops('Größte Blende', 'f/1.0', 'f/64'), stops('Kleinste Blende', 'f/91', 'f/1.4')], 'Begrenzt die wählbaren Blenden.', { man: at('1-11'), tags: 'blende begrenzen' }),
   ]),
   page('Sonstige C.Fn/Zurücksetzen', [
     choice('Schneidedaten hinzufügen', '*Deaktiv. ; ~6:6|6:6 ; ~3:4|3:4 ; ~4:5|4:5 ; ~6:7|6:7 ; ~10:12|10:12 ; ~5:7|5:7', 'Zeigt Linien für ein anderes Seitenverhältnis und speichert den Beschnitt im RAW. Das Bild selbst bleibt vollständig.', { man: at('2-1'), tags: 'cropping info, beschnitt, rahmen, passbild' }),
-    choice('Standard-Löschoption', '*Abbruch ; ~Löschen|Erase = Zweimal Löschen/SET drücken genügt. ; ~Löschen RAW|Erase RAW ; ~Löschen nicht-RAW|Erase non-RAW', 'Welche Antwort nach Druck auf die Löschtaste vorgewählt ist.', { man: at('2-2'), tags: 'schneller löschen, bild löschen bestätigen' }),
+    choice('Standard-Löschoption', '*Abbruch ; ~Löschen|Erase = Zweimal Löschen/SET drücken genügt. ; ~Löschen RAW|Erase RAW ; ~Löschen nicht-RAW|Erase non-RAW', 'Welche Antwort nach Druck auf die Löschtaste vorgewählt ist.', { man: at('2-2'), tags: 'schneller löschen, löschen bestätigen' }),
     choice('Ohne Objektiv auslösen', disable, 'Erlaubt Auslösen ohne erkanntes Objektiv, nötig für manuelle Objektive, Adapter und Teleskope.', { man: at('2-3'), tags: 'manuelles objektiv, altglas, adapter, teleskop, kamera löst nicht aus, kein objektiv' }),
     choice('Obj. b. Abschalt. einziehen', enable, 'Fährt den Tubus von Objektiven mit Zahnradmotor beim Ausschalten ein.', { man: at('2-4'), tags: 'objektiv einfahren, stm' }),
     choice('IPTC-Informationen hinzufügen', disable, 'Schreibt vorher geladene IPTC-Angaben in Fotos.', { man: at('2-5'), tags: 'iptc, presse, metadaten' }),

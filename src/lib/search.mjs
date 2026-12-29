@@ -1,0 +1,132 @@
+// Suche über alle Menüpunkte und Optionen: beide Sprachen, Schlagwörter, Tippfehler.
+const STOP = new Set('wie was wo ist sind ich man mir mein meine den dem der die das des ein eine einen einer im in am an auf zu zum zur von mit fur und oder kann stelle stellen finde the a to of how do i where is my'.split(' '));
+// Symbole, nach denen man auch als Wort sucht
+const SPOKEN = { CP: 'cp', craw: 'craw', raw: 'raw' };
+
+export function normalize(text) {
+  return text.replace(/\{([^}]*)\}/g, (_, name) => ` ${SPOKEN[name] ?? ''} `).toLowerCase()
+    .replace(/ß/g, 'ss').replace(/ä|ae/g, 'a').replace(/ö|oe/g, 'o').replace(/ü|ue/g, 'u')
+    .normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
+const FIELD = { title: 10, tags: 7.5, option: 6, trail: 3, desc: 2 };
+
+// Wörter eines Felds; mehrteilige Bezeichnungen zusätzlich zusammengeschrieben („fokusbracketing“)
+function phrases(texts) {
+  const list = [...new Set(texts.filter(Boolean).map(normalize).filter(Boolean))];
+  const words = new Set(list.flatMap(p => [...p.split(' '), ...(p.includes(' ') && p.length < 40 ? [p.replaceAll(' ', '')] : [])]));
+  return { list, words: [...words] };
+}
+
+export function buildIndex(tabs, menu) {
+  const entries = new Map();
+  for (const mode of ['photo', 'movie']) menu[mode].forEach((pages, tab) => pages.forEach((page, p) => page.items.forEach((item, row) => {
+    (function add(node, sub, parents) {
+      const key = `${tab}/${node.id}`;
+      const path = { mode, tab, page: p, row, sub };
+      if (entries.has(key)) entries.get(key).paths[mode] = path;
+      else {
+        const trail = [tabs[tab], ...parents];
+        entries.set(key, {
+          node, trail, paths: { [mode]: path }, parents: parents.map(n => `${tab}/${n.id}`), order: entries.size,
+          title: phrases([node.de, node.en]), tags: phrases(node.tags ?? []), desc: phrases([node.desc]),
+          trailWords: phrases(trail.flatMap(n => [n.de, n.en])),
+          options: (node.options ?? []).map(o => phrases([o.de, o.en])),
+        });
+      }
+      (node.children ?? []).forEach(c => add(c, [...sub, c.id], [...parents, node]));
+    })(item, [], []);
+  })));
+  const list = [...entries.values()];
+  const vocabulary = new Set(list.flatMap(e => [e.title, e.tags, e.desc, e.trailWords, ...e.options].flatMap(f => f.words)));
+  return { list, vocabulary: [...vocabulary] };
+}
+
+// Kleinster Editierabstand zwischen dem Suchwort und einem Anfang des Worts, höchstens max
+function prefixDistance(token, word, max) {
+  let row = Array.from({ length: word.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= token.length; i++) {
+    let diagonal = row[0], low = (row[0] = i);
+    for (let j = 1; j <= word.length; j++) {
+      const cost = Math.min(row[j] + 1, row[j - 1] + 1, diagonal + (token[i - 1] === word[j - 1] ? 0 : 1));
+      diagonal = row[j]; row[j] = cost; low = Math.min(low, cost);
+    }
+    if (low > max) return Infinity;
+  }
+  return Math.min(...row);
+}
+
+function likeness(token, word) {
+  if (word === token) return 1;
+  if (word.startsWith(token)) return 0.8 + 0.15 * (token.length / word.length);
+  if (token.length >= 3 && word.includes(token)) return 0.6;
+  const max = token.length >= 8 ? 2 : token.length >= 5 ? 1 : 0;
+  const d = max && token[0] === word[0] ? prefixDistance(token, word, max) : Infinity;
+  return d <= max ? 0.45 - 0.1 * (d - 1) : 0;
+}
+
+const best = (field, scores) => field.words.reduce((top, w) => Math.max(top, scores.get(w) ?? 0), 0);
+
+function phraseBonus(field, query) {
+  let bonus = 0;
+  for (const p of field.list) {
+    if (p === query) return 12;
+    if (p.startsWith(query)) bonus = Math.max(bonus, 5);
+    else if (` ${p}`.includes(` ${query}`)) bonus = Math.max(bonus, 3);
+  }
+  return bonus;
+}
+
+function rate(entry, tokens, queries, strict) {
+  // Ohne Option und mit jeder Option einzeln bewerten; bei Gleichstand gewinnt der Punkt selbst.
+  let winner = null;
+  for (let o = -1; o < entry.options.length; o++) {
+    let sum = 0, found = 0, usesOption = false;
+    for (const scores of tokens) {
+      const parts = [FIELD.title * best(entry.title, scores), FIELD.tags * best(entry.tags, scores), FIELD.trail * best(entry.trailWords, scores), FIELD.desc * best(entry.desc, scores)];
+      const own = Math.max(...parts), option = o < 0 ? 0 : FIELD.option * best(entry.options[o], scores);
+      if (option > own) usesOption = true;
+      if (Math.max(own, option) > 0) found++;
+      sum += Math.max(own, option);
+    }
+    if (o >= 0 && !usesOption) continue;
+    if (strict ? found < tokens.length : found === 0) continue;
+    let score = (sum / tokens.length) * (found / tokens.length);
+    const bonus = field => Math.max(...queries.map(q => phraseBonus(field, q)));
+    score += o < 0 ? Math.max(bonus(entry.title), 0.8 * bonus(entry.tags)) : 0.5 * bonus(entry.options[o]);
+    if (!winner || score > winner.score + 0.01) winner = { score, option: o < 0 ? undefined : o };
+  }
+  return winner;
+}
+
+const twin = h => [...h.trail, h.node].map(n => n.de).join('/');
+
+export function search(index, text, { mode = 'photo', limit = 30 } = {}) {
+  const all = normalize(text).split(' ').filter(Boolean);
+  if (!all.length) return [];
+  // Füllwörter nur in ganzen Sätzen überlesen, sonst ginge „IS Modus“ verloren.
+  const kept = all.length > 2 ? all.filter(w => !STOP.has(w)) : all;
+  const words = kept.length ? kept : all;
+  const tokens = words.map(token => new Map(index.vocabulary.map(w => [w, likeness(token, w)]).filter(([, s]) => s > 0)));
+  const queries = [all.join(' '), words.join(' ')];
+  const run = strict => {
+    const rated = new Map();
+    index.list.forEach(entry => { const r = rate(entry, tokens, queries, strict); if (r) rated.set(`${entry.paths.photo?.tab ?? entry.paths.movie.tab}/${entry.node.id}`, { entry, ...r }); });
+    return rated;
+  };
+  let rated = run(true);
+  if (!rated.size && tokens.length > 1) rated = run(false);
+
+  const hits = [...rated.values()].map(({ entry, score, option }) => {
+    // Heißt schon der übergeordnete Punkt so, steht er vor seinen Unterpunkten.
+    const above = entry.parents.map(k => rated.get(k)).filter(p => p && tokens.every(t => best(p.entry.title, t) === 1));
+    score -= entry.parents.length ? 3 + entry.parents.length : 0;
+    for (const p of above) score = Math.min(score, p.score - 0.1);
+    if (!entry.paths[mode]) score -= 1.5;
+    const modes = ['photo', 'movie'].filter(m => entry.paths[m]);
+    return { path: { ...(entry.paths[mode] ?? entry.paths[modes[0]]), ...(option !== undefined && { option }) }, node: entry.node, ...(option !== undefined && { option }), trail: entry.trail, modes, score, order: entry.order };
+  });
+  // Gibt es denselben Punkt auch im aktuellen Modus, genügt dieser.
+  const here = new Set(hits.filter(h => h.modes.includes(mode)).map(twin));
+  return hits.filter(h => h.score > 0.5 && (h.modes.includes(mode) || !here.has(twin(h)))).sort((a, b) => b.score - a.score || a.order - b.order).slice(0, limit).map(({ order, ...hit }) => hit);
+}
