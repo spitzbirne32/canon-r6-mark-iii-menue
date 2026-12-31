@@ -67,6 +67,15 @@ const TEXT = {
 };
 
 export const drawn = name => Boolean(SVG[name] || TEXT[name]);
+
+// Dieselbe Zeichnung als Pfade für eine Zeichenfläche (Aufdrucke am 3D-Modell)
+export const shapes = name => [...SVG[name].matchAll(/<(path|circle|rect|ellipse)([^>]*)>/g)].map(([, tag, rest]) => {
+  const at = Object.fromEntries([...rest.matchAll(/([\w-]+)="([^"]*)"/g)].map(m => [m[1], m[2]])), n = key => Number(at[key] ?? 0), path = new Path2D(tag === 'path' ? at.d : undefined);
+  if (tag === 'circle') path.arc(n('cx'), n('cy'), n('r'), 0, 7);
+  if (tag === 'ellipse') path.ellipse(n('cx'), n('cy'), n('rx'), n('ry'), 0, 0, 7);
+  if (tag === 'rect') path.roundRect(n('x'), n('y'), n('width'), n('height'), n('rx'));
+  return { path, filled: at.class === 'f' };
+});
 const escape = text => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // Zeichnungen sind Schmuck; wer sie nicht sieht, bekommt plain() als Bezeichnung.
