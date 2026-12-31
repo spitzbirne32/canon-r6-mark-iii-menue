@@ -1431,12 +1431,12 @@ const onOff = 'Ein ; *Aus', offOn = '*Aus ; Ein', enable = '*Aktivieren ; Deakti
 
 // ---------- Bildqualität und Größe ----------
 const imageQuality = menu('Bildqualität', [
-  choice('RAW|RAW', '*– ; {raw} = Volle Sensordaten für die Bearbeitung am Computer. ; {craw} = Kompaktes RAW: kleinere Datei, in der Praxis kaum schlechter.', 'Wird mit dem Hauptwahlrad gewählt. „–“ speichert kein RAW.', { via: 'direct' }),
+  choice('RAW|RAW', '*– ; {raw} = Volle Sensordaten für die Bearbeitung am Computer. ; {craw} = CRAW: kleinere Datei als RAW.', 'Wird mit dem Hauptwahlrad gewählt. „–“ speichert kein RAW.', { via: 'direct' }),
   choice('^JPEG/HEIF|JPEG/HEIF', '– ; *{fine}L = 32,3 Megapixel, feine Kompression. ; {normal}L = 32,3 Megapixel, stärkere Kompression. ; {fine}M ; {normal}M ; {fine}S1 ; {normal}S1 ; ~S2|S2 = Kleinste Bildgröße.', 'Wird mit Schnellwahlrad 1 gewählt. Bei eingeschaltetem HDR PQ entsteht statt JPEG eine HEIF-Datei.', { via: 'direct' }),
 ], 'Legt Dateiformat, Pixelanzahl und Kompression der Fotos fest. RAW und JPEG/HEIF lassen sich einzeln oder zusammen aufnehmen.', { man: '4_0070', tags: 'raw, craw, jpeg, jpg, heif, heic, auflösung, megapixel, dateiformat, bildgröße, foto format' });
 
 const dualPixelRaw = choice('Dual Pixel RAW', disable, 'Speichert im RAW zusätzliche Informationen aus den geteilten Pixeln, die sich später in der Canon-Software auswerten lassen.',
-  { man: '4_0080', note: 'Wirkt nur bei Aufnahme in RAW oder CRAW. Nicht zusammen mit schnellen Reihenaufnahmen, Mehrfachbelichtung, Fokus-Bracketing oder HDR-Modus.', tags: 'dpraw' });
+  { man: '4_0080', note: 'Wirkt nur bei Aufnahme in RAW oder CRAW. Nicht zusammen mit schnellen Reihenaufnahmen, elektronischem Verschluss, Mehrfachbelichtung, Fokus-Bracketing oder HDR-Modus.', tags: 'dpraw' });
 
 const cropAspect = menu('{still}Ausschnitt-/Seitenverhältnis', [
   choice('^Format|Format', '*Vollformat = Ganze Sensorfläche, 3:2. ; 1,6x (Ausschnitt) = Mittlerer Bereich wie bei einer APS-C-Kamera. ; 1:1 (Seitenverhältnis) = Quadrat ; 4:3 (Seitenverhältnis) ; 16:9 (Seitenverhältnis)', 'Auswahl von Bildausschnitt oder Seitenverhältnis.', { via: 'direct' }),
@@ -1444,8 +1444,8 @@ const cropAspect = menu('{still}Ausschnitt-/Seitenverhältnis', [
 ], 'Wählt, welcher Teil des Sensors aufgenommen wird: Vollformat, 1,6-facher Ausschnitt oder ein anderes Seitenverhältnis.',
   { man: '4_0110', note: 'Mit RF-S- und EF-S-Objektiven gilt automatisch der 1,6-fache Ausschnitt.', tags: 'crop, aps-c, quadratisch, 16:9, 4:3, 1:1, bildformat, zuschneiden, aspect ratio' });
 
-const teleconverter = choice('Digital-Telekonv.', '*Aus ; ~2.0x|2.0x ; ~4.0x|4.0x', 'Vergrößert die Bildmitte digital auf das Zwei- oder Vierfache, ohne die Pixelanzahl der Datei zu verkleinern.',
-  { man: '4_0130', note: 'Nicht mit RAW-Aufnahme.', tags: 'digitalzoom foto, telekonverter, vergrößerung, zoom' });
+const teleconverter = choice('Digital-Telekonv.', '*Aus ; ~2.0x|2.0x ; ~4.0x|4.0x', 'Vergrößert die Bildmitte digital auf das Zwei- oder Vierfache. Stärkere Vergrößerung mindert die Bildqualität.',
+  { man: '4_0130', note: 'Nicht mit RAW-Aufnahme. Beim 1,6-fachen Ausschnitt gelten andere Stufen.', tags: 'digitalzoom foto, telekonverter, vergrößerung, zoom' });
 
 // ---------- Belichtung ----------
 const aeb = menu('Beli.korr./AEB', [
@@ -1466,11 +1466,11 @@ const isoStill = menu('{still}ISO-Empfindl. Einstellungen', [
   ], 'Grenzen, in denen die ISO-Automatik wählen darf. Standard ist 100 bis 12800.', { tags: 'auto iso, iso automatik begrenzen, iso limit' }),
   menu('Längste Verschl.zeit', [
     range('Auto', [-3, 3, 0], 'Kamera richtet sich nach der Brennweite; hier lässt sie sich langsamer (−) oder schneller (+) einstellen.', { unit: 'Stufen' }),
-    choice('Manuell', '~1/8000|1/8000 ; ~1/4000|1/4000 ; ~1/2000|1/2000 ; ~1/1000|1/1000 ; ~1/500|1/500 ; ~1/250|1/250 ; *~1/125|1/125 ; ~1/60|1/60 ; ~1/30|1/30 ; ~1/15|1/15 ; ~1/8|1/8 ; ~1/4|1/4 ; ~0"5|0"5 ; ~1"|1"', 'Feste Zeit, die die ISO-Automatik möglichst nicht unterschreitet.', { note: 'Der vorgewählte Wert ist ein Beispiel; das Handbuch nennt keinen Standardwert.' }),
+    choice('Manuell', '~1/8000|1/8000 ; ~1/4000|1/4000 ; ~1/2000|1/2000 ; ~1/1000|1/1000 ; ~1/500|1/500 ; ~1/250|1/250 ; *~1/125|1/125 ; ~1/60|1/60 ; ~1/30|1/30 ; ~1/15|1/15 ; ~1/8|1/8 ; ~1/4|1/4 ; ~0"5|0"5 ; ~1"|1"', 'Feste Grenze: Bei ISO-Automatik wird möglichst nicht länger belichtet als hier eingestellt.', { note: 'Der vorgewählte Wert ist ein Beispiel; das Handbuch nennt keinen Standardwert.' }),
   ], 'Verhindert, dass bei ISO-Automatik in P und Av zu lange Verschlusszeiten entstehen.', { tags: 'mindestverschlusszeit, minimale verschlusszeit, längste belichtungszeit, min shutter speed' }),
 ], 'Alle ISO-Einstellungen für Fotos: Wert, erlaubter Bereich, Grenzen der Automatik und längste Verschlusszeit.', { man: '4_0180', tags: 'iso, auto iso, iso auto, iso automatik, lichtempfindlichkeit, rauschen' });
 
-const antiFlicker = choice('Anti-Flacker-Aufn', disable, 'Löst bei flackerndem Kunstlicht genau dann aus, wenn die Lampe am hellsten ist. Bilder einer Serie werden dadurch gleichmäßig hell.', { man: '4_0210', note: 'Für 100 oder 120 Hz Flackern (übliche Leuchtstofflampen). Gegen schnell flackernde LED hilft die HF-Anti-Flacker-Aufnahme.', tags: 'flimmern, flackern, kunstlicht, leuchtstoffröhre, sporthalle, banding' });
+const antiFlicker = choice('Anti-Flacker-Aufn', disable, 'Löst bei flackerndem Kunstlicht in Momenten aus, in denen das Flackern Helligkeit und Farbe weniger stört.', { man: '4_0210', note: 'Für 100 oder 120 Hz Flackern (übliche Leuchtstofflampen). Gegen schnell flackernde LED hilft die HF-Anti-Flacker-Aufnahme.', tags: 'flimmern, flackern, kunstlicht, leuchtstoffröhre, sporthalle, banding' });
 
 const hfAntiFlicker = menu('HF-Anti-Flacker-Aufnahme', [
   choice('HF-Anti-Flacker-Aufnahme', disable, 'Erlaubt sehr feine Schritte der Verschlusszeit, damit Streifen durch LED-Licht verschwinden.'),
@@ -1484,7 +1484,7 @@ const flash = menu('Steuerung externes Speedlite', [
   choice('E-TTL-Balance', 'Prior. Umgebung = Weniger Blitz, natürliche Lichtstimmung. ; *Standard ; Priorität Blitz = Blitz ist Hauptlicht, weniger Schatten.', 'Verhältnis zwischen Umgebungslicht und Blitz.'),
   choice('E-TTL II Mess.', '*Mehrf (Gesicht) ; Mehrfeld ; Integral = Mittelt über das ganze Bild.', 'Messverfahren für die automatische Blitzbelichtung.'),
   choice('Kontin.Blitzstrg', '*E-TTL jede Aufn. = Für jedes Bild der Serie neu messen. ; E-TTL 1. Aufn. = Nur vor dem ersten Bild messen, gut bei unverändertem Ausschnitt.', 'Blitzmessung bei Reihenaufnahmen.'),
-  choice('Geschw.-Prior. synch.', disable, 'Mehr Tempo bei Reihenaufnahmen mit Blitz.', { note: 'Nur mit Blitzgeräten, die diese Funktion unterstützen.' }),
+  choice('Geschw.-Prior. synch.', disable, 'Erlaubt eine kürzere Synchronzeit als sonst: 1/320 Sekunde bei Vollformat, 1/400 beim 1,6-fachen Ausschnitt.', { note: 'Wirkt nicht beim Auslöser-Modus „Mechanisch“. Nur mit Blitzgeräten, die diese Funktion unterstützen, im Blitzmodus E-TTL II und bei manchen auch bei manuellem Blitz.', tags: 'blitzsynchronzeit' }),
   choice('Langzeitsyncr.', '1/250-30Sek. automatisch = Hintergrund wird mitbelichtet, Stativ sinnvoll. ; *1/250-1/60Sek. automatisch = Verhindert Verwackeln. ; 1/250 Sek. (fest) = Immer kürzeste Synchronzeit.', 'Verschlusszeit bei Blitzaufnahmen in Av und P.', { tags: 'blitzsynchronzeit, synchronzeit, slow sync' }),
   menu('Blitzfunktion Einstellungen', [
     choice('Blitzmodus', '*E-TTL II-Blitzmessung = Automatische Blitzleistung. ; Manueller Blitz ; ~MULTI (Stroboskopblitz)|MULTI (Stroboscopic flash)', 'Betriebsart des Blitzes. Je nach Blitzgerät kommen weitere Modi dazu.', { partial: true }),
@@ -1499,9 +1499,9 @@ const flash = menu('Steuerung externes Speedlite', [
     action('Blitzeinstellungen löschen', 'Setzt die Blitzfunktionen auf Standard zurück.'),
     action('Alle Speedlite C.Fn´s lösch.', 'Setzt die Individualfunktionen des Blitzes zurück.'),
   ], 'Blitzeinstellungen zurücksetzen.'),
-], 'Alle Einstellungen für einen aufgesteckten Canon-Blitz.', { man: '4_0810', tags: 'blitz, speedlite, aufsteckblitz, flash, ettl, hss' });
+], 'Alle Einstellungen für einen aufgesteckten Canon-Blitz.', { man: '4_0820', tags: 'blitz, speedlite, aufsteckblitz, flash, ettl, hss' });
 
-const metering = choice('Messmethode', '*Mehrfeldmessung = Universell, berücksichtigt das ganze Bild und das fokussierte Motiv. ; Selektivmessung = Misst einen kleinen Bereich in der Bildmitte. ; Spotmessung = Misst einen sehr kleinen Punkt in der Mitte. ; Mittenbetonte Messung = Mittelt das ganze Bild, die Mitte zählt stärker.',
+const metering = choice('Messmethode', '*Mehrfeldmessung = Universell, auch für Motive im Gegenlicht. ; Selektivmessung = Misst einen kleinen Bereich in der Bildmitte. ; Spotmessung = Misst einen sehr kleinen Punkt in der Mitte. ; Mittenbetonte Messung = Mittelt das ganze Bild, die Mitte zählt stärker.',
   'Bestimmt, welcher Bereich des Bildes für die automatische Belichtung zählt.', { man: '4_0230', tags: 'belichtungsmessung, spotmessung, messfeld' });
 
 const detectPriorityAe = choice('Erkenn. Prio. AE während AF', enable, 'Belichtet bevorzugt auf das erkannte Motiv, zum Beispiel ein Gesicht.', { man: '4_0240', note: 'Bei Fotos nur mit Mehrfeldmessung.', tags: 'gesicht belichten, belichtung gesicht' });
@@ -1523,7 +1523,7 @@ const styleDetails = [
 const cpParam = (name, min, max, def, desc) => range(name, [min, max, def], desc);
 const cpNote = { note: 'Das Handbuch nennt für diesen Wert keinen Standard; hier steht die Mitte.' };
 const cpArea = area => [
-  range(`Area ${area} Setting Phase`, [0, 31, 0], `Farbphase des Bereichs ${area}.`, cpNote),
+  range(`Area ${area} Setting Phase`, [0, 31, 16], `Farbphase des Bereichs ${area}.`, cpNote),
   range(`Area ${area} Setting Chroma`, [0, 31, 16], `Farbsättigung des Bereichs ${area}.`, cpNote),
   range(`Area ${area} Setting Area`, [0, 31, 16], `Farbumfang des Bereichs ${area}.`, cpNote),
   range(`Area ${area} Setting Y Level`, [0, 31, 16], `Helligkeit des Bereichs ${area}.`, cpNote),
@@ -1541,18 +1541,18 @@ const customPictureEdit = menu('Datei {CP} bearb.', [
     action('Registr.', 'Lädt eine LUT im Format .cube von der Karte.'),
     action('Löschen', 'Entfernt die registrierte LUT.'),
   ], 'LUT-Dateien auf die Kamera holen.', { tags: 'lut laden, lut importieren, cube' }),
-  choice('HLG Color', '*BT.2100 ; Vivid = Kräftigere Farben.', 'Farbwiedergabe bei HLG.', { note: 'Nur bei HLG mit BT.2020.' }),
+  choice('HLG Color', '*BT.2100 ; Vivid = Farben nach der „traditional color“ aus ITU-R BT.2390.', 'Farbwiedergabe bei HLG.', { note: 'Nur bei HLG mit BT.2020.' }),
   menu('Black', ['Master Pedestal', 'Master Black Red', 'Master Black Green', 'Master Black Blue'].map((n, i) => cpParam(n, -50, 50, 0, i ? 'Gleicht einen Farbstich im Schwarz aus.' : 'Hebt oder senkt den Schwarzwert.')), 'Schwarzwert.', { note: 'Nicht bei Canon Log 3.' }),
   menu('Black Gamma', [cpParam('Level', -50, 50, 0, 'Höhe der unteren Gammakurve.'), cpParam('Range', -20, 50, 0, 'Breite des Bereichs um den Punkt.'), range('Point', [-20, 50, 0], 'Lage des Scheitelpunkts.', { note: 'Zahlenbereich im Handbuch nicht eindeutig angegeben.' })], 'Formt die Gammakurve in den Schatten.', { note: 'Nur bei BT.709 Standard.' }),
   menu('Low Key Saturation', [choice('Activate', '*~Off|Off ; ~On|On', 'Schaltet die Anpassung ein.'), cpParam('Level', -50, 50, 0, 'Stärke der Anpassung.')], 'Farbsättigung in dunklen Bereichen.'),
-  menu('Knee', [choice('Activate', '~Off|Off ; *~On|On', 'Schaltet die Anpassung ein.'), cpParam('Slope', -35, 50, 0, 'Neigung oberhalb des Kniepunkts.'), range('Point', [50, 109, 95], 'Lage des Kniepunkts.', cpNote), cpParam('Saturation', -10, 10, 0, 'Farbsättigung in hellen Bereichen.')], 'Bewahrt Zeichnung in den Lichtern.', { note: 'Nur bei BT.709 Standard.' }),
+  menu('Knee', [choice('Activate', '~Off|Off ; *~On|On', 'Schaltet die Anpassung ein.'), cpParam('Slope', -35, 50, 0, 'Neigung oberhalb des Kniepunkts.'), range('Point', [50, 109, 80], 'Lage des Kniepunkts.', cpNote), cpParam('Saturation', -10, 10, 0, 'Farbsättigung in hellen Bereichen.')], 'Bewahrt Zeichnung in den Lichtern.', { note: 'Nur bei BT.709 Standard.' }),
   menu('Sharpness', [cpParam('Level', -10, 50, 0, 'Stärke der Kantenschärfe.'), cpParam('Detail Frequency', -8, 8, 0, 'Feinheit der geschärften Kanten.'), cpParam('Coring Level', -30, 50, 0, 'Unterdrückt das Schärfen von Rauschen.'), cpParam('Limit', -50, 50, 0, 'Begrenzt die Kantenschärfung.')], 'Schärfe des Videobilds.'),
   menu('Noise Reduction', [choice('Automatic', '~Off|Off ; *~On|On', 'Kamera regelt die Rauschminderung selbst.'), range('Spatial Filter', [0, 12, 0], 'Weichzeichnender Rauschfilter, 0 = aus.'), range('Frame Correlation', [0, 3, 0], 'Vergleicht aufeinanderfolgende Bilder, 0 = aus. Bewegte Motive können nachziehen.')], 'Rauschminderung im Video.'),
-  menu('Skin Detail', [choice('Effect Level', '*~Off|Off ; ~Low|Low ; ~Middle|Middle ; ~High|High', 'Stärke der Hautglättung.'), cpParam('Hue', -16, 16, 0, 'Farbton der erkannten Haut.'), ...['Chroma', 'Area', 'Y Level'].map(n => range(n, [0, 31, 16], 'Grenzt den erkannten Hautton ein.', cpNote))], 'Glättet Haut im Video.', { tags: 'hautglättung video, beauty' }),
+  menu('Skin Detail', [choice('Effect Level', '*~Off|Off ; ~Low|Low ; ~Middle|Middle ; ~High|High', 'Stärke der Hautglättung.'), cpParam('Hue', -16, 16, 0, 'Farbton der erkannten Haut.'), ...[['Chroma', 'Sättigung'], ['Area', 'Farbumfang'], ['Y Level', 'Helligkeit']].map(([n, what]) => range(n, [0, 31, 16], `${what} des Hauttons, der erkannt werden soll.`, cpNote))], 'Glättet Haut im Video.', { tags: 'hautglättung video, beauty' }),
   menu('Color Matrix Tuning', [cpParam('Gain', -50, 50, 0, 'Farbintensität.'), cpParam('Phase', -18, 18, 0, 'Farbton insgesamt.'), ...['R-G', 'R-B', 'G-R', 'G-B', 'B-R', 'B-G'].map(n => cpParam(n, -50, 50, 0, 'Verschiebt einzelne Farbtöne gegeneinander.'))], 'Feinabstimmung der Farben.'),
   menu('Color Correction', [choice('Select Area', '*~Off|Off ; ~Area A|Area A ; ~Area B|Area B ; ~Area A&B|Area A&B', 'Welche Farbbereiche korrigiert werden.'), ...cpArea('A'), ...cpArea('B')], 'Korrigiert gezielt zwei Farbbereiche.'),
   menu('Other Functions', [choice('Over 100%', '*Through = Unverändert ausgeben. ; Press = Auf 100 % stauchen. ; Clip = Abschneiden.', 'Umgang mit Signalen über 100 %.')], 'Weitere Signalverarbeitung.', { note: 'Nur bei BT.709 Standard.' }),
-], 'Alle Bildparameter der gewählten Custom-Picture-Datei. Die Bezeichnungen sind auf der Kamera auch im deutschen Menü englisch.', { note: 'C1 bis C6 sind ab Werk geschützt.' });
+], 'Alle Bildparameter der gewählten Custom-Picture-Datei. Die Bezeichnungen sind auf der Kamera auch im deutschen Menü englisch.', { note: 'Geschützte Dateien erst über „Schützen“ freigeben. Das Handbuch zeigt C1 bis C4 mit Schutzsymbol.' });
 
 const cpFiles = ['C1: Canon 709', 'C2: Canon Log 2', 'C3: Canon Log 3', 'C4: PQ', 'C5: HLG', 'C6: BT.709 Standard', ...Array.from({ length: 14 }, (_, i) => `C${i + 7}: User${String(i + 7).padStart(2, '0')}`)]
   .map((name, i) => `${i ? '' : '*'}~${name}|${name}`).join(' ; ');
@@ -1577,13 +1577,14 @@ const clarity = range('Klarheit', [-4, 4, 0], 'Kontrast an Kanten: Minus wirkt w
 const hdrPq = choice('{pic-style}HDR-Aufnahme (PQ)', '*Deaktiv. ; HDR PQ', 'Nimmt Fotos und Movies mit PQ-Gammakurve für HDR-Bildschirme auf.', { man: '4_0290', note: 'Bei Movies nicht mit XF-AVC S YCC420 8 bit.', tags: 'hdr, pq, heif' });
 const limitBrightness = desc => choice('Limit max.Helligk.', '*Deaktiv. ; 1000 Nits', desc, { note: 'Nur bei eingeschaltetem HDR PQ.' });
 
+const dynOnly = { note: 'Nur bei „Dyn. Bereich“.' };
 const hdrMode = menu('{hdr-mode}HDR-Modus', [
-  choice('{hdr-mode}HDR-Mod.-Aufn.', '*Aus ; Beweg. Motiv = Eine Auslösung, geeignet für Bewegung. ; Dyn. Bereich = Drei Aufnahmen, größter Dynamikumfang.', 'Art der HDR-Aufnahme.', { main: true }),
-  choice('Dynamikbereich', '*Autom. = Richtet sich nach dem Motiv.', 'Wie stark der Dynamikumfang erweitert wird.', { note: 'Nur bei „Dyn. Bereich“.', partial: true }),
+  choice('{hdr-mode}HDR-Mod.-Aufn.', '*Aus ; Beweg. Motiv = Für Motive in Bewegung. ; Dyn. Bereich = Für Landschaft und Stillleben, verbindet drei verschieden helle Aufnahmen.', 'Art der HDR-Aufnahme.', { main: true }),
+  choice('Dynamikbereich', '*Autom. = Richtet sich nach dem Motiv.', 'Wie stark der Dynamikumfang erweitert wird.', { ...dynOnly, partial: true }),
   limitBrightness('Begrenzt die maximale Helligkeit auf etwa 1000 Nits.'),
-  choice('HDR fortsetzen', '*Nur 1 Aufn. = Danach schaltet sich HDR ab. ; Jede Aufn.', 'HDR für ein Bild oder dauerhaft.'),
-  choice('Auto Bildabgleich', enable, 'Richtet freihändig aufgenommene Bilder aneinander aus.'),
-  choice('Quellbild. speich', 'Alle Bilder ; *Nur HDR-Bld.', 'Ob die Einzelbilder ebenfalls gespeichert werden.'),
+  choice('HDR fortsetzen', '*Nur 1 Aufn. = Danach schaltet sich HDR ab. ; Jede Aufn.', 'HDR für ein Bild oder dauerhaft.', dynOnly),
+  choice('Auto Bildabgleich', enable, 'Richtet freihändig aufgenommene Bilder aneinander aus.', dynOnly),
+  choice('Quellbild. speich', 'Alle Bilder ; *Nur HDR-Bld.', 'Ob die Einzelbilder ebenfalls gespeichert werden.', dynOnly),
 ], 'Verbindet mehrere Belichtungen zu einem Foto mit mehr Zeichnung in Lichtern und Schatten.', { man: '4_0310', note: 'Nicht zusammen mit Dual Pixel RAW und einigen anderen Funktionen.', tags: 'hdr, dynamikumfang' });
 
 const hdrMovie = menu('{hdr-movie-shooting}HDR-Movie-Modus', [
@@ -1594,9 +1595,9 @@ const hdrMovie = menu('{hdr-movie-shooting}HDR-Movie-Modus', [
 ], 'Movies mit erhaltener Zeichnung in kontrastreichen Szenen.', { man: '4_0300', note: 'ISO wird dabei automatisch zwischen 400 und 12800 gewählt.', tags: 'hdr video, dynamikumfang' });
 
 const alo = menu('Autom. Belichtungsoptimierung', [
-  choice('~Stärke|Level', 'Deaktiv. ; Gering ; *Standard ; ~Stark|High', 'Stärke der Aufhellung.', { id: 'shooting.alo.staerke', via: 'direct' }),
+  choice('~Stärke|Level', 'Deaktiv. ; Gering ; *Standard ; ~Stark|High', 'Stärke der Korrektur.', { id: 'shooting.alo.staerke', via: 'direct' }),
   choice('~Deakt. im Modus: M o. B|Disabled in M or B modes', '~Nein|No ; *~Ja|Yes', 'Mit INFO umschaltbar: schaltet die Optimierung in M und B automatisch ab.', { via: 'info' }),
-], 'Hellt zu dunkle oder kontrastreiche Bilder automatisch auf.', { man: '4_0320', tags: 'alo, auto lighting optimizer, schatten aufhellen', id: 'shooting.alo' });
+], 'Korrigiert zu dunkle Bilder und Bilder mit zu geringem oder zu hohem Kontrast automatisch.', { man: '4_0320', tags: 'alo, auto lighting optimizer, schatten aufhellen', id: 'shooting.alo' });
 
 const highlightTone = menu('Tonwert Priorität', [
   choice('~Tonwert Priorität|Highlight tone priority', '*Deaktiv. ; Aktivieren = D+ ; Erweitert = D+2, noch stärker.', 'Stärke des Lichterschutzes.', { id: 'shooting.tonwert.stufe', via: 'direct' }),
@@ -1613,22 +1614,23 @@ const wbShift = [
 ];
 const wbExtra = { man: '4_0340', tags: 'wb, awb, kelvin, farbtemperatur, farbstich, graukarte, manueller weißabgleich' };
 const wbStill = menu('Weißabgleich-Einstellung', [whiteBalance, customWb,
-  menu('WB-Korr.einst.', [...wbShift, range('^Bracketing|Bracketing', [0, 3, 0], 'Drei Bilder mit verschiedener Farbabstimmung aus einer Aufnahme.', { via: 'direct' })], 'Feinkorrektur und Weißabgleichsreihe.'),
+  menu('WB-Korr.einst.', [...wbShift, range('^Bracketing|Bracketing', [0, 3, 0], 'Drei Bilder mit verschiedener Farbabstimmung aus einer Aufnahme.', { via: 'direct' })], 'Feinkorrektur und Weißabgleichsreihe.', { man: '4_0350' }),
 ], 'Alles rund um den Weißabgleich: Voreinstellungen, Messung einer weißen Fläche und Feinkorrektur.', wbExtra);
 const wbMovie = menu('Weißabgleich-Einstellung', [whiteBalance, customWb,
-  menu('WB-Korrektur', wbShift, 'Feinkorrektur für Movies.'),
+  menu('WB-Korrektur', wbShift, 'Feinkorrektur für Movies.', { man: '4_0350' }),
   choice('Shockless WB', offOn, 'Blendet sanft über, wenn der Weißabgleich während der Aufnahme geändert wird.'),
   choice('AWB-Reaktion', 'Niedrig ; *Normal ; Hoch', 'Wie schnell der automatische Weißabgleich beim Filmen folgt.'),
 ], 'Weißabgleich für Movies, dazu sanfte Übergänge und Tempo der Automatik.', wbExtra);
 
+const dloOff = { note: 'Nur sichtbar, wenn die digitale Objektivoptimierung aus ist.' };
 const lensCorrection = still => menu('ObjektivAberrationskorrektur', [
   choice('Vignettierungskorr.', enable, 'Hellt abgedunkelte Bildecken auf.', { tags: 'vignette, dunkle ecken' }),
   choice('Verzeichnungskorr.', disable, 'Begradigt gebogene Linien. Der Bildausschnitt kann etwas kleiner werden.', { tags: 'verzerrung, distortion' }),
   still
     ? choice('Dig. Objektivoptimierung', 'Deaktiv. ; *Standard ; Hoch = Stärker, dafür langsamer.', 'Rechnet Abbildungsfehler, Beugung und den Einfluss des Tiefpassfilters heraus.', { tags: 'dlo' })
     : choice('Focus-Breathing-Korrektur', disable, 'Hält den Bildausschnitt konstant, wenn sich der Fokus verlagert.', { note: 'Erfordert eingeschaltete Verzeichnungskorrektur und ein unterstütztes Objektiv.', tags: 'focus breathing, fokus atmen' }),
-  choice('Farbfehlerkorrektur', enable, 'Entfernt Farbsäume an Kanten.', { note: 'Nur sichtbar, wenn die digitale Objektivoptimierung aus ist.', tags: 'farbsaum, chromatische aberration' }),
-  choice('Beugungskorrektur', enable, 'Gewinnt bei stark geschlossener Blende Schärfe zurück.', { note: 'Nur sichtbar, wenn die digitale Objektivoptimierung aus ist.' }),
+  choice('Farbfehlerkorrektur', enable, 'Entfernt Farbsäume an Kanten.', { ...(still && dloOff), tags: 'farbsaum, chromatische aberration' }),
+  choice('Beugungskorrektur', enable, 'Gewinnt bei stark geschlossener Blende Schärfe zurück.', { ...(still && dloOff) }),
 ], 'Gleicht typische Objektivfehler in der Kamera aus.', { man: '4_0360', tags: 'vignettierung, verzeichnung, objektivkorrektur, dlo' });
 
 const longNoise = choice('Rauschred. bei Langzeitbel.', '*Deaktiv. ; Autom. = Nur wenn Rauschen erkannt wird. ; Aktivieren = Immer ab 1 Sekunde.', 'Vermindert Bildrauschen bei Belichtungen ab 1 Sekunde. Die Verarbeitung dauert etwa so lange wie die Belichtung.', { man: '4_0370', tags: 'dunkelbild, hot pixel, astro, nachtaufnahme' });
@@ -1642,7 +1644,7 @@ const multiExposure = menu('Mehrfachbelichtg.', [
   range('Anzahl Belichtg.', [2, 9, 2], 'Wie viele Bilder übereinandergelegt werden.'),
   choice('Quellbild. speich', '*Alle Bilder ; Nur Ergebnis', 'Ob die Einzelbilder ebenfalls gespeichert werden.'),
   choice('Mehrf.bel. forts.', '*Nur 1 Aufn. ; Fortlaufend', 'Einmalig oder dauerhaft.'),
-  action('Bildauswahl Mehrfachbelichtung', 'Ein vorhandenes RAW-Bild als erstes Bild verwenden.'),
+  action('Bildauswahl Mehrfachbelichtung', 'Ein vorhandenes JPEG-Bild von der Karte als erstes Bild verwenden.', { note: 'Nicht wählbar: RAW, HEIF, JPEG in M, S1 oder S2, Bilder mit anderem Seitenverhältnis als Vollformat oder 1,6x und Bilder anderer Kameras.' }),
 ], 'Legt zwei bis neun Aufnahmen zu einem Bild übereinander.', { man: '4_0440', tags: 'doppelbelichtung, multiple exposure' });
 
 const focusBracketing = menu('Fokus-Bracketing', [
@@ -1672,7 +1674,7 @@ const bulbTimer = menu('Langzeitb.-Timer', [
 ], 'Stellt die Dauer einer Langzeitbelichtung vorher ein, ohne den Auslöser zu halten.', { man: '4_0480', note: 'Nur im Modus B (Bulb), sonst abgeblendet.', tags: 'bulb, langzeitbelichtung, nachtaufnahme, astro' });
 
 const silentShutter = choice('Funktion Leiser Auslöser', onOff, 'Schaltet Auslösegeräusch, Piepton, Blitz und AF-Hilfslicht gemeinsam ab.', { man: '4_0490', note: 'Nutzt den elektronischen Verschluss; schnelle Bewegungen können verzerrt erscheinen.', tags: 'lautlos, geräuschlos, leise, stumm, silent' });
-const shutterMode = choice('Auslöser-Modus', 'Mechanisch ; *Elek.1.Verschl. = Leiser, weniger Erschütterung. ; Elektronisch{es} = Lautlos und am schnellsten, Bewegungen können sich verzerren.', 'Wie der Verschluss arbeitet.', { man: '4_0500', tags: 'mechanischer verschluss, elektronischer verschluss, efcs, verschluss, rolling shutter, lautlos' });
+const shutterMode = choice('Auslöser-Modus', 'Mechanisch ; *Elek.1.Verschl. = Kann Verwacklungen durch Erschütterung mindern, erlaubt eine kürzere Blitzsynchronzeit. ; Elektronisch{es} = Leiser und erschütterungsärmer, erlaubt die kürzesten Zeiten. Bewegungen können sich verzerren.', 'Wie der Verschluss arbeitet.', { man: '4_0500', tags: 'mechanischer verschluss, elektronischer verschluss, efcs, verschluss, rolling shutter, lautlos' });
 const releaseNoCard = choice('Auslöser ohne Karte betätigen', enable, 'Bei „Deaktiv.“ löst die Kamera ohne Speicherkarte nicht aus. So fällt eine vergessene Karte sofort auf.', { man: '4_0510', tags: 'ohne speicherkarte, karte vergessen' });
 
 // ---------- Assistenz ----------
@@ -1691,7 +1693,7 @@ const imageReview = menu('Bildrückschau', [
   choice('Rückschauzeit', '~Aus|Off ; *2 Sek. ; 4 Sek. ; 8 Sek. ; Halten = So lange, bis der Bildschirm nach der Zeit im Stromsparmodus ausgeht.', 'Wie lange ein Foto nach der Aufnahme gezeigt wird.'),
   choice('Sucheranzeige', disable, 'Zeigt die Rückschau auch im Sucher.'),
 ], 'Zeigt das Foto direkt nach der Aufnahme an.', { man: '4_0590', tags: 'bild nach aufnahme anzeigen, vorschau, review, rückschau ausschalten' });
-const highSpeedDisplay = choice('{shooting-high2}Schnellanzeige', 'Aktivieren ; *Deaktiv.', 'Wechselt bei schnellen Serien zwischen aufgenommenem Bild und Livebild, damit sich Motive leichter verfolgen lassen.', { man: '4_0600', note: 'Nur mit Reihenaufnahme „hohe Geschwindigkeit“. Nicht mit simuliertem optischem Sucher und nur bei bestimmten Einstellungen von „Simulation anzeigen“.' });
+const highSpeedDisplay = choice('{shooting-high2}Schnellanzeige', 'Aktivieren ; *Deaktiv.', 'Wechselt bei schnellen Serien zwischen aufgenommenem Bild und Livebild, damit sich Motive leichter verfolgen lassen.', { man: '4_0600', note: 'Nur mit Reihenaufnahme „hohe Geschwindigkeit“ und nicht mit elektronischem Verschluss. Nicht mit simuliertem optischem Sucher und nur bei bestimmten Einstellungen von „Simulation anzeigen“.' });
 const simulation = choice('Simulation anzeigen', 'Belichtung + Schärfentiefe ; *Belichtung = Livebild zeigt die spätere Helligkeit (Exp.SIM). ; Aufn. nur bei {dof} Schärfentiefe = Simulation nur, solange die Taste gedrückt ist. ; Deaktiv. = Livebild immer gut sichtbar hell, praktisch mit Studioblitz.', 'Ob das Livebild Belichtung und Schärfentiefe der Aufnahme zeigt.', { man: '4_0610', tags: 'belichtungssimulation, exp sim, livebild zu dunkel, studioblitz' });
 const ovfSim = choice('Opt.Sucher simul.', onOff, 'Zeigt im Sucher und auf dem Bildschirm ein natürliches Bild wie bei einem optischen Sucher.', { man: '4_0620', note: 'Belichtung und Farben weichen dann von der Aufnahme ab.', tags: 'ovf, optischer sucher' });
 const viewAssist = menu('{still}{mov}{playback} HDR/C.Log View Assist.', [
@@ -1716,11 +1718,11 @@ const shootingInfo = still => menu('Anzeige Aufn.info', [
   ], 'Welche Helligkeitsanzeige beim Aufnehmen erscheint.', { tags: 'histogramm, waveform' }),
   choice('El.Wasserw. Größe', '*Groß ; Klein', 'Größe der elektronischen Wasserwaage.', { tags: 'wasserwaage, horizont' }),
   ...(still
-    ? [choice('Fr. Sp.platz Karte (%) Anz.', offOn, 'Zeigt freien Kartenspeicher in Prozent.', { tags: 'speicherplatz, restspeicher' })]
+    ? [choice('Fr. Sp.platz Karte (%) Anz.', offOn, 'Zeigt freien Kartenspeicher in Prozent.', { note: 'Beim Fotografieren und beim Schreiben auf die Karte steht dort stattdessen die Zahl der möglichen Aufnahmen.', tags: 'speicherplatz, restspeicher' })]
     : [choice('Aufn.schwerpunkt', '*Ein ; Aus', 'Roter Rahmen während der Movie-Aufnahme.', { tags: 'roter rahmen, rec rahmen' }),
       menu('Seitenverh.marker-Einstell.', ['Marker 1', 'Marker 2'].map(n => choice(n, '*Aus ; ~1:1|1:1 ; ~4:5|4:5 ; ~5:4|5:4 ; ~9:16|9:16 ; ~4:3|4:3', 'Rahmen für das spätere Bildformat, zum Beispiel 9:16 für Hochkant-Videos.', { partial: true })), 'Bis zu zwei Hilfsrahmen für den späteren Zuschnitt.', { tags: 'hochkant, reels, tiktok, 9:16, marker' })]),
   menu('Objektiv-Info anzg.', [
-    choice('Fokusentfern.anzg.', '*~Im MF-Modus|In MF mode', 'Entfernungsskala bei RF-Objektiven.', { partial: true, tags: 'entfernungsskala, fokusdistanz' }),
+    choice('Fokusentfern.anzg.', '*~Im MF-Modus|In MF mode', 'Entfernungsskala bei RF- und RF-S-Objektiven.', { partial: true, tags: 'entfernungsskala, fokusdistanz' }),
     choice('Brennweite anzeig.', enable, 'Zeigt die eingestellte Brennweite.'),
     info('Variab. SA-Betrag', 'Korrekturwert bei Objektiven mit Steuerung der sphärischen Aberration.', { note: 'Nur mit passendem Objektiv, sonst abgeblendet.' }),
   ], 'Angaben zum Objektiv einblenden.'),
@@ -1759,10 +1761,10 @@ const audioSettings = menu('Audioeinst.', [
     choice('Dämpfung', offOn, 'Verhindert Übersteuern bei lautem Ton.'),
     choice('Mikrofonrichtung', '*~STEREO 90°|STEREO 90°', 'Richtcharakteristik des Mikrofons.', { partial: true })], 'Mikrofon am Multifunktions-Zubehörschuh.', { note: 'Nur mit passendem Mikrofon, zum Beispiel dem DM-E1D.', tags: 'blitzschuh mikrofon, dm-e1d' }),
 ], 'Pegel, Wind- und Rauschfilter für jede Mikrofonquelle.', { man: '4_0140#Shooting_0140_3', tags: 'mikrofon, tonpegel, aufnahmepegel, windfilter, lautstärke aufnahme, mic, gain' });
-const audioStatus = info('Audiostatus', 'Übersicht über Kanäle, Pegel und Filter der laufenden Toneinstellungen.', { man: '4_0140#Shooting_0140_10' });
+const audioStatus = info('Audiostatus', 'Zeigt unter anderem das aktive Mikrofon, die Kanäle und die Lautstärke am Kopfhörer.', { man: '4_0140#Shooting_0140_10' });
 
 const isoMovie = menu('{mov}ISO-Empfindl. Einstellungen', [
-  choice('ISO-Empfindlichk.', '*~Automatisch|Auto ; ~100|100 ; ~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800 ; ~25600|25600', 'Fester ISO-Wert oder Automatik.', { note: 'Nur im Movie-Modus M, sonst abgeblendet.' }),
+  choice('ISO-Empfindlichk.', '*~Automatisch|Auto ; ~100|100 ; ~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800 ; ~25600|25600', 'Fester ISO-Wert oder Automatik.', { note: 'Nur in den Movie-Modi M und S&F M, sonst abgeblendet.' }),
   menu('ISO-Bereich', [
     choice('Minimum', '*~100|100 ; ~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800', 'Kleinster manuell wählbarer Wert.', { via: 'direct' }),
     choice('Maximum', '~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800 ; *~25600|25600 ; ~H(51200)|H(51200) ; ~H(102400)|H(102400)', 'Größter manuell wählbarer Wert.', { via: 'direct' }),
@@ -1770,14 +1772,14 @@ const isoMovie = menu('{mov}ISO-Empfindl. Einstellungen', [
   choice('Max. für Auto', '~6400|6400 ; ~12800|12800 ; *~25600|25600 ; ~H(51200)|H(51200) ; ~H(102400)|H(102400)', 'Obere Grenze der ISO-Automatik bei Movies.', { tags: 'auto iso limit video' }),
   choice('{time-lapse}Max. für Auto', '~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; *~12800|12800 ; ~25600|25600', 'Obere Grenze der ISO-Automatik bei Zeitraffer-Movies.'),
 ], 'ISO-Einstellungen für Movies.', { man: '4_0170', tags: 'iso, iso video, auto iso' });
-const slowShutter = choice('{mov} Langzeitautomatik', enable, 'Verlängert bei wenig Licht die Verschlusszeit automatisch. Das Bild wird heller, Bewegungen verwischen stärker.', { man: '4_0200', note: 'Wirkt bei Movie-Automatik und Bildraten von 50 oder 59,94 Bildern/s.', tags: 'slow shutter, dunkel filmen' });
+const slowShutter = choice('{mov} Langzeitautomatik', enable, 'Verlängert bei wenig Licht die Verschlusszeit automatisch. Das Bild wird heller, Bewegungen verwischen stärker.', { man: '4_0200', note: 'Wirkt bei Movie-Automatik und Movie Av mit Bildraten von 50 oder 59,94 Bildern/s.', tags: 'slow shutter, dunkel filmen' });
 const autoLevel = choice('{mov}Aut.Wass.w.', 'Aktivieren ; *Deaktiv.', 'Hält den Horizont beim Filmen automatisch gerade.', { man: '4_0540', note: 'Digital-IS muss auf „Aus“ stehen.', tags: 'horizont, wasserwaage video, schiefes bild, horizontausgleich, auto level' });
 
 const keepAssist = choice('Kreativass.-Daten behalten', disable, 'Merkt sich die Effekte des Kreativassistenten für die nächsten Aufnahmen.', { man: '4_0780', only: 'A+', note: 'Erscheint nur, wenn das Modus-Wahlrad auf A+ steht. Sonst fehlt der Punkt im Kameramenü.', tags: 'vollautomatik, automatik, a+, kreativassistent speichern' });
 const recordingMode = choice('Aufnahmemodus', '~Movie mit glatter Haut|Smooth skin movie ; ~Movie für Nahaufnahme-Demos|Movie for close-up demos = Stellt auf Gegenstände scharf, die in die Kamera gehalten werden. ; ~Movie-IS-Modus|Movie IS mode ; ~HDR-Movie|HDR Movie ; *~{sf} Autom. Videobeli.|{sf} Movie auto exposure = Zeitlupe und Zeitraffer mit Automatik. ; ~S&F Tv|S&F Tv ; ~S&F Av|S&F Av ; ~S&F M|S&F M', 'Wählt das Motivprogramm (Wahlrad auf SCN) oder die Belichtungsart für Slow & Fast Motion (Wahlrad auf S&F).', { man: '4_0040', note: 'Nur wählbar, wenn das Modus-Wahlrad auf SCN oder S&F steht, sonst abgeblendet.', tags: 'zeitlupe, slow motion, slow and fast, s&f, scn', quiet: true });
 const openGate = choice('Open Gate', offOn, 'Filmt die ganze Sensorfläche im Format 3:2. Ideal, wenn später Quer- und Hochformat entstehen sollen.', { man: '4_0090', note: 'Formate RAW oder XF-HEVC S. Nicht mit beschnittenem Movie, HDMI-RAW, USB-Streaming oder RF-S-/EF-S-Objektiven.', tags: '3:2 video, 7k open gate, hochkant, ganzer sensor' });
 const movieCrop = choice('Movie beschneiden', disable, 'Filmt nur die Sensormitte; das Bild wirkt wie mit längerer Brennweite.', { man: '4_0100', tags: 'crop video, aps-c video, super 35' });
-const digitalZoom = choice('Digitalzoom', offOn, 'Stufenloser digitaler Zoom von 1- bis 10-fach beim Filmen.', { man: '4_0120', note: 'Nur in Full HD mit 25 oder 29,97 Bildern/s und langsamer.', tags: 'zoom video, 10x' });
+const digitalZoom = choice('Digitalzoom', offOn, 'Stufenloser digitaler Zoom von 1- bis 10-fach beim Filmen.', { man: '4_0120', note: 'Nur in Full HD mit 29,97 und 23,98 (NTSC) oder 25 Bildern/s (PAL).', tags: 'zoom video, 10x' });
 const exposureComp = range('Belichtungskorr.', [-3, 3, 0, 1 / 3], 'Macht Movies heller oder dunkler.', { man: '4_0150', unit: 'Stufen', tags: 'belichtungskorrektur, heller, dunkler' });
 const av18 = choice('{mov}Av 1/8-Einst.stuf.', disable, 'Stellt die Blende in feinen Achtelstufen ein, damit Helligkeitssprünge beim Filmen nicht auffallen.', { man: '4_0190', note: 'Mit RF-Objektiven in den Movie-Modi M, Av, S&F M und S&F Av.', tags: 'blende stufenlos, achtel' });
 const preRecording = menu('Voraufnahmeeinst.', [
@@ -1795,14 +1797,14 @@ const timelapse = menu('Zeitraffer-Movie', [
   range('Piepton pro {time-lapse}', [0, 5, 2], 'Lautstärke des Tons bei jeder Aufnahme.'),
 ], 'Fügt Einzelbilder in der Kamera automatisch zu einem Zeitraffer-Movie zusammen.', { man: '4_0420', tags: 'timelapse, time lapse, zeitraffer' });
 const movieSelfTimer = choice('Movie-Selbstausl.', '*Aus ; 10 Sekunden ; 2 Sekunden', 'Startet die Movie-Aufnahme verzögert.', { man: '4_0430', tags: 'selbstauslöser video, timer' });
-const tally = choice('Tally-Lampe', 'Aus ; *Ein', 'Rote Lampe an der Vorderseite leuchtet während der Aufnahme.', { man: '4_0520', tags: 'aufnahmelampe, rotes licht, rec lampe' });
+const tally = choice('Tally-Lampe', 'Aus ; *Ein', 'Lampe leuchtet während der Movie-Aufnahme. Sie blinkt schnell, wenn Akku, Kartenplatz oder Wärme keine Aufnahme mehr zulassen, und langsam, wenn höchstens noch 6 Minuten möglich sind.', { man: '4_0520', tags: 'aufnahmelampe, rotes licht, rec lampe' });
 const magnifyRec = choice('Aufn.anzeige vergr.', '*Aus ; ~Ein ({monitor}/{viewfinder})|On ({monitor}/{viewfinder})', 'Erlaubt das Vergrößern des Bilds während der Movie-Aufnahme, um die Schärfe zu prüfen.', { man: '4_0570', tags: 'fokuslupe, lupe, vergrößerung video' });
 const metadata = menu('Metadaten', [
   choice('News Metad. hinzuf.', offOn, 'Schreibt Nachrichten-Metadaten in Movies.'),
   action('News Metadaten', 'Lädt eine XML-Datei aus dem Ordner XMLTAG der Karte.'),
   action('Metadateneinst. löschen', 'Entfernt geladene Metadaten aus der Kamera.'),
   info('News Metadaten-Status', 'Zeigt die geladenen Metadaten.'),
-  choice('Datei {CP} hinzuf.', offOn, 'Bettet die Custom-Picture-Datei in den Movie ein.', { note: 'Nur, wenn Custom Picture aktiv ist.' }),
+  choice('Datei {CP} hinzuf.', offOn, 'Bettet die Custom-Picture-Datei in den Movie ein.', { note: 'Auf den Handbuchbildern teils abgeblendet; wann der Punkt wählbar ist, nennt das Handbuch nicht.' }),
 ], 'Zusatzangaben in Movie-Dateien, vor allem für Nachrichtenproduktionen.', { man: '4_0550', tags: 'xml, news' });
 const timecode = menu('Timecode', [
   choice('~Zählung|Count up', '*Record Run|Rec run = Zählt nur während der Aufnahme. ; Free Run|Free run = Läuft immer weiter.', 'Wann der Timecode zählt.', { tags: 'rec run, free run' }),
@@ -1875,18 +1877,18 @@ const afOperation = choice('AF-Betrieb', '*One-Shot AF = Stellt einmal scharf, f
 
 const areas = ['Spot-AF', 'Einzelfeld AF', '~AF-Bereich erweitern:{area-cross}|Expand AF area:{area-cross}', '~AF-Bereich erweit.:Umgebg|Expand AF area: Around', 'AF flexible Zone 1', 'AF flexible Zone 2', 'AF flexible Zone 3', 'AF gesamter Bereich'];
 const noDetect = ['~{non-detect} Spot-AF|{non-detect} Spot AF', '~{non-detect} Einzelfeld AF|{non-detect} 1-point AF', '~{non-detect} AF-Ber. erweit.:{area-cross}|{non-detect} Expand AF area:{area-cross}', '~{non-detect} AF-Ber. erweit.:Umgb.|{non-detect} Expand AF area: Around'];
-const areaDesc = ['Sehr kleines Feld für präzises Arbeiten.', 'Ein frei verschiebbares Feld.', 'Einzelfeld mit vier Nachbarfeldern.', 'Einzelfeld mit allen Nachbarfeldern.', 'Zone, deren Größe sich anpassen lässt.', 'Zone, ab Werk hochkant.', 'Zone, ab Werk quer.', 'Kamera sucht das Motiv im ganzen Bild.'];
+const areaDesc = ['Sehr kleines Feld für präzises Arbeiten.', 'Ein frei verschiebbares Feld.', 'Einzelfeld und die Bereiche darüber, darunter, links und rechts.', 'Einzelfeld und der Bereich rundherum.', 'Zone, deren Größe sich anpassen lässt.', 'Zone, ab Werk hochkant.', 'Zone, ab Werk quer.', 'Kamera sucht das Motiv im ganzen Bild.'];
 const areaOptions = [...areas.map((a, i) => `${a} = ${areaDesc[i]}`), ...noDetect.map(a => `${a} = Ohne Motiverkennung.`)];
 const afArea = choice('AF-Bereich', areaOptions.map(a => (a.startsWith('AF gesamter') ? '*' : '') + a).join(' ; '), 'Größe und Form des Bereichs, in dem scharf gestellt wird.', { man: '5_0060#AF-Drive_0060_1', tags: 'fokusfeld, messfeld, af feld, spot, zone, fokuspunkt, af area, flexible zone' });
 const wholeArea = choice('Nachf. ges. Ber. Servo-AF', '*Ein = Motiv wird ab dem AF-Bereich im ganzen Bild weiterverfolgt. ; Aus = Verfolgung nur innerhalb des AF-Bereichs.', 'Verfolgt Motive bei Servo-AF über den gewählten Bereich hinaus.', { man: '5_0060#AF-Drive_0060_3', tags: 'tracking, verfolgung, whole area tracking' });
 const focusMode = choice('Fokussiermodus', '*AF ; MF', 'Automatisch oder von Hand scharf stellen.', { man: '5_0060#AF-Drive_0060_7', note: 'Nur bei Objektiven ohne AF/MF-Schalter, sonst gilt der Schalter am Objektiv.', tags: 'manueller fokus, mf, autofokus ausschalten, manuell fokussieren' });
 const movieServo = menu('Movie-Servo-AF', [
   choice('Movie-Servo-AF', enable, 'Stellt beim Filmen ständig scharf, auch ohne halb gedrückten Auslöser.'),
-  choice('Motiverkennung AF', '*Erkenn. Prio. = Bevorzugt erkannte Motive, fokussiert sonst auf den AF-Bereich. ; Nur Erkenn. = Fokussiert nur, solange ein Motiv erkannt wird.', 'Verhalten, wenn das Motiv das Bild verlässt.'),
+  choice('Motiverkennung AF', '*Erkenn. Prio. = Bevorzugt erkannte Motive, fokussiert sonst auf den AF-Bereich. ; Nur Erkenn. = Fokussiert nur, solange ein solches Motiv erkannt wird.', 'Ob weiter scharf gestellt wird, wenn das unter „Motiv z. Erkennen“ gewählte Motiv nicht erkannt wird.'),
 ], 'Kontinuierlicher Autofokus für Movies.', { man: '5_0050', tags: 'video autofokus, dauerfokus, kontinuierlicher autofokus' });
 
 const subject = choice('Motiv z. Erkennen', 'Automatisch = Wählt selbst zwischen den Motivarten. ; *Personen ; Tiere = Hunde, Katzen, Vögel und Pferde, danach Menschen. ; Fahrzeuge = Sportwagen, Motorräder, Flugzeuge und Züge. ; Keine = Keine Motiverkennung.', 'Welche Motive der Autofokus erkennt und bevorzugt.', { man: '5_0060#AF-Drive_0060_4', tags: 'motiverkennung, gesichtserkennung, tierauge, tiere, vögel, hund, katze, auto, flugzeug, zug, subject detection' });
-const eye = choice('Augenerkennung', 'Deaktiv. ; *Auto = Wählt das besser geeignete Auge. ; Rechtes Auge ; Linkes Auge', 'Stellt auf die Augen von Menschen oder Tieren scharf.', { man: '5_0060#AF-Drive_0060_5', tags: 'augen af, augen-af, augenautofokus, eye af, eye detection, porträt' });
+const eye = choice('Augenerkennung', 'Deaktiv. ; *Auto = Kamera wählt das Auge selbst. ; Rechtes Auge ; Linkes Auge', 'Stellt auf die Augen von Menschen oder Tieren scharf.', { man: '5_0060#AF-Drive_0060_5', tags: 'augen af, augen-af, augenautofokus, eye af, eye detection, porträt' });
 const people = menu('Pers.-Priorität registrieren', [
   choice('Pers.-Priorität registrieren', 'Aktivieren ; *Deaktiv.', 'Bevorzugt registrierte Personen beim Fokussieren.'),
   action('Pers. fotografieren und reg.', 'Gesicht jetzt aufnehmen und speichern.'),
@@ -1898,8 +1900,8 @@ const people = menu('Pers.-Priorität registrieren', [
     action('Von Karte laden (überschr.)', 'Ersetzt die vorhandenen Personen.'),
     action('Von Karte laden (hinzufügen)', 'Ergänzt die vorhandenen Personen.'),
   ], 'Personen sichern oder auf eine andere Kamera übertragen.'),
-], 'Speichert Gesichter von Personen, auf die bevorzugt scharf gestellt wird.', { man: '5_0080', note: 'Funktioniert, wenn als Motiv „Personen“ oder „Automatisch“ gewählt ist.', tags: 'gesicht registrieren, gesichter, hochzeit, person bevorzugen, register people priority', quiet: true });
-const switching = range('Motiv-Umschaltempfindlichkeit', [1, 5, 3], 'Wie schnell der Fokus beim Filmen auf ein anderes Motiv wechselt. 1 bleibt lange dran, 5 wechselt sofort.', { man: '5_0100#AF-Drive_0100_9-1', tags: 'fokus springt, motivwechsel' });
+], 'Speichert Gesichter von Personen, auf die bevorzugt scharf gestellt wird.', { man: '5_0080', note: 'Gilt, wenn unter „Motiv z. Erkennen“ „Personen“ gewählt ist. Sonst hat das dort gewählte Motiv Vorrang.', tags: 'gesicht registrieren, gesichter, hochzeit, person bevorzugen, register people priority', quiet: true });
+const switching = range('Motiv-Umschaltempfindlichkeit', [1, 5, 3], 'Wie leicht der Fokus beim Filmen auf ein anderes Motiv wechselt. 1 bleibt am längsten dran, 5 wechselt am leichtesten.', { man: '5_0100#AF-Drive_0100_9-1', tags: 'fokus springt, motivwechsel' });
 
 const caseAuto = menu('Case Auto', [
   range('Case Auto Charakter.', [-1, 1, 0], 'Reaktion insgesamt langsamer (−) oder schneller (+).', { man: '5_0090#AF-Drive_0090_1-1' }),
@@ -1909,7 +1911,7 @@ const caseManual = menu('Case Manuell', [
   range('Nachführ Beschl/Verzög', [-2, 2, 0], 'Plus für Motive, die plötzlich starten, stoppen oder die Richtung wechseln.', { man: '5_0090#AF-Drive_0090_2-2', tags: 'accel decel, beschleunigung' }),
 ], 'Reaktion und Nachführung der Servo-Verfolgung selbst einstellen.', { man: '5_0090#AF-Drive_0090_2', enter: 'color', cases: true, tags: 'servo case, nachführung, sport, case m' });
 const closeUp = choice('AF für Nahaufnahme-Demos', offOn, 'Stellt auf Gegenstände scharf, die nah vor die Kamera gehalten werden.', { man: '5_0100#AF-Drive_0100_10-2', tags: 'produktvideo, vlog, review, gegenstand' });
-const servoSpeed = range('Movie-Servo-AF Geschwind.', [1, 10, 7], 'Wie schnell der Fokus beim Filmen wechselt. Kleine Werte ergeben weiche Schärfeverlagerungen.', { man: '5_0100#AF-Drive_0100_10-1', tags: 'fokusgeschwindigkeit, schärfeverlagerung' });
+const servoSpeed = range('Movie-Servo-AF Geschwind.', [1, 10, 7], 'Wie schnell der Fokus beim Filmen wechselt. Kleine Werte ergeben langsame Schärfeverlagerungen.', { man: '5_0100#AF-Drive_0100_10-1', note: 'Wirkt nur, wenn Movie-Servo-AF auf „Aktivieren“ steht, und nur mit passenden Objektiven.', tags: 'fokusgeschwindigkeit, schärfeverlagerung' });
 
 const firstImage = choice('Servo Priorität 1. Bild', 'Auslösung = Löst sofort aus, auch wenn die Schärfe noch nicht sitzt. ; *Gleiche Priorität ; Fokus = Löst erst bei erreichter Schärfe aus.', 'Was beim ersten Bild einer Serie mit Servo-AF wichtiger ist.', { man: '5_0100#AF-Drive_0100_2-1', tags: 'auslösepriorität, schärfepriorität' });
 const oneShot = choice('One-Shot AF Prior.Auslösung', 'Auslösung = Löst auch ohne Schärfe aus. ; *Fokus = Löst erst bei erreichter Schärfe aus.', 'Was bei One-Shot AF wichtiger ist.', { man: '5_0100#AF-Drive_0100_2-2', tags: 'kamera löst nicht aus, auslösepriorität' });
@@ -1930,11 +1932,11 @@ const peaking = menu('Einst. für MF Peaking', [
 const focusGuide = choice('Fokusassistent', onOff, 'Zeigt mit einem Rahmen, in welche Richtung und wie weit gedreht werden muss.', { man: '5_0070#AF-Drive_0070_2', tags: 'focus guide, fokushilfe, manueller fokus' });
 const electronicMf = choice('Objektiv Electronic MF', 'Aus|Disable ; *Nach One-Shot deaktivieren ; One-Shot→aktiviert ; One-Shot→aktiv. (vergröß.) ; An (Tatsächliche Größe) ; An (One-Shot→vergrößern)', 'Ob der Fokusring nach oder während des Autofokus eingreifen darf.', { man: '5_0100#AF-Drive_0100_5-1', note: 'Nur bei Objektiven mit elektronischem Fokusring.', tags: 'fokusring, nachfokussieren, full-time manual, dmf' });
 const cancelMagnify = choice('{shutterbtn-halfpress}-Taste: MF-Vergröß. löschen', onOff, 'Beendet die Lupe beim manuellen Fokussieren, wenn der Auslöser halb gedrückt wird.', { man: '5_0100#AF-Drive_0100_6-1', tags: 'fokuslupe' });
-const afterFocus = choice('Motivverfolgung nach Fokus.', '*Ein (Nachführrahmen) ; Ein (kein Nachführrahmen) ; Aus', 'Ob ein Motiv nach manuellem Fokussieren weiter verfolgt und markiert wird.', { man: '5_0100#AF-Drive_0100_7-1' });
+const afterFocus = choice('Motivverfolgung nach Fokus.', '*Ein (Nachführrahmen) ; Ein (kein Nachführrahmen) ; Aus', 'Beim Filmen mit Autofokus: Drehen am Fokusring wechselt das Motiv, das danach verfolgt wird.', { man: '5_0100#AF-Drive_0100_7-1' });
 const registerAf = menu('Registr./abr. AF-Einstellungen', [
-  menu('Einstellungen registrieren', ['SET1', 'SET2', 'SET3', 'SET4', 'SET5', 'SET6'].map(s => action(`~${s}|${s}`, 'Speichert die aktuellen AF-Einstellungen auf diesem Platz. INFO vergibt einen Namen.')), 'Sechs Speicherplätze für komplette AF-Einstellungen.'),
+  menu('Einstellungen registrieren', ['SET1', 'SET2', 'SET3', 'SET4', 'SET5', 'SET6'].map(s => action(`~${s}|${s}`, 'Speichert die aktuellen AF-Einstellungen auf diesem Platz. INFO vergibt einen Namen.')), 'Sechs Speicherplätze für AF-Einstellungen.'),
   action('Abrufen', 'Lädt einen gespeicherten Satz AF-Einstellungen.', { note: 'Abgeblendet, bis etwas registriert wurde.' }),
-], 'Speichert komplette AF-Einstellungen, zum Beispiel für Sport und Porträt.', { man: '5_0100#AF-Drive_0100_8-1', tags: 'af speichern, af set, preset' });
+], 'Speichert AF-Einstellungen als Satz, zum Beispiel für Sport und Porträt.', { note: 'Nicht gespeichert werden Priorität bei One-Shot AF, Vorschau AF, AF-Hilfslicht, MF-Peaking und Fokusassistent.', man: '5_0100#AF-Drive_0100_8-1', tags: 'af speichern, af set, preset' });
 
 const photo = [
   page('AF-Funkt./-Bereich', [afOperation, afArea, wholeArea, focusMode, movieServo]),
@@ -1992,7 +1994,7 @@ const protectRated = menu('Schützen beim Bewerten', [
 const copy = menu('{still} Bildkopie', acts(
   ['Bildwahl', 'Einzelne Bilder kopieren.'], ['Bereich', 'Mehrere aufeinanderfolgende Bilder kopieren.'],
   ['Wahl{folder}', 'Einen Ordner kopieren.'], ['Alle Aufn.', 'Alle Bilder der Karte kopieren.'],
-), 'Kopiert Bilder von einer Karte auf die andere.', { man: '6_0160', note: 'Zwei eingelegte Karten nötig.', tags: 'karte kopieren, backup, sichern' });
+), 'Kopiert Bilder von einer Karte auf die andere.', { man: '6_0160', note: 'Zwei eingelegte Karten nötig. Movies dieser Kamera lassen sich nicht kopieren.', tags: 'karte kopieren, backup, sichern' });
 const print = menu('Druckauftrag', [
   action('Bildwahl', 'Einzelne Bilder und Stückzahl für den Druck wählen.'),
   menu('Mehrere', acts(
@@ -2006,7 +2008,7 @@ const print = menu('Druckauftrag', [
 ], 'Merkt Bilder für den Druck vor (DPOF).', { man: '6_0170', note: 'Nur JPEG. RAW, HEIF und Movies lassen sich nicht vormerken.', tags: 'dpof, drucken' });
 
 const rawEdit = menu('RAW-Bildbearbeitung', [action('Bilder auswählen', 'Ein oder mehrere RAW-Bilder wählen, danach Helligkeit, Weißabgleich, Bildstil und mehr anpassen und als JPEG oder HEIF speichern.'), action('Bereich auswählen', 'Mehrere aufeinanderfolgende RAW-Bilder gemeinsam entwickeln.')],
-  'Entwickelt RAW-Fotos in der Kamera zu JPEG oder HEIF. Das RAW bleibt unverändert.', { man: '6_0180', note: 'Nur für RAW- und CRAW-Bilder dieser Kamera.', tags: 'raw entwickeln, raw konvertieren, raw zu jpeg' });
+  'Entwickelt RAW-Fotos in der Kamera zu JPEG oder HEIF. Das RAW bleibt unverändert.', { man: '6_0180', note: 'Nur für RAW- und CRAW-Fotos, nicht für RAW-Movies.', tags: 'raw entwickeln, raw konvertieren, raw zu jpeg' });
 const creative = action('Kreativassistent', 'Wendet fertige Looks mit wenigen Reglern auf ein RAW an und speichert ein JPEG.', { man: '6_0190', tags: 'filter, look, effekte' });
 const quickRaw = choice('Schnelleinst. RAW-Verarbeit.', '*Kreativassistent ; RAW-Bildbearbeitung', 'Welche Art der RAW-Entwicklung die Taste Q bei der Wiedergabe anbietet.', { man: '6_0200', quiet: true });
 const resize = action('Größe ändern', 'Speichert eine kleinere Kopie eines JPEG oder HEIF.', { man: '6_0210', tags: 'verkleinern, resize' });
@@ -2095,13 +2097,13 @@ const ftp = menu('{ftp-server} Bilder zum FTP-Server übertr.', [
     menu('FTP-Server', [
       choice('Verzeichnisstruktur', '*Standard ; Kamera', 'Ordner auf dem Server wie eingestellt oder wie auf der Kamera.'),
       choice('Gleiche Datei ü.schr.', disable, 'Ersetzt vorhandene Dateien gleichen Namens.'),
-      choice('Zielserver vertrauen', disable, 'Verbindet sich auch bei fehlendem Zertifikat. Nur für eigene Server sinnvoll.'),
+      choice('Zielserver vertrauen', disable, 'Verbindet sich auch, wenn das Stammzertifikat das Vertrauen nicht bestätigt. Dann selbst für Sicherheit sorgen.'),
     ], 'Verhalten auf dem Server.'),
     forget,
   ], 'Gespeicherte Server verwalten.', { note: greyDevice }),
   action('Bildauswahl/übertr.', 'Bilder auswählen und zum Server schicken.'),
   menu('FTP-Übertragungseinstellungen', [
-    choice('Autom. Übertragung', disable, 'Sendet jedes Bild sofort nach der Aufnahme.'),
+    choice('Autom. Übertragung', disable, 'Sendet jedes Foto sofort nach der Aufnahme. Movies werden nicht automatisch gesendet.'),
     menu('Zu übertrag. Bilder', [
       choice('Separate JPEGs', '*Klein. JPEG ; Größ. JPEG', 'Welches JPEG gesendet wird, wenn beide Karten verschiedene Größen speichern.'),
       choice('Separate HEIFs', '*HEIF kleiner ; HEIF größer', 'Welches HEIF gesendet wird, wenn beide Karten verschiedene Größen speichern.'),
@@ -2132,7 +2134,7 @@ const hdmiStream = action('{computer} HDMI-Streaming', 'Gibt das Kamerabild übe
 const airplane = choice('Flugzeugmodus', offOn, 'Schaltet WLAN und Bluetooth gemeinsam ab.', { man: '7_0110', tags: 'flugmodus, funk aus, airplane mode, akku sparen' });
 const wifi = menu('WLAN-Einstellungen', [
   choice('WLAN', enable, 'Schaltet WLAN ein oder aus.', { tags: 'wifi ausschalten, wlan ausschalten', main: true }),
-  choice('WLAN-Freq. band', '*~2,4 GHz|2.4 GHz = Größere Reichweite. ; ~5 GHz|5 GHz = Schneller, weniger Störungen.', 'Funkband für WLAN.'),
+  choice('WLAN-Freq. band', '*~2,4 GHz|2.4 GHz ; ~5 GHz|5 GHz = Nur, wenn die Gegenstelle dieses Band kann.', 'Funkband für den Zugangspunkt der Kamera.'),
   menu('802.1X-Authentifizierung', [action('Einrichtungsassistent', 'Geführte Einrichtung mit Zertifikat.'), info('Einstell.bestätigen', 'Zeigt die Einstellungen.'), action('Einstellungen löschen', 'Entfernt die Anmeldung.', { note: 'Abgeblendet, bis eine Anmeldung eingerichtet ist.' })], 'Anmeldung in Firmennetzen.', { tags: 'radius, firmennetz' }),
   info('MAC-Adresse', 'Geräteadresse für die Freigabe im Router.'),
 ], 'WLAN ein- und ausschalten, Frequenzband, Firmennetz und MAC-Adresse.', { man: '7_0120', tags: 'wifi, wlan, wi-fi, 5 ghz' });
@@ -2153,7 +2155,7 @@ const gps = menu('GPS-Geräteeinstellungen', [
   ], 'Einstellungen des GPS-Empfängers.', { note: 'Nur bei gewähltem GPS-Empfänger.' }),
 ], 'Schreibt den Aufnahmeort in Bilder, per Smartphone oder GPS-Empfänger.', { man: '7_0170', tags: 'gps, standort, geotagging, ort' });
 const usbApp = choice('USB-Verbindungs-App wählen', '*Fotoimport/Fernbedienung ; UVC/UAC-Streaming ; Canon-App(s) für iPhone', 'Wofür die Kamera eine USB-Verbindung nutzt.', { man: '7_0180', tags: 'usb kabel, iphone kabel, computer erkennt kamera nicht, usb modus, webcam', dash: true });
-const saveLoad = menu('Komm.-Einst.a. Karte speich./lad.', [action('Auf Karte speichern', 'Sichert die Netzwerkeinstellungen.'), action('Von Karte laden', 'Übernimmt gesicherte Netzwerkeinstellungen.')], 'Netzwerkeinstellungen sichern oder auf eine andere Kamera übertragen.', { man: '7_0190', tags: 'backup' });
+const saveLoad = menu('Komm.-Einst.a. Karte speich./lad.', [action('Auf Karte speichern', 'Sichert die Netzwerkeinstellungen.'), action('Von Karte laden', 'Übernimmt gesicherte Netzwerkeinstellungen.')], 'Netzwerkeinstellungen sichern oder auf eine andere Kamera desselben Modells übertragen.', { man: '7_0190', tags: 'backup' });
 const reset = action('Kommunikat.einst. zurücksetzen', 'Löscht alle WLAN-, Bluetooth- und Serververbindungen. Vor einem Verkauf empfehlenswert.', { man: '7_0200', tags: 'wlan zurücksetzen, reset, verkauf' });
 
 const pages = [
@@ -2174,7 +2176,7 @@ const offOn = '*Aus ; Ein', enable = '*Aktivieren ; Deaktiv.', disable = '*Deakt
 const recordFunc = menu('Aufn.funkt.+Karte/Ordner ausw', [
   choice('{still}/{mov} separat', disable, 'Bei „Aktivieren“ teilt die Kamera selbst auf: Movies auf Karte 1, Fotos auf Karte 2.', { note: 'Aufnahmeoptionen und Kartenwahl für Fotos und Movies darunter sind dann gesperrt.' }),
   choice('{still} Aufn.opt.', '*Standard = Nur auf die gewählte Karte. ; Auto.Kartenumsch. = Wechselt zur zweiten Karte, wenn die erste voll ist. ; Separate Aufzeich = Verschiedene Bildqualität je Karte, zum Beispiel RAW auf 1 und JPEG auf 2. ; Mehrfachaufzeichn = Gleiches Bild auf beide Karten.', 'Wie Fotos auf zwei Karten verteilt werden.', { tags: 'backup, sicherung, zweite karte, raw und jpeg trennen, spiegeln' }),
-  choice('{mov} Aufn.opt.', '*Standard = Nur auf die gewählte Karte. ; Relay-Aufnahme = Läuft auf der zweiten Karte weiter, wenn die erste voll ist. ; ~{card1}Haupt {card2}Proxy|{card1}Main {card2}Proxy = Zusätzlich kleine Dateien für den Schnitt. ; ~{card1}Haupt {card2}Sub|{card1}Main {card2}Sub ; Mehrfachaufzeichn = Gleicher Movie auf beide Karten.', 'Wie Movies auf zwei Karten verteilt werden.', { tags: 'proxy, relay, backup video' }),
+  choice('{mov} Aufn.opt.', '*Standard = Nur auf die gewählte Karte. ; Relay-Aufnahme = Läuft auf der zweiten Karte weiter, wenn die erste voll ist. ; ~{card1}Haupt {card2}Proxy|{card1}Main {card2}Proxy = Zusätzlich kleine Dateien für den Schnitt. ; ~{card1}Haupt {card2}Sub|{card1}Main {card2}Sub = RAW-Movie auf Karte 1, 4K-Movie auf Karte 2. ; Mehrfachaufzeichn = Gleicher Movie auf beide Karten.', 'Wie Movies auf zwei Karten verteilt werden.', { tags: 'proxy, relay, backup video' }),
   choice('{still} Aufn./Play', '~{card1}|{card1} ; *~{card2}|{card2}', 'Karte für Aufnahme und Wiedergabe von Fotos.', { tags: 'karte auswählen, kartenslot, slot, cfexpress, sd karte' }),
   choice('{mov} Aufn./Play', '~{card1}|{card1} ; *~{card2}|{card2}', 'Karte für Aufnahme und Wiedergabe von Movies.', { tags: 'karte auswählen, kartenslot, slot, cfexpress, sd karte' }),
   action('~{still}Ordner|{still}Folder', 'Ordner wählen, neu anlegen oder umbenennen. Der erste Ordner heißt 100EOSR6.', { tags: 'ordner erstellen, neuer ordner' }),
@@ -2194,13 +2196,13 @@ const fileName = menu('Dateiname', [
     info('Kameraindex', 'Zwei Zeichen, an denen sich mehrere Kameras unterscheiden lassen.', { value: 'A_' }),
     info('Rollennummer', 'Nummer der Karte, zählt bei jeder neuen Karte weiter.', { value: '0001' }),
     info('Clip-Nummer', 'Laufende Nummer des Movies.', { value: '001' }),
-    info('Benutzerdefiniert', 'Fünf eigene Zeichen.', { value: 'CANON' }),
+    info('Benutzerdefiniert', 'Bis zu fünf eigene Zeichen.', { value: 'CANON' }),
   ], 'Namen von Movie-Dateien.'),
 ], 'Ändert die ersten Zeichen der Dateinamen, zum Beispiel in die eigenen Initialen.', { man: '8_0060', tags: 'img_, umbenennen, initialen' });
 const format = menu('Karte formatieren', [
   action('~{card1}|{card1}', 'Formatiert Karte 1 (CFexpress). Alle Daten gehen verloren, auch geschützte Bilder.', { id: 'setup.format.karte1' }),
   action('~{card2}|{card2}', 'Formatiert Karte 2 (SD). Alle Daten gehen verloren, auch geschützte Bilder.', { id: 'setup.format.karte2' }),
-], 'Löscht eine Speicherkarte vollständig und bereitet sie für die Kamera vor. Vorher Bilder sichern.', { man: '8_0070', note: 'Bei SD-Karten lässt sich zusätzlich „Format niedriger Stufe“ ankreuzen, wenn die Karte langsam geworden ist.', tags: 'speicherkarte formatieren, sd karte löschen, format, karte leeren' });
+], 'Löscht eine Speicherkarte vollständig und bereitet sie für die Kamera vor. Vorher Bilder sichern.', { man: '8_0070', note: 'Mit der Löschtaste lässt sich „Format niedriger Stufe“ ankreuzen: wenn die Karte langsam geworden ist oder alles gelöscht werden soll. Das dauert länger.', tags: 'speicherkarte formatieren, sd karte löschen, format, karte leeren' });
 const autoRotate = choice('Autom. Drehen', '*Ein{still}{computer} = Dreht auf Kamera und Computer. ; Ein{computer} = Dreht nur am Computer. ; Aus', 'Zeigt Hochformatfotos automatisch aufrecht an.', { man: '8_0080', tags: 'hochformat, hochkant, rotieren' });
 const rotateInfo = choice('{mov}Rot.info. hinz.', 'Aktivieren ; *Deaktiv.', 'Speichert in Movies, welche Seite oben ist, damit Hochkant-Videos am Handy richtig stehen.', { man: '8_0090', tags: 'hochkant video, vertikal, reels, tiktok' });
 
@@ -2213,12 +2215,12 @@ const dateTime = menu('Datum/Zeit/-zone', [
 const language = choice('Sprache{language}', '~English|English ; *~Deutsch|Deutsch ; ~Français|Français', 'Sprache des Kameramenüs. Die Kamera bietet viele weitere Sprachen.', { man: '8_0110', partial: true, tags: 'language, englisch, deutsch' });
 const systemFreq = choice('Systemfrequenz', '~59.94Hz:NTSC|59.94Hz:NTSC = Nordamerika, Japan. ; *~50.00Hz:PAL|50.00Hz:PAL = Europa.', 'Bestimmt, welche Bildraten beim Filmen wählbar sind (25/50/100/150 oder 30/60/120/180).', { man: '8_0120', tags: 'pal, ntsc, netzfrequenz, 50 hz, 60 hz, 60 fps, 30 fps, 120 fps, 60p, 120p, bildrate fehlt' });
 const helpSize = choice('Hilfetextgröße', '*Klein ; Standard', 'Schriftgröße der Hilfe, die INFO im Menü öffnet.', { man: '8_0130#Set-up_0130_1' });
-const explain = choice('Erläuterungen', '*Aktivieren ; Deaktivieren', 'Zeigt kurze Erklärungen, wenn das Modus-Wahlrad gedreht wird.', { man: '8_0140', tags: 'modus guide, hinweise ausschalten, tipps' });
+const explain = choice('Erläuterungen', '*Aktivieren ; Deaktivieren', 'Zeigt kurze Erklärungen, wenn der Aufnahmemodus gewählt oder die Schnelleinstellung benutzt wird.', { man: '8_0140', tags: 'modus guide, hinweise ausschalten, tipps' });
 
 const beep = choice('Piep-Ton', enable, 'Signalton beim Scharfstellen, beim Selbstauslöser und bei Berührung.', { man: '8_0150', tags: 'piepton, ton aus, piepen ausschalten, lautlos, signalton, beep' });
 const vol = (name, def, desc) => range(name, [0, 5, def], desc);
 const volume = menu('Lautstärke', [
-  vol('Lautst.Auslöser', 2, 'Künstliches Auslösegeräusch beim elektronischen Verschluss.'),
+  vol('Lautst.Auslöser', 2, 'Ton beim Auslösen. Mit INFO lässt sich „Immer Ton beim Auslösen“ ankreuzen, dann ertönt er bei jedem Auslöser-Modus.'),
   vol('Piepton Fokus', 2, 'Ton bei erreichter Schärfe.'), vol('Touch-Töne', 0, 'Ton beim Berühren des Bildschirms.'),
   vol('Selbstausl.Ton', 2, 'Ton beim Herunterzählen.'), vol('Piepton pro {time-lapse}', 2, 'Ton bei jeder Zeitraffer-Aufnahme.'),
 ], 'Lautstärke aller Kameratöne einzeln.', { man: '8_0160', tags: 'ton, auslösegeräusch, piepton leiser, lautlos' });
@@ -2239,22 +2241,22 @@ const vfBrightness = menu('Sucherhelligkeit', [
   choice('~Sucherhelligkeit|Viewfinder brightness', '*~Autom.|Auto ; ~Manuell|Manual', 'Automatik oder fester Wert.', { id: 'setup.sucherhelligkeit.art', via: 'direct' }),
   range('Manuell', [1, 5, 3], 'Fester Helligkeitswert.', { via: 'direct' }),
 ], 'Helligkeit des elektronischen Suchers.', { man: '8_0190', tags: 'evf helligkeit' });
-const tone = choice('Bildschirm-/Sucherfarbton', '~1 = Warmer Farbton. ; *~2 = Standard ; ~3 = Kühler Farbton 1. ; ~4 = Kühler Farbton 2.'.replace(/~(\d)/g, '~$1|$1'), 'Farbton von Bildschirm und Sucher. Fotos ändern sich dadurch nicht.', { man: '8_0200', tags: 'display farbe, warm, kühl' });
+const tone = choice('Bildschirm-/Sucherfarbton', '~1 ; *~2 = Standard ; ~3 ; ~4'.replace(/~(\d)/g, '~$1|$1'), 'Farbton von Bildschirm und Sucher. Fotos ändern sich dadurch nicht.', { man: '8_0200', note: 'Das Handbuch benennt nur Stufe 2: „Standard“.', tags: 'display farbe, warm, kühl' });
 const toneFine = menu('Sucherfarbton-Feinabstimmung', [range('^Verschiebung B–A|Shift B–A', [-7, 7, 0], 'Blau oder Bernstein betonen.', { via: 'direct' }), range('^Verschiebung M–G|Shift M–G', [-7, 7, 0], 'Magenta oder Grün betonen.', { via: 'direct' })], 'Gleicht Sucher und Bildschirm farblich genauer an.', { man: '8_0210', dash: true, note: 'Den Zahlenbereich nennt das Handbuch nicht; ±7 ist hier angenommen.' });
 const screenVf = choice('Bildschirm-/Sucheranzeige', '*Auto 1 ({vari-angle}: nur Bildschirm) = Bei ausgeklapptem Bildschirm bleibt nur dieser an. ; Auto 2 ({vari-angle}: Auto-Umschalten) = Wechselt immer am Augensensor. ; Sucher ; Bildschirm', 'Wann Sucher oder Bildschirm benutzt wird.', { man: '8_0220', tags: 'augensensor, sucher umschalten, evf, sucher bleibt schwarz, display bleibt schwarz' });
 const uiZoom = choice('UI-Vergrößerung', 'Aktivieren ; *Deaktiv.', 'Vergrößert Menüs per Doppeltipp mit zwei Fingern.', { man: '8_0230', tags: 'schrift größer, menü vergrößern, bedienungshilfe' });
 const hdmiRes = choice('HDMI-Auflösung', '*Autom. ; 1080p ; 1080i', 'Auflösung für Fernseher oder Monitor.', { man: '8_0240', tags: 'fernseher, tv, externer monitor, kein bild hdmi' });
 
-const shutterOff = choice('Auslöser bei Abschaltung', '*Geschlossen = Schützt den Sensor beim Objektivwechsel vor Staub. ; Offen', 'Ob der Verschluss bei ausgeschalteter Kamera zu ist.', { man: '8_0250', tags: 'verschluss geschlossen, staub, objektivwechsel, sensor schützen' });
+const shutterOff = choice('Auslöser bei Abschaltung', '*Geschlossen = Schützt den Sensor beim Objektivwechsel vor Staub. ; Offen = Kamera ist beim Ein- und Ausschalten leiser.', 'Ob der Verschluss bei ausgeschalteter Kamera zu ist.', { man: '8_0250', tags: 'verschluss geschlossen, staub, objektivwechsel, sensor schützen' });
 const cleaning = menu('Sensorreinigung', [
   choice('Autom.Reinigung{clean-now}', '*~Bei Aus|At pwr off ; ~Aktivieren|Enable = Beim Ein- und Ausschalten. ; ~Deaktiv.|Disable', 'Wann der Sensor sich selbst reinigt.'),
-  action('Jetzt reinigen{clean-now}', 'Rüttelt Staub sofort vom Sensor.'),
+  action('Jetzt reinigen{clean-now}', 'Reinigt den Sensor sofort.'),
   action('Manuelle Reinigung|Clean manually', 'Öffnet den Verschluss, damit der Sensor mit einem Blasebalg gereinigt werden kann.', { note: 'Nur mit voll geladenem Akku.' }),
 ], 'Entfernt Staub vom Sensor.', { man: '8_0260', tags: 'staub, sensor reinigen, flecken' });
 const password = menu('Kennwort verwalten', [
-  choice('Kennwortabfr.', '~Ein|On ; *~Aus|Off', 'Fragt beim Einschalten nach einem Kennwort.'),
+  choice('Kennwortabfr.', '~Ein|On ; *~Aus|Off', 'Fragt beim Einschalten und nach automatischer Abschaltung nach einem Kennwort.'),
   action('Kennwort ändern', 'Neues Kennwort vergeben.'),
-  action('Eingegebene Daten löschen', 'Setzt Kennwort, persönliche Daten und Einstellungen zurück.'),
+  action('Eingegebene Daten löschen', 'Setzt Kennwort sowie Aufnahme- und Menüeinstellungen zurück.'),
 ], 'Schützt die Kamera mit einem Kennwort.', { man: '8_0340', note: 'Der Standardwert der Abfrage ist im Handbuch nicht ausdrücklich genannt.', tags: 'passwort, pin, diebstahl, sperre, code' });
 const power = menu('Stromsparmodus', [
   choice('Bildschirm-Dimmer', '*~10 Sek.|10 sec.', 'Wann der Bildschirm dunkler wird.', { partial: true }),
@@ -2272,7 +2274,7 @@ const customModes = menu('Indiv. Aufnahmemodus (C1-C3)', [
   menu('Einstellungen löschen|Clear settings', ['C1', 'C2', 'C3'].map(c => action(`Individual-Aufnahmemodus: ${c}`, `Setzt ${c} auf den Auslieferungszustand zurück.`)), 'Speicherplatz leeren.'),
   choice('Auto-Aktualisier.', disable, 'Übernimmt Änderungen, die im Modus C1 bis C3 gemacht werden, dauerhaft.'),
 ], 'Speichert komplette Kameraeinstellungen auf C1, C2 oder C3 am Modus-Wahlrad.', { man: '8_0290', tags: 'c1, c2, c3, custom modus, benutzereinstellung, eigene einstellungen speichern, preset, individualmodus' });
-const camSettings = menu('Kam.-Einst.Karte speich./lad.', [action('Auf Karte speichern', 'Sichert Menü, Bedienung und C1 bis C3 als Datei.'), action('Von Karte laden', 'Übernimmt eine gesicherte Datei.')], 'Sichert alle Kameraeinstellungen auf der Karte, zum Beispiel vor einem Firmware-Update.', { man: '8_0300', note: 'Nur zwischen Kameras desselben Modells.', tags: 'backup, einstellungen sichern, exportieren' });
+const camSettings = menu('Kam.-Einst.Karte speich./lad.', [action('Auf Karte speichern', 'Sichert Aufnahme- und Menüeinstellungen und Individualfunktionen als Datei.'), action('Von Karte laden', 'Übernimmt eine gesicherte Datei.')], 'Sichert die Kameraeinstellungen auf der Karte, zum Beispiel für bestimmte Motive oder eine zweite R6 Mark III.', { man: '8_0300', note: 'Nur zwischen Kameras desselben Modells. Dateien einer Kamera mit anderer Firmware-Version lassen sich möglicherweise nicht laden.', tags: 'backup, einstellungen sichern, exportieren' });
 
 const battery = info('Info Akkuladung', 'Zeigt Ladezustand, Auslösungen seit dem Laden und Zustand des Akkus. Mehrere Akkus lassen sich mit INFO registrieren.', { man: '8_0310', tags: 'akku, akkustand, akkuanzeige, batterie, akkuzustand, lp-e6p, prozent' });
 const copyright = menu('Copyright-Informationen', [
@@ -2282,7 +2284,7 @@ const copyright = menu('Copyright-Informationen', [
   action('Copyright-Info löschen', 'Entfernt die Angaben.'),
 ], 'Schreibt Name und Urheberhinweis in die Bilddaten.', { man: '8_0320', tags: 'urheber, name, exif, autor, fotograf' });
 const more = [
-  info('Protokoll anzeigen', 'Verlauf mit Warnungen und wichtigen Vorgängen.', { man: '8_0330#Set-up_0330_1', tags: 'log, historie' }),
+  info('Protokoll anzeigen', 'Verlauf der Änderungen an Kennwort, Netzwerkdaten und anderen Einstellungen.', { man: '8_0330#Set-up_0330_1', tags: 'log, historie' }),
   info('URL für Handbuch/Software', 'QR-Code zum Handbuch und zu Canons Software.', { man: '8_0330#Set-up_0330_2', tags: 'handbuch, anleitung, qr code, bedienungsanleitung' }),
   info('Anzeige Zertifizierungs-Logo', 'Zeigt Prüf- und Zulassungszeichen.', { man: '8_0330#Set-up_0330_3', tags: 'ce' }),
   action('Firmware', 'Zeigt die Version von Kamera, Objektiv und Zubehör und startet Updates von der Karte oder über WLAN.', { man: '8_0330#Set-up_0330_4', tags: 'update, version, aktualisieren, firmware update' }),
@@ -2430,8 +2432,8 @@ const BUTTONS = [
   ['^{btn-set} Einstelltaste|{btn-set} Set button', 'Taste in der Mitte von Schnellwahlrad 1.', 'set taste'],
   ['^{multi-controller} Multi-Controller|{multi-controller} Multi-controller', 'Kleiner Joystick auf der Rückseite.', 'joystick, af feld verschieben'],
   ['^{btn-lfn} Objektivfunktionstaste|{btn-lfn} Lens function button', 'Taste am Objektiv, falls vorhanden.', 'l-fn, objektivtaste, af stop taste'],
-  ['^{btn-remote1} Taste 1 der Fernbedienung|{btn-remote1} Remote control button 1', 'Taste an einer gekoppelten Fernbedienung oder einem Griff.', 'fernbedienung, griff'],
-  ['^{btn-remote2} Taste 2 der Fernbedienung|{btn-remote2} Remote control button 2', 'Taste an einer gekoppelten Fernbedienung oder einem Griff.', 'fernbedienung, griff'],
+  ['^{btn-remote1} Taste 1 der Fernbedienung|{btn-remote1} Remote control button 1', 'Funktionstaste an der drahtlosen Fernbedienung BR-E2.', 'fernbedienung, br-e2'],
+  ['^{btn-remote2} Taste 2 der Fernbedienung|{btn-remote2} Remote control button 2', 'Funktionstaste an der drahtlosen Fernbedienung BR-E2.', 'fernbedienung, br-e2'],
   ['^{btn-smn} Speedlite-Taste|{btn-smn} Speedlite direct button', 'Taste an einem passenden Canon-Blitz.', 'blitz taste'],
 ];
 
@@ -2473,19 +2475,19 @@ const swapShoot = choice('{dial}/{dial2} bei Aufn. umschalten', disable, 'Vertau
 const touchShutter = choice('Touch-Auslöser', disable, 'Antippen des Bildschirms stellt scharf und löst aus.', { man: '9_0030#Customize_0030_1-7', tags: 'touch auslösen, bildschirm auslösen' });
 const lock = multi('Multifunktionssperre', '~Hauptwahlrad|Main Dial ; *~Schnellwahlrad 2|Quick Control Dial 2 ; *~Schnellwahlrad 1|Quick Control Dial 1 ; *~Multi-Controller|Multi-controller ; ~Touch-Steuerung|Touch control ; *~Steuerungsring|Control ring', 'Welche Bedienelemente der Schalter LOCK sperrt.', { man: '9_0030#Customize_0030_1-8', tags: 'lock, sperren, tastensperre, versehentlich verstellt' });
 const zoomSide = name => menu(name, [choice('Zoomgeschwind.', '~Schnell|Fast ; ~Langsam|Slow'.replace('~Schnell', '*~Schnell'), 'Grundtempo.'), range('Geschwind.stufe', [1, 15, 8], 'Feinabstufung.', { note: 'Das Handbuch nennt keinen Standardwert.' })], name === 'Standby' ? 'Zoomtempo, solange nicht gefilmt wird.' : 'Zoomtempo während der Aufnahme.');
-const zoomSpeed = menu('Objektiv Geschw. opt. Zoom', [zoomSide('Standby'), zoomSide('Aufnahme')], 'Tempo bei Objektiven mit Motorzoom oder Zoomadapter.', { man: '9_0030#Customize_0030_1-9', note: 'Nur mit unterstütztem Objektiv.', tags: 'power zoom, motorzoom, pz' });
+const zoomSpeed = menu('Objektiv Geschw. opt. Zoom', [zoomSide('Standby'), zoomSide('Aufnahme')], 'Zoomtempo bei Objektiven mit Motorzoom.', { man: '9_0030#Customize_0030_1-9', note: 'Nur mit unterstütztem Objektiv.', tags: 'power zoom, motorzoom, pz' });
 
 const touchDrag = menu('Touch & Drag AF-Einstell.', [
   choice('Touch & Drag AF', disable, 'Schaltet die Funktion ein.', { main: true }),
   choice('Pos.-Methode', '~Absolut|Absolute = Feld springt an die berührte Stelle. ; *~Relativ|Relative = Feld bewegt sich wie ein Mauszeiger.', 'Wie das Feld dem Finger folgt.'),
-  choice('Akt. Touch-Ber.', '~Ges. Display|Whole panel ; *~Rechts|Right ; ~Links|Left ; ~Oben|Top ; ~Unten|Bottom ; ~O. rechts|Top right', 'Welcher Teil des Bildschirms reagiert. Verhindert Eingaben mit der Nase.', { partial: true }),
+  choice('Akt. Touch-Ber.', '~Ges. Display|Whole panel ; *~Rechts|Right ; ~Links|Left ; ~Oben|Top ; ~Unten|Bottom ; ~O. rechts|Top right', 'Welcher Teil des Bildschirms auf Tippen und Ziehen reagiert.', { partial: true }),
   range('Rel. Empfindlich.', [-1, 1, 0], 'Tempo bei relativer Bewegung.'),
 ], 'AF-Feld mit dem Daumen auf dem Bildschirm verschieben, während man durch den Sucher schaut.', { man: '9_0030#Customize_0030_1-10', tags: 'touchpad, nase, fokuspunkt verschieben, touch pad af' });
 const areaControl = choice('Auswahlsteuerung AF-Bereich', '*~{area-frame}→M-Fn-Taste|{area-frame}→M-Fn button ; ~{area-frame}→Hauptwahlrad|{area-frame}→Main Dial', 'Womit nach Druck auf die AF-Messfeldwahl der AF-Bereich gewechselt wird.', { man: '9_0030#Customize_0030_1-11' });
 const sensitivity = range('{multi-controller-menu} Empfindlichk.-AF-Messfeldw.', [-1, 1, 0], 'Wie schnell der Joystick das AF-Feld bewegt.', { man: '9_0030#Customize_0030_1-12', tags: 'joystick, multi-controller schneller' });
-const ringUse = choice('Fokus-/Steuerungsring', '*Verwenden als Fokusring ; Verwenden als Steuerungsring', 'Aufgabe des Rings bei Objektiven mit kombiniertem Ring.', { man: '9_0030#Customize_0030_1-13', note: 'Nur bei Objektiven mit kombiniertem Fokus- und Steuerungsring ohne eigenen Schalter.' });
+const ringUse = choice('Fokus-/Steuerungsring', '*Verwenden als Fokusring ; Verwenden als Steuerungsring', 'Ob der Fokusring des Objektivs scharf stellt oder als Steuerungsring dient.', { man: '9_0030#Customize_0030_1-13', note: 'Erscheint nur bei passenden Objektiven ohne Schalter für den Fokus-/Steuerungsring.' });
 const ringTurn = choice('Fokusring-Drehung', direction, 'Drehrichtung des Fokusrings.', { man: '9_0030#Customize_0030_1-14', tags: 'drehrichtung, umgekehrt, nikon' });
-const ringSense = choice('RF Obj. MF Fokusringempfindl.', '*Variiert mit Drehgeschwind. ; Mit Drehungsgrad verknüpft = Gleicher Drehweg ergibt immer gleiche Verlagerung, gut für Schärfezieher.', 'Wie der elektronische Fokusring reagiert.', { man: '9_0030#Customize_0030_1-15', tags: 'linearer fokus, focus by wire, schärfe ziehen' });
+const ringSense = choice('RF Obj. MF Fokusringempfindl.', '*Variiert mit Drehgeschwind. ; Mit Drehungsgrad verknüpft = Gleicher Drehweg ergibt immer gleiche Verlagerung, egal wie schnell gedreht wird.', 'Wie der elektronische Fokusring reagiert.', { man: '9_0030#Customize_0030_1-15', tags: 'linearer fokus, focus by wire, schärfe ziehen' });
 
 const playFns = ['Schützen', 'Bewertung', 'Bilder löschen', 'Schützen (Bildsprung m.{assigned-button}+{sub-dial})', 'Bewertung (Bildsprung m.{assigned-button}+{sub-dial})', 'Ausschnitt', 'Bildsuche', 'Vergrößern/Verkleinern', 'Bilder z. Smartphone senden', 'Bilder zum FTP-Server übertr.', 'Bildausw./übertr. (FTP-Serv.)', 'Bildausw./üb.tr. (EOS Utility)'];
 const same = 'Wie Benutzerdef. Taste b. Aufn.';
@@ -2537,9 +2539,9 @@ const customPages = [
   page('Belichtung C.Fn', [
     choice('Einstellstufen', '*~1/3-Stufe|1/3-stop ; ~1/2-Stufe|1/2-stop', 'Schrittweite für Verschlusszeit, Blende, Belichtungskorrektur und AEB.', { man: at('1-1'), tags: 'drittelstufen, halbe stufen' }),
     choice('ISO-Einstellstufen', '*~1/3-stufig|1/3-stop ; ~Ganzstufig|1-stop', 'Schrittweite beim manuellen Einstellen von ISO.', { man: at('1-2'), tags: 'iso schritte' }),
-    choice('Empf.v.Mess./ISO Auto-Limit', '*Auto nach Mess. wiederherst. ; Empfindl.n.Messung beibeh.', 'Ob nach dem Ende der Messung wieder die ISO-Automatik gilt, wenn ISO währenddessen geändert wurde.', { man: at('1-3') }),
+    choice('Empf.v.Mess./ISO Auto-Limit', '*Auto nach Mess. wiederherst. ; Empfindl.n.Messung beibeh.', 'Ob bei ISO-Automatik nach dem Ende der Messung wieder „Auto“ gilt oder der Wert bleibt, den die Kamera während der Messung eingestellt hat.', { man: at('1-3') }),
     choice('Automatisches Bracketingende', '*Aktivieren = Belichtungs- und Weißabgleichsreihen enden beim Ausschalten. ; Deaktiv.', 'Ob Reihen beim Ausschalten der Kamera gelöscht werden.', { man: at('1-4'), tags: 'aeb beenden' }),
-    choice('Bracketing-Sequenz', '*~0,-,+|0,-,+ ; ~-,0,+|-,0,+ ; ~+,0,-|+,0,-', 'Reihenfolge der Bilder einer Belichtungsreihe.', { man: at('1-5'), tags: 'aeb reihenfolge' }),
+    choice('Bracketing-Sequenz', '*~0,-,+|0,-,+ ; ~-,0,+|-,0,+ ; ~+,0,-|+,0,-', 'Reihenfolge der Bilder einer Belichtungs- oder Weißabgleichsreihe.', { man: at('1-5'), tags: 'aeb reihenfolge' }),
     choice('Anzahl Belichtungsreihenaufn.', '*~3 Aufnahmen|3 shots ; ~2 Aufnahmen|2 shots ; ~5 Aufnahmen|5 shots ; ~7 Aufnahmen|7 shots', 'Wie viele Bilder eine Belichtungsreihe umfasst.', { man: at('1-6'), tags: 'aeb anzahl, hdr reihe, 5 bilder, 7 bilder' }),
   ]),
   page('Belichtung C.Fn', [
@@ -2553,10 +2555,10 @@ const customPages = [
     menu('Einstellung Blendenbereich', [stops('Größte Blende', 'f/1.0', 'f/64'), stops('Kleinste Blende', 'f/91', 'f/1.4')], 'Begrenzt die wählbaren Blenden.', { man: at('1-11'), tags: 'blende begrenzen', dash: true }),
   ]),
   page('Sonstige C.Fn/Zurücksetzen', [
-    choice('Schneidedaten hinzufügen', '*Deaktiv. ; ~6:6|6:6 ; ~3:4|3:4 ; ~4:5|4:5 ; ~6:7|6:7 ; ~10:12|10:12 ; ~5:7|5:7', 'Zeigt Linien für ein anderes Seitenverhältnis und speichert den Beschnitt im RAW. Das Bild selbst bleibt vollständig.', { man: at('2-1'), tags: 'cropping info, beschnitt, rahmen, passbild' }),
-    choice('Standard-Löschoption', '*Abbruch ; ~Löschen|Erase = Zweimal Löschen/SET drücken genügt. ; ~Löschen RAW|Erase RAW ; ~Löschen nicht-RAW|Erase non-RAW', 'Welche Antwort nach Druck auf die Löschtaste vorgewählt ist.', { man: at('2-2'), tags: 'schneller löschen, löschen bestätigen' }),
-    choice('Ohne Objektiv auslösen', disable, 'Erlaubt Auslösen ohne erkanntes Objektiv, nötig für manuelle Objektive, Adapter und Teleskope.', { man: at('2-3'), tags: 'manuelles objektiv, altglas, adapter, teleskop, kamera löst nicht aus, kein objektiv' }),
-    choice('Obj. b. Abschalt. einziehen', enable, 'Fährt den Tubus von Objektiven mit Zahnradmotor beim Ausschalten ein.', { man: at('2-4'), tags: 'objektiv einfahren, stm' }),
+    choice('Schneidedaten hinzufügen', '*Deaktiv. ; ~6:6|6:6 ; ~3:4|3:4 ; ~4:5|4:5 ; ~6:7|6:7 ; ~10:12|10:12 ; ~5:7|5:7', 'Zeigt Linien für ein anderes Seitenverhältnis und merkt es im Bild vor, damit Digital Photo Professional es zuschneiden kann. Das Bild selbst bleibt vollständig.', { man: at('2-1'), note: 'Nur, wenn „Ausschnitt-/Seitenverhältnis“ auf „Vollformat“ steht.', tags: 'cropping info, beschnitt, rahmen, passbild' }),
+    choice('Standard-Löschoption', '*Abbruch ; ~Löschen|Erase = Nach der Löschtaste genügt SET. ; ~Löschen RAW|Erase RAW ; ~Löschen nicht-RAW|Erase non-RAW', 'Welche Antwort nach Druck auf die Löschtaste vorgewählt ist.', { man: at('2-2'), tags: 'schneller löschen, löschen bestätigen' }),
+    choice('Ohne Objektiv auslösen', disable, 'Erlaubt Fotos und Movies, wenn kein Objektiv angesetzt ist.', { man: at('2-3'), tags: 'manuelles objektiv, altglas, adapter, teleskop, kamera löst nicht aus, kein objektiv' }),
+    choice('Obj. b. Abschalt. einziehen', enable, 'Fährt STM-Objektive mit Zahnradantrieb beim Ausschalten ein, zum Beispiel das RF35mm F1.8 Macro IS STM.', { man: at('2-4'), tags: 'objektiv einfahren, stm' }),
     choice('IPTC-Informationen hinzufügen', disable, 'Schreibt vorher geladene IPTC-Angaben in Fotos.', { man: at('2-5'), tags: 'iptc, presse, metadaten' }),
     action('Alle C.Fn löschen', 'Setzt alle Individualfunktionen zurück.', { man: at('2-6'), tags: 'reset' }),
   ]),
@@ -2569,7 +2571,7 @@ const myMenuPages = [
     action('Registerkarte My Menu hinzuf.', 'Legt eine eigene Registerkarte an, bis zu fünf Stück. Danach erscheint davor „MY MENU1“ mit „MY MENU1: Konfig.“; dort lassen sich bis zu sechs häufig genutzte Punkte ablegen, sortieren und löschen.', { man: my(1), tags: 'eigenes menü, favoriten, my menu, mein menü, menü anpassen' }),
     action('Alle Reg.karten My Menu lösch', 'Entfernt alle eigenen Registerkarten samt Namen.', { man: my(4), ...needsTab }),
     action('Alle Positionen löschen', 'Leert die Registerkarten, behält sie aber.', { man: my(4), ...needsTab }),
-    choice('Menüanzeige', '*Normale Anzeige = Zuletzt benutzter Punkt. ; Von Reg.karte My Menu anz. = MENU öffnet zuerst My Menu. ; Nur Reg.karte My Menu anz. = Blendet alle anderen Registerkarten aus.', 'Was die Taste MENU zuerst zeigt.', { man: my(5), ...needsTab, tags: 'my menu zuerst, startseite menü, menü zeigt nur my menu, registerkarten fehlen' }),
+    choice('Menüanzeige', '*Normale Anzeige = Zuletzt gezeigter Menübildschirm. ; Von Reg.karte My Menu anz. = MENU öffnet zuerst My Menu. ; Nur Reg.karte My Menu anz. = Blendet alle anderen Registerkarten aus.', 'Was die Taste MENU zuerst zeigt.', { man: my(5), ...needsTab, tags: 'my menu zuerst, startseite menü, menü zeigt nur my menu, registerkarten fehlen' }),
   ]),
 ];
 

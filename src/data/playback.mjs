@@ -32,7 +32,7 @@ const protectRated = menu('Schützen beim Bewerten', [
 const copy = menu('{still} Bildkopie', acts(
   ['Bildwahl', 'Einzelne Bilder kopieren.'], ['Bereich', 'Mehrere aufeinanderfolgende Bilder kopieren.'],
   ['Wahl{folder}', 'Einen Ordner kopieren.'], ['Alle Aufn.', 'Alle Bilder der Karte kopieren.'],
-), 'Kopiert Bilder von einer Karte auf die andere.', { man: '6_0160', note: 'Zwei eingelegte Karten nötig.', tags: 'karte kopieren, backup, sichern' });
+), 'Kopiert Bilder von einer Karte auf die andere.', { man: '6_0160', note: 'Zwei eingelegte Karten nötig. Movies dieser Kamera lassen sich nicht kopieren.', tags: 'karte kopieren, backup, sichern' });
 const print = menu('Druckauftrag', [
   action('Bildwahl', 'Einzelne Bilder und Stückzahl für den Druck wählen.'),
   menu('Mehrere', acts(
@@ -46,7 +46,7 @@ const print = menu('Druckauftrag', [
 ], 'Merkt Bilder für den Druck vor (DPOF).', { man: '6_0170', note: 'Nur JPEG. RAW, HEIF und Movies lassen sich nicht vormerken.', tags: 'dpof, drucken' });
 
 const rawEdit = menu('RAW-Bildbearbeitung', [action('Bilder auswählen', 'Ein oder mehrere RAW-Bilder wählen, danach Helligkeit, Weißabgleich, Bildstil und mehr anpassen und als JPEG oder HEIF speichern.'), action('Bereich auswählen', 'Mehrere aufeinanderfolgende RAW-Bilder gemeinsam entwickeln.')],
-  'Entwickelt RAW-Fotos in der Kamera zu JPEG oder HEIF. Das RAW bleibt unverändert.', { man: '6_0180', note: 'Nur für RAW- und CRAW-Bilder dieser Kamera.', tags: 'raw entwickeln, raw konvertieren, raw zu jpeg' });
+  'Entwickelt RAW-Fotos in der Kamera zu JPEG oder HEIF. Das RAW bleibt unverändert.', { man: '6_0180', note: 'Nur für RAW- und CRAW-Fotos, nicht für RAW-Movies.', tags: 'raw entwickeln, raw konvertieren, raw zu jpeg' });
 const creative = action('Kreativassistent', 'Wendet fertige Looks mit wenigen Reglern auf ein RAW an und speichert ein JPEG.', { man: '6_0190', tags: 'filter, look, effekte' });
 const quickRaw = choice('Schnelleinst. RAW-Verarbeit.', '*Kreativassistent ; RAW-Bildbearbeitung', 'Welche Art der RAW-Entwicklung die Taste Q bei der Wiedergabe anbietet.', { man: '6_0200', quiet: true });
 const resize = action('Größe ändern', 'Speichert eine kleinere Kopie eines JPEG oder HEIF.', { man: '6_0210', tags: 'verkleinern, resize' });

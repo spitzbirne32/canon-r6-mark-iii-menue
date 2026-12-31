@@ -18,9 +18,9 @@ export const customPages = [
   page('Belichtung C.Fn', [
     choice('Einstellstufen', '*~1/3-Stufe|1/3-stop ; ~1/2-Stufe|1/2-stop', 'Schrittweite für Verschlusszeit, Blende, Belichtungskorrektur und AEB.', { man: at('1-1'), tags: 'drittelstufen, halbe stufen' }),
     choice('ISO-Einstellstufen', '*~1/3-stufig|1/3-stop ; ~Ganzstufig|1-stop', 'Schrittweite beim manuellen Einstellen von ISO.', { man: at('1-2'), tags: 'iso schritte' }),
-    choice('Empf.v.Mess./ISO Auto-Limit', '*Auto nach Mess. wiederherst. ; Empfindl.n.Messung beibeh.', 'Ob nach dem Ende der Messung wieder die ISO-Automatik gilt, wenn ISO währenddessen geändert wurde.', { man: at('1-3') }),
+    choice('Empf.v.Mess./ISO Auto-Limit', '*Auto nach Mess. wiederherst. ; Empfindl.n.Messung beibeh.', 'Ob bei ISO-Automatik nach dem Ende der Messung wieder „Auto“ gilt oder der Wert bleibt, den die Kamera während der Messung eingestellt hat.', { man: at('1-3') }),
     choice('Automatisches Bracketingende', '*Aktivieren = Belichtungs- und Weißabgleichsreihen enden beim Ausschalten. ; Deaktiv.', 'Ob Reihen beim Ausschalten der Kamera gelöscht werden.', { man: at('1-4'), tags: 'aeb beenden' }),
-    choice('Bracketing-Sequenz', '*~0,-,+|0,-,+ ; ~-,0,+|-,0,+ ; ~+,0,-|+,0,-', 'Reihenfolge der Bilder einer Belichtungsreihe.', { man: at('1-5'), tags: 'aeb reihenfolge' }),
+    choice('Bracketing-Sequenz', '*~0,-,+|0,-,+ ; ~-,0,+|-,0,+ ; ~+,0,-|+,0,-', 'Reihenfolge der Bilder einer Belichtungs- oder Weißabgleichsreihe.', { man: at('1-5'), tags: 'aeb reihenfolge' }),
     choice('Anzahl Belichtungsreihenaufn.', '*~3 Aufnahmen|3 shots ; ~2 Aufnahmen|2 shots ; ~5 Aufnahmen|5 shots ; ~7 Aufnahmen|7 shots', 'Wie viele Bilder eine Belichtungsreihe umfasst.', { man: at('1-6'), tags: 'aeb anzahl, hdr reihe, 5 bilder, 7 bilder' }),
   ]),
   page('Belichtung C.Fn', [
@@ -34,10 +34,10 @@ export const customPages = [
     menu('Einstellung Blendenbereich', [stops('Größte Blende', 'f/1.0', 'f/64'), stops('Kleinste Blende', 'f/91', 'f/1.4')], 'Begrenzt die wählbaren Blenden.', { man: at('1-11'), tags: 'blende begrenzen', dash: true }),
   ]),
   page('Sonstige C.Fn/Zurücksetzen', [
-    choice('Schneidedaten hinzufügen', '*Deaktiv. ; ~6:6|6:6 ; ~3:4|3:4 ; ~4:5|4:5 ; ~6:7|6:7 ; ~10:12|10:12 ; ~5:7|5:7', 'Zeigt Linien für ein anderes Seitenverhältnis und speichert den Beschnitt im RAW. Das Bild selbst bleibt vollständig.', { man: at('2-1'), tags: 'cropping info, beschnitt, rahmen, passbild' }),
-    choice('Standard-Löschoption', '*Abbruch ; ~Löschen|Erase = Zweimal Löschen/SET drücken genügt. ; ~Löschen RAW|Erase RAW ; ~Löschen nicht-RAW|Erase non-RAW', 'Welche Antwort nach Druck auf die Löschtaste vorgewählt ist.', { man: at('2-2'), tags: 'schneller löschen, löschen bestätigen' }),
-    choice('Ohne Objektiv auslösen', disable, 'Erlaubt Auslösen ohne erkanntes Objektiv, nötig für manuelle Objektive, Adapter und Teleskope.', { man: at('2-3'), tags: 'manuelles objektiv, altglas, adapter, teleskop, kamera löst nicht aus, kein objektiv' }),
-    choice('Obj. b. Abschalt. einziehen', enable, 'Fährt den Tubus von Objektiven mit Zahnradmotor beim Ausschalten ein.', { man: at('2-4'), tags: 'objektiv einfahren, stm' }),
+    choice('Schneidedaten hinzufügen', '*Deaktiv. ; ~6:6|6:6 ; ~3:4|3:4 ; ~4:5|4:5 ; ~6:7|6:7 ; ~10:12|10:12 ; ~5:7|5:7', 'Zeigt Linien für ein anderes Seitenverhältnis und merkt es im Bild vor, damit Digital Photo Professional es zuschneiden kann. Das Bild selbst bleibt vollständig.', { man: at('2-1'), note: 'Nur, wenn „Ausschnitt-/Seitenverhältnis“ auf „Vollformat“ steht.', tags: 'cropping info, beschnitt, rahmen, passbild' }),
+    choice('Standard-Löschoption', '*Abbruch ; ~Löschen|Erase = Nach der Löschtaste genügt SET. ; ~Löschen RAW|Erase RAW ; ~Löschen nicht-RAW|Erase non-RAW', 'Welche Antwort nach Druck auf die Löschtaste vorgewählt ist.', { man: at('2-2'), tags: 'schneller löschen, löschen bestätigen' }),
+    choice('Ohne Objektiv auslösen', disable, 'Erlaubt Fotos und Movies, wenn kein Objektiv angesetzt ist.', { man: at('2-3'), tags: 'manuelles objektiv, altglas, adapter, teleskop, kamera löst nicht aus, kein objektiv' }),
+    choice('Obj. b. Abschalt. einziehen', enable, 'Fährt STM-Objektive mit Zahnradantrieb beim Ausschalten ein, zum Beispiel das RF35mm F1.8 Macro IS STM.', { man: at('2-4'), tags: 'objektiv einfahren, stm' }),
     choice('IPTC-Informationen hinzufügen', disable, 'Schreibt vorher geladene IPTC-Angaben in Fotos.', { man: at('2-5'), tags: 'iptc, presse, metadaten' }),
     action('Alle C.Fn löschen', 'Setzt alle Individualfunktionen zurück.', { man: at('2-6'), tags: 'reset' }),
   ]),
@@ -50,6 +50,6 @@ export const myMenuPages = [
     action('Registerkarte My Menu hinzuf.', 'Legt eine eigene Registerkarte an, bis zu fünf Stück. Danach erscheint davor „MY MENU1“ mit „MY MENU1: Konfig.“; dort lassen sich bis zu sechs häufig genutzte Punkte ablegen, sortieren und löschen.', { man: my(1), tags: 'eigenes menü, favoriten, my menu, mein menü, menü anpassen' }),
     action('Alle Reg.karten My Menu lösch', 'Entfernt alle eigenen Registerkarten samt Namen.', { man: my(4), ...needsTab }),
     action('Alle Positionen löschen', 'Leert die Registerkarten, behält sie aber.', { man: my(4), ...needsTab }),
-    choice('Menüanzeige', '*Normale Anzeige = Zuletzt benutzter Punkt. ; Von Reg.karte My Menu anz. = MENU öffnet zuerst My Menu. ; Nur Reg.karte My Menu anz. = Blendet alle anderen Registerkarten aus.', 'Was die Taste MENU zuerst zeigt.', { man: my(5), ...needsTab, tags: 'my menu zuerst, startseite menü, menü zeigt nur my menu, registerkarten fehlen' }),
+    choice('Menüanzeige', '*Normale Anzeige = Zuletzt gezeigter Menübildschirm. ; Von Reg.karte My Menu anz. = MENU öffnet zuerst My Menu. ; Nur Reg.karte My Menu anz. = Blendet alle anderen Registerkarten aus.', 'Was die Taste MENU zuerst zeigt.', { man: my(5), ...needsTab, tags: 'my menu zuerst, startseite menü, menü zeigt nur my menu, registerkarten fehlen' }),
   ]),
 ];

@@ -16,8 +16,8 @@ const BUTTONS = [
   ['^{btn-set} Einstelltaste|{btn-set} Set button', 'Taste in der Mitte von Schnellwahlrad 1.', 'set taste'],
   ['^{multi-controller} Multi-Controller|{multi-controller} Multi-controller', 'Kleiner Joystick auf der Rückseite.', 'joystick, af feld verschieben'],
   ['^{btn-lfn} Objektivfunktionstaste|{btn-lfn} Lens function button', 'Taste am Objektiv, falls vorhanden.', 'l-fn, objektivtaste, af stop taste'],
-  ['^{btn-remote1} Taste 1 der Fernbedienung|{btn-remote1} Remote control button 1', 'Taste an einer gekoppelten Fernbedienung oder einem Griff.', 'fernbedienung, griff'],
-  ['^{btn-remote2} Taste 2 der Fernbedienung|{btn-remote2} Remote control button 2', 'Taste an einer gekoppelten Fernbedienung oder einem Griff.', 'fernbedienung, griff'],
+  ['^{btn-remote1} Taste 1 der Fernbedienung|{btn-remote1} Remote control button 1', 'Funktionstaste an der drahtlosen Fernbedienung BR-E2.', 'fernbedienung, br-e2'],
+  ['^{btn-remote2} Taste 2 der Fernbedienung|{btn-remote2} Remote control button 2', 'Funktionstaste an der drahtlosen Fernbedienung BR-E2.', 'fernbedienung, br-e2'],
   ['^{btn-smn} Speedlite-Taste|{btn-smn} Speedlite direct button', 'Taste an einem passenden Canon-Blitz.', 'blitz taste'],
 ];
 
@@ -59,19 +59,19 @@ const swapShoot = choice('{dial}/{dial2} bei Aufn. umschalten', disable, 'Vertau
 const touchShutter = choice('Touch-Auslöser', disable, 'Antippen des Bildschirms stellt scharf und löst aus.', { man: '9_0030#Customize_0030_1-7', tags: 'touch auslösen, bildschirm auslösen' });
 const lock = multi('Multifunktionssperre', '~Hauptwahlrad|Main Dial ; *~Schnellwahlrad 2|Quick Control Dial 2 ; *~Schnellwahlrad 1|Quick Control Dial 1 ; *~Multi-Controller|Multi-controller ; ~Touch-Steuerung|Touch control ; *~Steuerungsring|Control ring', 'Welche Bedienelemente der Schalter LOCK sperrt.', { man: '9_0030#Customize_0030_1-8', tags: 'lock, sperren, tastensperre, versehentlich verstellt' });
 const zoomSide = name => menu(name, [choice('Zoomgeschwind.', '~Schnell|Fast ; ~Langsam|Slow'.replace('~Schnell', '*~Schnell'), 'Grundtempo.'), range('Geschwind.stufe', [1, 15, 8], 'Feinabstufung.', { note: 'Das Handbuch nennt keinen Standardwert.' })], name === 'Standby' ? 'Zoomtempo, solange nicht gefilmt wird.' : 'Zoomtempo während der Aufnahme.');
-const zoomSpeed = menu('Objektiv Geschw. opt. Zoom', [zoomSide('Standby'), zoomSide('Aufnahme')], 'Tempo bei Objektiven mit Motorzoom oder Zoomadapter.', { man: '9_0030#Customize_0030_1-9', note: 'Nur mit unterstütztem Objektiv.', tags: 'power zoom, motorzoom, pz' });
+const zoomSpeed = menu('Objektiv Geschw. opt. Zoom', [zoomSide('Standby'), zoomSide('Aufnahme')], 'Zoomtempo bei Objektiven mit Motorzoom.', { man: '9_0030#Customize_0030_1-9', note: 'Nur mit unterstütztem Objektiv.', tags: 'power zoom, motorzoom, pz' });
 
 const touchDrag = menu('Touch & Drag AF-Einstell.', [
   choice('Touch & Drag AF', disable, 'Schaltet die Funktion ein.', { main: true }),
   choice('Pos.-Methode', '~Absolut|Absolute = Feld springt an die berührte Stelle. ; *~Relativ|Relative = Feld bewegt sich wie ein Mauszeiger.', 'Wie das Feld dem Finger folgt.'),
-  choice('Akt. Touch-Ber.', '~Ges. Display|Whole panel ; *~Rechts|Right ; ~Links|Left ; ~Oben|Top ; ~Unten|Bottom ; ~O. rechts|Top right', 'Welcher Teil des Bildschirms reagiert. Verhindert Eingaben mit der Nase.', { partial: true }),
+  choice('Akt. Touch-Ber.', '~Ges. Display|Whole panel ; *~Rechts|Right ; ~Links|Left ; ~Oben|Top ; ~Unten|Bottom ; ~O. rechts|Top right', 'Welcher Teil des Bildschirms auf Tippen und Ziehen reagiert.', { partial: true }),
   range('Rel. Empfindlich.', [-1, 1, 0], 'Tempo bei relativer Bewegung.'),
 ], 'AF-Feld mit dem Daumen auf dem Bildschirm verschieben, während man durch den Sucher schaut.', { man: '9_0030#Customize_0030_1-10', tags: 'touchpad, nase, fokuspunkt verschieben, touch pad af' });
 const areaControl = choice('Auswahlsteuerung AF-Bereich', '*~{area-frame}→M-Fn-Taste|{area-frame}→M-Fn button ; ~{area-frame}→Hauptwahlrad|{area-frame}→Main Dial', 'Womit nach Druck auf die AF-Messfeldwahl der AF-Bereich gewechselt wird.', { man: '9_0030#Customize_0030_1-11' });
 const sensitivity = range('{multi-controller-menu} Empfindlichk.-AF-Messfeldw.', [-1, 1, 0], 'Wie schnell der Joystick das AF-Feld bewegt.', { man: '9_0030#Customize_0030_1-12', tags: 'joystick, multi-controller schneller' });
-const ringUse = choice('Fokus-/Steuerungsring', '*Verwenden als Fokusring ; Verwenden als Steuerungsring', 'Aufgabe des Rings bei Objektiven mit kombiniertem Ring.', { man: '9_0030#Customize_0030_1-13', note: 'Nur bei Objektiven mit kombiniertem Fokus- und Steuerungsring ohne eigenen Schalter.' });
+const ringUse = choice('Fokus-/Steuerungsring', '*Verwenden als Fokusring ; Verwenden als Steuerungsring', 'Ob der Fokusring des Objektivs scharf stellt oder als Steuerungsring dient.', { man: '9_0030#Customize_0030_1-13', note: 'Erscheint nur bei passenden Objektiven ohne Schalter für den Fokus-/Steuerungsring.' });
 const ringTurn = choice('Fokusring-Drehung', direction, 'Drehrichtung des Fokusrings.', { man: '9_0030#Customize_0030_1-14', tags: 'drehrichtung, umgekehrt, nikon' });
-const ringSense = choice('RF Obj. MF Fokusringempfindl.', '*Variiert mit Drehgeschwind. ; Mit Drehungsgrad verknüpft = Gleicher Drehweg ergibt immer gleiche Verlagerung, gut für Schärfezieher.', 'Wie der elektronische Fokusring reagiert.', { man: '9_0030#Customize_0030_1-15', tags: 'linearer fokus, focus by wire, schärfe ziehen' });
+const ringSense = choice('RF Obj. MF Fokusringempfindl.', '*Variiert mit Drehgeschwind. ; Mit Drehungsgrad verknüpft = Gleicher Drehweg ergibt immer gleiche Verlagerung, egal wie schnell gedreht wird.', 'Wie der elektronische Fokusring reagiert.', { man: '9_0030#Customize_0030_1-15', tags: 'linearer fokus, focus by wire, schärfe ziehen' });
 
 const playFns = ['Schützen', 'Bewertung', 'Bilder löschen', 'Schützen (Bildsprung m.{assigned-button}+{sub-dial})', 'Bewertung (Bildsprung m.{assigned-button}+{sub-dial})', 'Ausschnitt', 'Bildsuche', 'Vergrößern/Verkleinern', 'Bilder z. Smartphone senden', 'Bilder zum FTP-Server übertr.', 'Bildausw./übertr. (FTP-Serv.)', 'Bildausw./üb.tr. (EOS Utility)'];
 const same = 'Wie Benutzerdef. Taste b. Aufn.';
