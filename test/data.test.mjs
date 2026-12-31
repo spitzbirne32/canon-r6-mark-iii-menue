@@ -163,7 +163,10 @@ const CHECKED = [
   ['Jetzt reinigen{clean-now}', '8_0260', null, /Rüttelt/],
   ['Kam.-Einst.Karte speich./lad.', '8_0300', /anderer Firmware-Version/, /vor einem Firmware-Update/],
   ['Protokoll anzeigen', '8_0330', /Änderungen an Kennwort, Netzwerk/, /Warnungen/],
-  ['Kennwortabfr.', '8_0340', /automatischer Abschaltung/],
+  ['Kennwortabfr.', '8_0340', /automatischer Abschaltung.*keinen Standard/],
+  ['Fokus-Bracketing › Tiefenkomb.Schnitt', '4_0450', /vor dem Zusammensetzen/, /Ergebnis/],
+  ['Zebra-Einstellungen › Zebra-1-Stufe', '4_0650', /Zahlenbereich nennt das Handbuch nicht/],
+  ['Zebra-Einstellungen › Zebra-2-Stufe', '4_0650', /Zahlenbereich nennt das Handbuch nicht/],
   ['Eingegebene Daten löschen', '8_0340', /Aufnahme- und Menüeinstellungen/, /persönliche/],
   ['{btn-remote1} Taste 1 der Fernbedienung', '9_0030', /BR-E2/, /Griff/],
   ['Objektiv Geschw. opt. Zoom', '9_0030', null, /Zoomadapter/],
@@ -195,4 +198,34 @@ test('ohne Standardwert im Handbuch steht wie angekündigt die Mitte des Bereich
   const bad = [];
   each((n, where) => { if (/hier steht die Mitte/.test(n.note ?? '') && Math.abs(n.def - (n.min + n.max) / 2) > n.step) bad.push(`${where}: ${n.def}`); });
   assert.deepEqual([...new Set(bad)], []);
+});
+
+test('Reihenfolge und Voreinstellung entsprechen den Bildschirmfotos des Handbuchs', () => {
+  const want = { 'Erkenn. Prio. AE während AF': ['Deaktiv.', '*Aktivieren'], 'Kennwortabfr.': ['*Ein', 'Aus'] }; // 4_0240, 8_0340
+  const bad = [], seen = new Set();
+  each((n, where) => {
+    if (!want[n.de]) return;
+    seen.add(n.de);
+    const got = n.options.map((o, i) => (i === n.def ? '*' : '') + o.de);
+    if (got.join() !== want[n.de].join()) bad.push(`${where}: ${got}`);
+  });
+  assert.deepEqual([bad, seen.size], [[], 2]);
+});
+
+test('Zusatzoptionen, die eine weitere Taste brauchen, stehen im Menü', () => {
+  const want = [ // Untermenü, Zusatzoption, Taste, Voreinstellung, Handbuchseite
+    ['{display-slash-finder} Display-Bildr. einst.', 'Geringere Bildrate verm.', 'info', 'Nein', '4_0690'],
+    ['Fokus-/Steuerungsring', 'Fokusmodus AF, wenn als Steuerungsring verwend.', 'quick', 'Nein', '9_0030'],
+  ];
+  for (const [parent, name, via, def, page] of want) {
+    const found = [];
+    each((n, where) => { if (where.endsWith(` › ${name}`) || where.endsWith(`/${name}`)) found.push([where, n]); });
+    assert.ok(found.length, name);
+    for (const [where, n] of found) {
+      assert.ok(where.endsWith(`${parent} › ${name}`), where);
+      assert.deepEqual([n.via, n.options[n.def].de], [via, def]);
+      assert.match(n.note ?? '', /^Dazu erst „(Flüssig|Verwenden als Steuerungsring)“ wählen/); // sonst zeigt die Kamera die Zusatzoption nicht
+      assert.ok(n.man.split('#')[0].endsWith(page.split('_')[1]), n.man);
+    }
+  }
 });

@@ -118,3 +118,22 @@ test('naheliegende Wörter führen an die richtige Stelle', () => {
     assert.ok(hit && [...hit.trail, hit.node].some(n => n.de === want), `${q} → ${hit?.node.de}`);
   }
 });
+
+test('auch umschriebene Untermenüpunkte sind auffindbar', () => {
+  const want = {
+    photo: {
+      'karte 1': '{card1}', 'karte 2 formatieren': '{card2}', 'cfexpress formatieren': '{card1}', augenfokus: 'Augenerkennung', 'bildrauschen verringern': 'High ISO Rauschreduzierung',
+      'schutz aufheben': 'Alle Bild.im Ordner ungeschützt', 'my menu leeren': 'Alle Positionen löschen', 'my menu als startseite': 'Menüanzeige', 'individualfunktionen zurücksetzen': 'Alle C.Fn löschen',
+      'bild verkleinern': 'Größe ändern', 'sucher heller': 'Sucherhelligkeit', 'monitor farbe': 'Bildschirm-/Sucherfarbton', 'schrift größer': 'Hilfetextgröße', 'ausgefressene lichter': 'Überbelicht.warn.',
+      'ai servo empfindlichkeit': 'AI Servo Reaktion', 'autofokus beim filmen': 'Movie-Servo-AF',
+    },
+    movie: { 'autofokus filmen': 'Movie-Servo-AF', 'autofokus beim filmen': 'Movie-Servo-AF' },
+  };
+  const bad = [];
+  for (const mode of ['photo', 'movie']) for (const [q, name] of Object.entries(want[mode])) if (!names(q, mode, 3).includes(name)) bad.push(`${q} → ${name}, gefunden: ${names(q, mode, 3).join(' | ')}`);
+  assert.deepEqual(bad, []);
+});
+
+test('liegen alle genauen Treffer unter der Anzeigeschwelle, springt die Ersatzsuche ein', () => {
+  for (const q of ['standard speichern', 'als standard speichern']) assert.ok(names(q).length > 0, q);
+});

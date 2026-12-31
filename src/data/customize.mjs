@@ -69,7 +69,10 @@ const touchDrag = menu('Touch & Drag AF-Einstell.', [
 ], 'AF-Feld mit dem Daumen auf dem Bildschirm verschieben, während man durch den Sucher schaut.', { man: '9_0030#Customize_0030_1-10', tags: 'touchpad, nase, fokuspunkt verschieben, touch pad af' });
 const areaControl = choice('Auswahlsteuerung AF-Bereich', '*~{area-frame}→M-Fn-Taste|{area-frame}→M-Fn button ; ~{area-frame}→Hauptwahlrad|{area-frame}→Main Dial', 'Womit nach Druck auf die AF-Messfeldwahl der AF-Bereich gewechselt wird.', { man: '9_0030#Customize_0030_1-11' });
 const sensitivity = range('{multi-controller-menu} Empfindlichk.-AF-Messfeldw.', [-1, 1, 0], 'Wie schnell der Joystick das AF-Feld bewegt.', { man: '9_0030#Customize_0030_1-12', tags: 'joystick, multi-controller schneller' });
-const ringUse = choice('Fokus-/Steuerungsring', '*Verwenden als Fokusring ; Verwenden als Steuerungsring', 'Ob der Fokusring des Objektivs scharf stellt oder als Steuerungsring dient.', { man: '9_0030#Customize_0030_1-13', note: 'Erscheint nur bei passenden Objektiven ohne Schalter für den Fokus-/Steuerungsring.' });
+const ringUse = menu('Fokus-/Steuerungsring', [
+  choice('Fokus-/Steuerungsring', '*Verwenden als Fokusring ; Verwenden als Steuerungsring', 'Fokusring oder Steuerungsring.', { via: 'direct' }),
+  choice('Fokusmodus AF, wenn als Steuerungsring verwend.', '*~Nein|No ; ~Ja|Yes', 'Mit Q umschaltbar: beschränkt den Fokussiermodus auf AF, solange der Ring als Steuerungsring dient.', { via: 'quick', note: 'Dazu erst „Verwenden als Steuerungsring“ wählen.' }),
+], 'Ob der Fokusring des Objektivs scharf stellt oder als Steuerungsring dient.', { man: '9_0030#Customize_0030_1-13', note: 'Erscheint nur bei passenden Objektiven ohne Schalter für den Fokus-/Steuerungsring.' });
 const ringTurn = choice('Fokusring-Drehung', direction, 'Drehrichtung des Fokusrings.', { man: '9_0030#Customize_0030_1-14', tags: 'drehrichtung, umgekehrt, nikon' });
 const ringSense = choice('RF Obj. MF Fokusringempfindl.', '*Variiert mit Drehgeschwind. ; Mit Drehungsgrad verknüpft = Gleicher Drehweg ergibt immer gleiche Verlagerung, egal wie schnell gedreht wird.', 'Wie der elektronische Fokusring reagiert.', { man: '9_0030#Customize_0030_1-15', tags: 'linearer fokus, focus by wire, schärfe ziehen' });
 

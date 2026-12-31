@@ -14,10 +14,10 @@ const focusMode = choice('Fokussiermodus', '*AF ; MF', 'Automatisch oder von Han
 const movieServo = menu('Movie-Servo-AF', [
   choice('Movie-Servo-AF', enable, 'Stellt beim Filmen ständig scharf, auch ohne halb gedrückten Auslöser.'),
   choice('Motiverkennung AF', '*Erkenn. Prio. = Bevorzugt erkannte Motive, fokussiert sonst auf den AF-Bereich. ; Nur Erkenn. = Fokussiert nur, solange ein solches Motiv erkannt wird.', 'Ob weiter scharf gestellt wird, wenn das unter „Motiv z. Erkennen“ gewählte Motiv nicht erkannt wird.'),
-], 'Kontinuierlicher Autofokus für Movies.', { man: '5_0050', tags: 'video autofokus, dauerfokus, kontinuierlicher autofokus' });
+], 'Kontinuierlicher Autofokus für Movies.', { man: '5_0050', tags: 'video autofokus, autofokus filmen, autofokus movie, dauerfokus, kontinuierlicher autofokus' });
 
 const subject = choice('Motiv z. Erkennen', 'Automatisch = Wählt selbst zwischen den Motivarten. ; *Personen ; Tiere = Hunde, Katzen, Vögel und Pferde, danach Menschen. ; Fahrzeuge = Sportwagen, Motorräder, Flugzeuge und Züge. ; Keine = Keine Motiverkennung.', 'Welche Motive der Autofokus erkennt und bevorzugt.', { man: '5_0060#AF-Drive_0060_4', tags: 'motiverkennung, gesichtserkennung, tierauge, tiere, vögel, hund, katze, auto, flugzeug, zug, subject detection' });
-const eye = choice('Augenerkennung', 'Deaktiv. ; *Auto = Kamera wählt das Auge selbst. ; Rechtes Auge ; Linkes Auge', 'Stellt auf die Augen von Menschen oder Tieren scharf.', { man: '5_0060#AF-Drive_0060_5', tags: 'augen af, augen-af, augenautofokus, eye af, eye detection, porträt' });
+const eye = choice('Augenerkennung', 'Deaktiv. ; *Auto = Kamera wählt das Auge selbst. ; Rechtes Auge ; Linkes Auge', 'Stellt auf die Augen von Menschen oder Tieren scharf.', { man: '5_0060#AF-Drive_0060_5', tags: 'augen af, augen-af, augenautofokus, augenfokus, eye af, eye detection, porträt' });
 const people = menu('Pers.-Priorität registrieren', [
   choice('Pers.-Priorität registrieren', 'Aktivieren ; *Deaktiv.', 'Bevorzugt registrierte Personen beim Fokussieren.'),
   action('Pers. fotografieren und reg.', 'Gesicht jetzt aufnehmen und speichern.'),
@@ -36,7 +36,7 @@ const caseAuto = menu('Case Auto', [
   range('Case Auto Charakter.', [-1, 1, 0], 'Reaktion insgesamt langsamer (−) oder schneller (+).', { man: '5_0090#AF-Drive_0090_1-1' }),
 ], 'Kamera passt die Nachführung selbst an die Bewegung des Motivs an. Diese Karte ist ab Werk aktiv.', { man: '5_0090#AF-Drive_0090_1', enter: 'color', cases: true, tags: 'servo case, nachführung, sport, case a' });
 const caseManual = menu('Case Manuell', [
-  range('AI Servo Reaktion', [-2, 2, 0], 'Minus hält am Motiv fest, wenn etwas davor vorbeizieht. Plus wechselt schnell auf ein neues Motiv.', { man: '5_0090#AF-Drive_0090_2-1', tags: 'tracking sensitivity, fokus bleibt nicht' }),
+  range('AI Servo Reaktion', [-2, 2, 0], 'Minus hält am Motiv fest, wenn etwas davor vorbeizieht. Plus wechselt schnell auf ein neues Motiv.', { man: '5_0090#AF-Drive_0090_2-1', tags: 'tracking sensitivity, ai servo empfindlichkeit, fokus bleibt nicht' }),
   range('Nachführ Beschl/Verzög', [-2, 2, 0], 'Plus für Motive, die plötzlich starten, stoppen oder die Richtung wechseln.', { man: '5_0090#AF-Drive_0090_2-2', tags: 'accel decel, beschleunigung' }),
 ], 'Reaktion und Nachführung der Servo-Verfolgung selbst einstellen.', { man: '5_0090#AF-Drive_0090_2', enter: 'color', cases: true, tags: 'servo case, nachführung, sport, case m' });
 const closeUp = choice('AF für Nahaufnahme-Demos', offOn, 'Stellt auf Gegenstände scharf, die nah vor die Kamera gehalten werden.', { man: '5_0100#AF-Drive_0100_10-2', tags: 'produktvideo, vlog, review, gegenstand' });

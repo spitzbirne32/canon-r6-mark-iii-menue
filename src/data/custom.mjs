@@ -39,7 +39,7 @@ export const customPages = [
     choice('Ohne Objektiv auslösen', disable, 'Erlaubt Fotos und Movies, wenn kein Objektiv angesetzt ist.', { man: at('2-3'), tags: 'manuelles objektiv, altglas, adapter, teleskop, kamera löst nicht aus, kein objektiv' }),
     choice('Obj. b. Abschalt. einziehen', enable, 'Fährt STM-Objektive mit Zahnradantrieb beim Ausschalten ein, zum Beispiel das RF35mm F1.8 Macro IS STM.', { man: at('2-4'), tags: 'objektiv einfahren, stm' }),
     choice('IPTC-Informationen hinzufügen', disable, 'Schreibt vorher geladene IPTC-Angaben in Fotos.', { man: at('2-5'), tags: 'iptc, presse, metadaten' }),
-    action('Alle C.Fn löschen', 'Setzt alle Individualfunktionen zurück.', { man: at('2-6'), tags: 'reset' }),
+    action('Alle C.Fn löschen', 'Setzt alle Individualfunktionen zurück.', { man: at('2-6'), tags: 'individualfunktionen zurücksetzen, individualfunktionen löschen, reset' }),
   ]),
 ];
 
@@ -49,7 +49,7 @@ export const myMenuPages = [
   page('Verw. Mein Menü', [
     action('Registerkarte My Menu hinzuf.', 'Legt eine eigene Registerkarte an, bis zu fünf Stück. Danach erscheint davor „MY MENU1“ mit „MY MENU1: Konfig.“; dort lassen sich bis zu sechs häufig genutzte Punkte ablegen, sortieren und löschen.', { man: my(1), tags: 'eigenes menü, favoriten, my menu, mein menü, menü anpassen' }),
     action('Alle Reg.karten My Menu lösch', 'Entfernt alle eigenen Registerkarten samt Namen.', { man: my(4), ...needsTab }),
-    action('Alle Positionen löschen', 'Leert die Registerkarten, behält sie aber.', { man: my(4), ...needsTab }),
-    choice('Menüanzeige', '*Normale Anzeige = Zuletzt gezeigter Menübildschirm. ; Von Reg.karte My Menu anz. = MENU öffnet zuerst My Menu. ; Nur Reg.karte My Menu anz. = Blendet alle anderen Registerkarten aus.', 'Was die Taste MENU zuerst zeigt.', { man: my(5), ...needsTab, tags: 'my menu zuerst, startseite menü, menü zeigt nur my menu, registerkarten fehlen' }),
+    action('Alle Positionen löschen', 'Leert die Registerkarten, behält sie aber.', { man: my(4), ...needsTab, tags: 'my menu leeren, mein menü leeren' }),
+    choice('Menüanzeige', '*Normale Anzeige = Zuletzt gezeigter Menübildschirm. ; Von Reg.karte My Menu anz. = MENU öffnet zuerst My Menu. ; Nur Reg.karte My Menu anz. = Blendet alle anderen Registerkarten aus.', 'Was die Taste MENU zuerst zeigt.', { man: my(5), ...needsTab, tags: 'my menu startseite, my menu zuerst, startseite menü, menü zeigt nur my menu, registerkarten fehlen' }),
   ]),
 ];

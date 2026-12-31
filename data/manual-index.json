@@ -3113,6 +3113,9 @@
   "Fokusassistent": [
    "Focus guide"
   ],
+  "Fokusmodus AF, wenn als Steuerungsring verwend.": [
+   "Focus mode is AF when used as a control ring"
+  ],
   "Fokusring-Drehung": [
    "Focus ring rotation"
   ],
@@ -3175,6 +3178,9 @@
   ],
   "Gering": [
    "Low"
+  ],
+  "Geringere Bildrate verm.": [
+   "Suppress lower frame rate"
   ],
   "Geschlossen": [
    "Closed"

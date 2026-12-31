@@ -1,15 +1,15 @@
 import { action, choice, menu, multi, page, range } from './dsl.mjs';
 
 const offOn = '*Aus ; Ein', enable = '*Aktivieren ; Deaktiv.', disable = '*Deaktiv. ; Aktivieren';
-const acts = (...list) => list.map(([name, desc]) => action(name, desc));
+const acts = (...list) => list.map(([name, desc, tags]) => action(name, desc, { tags }));
 
 const protect = menu('Bilder schützen', acts(
   ['Bilder auswählen', 'Einzelne Bilder mit SET schützen oder freigeben.'],
   ['Bereich auswählen', 'Erstes und letztes Bild wählen, alles dazwischen wird geschützt.'],
   ['Alle Bilder im Ordner', 'Schützt einen ganzen Ordner.'],
-  ['Alle Bild.im Ordner ungeschützt', 'Hebt den Schutz im Ordner auf.'],
+  ['Alle Bild.im Ordner ungeschützt', 'Hebt den Schutz im Ordner auf.', 'schutz aufheben, schreibschutz entfernen'],
   ['Alle Bilder auf Karte', 'Schützt die ganze Karte.'],
-  ['Alle Bild.auf Karte ungeschützt', 'Hebt den Schutz auf der Karte auf.'],
+  ['Alle Bild.auf Karte ungeschützt', 'Hebt den Schutz auf der Karte auf.', 'schutz aufheben, schreibschutz entfernen'],
 ), 'Bewahrt Bilder vor versehentlichem Löschen. Formatieren löscht auch geschützte Bilder.', { man: '6_0100', tags: 'schreibschutz, schlüssel, protect, sperren' });
 const erase = menu('Bilder löschen', acts(
   ['Bilder auswählen und löschen', 'Einzelne Bilder anhaken und zusammen löschen.'],
@@ -49,7 +49,7 @@ const rawEdit = menu('RAW-Bildbearbeitung', [action('Bilder auswählen', 'Ein od
   'Entwickelt RAW-Fotos in der Kamera zu JPEG oder HEIF. Das RAW bleibt unverändert.', { man: '6_0180', note: 'Nur für RAW- und CRAW-Fotos, nicht für RAW-Movies.', tags: 'raw entwickeln, raw konvertieren, raw zu jpeg' });
 const creative = action('Kreativassistent', 'Wendet fertige Looks mit wenigen Reglern auf ein RAW an und speichert ein JPEG.', { man: '6_0190', tags: 'filter, look, effekte' });
 const quickRaw = choice('Schnelleinst. RAW-Verarbeit.', '*Kreativassistent ; RAW-Bildbearbeitung', 'Welche Art der RAW-Entwicklung die Taste Q bei der Wiedergabe anbietet.', { man: '6_0200', quiet: true });
-const resize = action('Größe ändern', 'Speichert eine kleinere Kopie eines JPEG oder HEIF.', { man: '6_0210', tags: 'verkleinern, resize' });
+const resize = action('Größe ändern', 'Speichert eine kleinere Kopie eines JPEG oder HEIF.', { man: '6_0210', tags: 'bild verkleinern, foto verkleinern, resize' });
 const crop = action('Ausschnitt', 'Schneidet ein JPEG oder HEIF zu und speichert es als neues Bild. Neigung lässt sich um bis zu 10° korrigieren.', { man: '6_0220', tags: 'zuschneiden, crop, begradigen' });
 const heif = menu('Umwandlung HEIF→JPEG', acts(['Bilder auswählen', 'Einzelne HEIF-Bilder umwandeln.'], ['Bereich auswählen', 'Mehrere aufeinanderfolgende HEIF-Bilder umwandeln.']), 'Erzeugt aus HEIF-Bildern JPEG-Kopien.', { man: '6_0230', tags: 'heic, konvertieren' });
 const slideshow = menu('Diaschau', [
@@ -74,7 +74,7 @@ const infoScreens = menu('Auf d. Infobildschirm wiedergeb.', [
   multi('^Ansichten|Screens', Array.from({ length: 10 }, (_, i) => `*~Ansicht ${i + 1}|Screen ${i + 1}`).join(' ; '), 'Welche Ansichten die INFO-Taste bei der Wiedergabe durchschaltet.', { via: 'direct' }),
   choice('Histogramm', '*Helligkeit ; RGB', 'Mit INFO umschaltbar: Art des Histogramms.', { via: 'info' }),
 ], 'Bestimmt, welche Informationen bei der Wiedergabe angezeigt werden.', { man: '6_0270', tags: 'histogramm wiedergabe, bildinfos, exif' });
-const highlight = choice('Überbelicht.warn.', disable, 'Lässt überbelichtete Bereiche bei der Wiedergabe blinken.', { man: '6_0280', tags: 'highlight alert, blinken, ausgefressen, blinkies' });
+const highlight = choice('Überbelicht.warn.', disable, 'Lässt überbelichtete Bereiche bei der Wiedergabe blinken.', { man: '6_0280', tags: 'highlight alert, blinken, ausgefressene lichter, überbelichtung, blinkies' });
 const afDisplay = choice('AF-Feldanzeige', disable, 'Zeigt bei der Wiedergabe in Rot, worauf scharf gestellt wurde.', { man: '6_0290', tags: 'fokuspunkt anzeigen, rotes feld' });
 const grid = choice('Wiedergaberaster', '*Aus ; ~3x3{grid-3x3}|3x3{grid-3x3} ; ~6x4{grid-6x4}|6x4{grid-6x4} ; ~3x3+diag{grid-diag}|3x3+diag{grid-diag}', 'Hilfslinien bei der Wiedergabe.', { man: '6_0300', tags: 'gitter, raster' });
 const playCount = choice('Movie Wg.-Zähler', '*Aufnahmezeit ; Timecode', 'Was bei der Movie-Wiedergabe als Zeit angezeigt wird.', { man: '6_0310', id: 'shared.movie-wg-zaehler' });
