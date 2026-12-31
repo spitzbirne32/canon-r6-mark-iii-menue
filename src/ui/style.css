@@ -59,6 +59,8 @@ a { color: inherit; text-decoration-color: var(--color-accent-2); text-decoratio
 /* Kopf */
 .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); max-width: var(--container); margin-inline: auto; padding: var(--space-md) var(--gutter) 0; }
 h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
+.bar h1 { margin-right: auto; }
+.bar .quiet { display: inline-flex; align-items: center; margin-top: 0; font-size: var(--text-sm); text-decoration: none; }
 .choice { display: flex; align-items: center; gap: var(--space-2xs); padding: var(--space-3xs); font-size: var(--text-sm); }
 .choice-name { color: var(--color-muted); padding-inline: var(--space-xs); }
 .choice button { min-height: 36px; padding-inline: var(--space-sm); border-radius: var(--radius-stock); color: var(--color-ink-2); font-weight: 500; }
@@ -238,6 +240,9 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
   :root { --gutter: 12px; --radius-body: 16px; }
   .bar { flex-wrap: wrap; row-gap: var(--space-2xs); padding-top: var(--space-sm); }
   .choice { padding: 0; margin-left: calc(var(--space-xs) * -1); }
+  /* Überschrift und Knopf teilen sich eine Zeile, die Sprachwahl steht darunter */
+  .bar h1 { flex: 1 1 0; min-width: 0; text-wrap: balance; }
+  .bar .choice { flex-basis: 100%; }
   .choice button { min-height: 44px; }
   .bench { gap: var(--space-sm); padding-top: var(--space-xs); }
   .find-key { display: none; }

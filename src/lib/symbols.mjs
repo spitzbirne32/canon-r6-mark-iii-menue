@@ -10,7 +10,7 @@ export const SYMBOLS = {
   'hdr-mode': 'HDR', 'hdr-movie-shooting': 'HDR', es: 'Elektronisch', dof: 'Schärfentiefe', sf: 'Slow & Fast', 'shooting-high2': 'Schnellanzeige', q1: 'Quick 1', q2: 'Quick 2',
   'shutterbtn-halfpress': 'Auslöser', 'btn-rec': 'Movie-Aufnahmetaste', 'btn-mfn': 'Multifunktionstaste', 'btn-afon': 'AF-Start-Taste', 'btn-aelock': 'AE-Lock-Taste',
   'btn-afframe': 'Taste für AF-Messfeldwahl', 'btn-dof': 'Schärfentiefe-Prüftaste', 'btn-magnify': 'Vergrößern/Verkleinern-Taste', 'btn-color': 'Farbmodustaste', 'btn-set': 'Einstelltaste',
-  'btn-lfn': 'Objektivfunktionstaste', 'btn-remote1': 'Taste 1 der Fernbedienung', 'btn-remote2': 'Taste 2 der Fernbedienung', 'btn-smn': 'Speedlite-Taste',
+  'btn-lfn': 'Objektivfunktionstaste', 'btn-remote1': 'Taste 1 der Fernbedienung', 'btn-remote2': 'Taste 2 der Fernbedienung', 'btn-smn': 'Speedlite-Taste', erase: 'Löschen',
 };
 
 export const parts = text => text.split(/(\{[^}]+\})/).filter(Boolean).map(t => (/^\{.+\}$/.test(t) ? { symbol: t.slice(1, -1) } : { text: t }));

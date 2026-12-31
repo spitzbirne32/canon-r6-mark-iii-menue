@@ -12,7 +12,7 @@ const BUTTONS = [
   ['^{btn-afframe} Taste für AF-Messfeldwahl|{btn-afframe} AF point selection button', 'Daumentaste ganz außen.', ''],
   ['^{btn-dof} Schärfentiefe-Prüftaste|{btn-dof} Depth-of-field preview button', 'Taste vorn neben dem Objektiv.', 'abblendtaste, abblenden'],
   ['^{btn-magnify} Vergrößern/Verkleinern-Taste|{btn-magnify} Magnify/reduce button', 'Taste mit der Lupe.', 'lupe'],
-  ['^{btn-color} Farbmodustaste|{btn-color} Color mode button', 'Taste neben dem Bildschirm, bei der Wiedergabe für Bewertungen.', ''],
+  ['^{btn-color} Farbmodustaste|{btn-color} Color mode button', 'Taste oben links neben MENU, bei der Wiedergabe für Bewertungen.', ''],
   ['^{btn-set} Einstelltaste|{btn-set} Set button', 'Taste in der Mitte von Schnellwahlrad 1.', 'set taste'],
   ['^{multi-controller} Multi-Controller|{multi-controller} Multi-controller', 'Kleiner Joystick auf der Rückseite.', 'joystick, af feld verschieben'],
   ['^{btn-lfn} Objektivfunktionstaste|{btn-lfn} Lens function button', 'Taste am Objektiv, falls vorhanden.', 'l-fn, objektivtaste, af stop taste'],
@@ -81,7 +81,7 @@ const same = 'Wie Benutzerdef. Taste b. Aufn.';
 const playButtons = menu('Tasten für Wiederg. anp.', [
   choice('^{btn-mfn} Multifunktionstaste|{btn-mfn} Multi-function button', pick([...playFns, same, none], 'Bilder z. Smartphone senden'), 'Taste hinter dem Auslöser.'),
   choice('^{btn-dof} Schärfentiefe-Prüftaste|{btn-dof} Depth-of-field preview button', pick([...playFns, same, none], same), 'Taste vorn neben dem Objektiv.'),
-  choice('^{btn-color} Farbmodus-/Bewertungstaste|{btn-color} Color mode/rating button', pick([...playFns, none], 'Bewertung'), 'Taste neben dem Bildschirm.'),
+  choice('^{btn-color} Farbmodus-/Bewertungstaste|{btn-color} Color mode/rating button', pick([...playFns, none], 'Bewertung'), 'Taste oben links neben MENU.'),
   choice('^{btn-set} Einstelltaste|{btn-set} Set button', pick([...playFns, none], none), 'Taste in der Mitte von Schnellwahlrad 1.'),
 ], 'Belegt vier Tasten für die Wiedergabe neu.', { man: '9_0030#Customize_0030_2-1', tags: 'tastenbelegung wiedergabe, löschen taste', dash: true });
 const jumps = ['^Bild für Bild|One image at a time', '10 Bilder überspringen', 'Bilder entsprechend der angegeb. Zahl überspringen', '^Nach Datum|By date', '^Nach Ordner|By folder', 'Zum ersten Bild der Szene springen (Reihenaufnahme)', '^Nur Movies|Movies only', '^Nur Fotos|Stills only', '^Nur geschützte Bilder|Protected images only', 'Bilder nach Bewertung anzeigen'];

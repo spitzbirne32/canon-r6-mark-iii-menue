@@ -3,6 +3,7 @@ import { createState, setMode, move, open, back, jump, screen, currentPage, open
 import { buildIndex, placesOf } from '../lib/search.mjs';
 import { route } from '../lib/route.mjs';
 import { plain } from '../lib/symbols.mjs';
+import { linked } from '../lib/keys.mjs';
 import { icon } from './icons.mjs';
 import { drawScreen } from './screen.mjs';
 import { drawPanel } from './panel.mjs';
@@ -192,16 +193,20 @@ document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click'
 document.querySelectorAll('[data-icon]').forEach(el => { el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)); });
 const box = searchBox({
   index, getMode: () => s.mode, getLang: () => lang,
-  onPick: hit => {
-    stopTrip();
-    jump(s, hit.path);
-    say(HELP);
-    draw({ focus: true });
-    const row = lcd.querySelector('.row-active');
-    row?.classList.add('found');
-    row?.addEventListener('animationend', () => row.classList.remove('found'), { once: true });
-    showCamera();
-  },
+  onPick: hit => goTo(hit.path),
 });
-say(HELP);
-draw();
+function goTo(path) {
+  stopTrip();
+  jump(s, path);
+  say(HELP);
+  draw({ focus: true });
+  const row = lcd.querySelector('.row-active');
+  row?.classList.add('found');
+  row?.addEventListener('animationend', () => row.classList.remove('found'), { once: true });
+  showCamera();
+}
+
+// Sprung von der 3D-Seite: index.html#kennung öffnet den Menüpunkt
+function follow() { const path = linked(index, location.hash, s.mode); if (path) goTo(path); return Boolean(path); }
+window.addEventListener('hashchange', follow);
+if (!follow()) { say(HELP); draw(); }

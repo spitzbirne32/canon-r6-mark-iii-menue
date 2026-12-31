@@ -49,6 +49,7 @@ const SVG = {
   'btn-magnify': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/>',
   'btn-remote1': '<circle cx="12" cy="12" r="9"/><text x="12" y="16.2">1</text>', 'btn-remote2': '<circle cx="12" cy="12" r="9"/><text x="12" y="16.2">2</text>',
   'btn-smn': '<path class="f" d="M13.5 2 5 13.5h5.5L9 22l9-12h-5.8z"/>',
+  erase: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13.5h10L18 7M10 11v6M14 11v6"/>',
   // Registerkarten und Oberfläche
   'tab-shooting': CAMERA, 'tab-playback': `${FRAME}<path class="f" d="M9.5 8.5v7l6-3.5z"/>`,
   'tab-network': '<path d="M3 16c2.5-9 6-9 9-4s6.5 5 9-4M2.5 11.5 3 16l4.5-1M21.5 12.5 21 8l-4.5 1"/>',
@@ -66,6 +67,15 @@ const TEXT = {
 };
 
 export const drawn = name => Boolean(SVG[name] || TEXT[name]);
+
+// Dieselbe Zeichnung als Pfade für eine Zeichenfläche (Aufdrucke am 3D-Modell)
+export const shapes = name => [...SVG[name].matchAll(/<(path|circle|rect|ellipse)([^>]*)>/g)].map(([, tag, rest]) => {
+  const at = Object.fromEntries([...rest.matchAll(/([\w-]+)="([^"]*)"/g)].map(m => [m[1], m[2]])), n = key => Number(at[key] ?? 0), path = new Path2D(tag === 'path' ? at.d : undefined);
+  if (tag === 'circle') path.arc(n('cx'), n('cy'), n('r'), 0, 7);
+  if (tag === 'ellipse') path.ellipse(n('cx'), n('cy'), n('rx'), n('ry'), 0, 0, 7);
+  if (tag === 'rect') path.roundRect(n('x'), n('y'), n('width'), n('height'), n('rx'));
+  return { path, filled: at.class === 'f' };
+});
 const escape = text => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // Zeichnungen sind Schmuck; wer sie nicht sieht, bekommt plain() als Bezeichnung.

@@ -1,4 +1,4 @@
-# Prüft jede Änderung und stellt dist/index.html von main auf GitHub Pages online.
+# Prüft jede Änderung und stellt den Ordner dist von main auf GitHub Pages online.
 name: Seite prüfen und veröffentlichen
 
 on:
