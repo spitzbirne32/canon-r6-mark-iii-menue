@@ -38,7 +38,7 @@ const shootingButtons = mode => menu('Tasten für Aufn. anpassen', buttons(mode)
 const movieShutter = menu('Auslöserfunktion für Movies', [
   choice('Halb drücken', 'Messg+{mov}-Servo-AF ; Messg+One-Shot AF ; *Nur Messung', 'Was der halb gedrückte Auslöser beim Filmen tut.'),
   choice('Voll drücken', '*Keine Funktion ; Mov-Aufn.Start/Stop = Auslöser startet und stoppt Movies.', 'Was der ganz gedrückte Auslöser beim Filmen tut.'),
-], 'Belegt den Auslöser für Movies.', { man: '9_0030#Customize_0030_1-2', tags: 'video mit auslöser starten, auslöser video' });
+], 'Belegt den Auslöser für Movies.', { man: '9_0030#Customize_0030_1-2', tags: 'video mit auslöser starten, auslöser video, auslöser beim filmen' });
 
 const none = 'Keine Funktion (deaktiviert)';
 const dialCommon = ['Belichtungskorrektur', 'Direktauswahl AF-Feld', 'AF-Bereich auswählen', 'Bildstil', 'Auswahl Weißabgleich', 'Farbtemperatur auswählen', none];

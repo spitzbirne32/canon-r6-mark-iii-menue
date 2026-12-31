@@ -2,27 +2,27 @@ import { action, choice, menu, multi, page, range } from './dsl.mjs';
 
 const offOn = '*Aus ; Ein', onOff = 'Ein ; *Aus', enable = '*Aktivieren ; Deaktiv.', disable = '*Deaktiv. ; Aktivieren';
 
-const afOperation = choice('AF-Betrieb', '*One-Shot AF = Stellt einmal scharf, für ruhige Motive. ; AI Focus AF = Wechselt zu Servo, sobald sich das Motiv bewegt. ; Servo-AF = Verfolgt bewegte Motive ständig.', 'Ob einmal oder fortlaufend scharf gestellt wird.', { man: '5_0040', tags: 'one shot, servo, ai servo, autofokus modus, bewegte motive, sport' });
+const afOperation = choice('AF-Betrieb', '*One-Shot AF = Stellt einmal scharf, für ruhige Motive. ; AI Focus AF = Wechselt zu Servo, sobald sich das Motiv bewegt. ; Servo-AF = Verfolgt bewegte Motive ständig.', 'Ob einmal oder fortlaufend scharf gestellt wird.', { man: '5_0040', tags: 'one shot, servo, ai servo, autofokus modus, bewegte motive, sport, scharfstellen' });
 
 const areas = ['Spot-AF', 'Einzelfeld AF', '~AF-Bereich erweitern:{area-cross}|Expand AF area:{area-cross}', '~AF-Bereich erweit.:Umgebg|Expand AF area: Around', 'AF flexible Zone 1', 'AF flexible Zone 2', 'AF flexible Zone 3', 'AF gesamter Bereich'];
 const noDetect = ['~{non-detect} Spot-AF|{non-detect} Spot AF', '~{non-detect} Einzelfeld AF|{non-detect} 1-point AF', '~{non-detect} AF-Ber. erweit.:{area-cross}|{non-detect} Expand AF area:{area-cross}', '~{non-detect} AF-Ber. erweit.:Umgb.|{non-detect} Expand AF area: Around'];
 const areaDesc = ['Sehr kleines Feld für präzises Arbeiten.', 'Ein frei verschiebbares Feld.', 'Einzelfeld und die Bereiche darüber, darunter, links und rechts.', 'Einzelfeld und der Bereich rundherum.', 'Zone, deren Größe sich anpassen lässt.', 'Zone, ab Werk hochkant.', 'Zone, ab Werk quer.', 'Kamera sucht das Motiv im ganzen Bild.'];
 const areaOptions = [...areas.map((a, i) => `${a} = ${areaDesc[i]}`), ...noDetect.map(a => `${a} = Ohne Motiverkennung.`)];
 const afArea = choice('AF-Bereich', areaOptions.map(a => (a.startsWith('AF gesamter') ? '*' : '') + a).join(' ; '), 'Größe und Form des Bereichs, in dem scharf gestellt wird.', { man: '5_0060#AF-Drive_0060_1', tags: 'fokusfeld, messfeld, af feld, spot, zone, fokuspunkt, af area, flexible zone' });
-const wholeArea = choice('Nachf. ges. Ber. Servo-AF', '*Ein = Motiv wird ab dem AF-Bereich im ganzen Bild weiterverfolgt. ; Aus = Verfolgung nur innerhalb des AF-Bereichs.', 'Verfolgt Motive bei Servo-AF über den gewählten Bereich hinaus.', { man: '5_0060#AF-Drive_0060_3', tags: 'tracking, verfolgung, whole area tracking' });
+const wholeArea = choice('Nachf. ges. Ber. Servo-AF', '*Ein = Motiv wird ab dem AF-Bereich im ganzen Bild weiterverfolgt. ; Aus = Verfolgung nur innerhalb des AF-Bereichs.', 'Verfolgt Motive bei Servo-AF über den gewählten Bereich hinaus.', { man: '5_0060#AF-Drive_0060_3', tags: 'tracking, verfolgung, whole area tracking, motiv im ganzen bild verfolgen' });
 const focusMode = choice('Fokussiermodus', '*AF ; MF', 'Automatisch oder von Hand scharf stellen.', { man: '5_0060#AF-Drive_0060_7', note: 'Nur bei Objektiven ohne AF/MF-Schalter, sonst gilt der Schalter am Objektiv.', tags: 'manueller fokus, mf, autofokus ausschalten, manuell fokussieren' });
 const movieServo = menu('Movie-Servo-AF', [
   choice('Movie-Servo-AF', enable, 'Stellt beim Filmen ständig scharf, auch ohne halb gedrückten Auslöser.'),
   choice('Motiverkennung AF', '*Erkenn. Prio. = Bevorzugt erkannte Motive, fokussiert sonst auf den AF-Bereich. ; Nur Erkenn. = Fokussiert nur, solange ein solches Motiv erkannt wird.', 'Ob weiter scharf gestellt wird, wenn das unter „Motiv z. Erkennen“ gewählte Motiv nicht erkannt wird.'),
-], 'Kontinuierlicher Autofokus für Movies.', { man: '5_0050', tags: 'video autofokus, autofokus filmen, autofokus movie, dauerfokus, kontinuierlicher autofokus' });
+], 'Kontinuierlicher Autofokus für Movies.', { man: '5_0050', tags: 'video autofokus, autofokus filmen, autofokus movie, dauerfokus, kontinuierlicher autofokus, ständig fokussieren, dauernd scharfstellen' });
 
-const subject = choice('Motiv z. Erkennen', 'Automatisch = Wählt selbst zwischen den Motivarten. ; *Personen ; Tiere = Hunde, Katzen, Vögel und Pferde, danach Menschen. ; Fahrzeuge = Sportwagen, Motorräder, Flugzeuge und Züge. ; Keine = Keine Motiverkennung.', 'Welche Motive der Autofokus erkennt und bevorzugt.', { man: '5_0060#AF-Drive_0060_4', tags: 'motiverkennung, gesichtserkennung, tierauge, tiere, vögel, hund, katze, auto, flugzeug, zug, subject detection' });
+const subject = choice('Motiv z. Erkennen', 'Automatisch = Wählt selbst zwischen den Motivarten. ; *Personen ; Tiere = Hunde, Katzen, Vögel und Pferde, danach Menschen. ; Fahrzeuge = Sportwagen, Motorräder, Flugzeuge und Züge. ; Keine = Keine Motiverkennung.', 'Welche Motive der Autofokus erkennt und bevorzugt.', { man: '5_0060#AF-Drive_0060_4', tags: 'motiverkennung, gesichtserkennung, tierauge, tiere, vögel, hund, katze, auto, flugzeug, zug, subject detection, autos' });
 const eye = choice('Augenerkennung', 'Deaktiv. ; *Auto = Kamera wählt das Auge selbst. ; Rechtes Auge ; Linkes Auge', 'Stellt auf die Augen von Menschen oder Tieren scharf.', { man: '5_0060#AF-Drive_0060_5', tags: 'augen af, augen-af, augenautofokus, augenfokus, eye af, eye detection, porträt' });
 const people = menu('Pers.-Priorität registrieren', [
   choice('Pers.-Priorität registrieren', 'Aktivieren ; *Deaktiv.', 'Bevorzugt registrierte Personen beim Fokussieren.'),
   action('Pers. fotografieren und reg.', 'Gesicht jetzt aufnehmen und speichern.'),
   action('Pers. auf Bild auf Karte reg', 'Gesicht aus einem vorhandenen Bild übernehmen.'),
-  action('Prio. reg. Pers. ändern/löschen', 'Reihenfolge der Personen festlegen oder einzelne entfernen.'),
+  action('Prio. reg. Pers. ändern/löschen', 'Reihenfolge der Personen festlegen oder einzelne entfernen.', { tags: 'reihenfolge der personen, wichtigste person' }),
   action('Alle reg. Personen löschen', 'Entfernt alle gespeicherten Gesichter.'),
   menu('Reg.-Daten auf Karte speichern/lad.', [
     action('Reg.-Daten auf Karte speichern', 'Sichert die registrierten Personen.'),
@@ -42,9 +42,9 @@ const caseManual = menu('Case Manuell', [
 const closeUp = choice('AF für Nahaufnahme-Demos', offOn, 'Stellt auf Gegenstände scharf, die nah vor die Kamera gehalten werden.', { man: '5_0100#AF-Drive_0100_10-2', tags: 'produktvideo, vlog, review, gegenstand' });
 const servoSpeed = range('Movie-Servo-AF Geschwind.', [1, 10, 7], 'Wie schnell der Fokus beim Filmen wechselt. Kleine Werte ergeben langsame Schärfeverlagerungen.', { man: '5_0100#AF-Drive_0100_10-1', note: 'Wirkt nur, wenn Movie-Servo-AF auf „Aktivieren“ steht, und nur mit passenden Objektiven.', tags: 'fokusgeschwindigkeit, schärfeverlagerung' });
 
-const firstImage = choice('Servo Priorität 1. Bild', 'Auslösung = Löst sofort aus, auch wenn die Schärfe noch nicht sitzt. ; *Gleiche Priorität ; Fokus = Löst erst bei erreichter Schärfe aus.', 'Was beim ersten Bild einer Serie mit Servo-AF wichtiger ist.', { man: '5_0100#AF-Drive_0100_2-1', tags: 'auslösepriorität, schärfepriorität' });
-const oneShot = choice('One-Shot AF Prior.Auslösung', 'Auslösung = Löst auch ohne Schärfe aus. ; *Fokus = Löst erst bei erreichter Schärfe aus.', 'Was bei One-Shot AF wichtiger ist.', { man: '5_0100#AF-Drive_0100_2-2', tags: 'kamera löst nicht aus, auslösepriorität' });
-const previewAf = choice('Vorschau AF', 'Aktivieren ; *Deaktiv.', 'Hält das Motiv schon vor dem Antippen des Auslösers grob scharf. Verbraucht mehr Strom.', { man: '5_0100#AF-Drive_0100_2-3', tags: 'preview af, dauer-af' });
+const firstImage = choice('Servo Priorität 1. Bild', 'Auslösung = Löst sofort aus, auch wenn die Schärfe noch nicht sitzt. ; *Gleiche Priorität ; Fokus = Löst erst bei erreichter Schärfe aus.', 'Was beim ersten Bild einer Serie mit Servo-AF wichtiger ist.', { man: '5_0100#AF-Drive_0100_2-1', tags: 'auslösepriorität, schärfepriorität, unscharf auslösen' });
+const oneShot = choice('One-Shot AF Prior.Auslösung', 'Auslösung = Löst auch ohne Schärfe aus. ; *Fokus = Löst erst bei erreichter Schärfe aus.', 'Was bei One-Shot AF wichtiger ist.', { man: '5_0100#AF-Drive_0100_2-2', tags: 'kamera löst nicht aus, auslösepriorität, unscharf auslösen, auslösen obwohl unscharf' });
+const previewAf = choice('Vorschau AF', 'Aktivieren ; *Deaktiv.', 'Hält das Motiv schon vor dem Antippen des Auslösers grob scharf. Verbraucht mehr Strom.', { man: '5_0100#AF-Drive_0100_2-3', tags: 'preview af, dauer-af, ständig fokussieren, dauernd scharfstellen' });
 const search = choice('Schärfens. wenn AF unmögl.', '*Schärfensuche fortfahren ; Schärfensuche stoppen = Verhindert, dass starke Teleobjektive den ganzen Bereich absuchen.', 'Verhalten, wenn der Autofokus nichts findet.', { man: '5_0100#AF-Drive_0100_1-1', tags: 'pumpen, fokus pumpt, lens drive' });
 const assist = choice('AF-Hilfslicht Aussendung', enable, 'Lampe, die im Dunkeln beim Fokussieren hilft.', { man: '5_0100#AF-Drive_0100_2-4', tags: 'hilfslicht, oranges licht, lampe aus, af lampe' });
 

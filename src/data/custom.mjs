@@ -18,7 +18,7 @@ export const customPages = [
   page('Belichtung C.Fn', [
     choice('Einstellstufen', '*~1/3-Stufe|1/3-stop ; ~1/2-Stufe|1/2-stop', 'Schrittweite für Verschlusszeit, Blende, Belichtungskorrektur und AEB.', { man: at('1-1'), tags: 'drittelstufen, halbe stufen' }),
     choice('ISO-Einstellstufen', '*~1/3-stufig|1/3-stop ; ~Ganzstufig|1-stop', 'Schrittweite beim manuellen Einstellen von ISO.', { man: at('1-2'), tags: 'iso schritte, iso drittelstufen' }),
-    choice('Empf.v.Mess./ISO Auto-Limit', '*Auto nach Mess. wiederherst. ; Empfindl.n.Messung beibeh.', 'Ob bei ISO-Automatik nach dem Ende der Messung wieder „Auto“ gilt oder der Wert bleibt, den die Kamera während der Messung eingestellt hat.', { man: at('1-3') }),
+    choice('Empf.v.Mess./ISO Auto-Limit', '*Auto nach Mess. wiederherst. ; Empfindl.n.Messung beibeh.', 'Ob bei ISO-Automatik nach dem Ende der Messung wieder „Auto“ gilt oder der Wert bleibt, den die Kamera während der Messung eingestellt hat.', { man: at('1-3'), tags: 'iso beibehalten' }),
     choice('Automatisches Bracketingende', '*Aktivieren = Belichtungs- und Weißabgleichsreihen enden beim Ausschalten. ; Deaktiv.', 'Ob Reihen beim Ausschalten der Kamera gelöscht werden.', { man: at('1-4'), tags: 'aeb beenden' }),
     choice('Bracketing-Sequenz', '*~0,-,+|0,-,+ ; ~-,0,+|-,0,+ ; ~+,0,-|+,0,-', 'Reihenfolge der Bilder einer Belichtungs- oder Weißabgleichsreihe.', { man: at('1-5'), tags: 'aeb reihenfolge' }),
     choice('Anzahl Belichtungsreihenaufn.', '*~3 Aufnahmen|3 shots ; ~2 Aufnahmen|2 shots ; ~5 Aufnahmen|5 shots ; ~7 Aufnahmen|7 shots', 'Wie viele Bilder eine Belichtungsreihe umfasst.', { man: at('1-6'), tags: 'aeb anzahl, hdr reihe, 5 bilder, 7 bilder' }),

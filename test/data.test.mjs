@@ -203,15 +203,19 @@ test('ohne Standardwert im Handbuch steht wie angekündigt die Mitte des Bereich
 });
 
 test('Reihenfolge und Voreinstellung entsprechen den Bildschirmfotos des Handbuchs', () => {
-  const want = { 'Erkenn. Prio. AE während AF': ['Deaktiv.', '*Aktivieren'], 'Kennwortabfr.': ['*Ein', 'Aus'] }; // 4_0240, 8_0340
+  const want = {
+    'Erkenn. Prio. AE während AF': ['Deaktiv.', '*Aktivieren'], 'Kennwortabfr.': ['*Ein', 'Aus'], // 4_0240, 8_0340
+    'Gleiche Datei ü.schr.': ['Aktivieren', '*Deaktiv.'], 'Zielserver vertrauen': ['Aktivieren', '*Deaktiv.'], 'Energiesparmodus': ['Aktivieren', '*Deaktiv.'], // 7_0070
+    'Nutzerauthent.': ['Deaktiv.', '*Aktivieren'], // 7_0090
+  };
   const bad = [], seen = new Set();
   each((n, where) => {
-    if (!want[n.de]) return;
+    if (!want[n.de] || !n.options) return; // „Nutzerauthent.“ heißt auch das Menü darüber
     seen.add(n.de);
     const got = n.options.map((o, i) => (i === n.def ? '*' : '') + o.de);
     if (got.join() !== want[n.de].join()) bad.push(`${where}: ${got}`);
   });
-  assert.deepEqual([bad, seen.size], [[], 2]);
+  assert.deepEqual([bad, seen.size], [[], Object.keys(want).length]);
 });
 
 test('Zusatzoptionen, die eine weitere Taste brauchen, stehen im Menü', () => {
