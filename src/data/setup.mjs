@@ -29,8 +29,8 @@ const fileName = menu('Dateiname', [
   ], 'Namen von Movie-Dateien.'),
 ], 'Ändert die ersten Zeichen der Dateinamen, zum Beispiel in die eigenen Initialen.', { man: '8_0060', tags: 'img_, umbenennen, initialen' });
 const format = menu('Karte formatieren', [
-  action('~{card1}|{card1}', 'Formatiert Karte 1 (CFexpress). Alle Daten gehen verloren, auch geschützte Bilder.', { id: 'setup.format.karte1' }),
-  action('~{card2}|{card2}', 'Formatiert Karte 2 (SD). Alle Daten gehen verloren, auch geschützte Bilder.', { id: 'setup.format.karte2' }),
+  action('~{card1}|{card1}', 'Formatiert Karte 1 (CFexpress). Alle Daten gehen verloren, auch geschützte Bilder.', { id: 'setup.format.karte1', tags: 'karte 1 formatieren, cfexpress formatieren' }),
+  action('~{card2}|{card2}', 'Formatiert Karte 2 (SD). Alle Daten gehen verloren, auch geschützte Bilder.', { id: 'setup.format.karte2', tags: 'karte 2 formatieren, sd formatieren' }),
 ], 'Löscht eine Speicherkarte vollständig und bereitet sie für die Kamera vor. Vorher Bilder sichern.', { man: '8_0070', note: 'Mit der Löschtaste lässt sich „Format niedriger Stufe“ ankreuzen: wenn die Karte langsam geworden ist oder alles gelöscht werden soll. Das dauert länger.', tags: 'speicherkarte formatieren, sd karte löschen, format, karte leeren' });
 const autoRotate = choice('Autom. Drehen', '*Ein{still}{computer} = Dreht auf Kamera und Computer. ; Ein{computer} = Dreht nur am Computer. ; Aus', 'Zeigt Hochformatfotos automatisch aufrecht an.', { man: '8_0080', tags: 'hochformat, hochkant, rotieren' });
 const rotateInfo = choice('{mov}Rot.info. hinz.', 'Aktivieren ; *Deaktiv.', 'Speichert in Movies, welche Seite oben ist, damit Hochkant-Videos am Handy richtig stehen.', { man: '8_0090', tags: 'hochkant video, vertikal, reels, tiktok' });
@@ -43,7 +43,7 @@ const dateTime = menu('Datum/Zeit/-zone', [
 ], 'Datum, Uhrzeit, Zeitzone und Sommerzeit.', { man: '8_0100', tags: 'uhrzeit, uhr, datum, zeit, datum einstellen, sommerzeit, zeitzone, winterzeit', quiet: true });
 const language = choice('Sprache{language}', '~English|English ; *~Deutsch|Deutsch ; ~Français|Français', 'Sprache des Kameramenüs. Die Kamera bietet viele weitere Sprachen.', { man: '8_0110', partial: true, tags: 'language, englisch, deutsch' });
 const systemFreq = choice('Systemfrequenz', '~59.94Hz:NTSC|59.94Hz:NTSC = Nordamerika, Japan. ; *~50.00Hz:PAL|50.00Hz:PAL = Europa.', 'Bestimmt, welche Bildraten beim Filmen wählbar sind (25/50/100/150 oder 30/60/120/180).', { man: '8_0120', tags: 'pal, ntsc, netzfrequenz, 50 hz, 60 hz, 60 fps, 30 fps, 120 fps, 60p, 120p, bildrate fehlt' });
-const helpSize = choice('Hilfetextgröße', '*Klein ; Standard', 'Schriftgröße der Hilfe, die INFO im Menü öffnet.', { man: '8_0130#Set-up_0130_1' });
+const helpSize = choice('Hilfetextgröße', '*Klein ; Standard', 'Schriftgröße der Hilfe, die INFO im Menü öffnet.', { man: '8_0130#Set-up_0130_1', tags: 'schrift größer, schriftgröße' });
 const explain = choice('Erläuterungen', '*Aktivieren ; Deaktivieren', 'Zeigt kurze Erklärungen, wenn der Aufnahmemodus gewählt oder die Schnelleinstellung benutzt wird.', { man: '8_0140', tags: 'modus guide, hinweise ausschalten, tipps' });
 
 const beep = choice('Piep-Ton', enable, 'Signalton beim Scharfstellen, beim Selbstauslöser und bei Berührung.', { man: '8_0150', tags: 'piepton, ton aus, piepen ausschalten, lautlos, signalton, beep' });
@@ -69,8 +69,8 @@ const screenBrightness = range('Bildschirmhelligkeit', [1, 7, 4], 'Helligkeit de
 const vfBrightness = menu('Sucherhelligkeit', [
   choice('~Sucherhelligkeit|Viewfinder brightness', '*~Autom.|Auto ; ~Manuell|Manual', 'Automatik oder fester Wert.', { id: 'setup.sucherhelligkeit.art', via: 'direct' }),
   range('Manuell', [1, 5, 3], 'Fester Helligkeitswert.', { via: 'direct' }),
-], 'Helligkeit des elektronischen Suchers.', { man: '8_0190', tags: 'evf helligkeit' });
-const tone = choice('Bildschirm-/Sucherfarbton', '~1 ; *~2 = Standard ; ~3 ; ~4'.replace(/~(\d)/g, '~$1|$1'), 'Farbton von Bildschirm und Sucher. Fotos ändern sich dadurch nicht.', { man: '8_0200', note: 'Das Handbuch benennt nur Stufe 2: „Standard“.', tags: 'display farbe, warm, kühl' });
+], 'Helligkeit des elektronischen Suchers.', { man: '8_0190', tags: 'evf helligkeit, sucher heller, sucher dunkler' });
+const tone = choice('Bildschirm-/Sucherfarbton', '~1 ; *~2 = Standard ; ~3 ; ~4'.replace(/~(\d)/g, '~$1|$1'), 'Farbton von Bildschirm und Sucher. Fotos ändern sich dadurch nicht.', { man: '8_0200', note: 'Das Handbuch benennt nur Stufe 2: „Standard“.', tags: 'display farbe, monitor farbe, bildschirm farbe, sucher farbe, warm, kühl' });
 const toneFine = menu('Sucherfarbton-Feinabstimmung', [range('^Verschiebung B–A|Shift B–A', [-7, 7, 0], 'Blau oder Bernstein betonen.', { via: 'direct' }), range('^Verschiebung M–G|Shift M–G', [-7, 7, 0], 'Magenta oder Grün betonen.', { via: 'direct' })], 'Gleicht Sucher und Bildschirm farblich genauer an.', { man: '8_0210', dash: true, note: 'Den Zahlenbereich nennt das Handbuch nicht; ±7 ist hier angenommen.' });
 const screenVf = choice('Bildschirm-/Sucheranzeige', '*Auto 1 ({vari-angle}: nur Bildschirm) = Bei ausgeklapptem Bildschirm bleibt nur dieser an. ; Auto 2 ({vari-angle}: Auto-Umschalten) = Wechselt immer am Augensensor. ; Sucher ; Bildschirm', 'Wann Sucher oder Bildschirm benutzt wird.', { man: '8_0220', tags: 'augensensor, sucher umschalten, evf, sucher bleibt schwarz, display bleibt schwarz' });
 const uiZoom = choice('UI-Vergrößerung', 'Aktivieren ; *Deaktiv.', 'Vergrößert Menüs per Doppeltipp mit zwei Fingern.', { man: '8_0230', tags: 'schrift größer, menü vergrößern, bedienungshilfe' });
@@ -83,10 +83,10 @@ const cleaning = menu('Sensorreinigung', [
   action('Manuelle Reinigung|Clean manually', 'Öffnet den Verschluss, damit der Sensor mit einem Blasebalg gereinigt werden kann.', { note: 'Nur mit voll geladenem Akku.' }),
 ], 'Entfernt Staub vom Sensor.', { man: '8_0260', tags: 'staub, sensor reinigen, flecken' });
 const password = menu('Kennwort verwalten', [
-  choice('Kennwortabfr.', '~Ein|On ; *~Aus|Off', 'Fragt beim Einschalten und nach automatischer Abschaltung nach einem Kennwort.'),
+  choice('Kennwortabfr.', '*~Ein|On ; ~Aus|Off', 'Fragt beim Einschalten und nach automatischer Abschaltung nach einem Kennwort.', { note: 'Das Handbuch nennt keinen Standard. Seine Bilder zeigen „Ein“, dort ist schon ein Kennwort festgelegt.' }),
   action('Kennwort ändern', 'Neues Kennwort vergeben.'),
   action('Eingegebene Daten löschen', 'Setzt Kennwort sowie Aufnahme- und Menüeinstellungen zurück.'),
-], 'Schützt die Kamera mit einem Kennwort.', { man: '8_0340', note: 'Der Standardwert der Abfrage ist im Handbuch nicht ausdrücklich genannt.', tags: 'passwort, pin, diebstahl, sperre, code' });
+], 'Schützt die Kamera mit einem Kennwort.', { man: '8_0340', tags: 'passwort, pin, diebstahl, sperre, code' });
 const power = menu('Stromsparmodus', [
   choice('Bildschirm-Dimmer', '*~10 Sek.|10 sec.', 'Wann der Bildschirm dunkler wird.', { partial: true }),
   choice('Bildschirm aus', '*~Deaktiv.|Disable', 'Wann der Bildschirm ausgeht.', { partial: true }),

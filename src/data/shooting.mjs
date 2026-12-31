@@ -77,7 +77,7 @@ const flash = menu('Steuerung externes Speedlite', [
 const metering = choice('Messmethode', '*Mehrfeldmessung = Universell, auch für Motive im Gegenlicht. ; Selektivmessung = Misst einen kleinen Bereich in der Bildmitte. ; Spotmessung = Misst einen sehr kleinen Punkt in der Mitte. ; Mittenbetonte Messung = Mittelt das ganze Bild, die Mitte zählt stärker.',
   'Bestimmt, welcher Bereich des Bildes für die automatische Belichtung zählt.', { man: '4_0230', tags: 'belichtungsmessung, spotmessung, messfeld' });
 
-const detectPriorityAe = choice('Erkenn. Prio. AE während AF', enable, 'Belichtet bevorzugt auf das erkannte Motiv, zum Beispiel ein Gesicht.', { man: '4_0240', note: 'Bei Fotos nur mit Mehrfeldmessung.', tags: 'gesicht belichten, belichtung gesicht' });
+const detectPriorityAe = choice('Erkenn. Prio. AE während AF', 'Deaktiv. ; *Aktivieren', 'Belichtet bevorzugt auf das erkannte Motiv, zum Beispiel ein Gesicht.', { man: '4_0240', note: 'Bei Fotos nur mit Mehrfeldmessung.', tags: 'gesicht belichten, belichtung gesicht' });
 
 // ---------- Farbe ----------
 const styleDetails = [
@@ -206,8 +206,8 @@ const lensCorrection = still => menu('ObjektivAberrationskorrektur', [
   choice('Beugungskorrektur', enable, 'Gewinnt bei stark geschlossener Blende Schärfe zurück.', { ...(still && dloOff) }),
 ], 'Gleicht typische Objektivfehler in der Kamera aus.', { man: '4_0360', tags: 'vignettierung, verzeichnung, objektivkorrektur, dlo' });
 
-const longNoise = choice('Rauschred. bei Langzeitbel.', '*Deaktiv. ; Autom. = Nur wenn Rauschen erkannt wird. ; Aktivieren = Immer ab 1 Sekunde.', 'Vermindert Bildrauschen bei Belichtungen ab 1 Sekunde. Die Verarbeitung dauert etwa so lange wie die Belichtung.', { man: '4_0370', tags: 'dunkelbild, hot pixel, astro, nachtaufnahme' });
-const highIso = choice('High ISO Rauschreduzierung', 'Deaktiv. ; Gering ; *Standard ; ~Stark|High', 'Mindert Rauschen, vor allem bei hohen ISO-Werten.', { man: '4_0380', tags: 'rauschen, entrauschen, nr' });
+const longNoise = choice('Rauschred. bei Langzeitbel.', '*Deaktiv. ; Autom. = Nur wenn Rauschen erkannt wird. ; Aktivieren = Immer ab 1 Sekunde.', 'Vermindert Bildrauschen bei Belichtungen ab 1 Sekunde. Die Verarbeitung dauert etwa so lange wie die Belichtung.', { man: '4_0370', tags: 'bildrauschen, dunkelbild, hot pixel, astro, nachtaufnahme' });
+const highIso = choice('High ISO Rauschreduzierung', 'Deaktiv. ; Gering ; *Standard ; ~Stark|High', 'Mindert Rauschen, vor allem bei hohen ISO-Werten.', { man: '4_0380', tags: 'rauschen, bildrauschen verringern, bildrauschen reduzieren, entrauschen, nr' });
 const dustData = action('Staublöschungsdaten', 'Fotografiert eine weiße Fläche und merkt sich Staubflecken auf dem Sensor, damit Canons Software sie entfernen kann.', { man: '4_0390', tags: 'staub, sensorfleck, flecken' });
 
 // ---------- Mehrfachbelichtung, Bracketing ----------
@@ -226,7 +226,7 @@ const focusBracketing = menu('Fokus-Bracketing', [
   range('Fokus-Abstufung', [1, 10, 4], 'Abstand der Schärfeebenen, 1 = eng, 10 = weit.'),
   choice('Belichtungsglättung', enable, 'Gleicht Helligkeitsänderungen durch die wandernde Fokusebene aus.'),
   choice('Tiefenkombinaton', 'Aktivieren ; *Deaktiv.', 'Setzt die Reihe direkt in der Kamera zu einem durchgehend scharfen Bild zusammen.', { tags: 'focus stacking, fokus stacking, tiefenkombination, depth compositing' }),
-  choice('Tiefenkomb.Schnitt', enable, 'Beschneidet das Ergebnis, wenn der Bildwinkel der Reihe schwankt.'),
+  choice('Tiefenkomb.Schnitt', enable, 'Schneidet Bilder mit zu kleinem Bildwinkel vor dem Zusammensetzen passend zu.'),
 ], 'Nimmt mit einer Auslösung eine Reihe mit wandernder Schärfe auf, zum Beispiel für Makros.', { man: '4_0450', tags: 'focus stacking, fokus stacking, stacking, makro, schärfentiefe erweitern, tiefenkombination' });
 
 // ---------- Auslösung ----------
@@ -308,7 +308,10 @@ const quickEdit = (name, mode) => menu(name, [
   action('Alle Elemente löschen', 'Leert den Schnelleinstellungsbildschirm.', { note: 'Danach zeigt die Taste Q nichts mehr an.' }),
 ], `Passt an, was die Taste Q beim ${mode} zeigt.`, { man: '4_0680', tags: 'q taste, q-menü, quick menü, schnellmenü, quick control' });
 
-const displayRate = choice('{display-slash-finder} Display-Bildr. einst.', '*Stromsparend ; Flüssig = Höhere Bildrate, höherer Verbrauch.', 'Bildrate von Bildschirm und Sucher.', { man: '4_0690', tags: '120 fps sucher, sucher bildrate, flüssige anzeige, akku sparen' });
+const displayRate = menu('{display-slash-finder} Display-Bildr. einst.', [
+  choice('{display-slash-finder} Display-Bildr. einst.', '*Stromsparend ; Flüssig = Höhere Bildrate, höherer Verbrauch.', 'Sparsame oder hohe Bildrate.', { via: 'direct' }),
+  choice('Geringere Bildrate verm.', '*~Nein|No ; ~Ja|Yes', 'Mit INFO umschaltbar: hält die Bildrate auch bei wenig Licht hoch.', { via: 'info', note: 'Dazu erst „Flüssig“ wählen. Kostet Akku und kann bei wenig Licht das Anzeigebild abdunkeln sowie Autofokus, Belichtungsmessung und Motiverkennung verschlechtern.' }),
+], 'Bildrate von Bildschirm und Sucher beim Fotografieren.', { man: '4_0690', tags: '120 fps sucher, sucher bildrate, flüssige anzeige, akku sparen' });
 const vfFormat = choice('Sucher-Anz.format', '*Anzeige 1 ; Anzeige 2', 'Wählt eine von zwei Anordnungen für Bild und Angaben im Sucher.', { man: '4_0700', tags: 'brille, sucher kleiner, sucheranzeige', quiet: true });
 const mirror = choice('Display spiegeln', '*Ein ; Aus', 'Spiegelt das Bild, wenn der Bildschirm nach vorn gedreht ist.', { man: '4_0710', tags: 'selfie, vlog, spiegelverkehrt' });
 const autoOffTemp = choice('Autom.Absch.Temp.', '*Standard ; Hoch = Längere Aufnahmen möglich, Gehäuse kann heiß werden.', 'Temperatur, bei der sich die Kamera zum Schutz abschaltet.', { man: '4_0720', note: 'Bei „Hoch“ die Kamera auf ein Stativ stellen und nicht dauerhaft in der Hand halten.', tags: 'überhitzung, überhitzen, hitze, temperatur, abschalten' });
@@ -402,8 +405,8 @@ const falseColor = menu('Falschfarb.Einst.', [
 const zebra = menu('Zebra-Einstellungen', [
   choice('Zebra', offOn, 'Schaltet das Streifenmuster ein.', { main: true }),
   choice('Zebra-Muster', '*Zebra 1 = Streifen bei einer bestimmten Helligkeit. ; Zebra 2 = Streifen ab einer Helligkeit. ; Zebra 1+2', 'Welches Muster angezeigt wird.'),
-  range('Zebra-1-Stufe', [5, 95, 70, 5], 'Helligkeit für Zebra 1, jeweils ±5 %.', { unit: '%' }),
-  range('Zebra-2-Stufe', [50, 100, 100, 5], 'Schwelle für Zebra 2.', { unit: '%' }),
+  range('Zebra-1-Stufe', [5, 95, 70, 5], 'Helligkeit für Zebra 1, jeweils ±5 %.', { unit: '%', note: 'Den Zahlenbereich nennt das Handbuch nicht; 5 bis 95 % in 5er-Schritten sind hier angenommen.' }),
+  range('Zebra-2-Stufe', [50, 100, 100, 5], 'Schwelle für Zebra 2.', { unit: '%', note: 'Den Zahlenbereich nennt das Handbuch nicht; 50 bis 100 % in 5er-Schritten sind hier angenommen.' }),
 ], 'Streifenmuster auf Bereichen, die eine gewählte Helligkeit erreichen.', { man: '4_0650', tags: 'überbelichtung video, streifen, zebra' });
 const quickScreens = multi('Schnellsteuerung', '*~Anzeige 1 ({q1})|Display 1 ({q1}) ; ~Anzeige 2 ({q2})|Display 2 ({q2})', 'Welche Schnelleinstellungs-Anzeigen die Taste Q beim Filmen bietet.', { quiet: true, man: '4_0670', note: 'Mindestens eine Anzeige muss ausgewählt bleiben.', tags: 'q taste, quick control' });
 const lowRes = choice('Standby: Low Res', 'Aus ; *Ein', 'Zeigt im Standby ein geringer aufgelöstes Livebild. Das spart Strom und hält die Kamera kühler.', { man: '4_0730', tags: 'überhitzung, hitze, akku sparen' });

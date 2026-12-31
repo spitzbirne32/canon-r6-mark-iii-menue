@@ -1,5 +1,5 @@
 // Suche über alle Menüpunkte und Optionen: beide Sprachen, Schlagwörter, Tippfehler.
-const STOP = new Set('wie was wo ist sind ich man mir mein meine den dem der die das des ein eine einen einer im in am an auf zu zum zur von mit fur und oder kann stelle stellen finde the a to of how do i where is my'.split(' '));
+const STOP = new Set('wie was wo ist sind ich man mir mein meine den dem der die das des ein eine einen einer im in am an auf zu zum zur von mit fur bei beim als und oder kann stelle stellen finde the a to of how do i where is my'.split(' '));
 // Was man mit einer Einstellung tut („zebra einschalten“), sagt nichts darüber, wo sie liegt
 const VERBS = new Set('andern andere andert einstellen einstelle einstellung einstellungen setzen festlegen wahlen auswahlen wechseln umstellen verstellen aktivieren aktiviere deaktivieren deaktiviere einschalten ausschalten anschalten abschalten schalten anmachen ausmachen menu menupunkt'.split(' '));
 // Symbole, nach denen man auch als Wort sucht
@@ -89,20 +89,26 @@ function rate(entry, tokens, queries, strict) {
   // Ohne Option und mit jeder Option einzeln bewerten; bei Gleichstand gewinnt der Punkt selbst.
   let winner = null;
   for (let o = -1; o < entry.options.length; o++) {
-    let sum = 0, found = 0, usesOption = false;
+    let sum = 0, found = 0, usesOption = false, guessed = false, named = true;
     for (const scores of tokens) {
       const parts = [FIELD.title * best(entry.title, scores), FIELD.tags * best(entry.tags, scores), FIELD.trail * best(entry.trailWords, scores), FIELD.desc * best(entry.desc, scores)];
       const own = Math.max(...parts), option = o < 0 ? 0 : FIELD.option * best(entry.options[o], scores);
       if (option > own) usesOption = true;
       if (Math.max(own, option) > 0) found++;
       sum += Math.max(own, option);
+      const likest = Math.max(best(entry.title, scores), best(entry.tags, scores), o < 0 ? 0 : best(entry.options[o], scores));
+      if (!likest) named = false;
+      else if (likest < 0.5 && !scores.known) guessed = true;
     }
     if (o >= 0 && !usesOption) continue;
     if (strict ? found < tokens.length : found === 0) continue;
     let score = (sum / tokens.length) * (found / tokens.length);
     const bonus = field => Math.max(...queries.map(q => phraseBonus(field, q)));
     score += o < 0 ? Math.max(bonus(entry.title), 0.8 * bonus(entry.tags)) : 0.5 * bonus(entry.options[o]);
-    if (!winner || score > winner.score + 0.01) winner = { score, option: o < 0 ? undefined : o };
+    const typo = named && guessed;
+    // Besteht der ganze Name aus dem falsch geschriebenen Wort, ist er eher gemeint als ein Name, in dem es nur vorkommt.
+    if (typo && o < 0 && tokens.length === 1 && entry.title.list.some(p => tokens[0].get(p) && Math.abs(p.length - tokens[0].length) <= 2)) score += 2;
+    if (!winner || score > winner.score + 0.01) winner = { score, option: o < 0 ? undefined : o, typo };
   }
   return winner;
 }
@@ -117,20 +123,29 @@ export function search(index, text, { mode = 'photo', limit = 30 } = {}) {
   // Bedienverben zählen nur, wenn sie wirklich so im Menü stehen („Movie-Rot.info ändern“).
   const topic = kept.filter(w => !VERBS.has(w)), phrase = kept.join(' ');
   const words = topic.length && topic.length < kept.length && !index.named.whole.has(phrase) && !index.named.part.some(n => ` ${n} `.includes(` ${phrase} `)) ? topic : kept.length ? kept : all;
-  const tokens = words.map(token => new Map(index.vocabulary.map(w => [w, likeness(token, w)]).filter(([, s]) => s > 0)));
+  // known: Das Wort kommt so vor. Ähnlich klingende Wörter sind dann nicht gemeint.
+  const tokens = words.map(token => {
+    const scores = new Map(index.vocabulary.map(w => [w, likeness(token, w)]).filter(([, s]) => s > 0));
+    return Object.assign(scores, { known: [...scores.values()].some(s => s > 0.5), length: token.length });
+  });
   const queries = [all.join(' '), words.join(' ')];
   const run = strict => {
     const rated = new Map();
     index.list.forEach(entry => { const r = rate(entry, tokens, queries, strict); if (r) rated.set(`${entry.paths.photo?.tab ?? entry.paths.movie.tab}/${entry.node.id}`, { entry, ...r }); });
     return rated;
   };
-  let rated = run(true);
-  if (!rated.size && tokens.length > 1) rated = run(false);
+  // Erst Punkte, zu denen alle Wörter passen. Bleibt davon keiner übrig, genügt ein Teil der Wörter.
+  const exact = shown(run(true), tokens, mode);
+  return (exact.length || tokens.length === 1 ? exact : shown(run(false), tokens, mode)).slice(0, limit).map(({ order, ...hit }) => hit);
+}
 
-  const hits = [...rated.values()].map(({ entry, score, option }) => {
+// Bewertete Punkte als sortierte Trefferliste, ohne Doppeltes und ohne alles unter der Anzeigeschwelle
+function shown(rated, tokens, mode) {
+  const hits = [...rated.values()].map(({ entry, score, option, typo }) => {
     // Heißt schon der übergeordnete Punkt so, steht er vor seinen Unterpunkten.
     const above = entry.parents.map(k => rated.get(k)).filter(p => p && tokens.every(t => best(p.entry.title, t) === 1));
-    score -= entry.parents.length ? 3 + entry.parents.length : 0;
+    // Unterpunkte stehen hinter Hauptpunkten. Bei Tippfehlern sind alle Werte klein, ein fester Abzug ließe dort nichts übrig.
+    if (entry.parents.length) score -= typo ? 0.2 * score : 3 + entry.parents.length;
     for (const p of above) score = Math.min(score, p.score - 0.1);
     if (!entry.paths[mode]) score -= 1.5;
     const modes = ['photo', 'movie'].filter(m => entry.paths[m]);
@@ -146,5 +161,5 @@ export function search(index, text, { mode = 'photo', limit = 30 } = {}) {
     return seen.has(key) || !seen.add(key);
   };
   return hits.filter(h => h.score > 0.5 && (h.modes.includes(mode) || !here.has(twin(h)))).sort((a, b) => b.score - a.score || a.order - b.order)
-    .filter(h => !repeated(h)).slice(0, limit).map(({ order, ...hit }) => hit);
+    .filter(h => !repeated(h));
 }
