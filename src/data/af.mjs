@@ -36,7 +36,7 @@ const caseAuto = menu('Case Auto', [
   range('Case Auto Charakter.', [-1, 1, 0], 'Reaktion insgesamt langsamer (−) oder schneller (+).', { man: '5_0090#AF-Drive_0090_1-1' }),
 ], 'Kamera passt die Nachführung selbst an die Bewegung des Motivs an. Diese Karte ist ab Werk aktiv.', { man: '5_0090#AF-Drive_0090_1', enter: 'color', cases: true, tags: 'servo case, nachführung, sport, case a' });
 const caseManual = menu('Case Manuell', [
-  range('AI Servo Reaktion', [-2, 2, 0], 'Minus hält am Motiv fest, wenn etwas davor vorbeizieht. Plus wechselt schnell auf ein neues Motiv.', { man: '5_0090#AF-Drive_0090_2-1', tags: 'tracking sensitivity, ai servo empfindlichkeit, fokus bleibt nicht' }),
+  range('AI Servo Reaktion', [-2, 2, 0], 'Minus hält am Motiv fest, wenn etwas davor vorbeizieht. Plus wechselt schnell auf ein neues Motiv.', { man: '5_0090#AF-Drive_0090_2-1', tags: 'tracking sensitivity, ai servo empfindlichkeit, fokus bleibt nicht, hindernis vor dem motiv' }),
   range('Nachführ Beschl/Verzög', [-2, 2, 0], 'Plus für Motive, die plötzlich starten, stoppen oder die Richtung wechseln.', { man: '5_0090#AF-Drive_0090_2-2', tags: 'accel decel, beschleunigung' }),
 ], 'Reaktion und Nachführung der Servo-Verfolgung selbst einstellen.', { man: '5_0090#AF-Drive_0090_2', enter: 'color', cases: true, tags: 'servo case, nachführung, sport, case m' });
 const closeUp = choice('AF für Nahaufnahme-Demos', offOn, 'Stellt auf Gegenstände scharf, die nah vor die Kamera gehalten werden.', { man: '5_0100#AF-Drive_0100_10-2', tags: 'produktvideo, vlog, review, gegenstand' });
@@ -48,9 +48,9 @@ const previewAf = choice('Vorschau AF', 'Aktivieren ; *Deaktiv.', 'Hält das Mot
 const search = choice('Schärfens. wenn AF unmögl.', '*Schärfensuche fortfahren ; Schärfensuche stoppen = Verhindert, dass starke Teleobjektive den ganzen Bereich absuchen.', 'Verhalten, wenn der Autofokus nichts findet.', { man: '5_0100#AF-Drive_0100_1-1', tags: 'pumpen, fokus pumpt, lens drive' });
 const assist = choice('AF-Hilfslicht Aussendung', enable, 'Lampe, die im Dunkeln beim Fokussieren hilft.', { man: '5_0100#AF-Drive_0100_2-4', tags: 'hilfslicht, oranges licht, lampe aus, af lampe' });
 
-const limitAreas = multi('AF-Ber. begrenzen', [...areas, ...noDetect].map(a => '*' + a).join(' ; '), 'Nur angehakte AF-Bereiche stehen zur Wahl. Das macht das Umschalten schneller.', { man: '5_0100#AF-Drive_0100_3-1' });
+const limitAreas = multi('AF-Ber. begrenzen', [...areas, ...noDetect].map(a => '*' + a).join(' ; '), 'Nur angehakte AF-Bereiche stehen zur Wahl. Das macht das Umschalten schneller.', { man: '5_0100#AF-Drive_0100_3-1', tags: 'af bereiche ausblenden, af bereiche einschränken' });
 const orientation = choice('AF-Messfeld Ausrichtung', '*Dasselbe für vertik./horiz. ; Separ.AF-Fld:Bereich+Feld ; Separ. AF-Feld: nur Feld', 'Merkt sich für Hoch- und Querformat getrennte AF-Felder.', { man: '5_0100#AF-Drive_0100_4-1', tags: 'hochformat, af feld hochkant' });
-const limitSubjects = multi('Zu erkenn. Motiv eingrenzen', '*Automatisch ; *Personen ; *Tiere ; *Fahrzeuge ; *Keine', 'Nur angehakte Motivarten stehen zur Wahl.', { man: '5_0100#AF-Drive_0100_3-2' });
+const limitSubjects = multi('Zu erkenn. Motiv eingrenzen', '*Automatisch ; *Personen ; *Tiere ; *Fahrzeuge ; *Keine', 'Nur angehakte Motivarten stehen zur Wahl.', { man: '5_0100#AF-Drive_0100_3-2', tags: 'motiverkennung einschränken, motivarten ausblenden' });
 const limitEyes = multi('L/R Augenerkenn.', '*Deaktiv. ; *Auto ; *Rechtes Auge ; *Linkes Auge', 'Nur angehakte Einstellungen der Augenerkennung stehen zur Wahl.', { man: '5_0100#AF-Drive_0100_3-3' });
 
 const peaking = menu('Einst. für MF Peaking', [
@@ -60,7 +60,7 @@ const peaking = menu('Einst. für MF Peaking', [
 ], 'Färbt scharfe Kanten beim manuellen Fokussieren ein.', { man: '5_0070#AF-Drive_0070_1', tags: 'focus peaking, kantenanhebung, manueller fokus' });
 const focusGuide = choice('Fokusassistent', onOff, 'Zeigt mit einem Rahmen, in welche Richtung und wie weit gedreht werden muss.', { man: '5_0070#AF-Drive_0070_2', tags: 'focus guide, fokushilfe, manueller fokus' });
 const electronicMf = choice('Objektiv Electronic MF', 'Aus|Disable ; *Nach One-Shot deaktivieren ; One-Shot→aktiviert ; One-Shot→aktiv. (vergröß.) ; An (Tatsächliche Größe) ; An (One-Shot→vergrößern)', 'Ob der Fokusring nach oder während des Autofokus eingreifen darf.', { man: '5_0100#AF-Drive_0100_5-1', note: 'Nur bei Objektiven mit elektronischem Fokusring.', tags: 'fokusring, nachfokussieren, full-time manual, dmf' });
-const cancelMagnify = choice('{shutterbtn-halfpress}-Taste: MF-Vergröß. löschen', onOff, 'Beendet die Lupe beim manuellen Fokussieren, wenn der Auslöser halb gedrückt wird.', { man: '5_0100#AF-Drive_0100_6-1', tags: 'fokuslupe' });
+const cancelMagnify = choice('{shutterbtn-halfpress}-Taste: MF-Vergröß. löschen', onOff, 'Beendet die Lupe beim manuellen Fokussieren, wenn der Auslöser halb gedrückt wird.', { man: '5_0100#AF-Drive_0100_6-1', tags: 'fokuslupe, vergrößerung beim auslösen' });
 const afterFocus = choice('Motivverfolgung nach Fokus.', '*Ein (Nachführrahmen) ; Ein (kein Nachführrahmen) ; Aus', 'Beim Filmen mit Autofokus: Drehen am Fokusring wechselt das Motiv, das danach verfolgt wird.', { man: '5_0100#AF-Drive_0100_7-1' });
 const registerAf = menu('Registr./abr. AF-Einstellungen', [
   menu('Einstellungen registrieren', ['SET1', 'SET2', 'SET3', 'SET4', 'SET5', 'SET6'].map(s => action(`~${s}|${s}`, 'Speichert die aktuellen AF-Einstellungen auf diesem Platz. INFO vergibt einen Namen.')), 'Sechs Speicherplätze für AF-Einstellungen.'),
