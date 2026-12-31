@@ -11,7 +11,7 @@ const BUTTONS = [
   ['^{btn-aelock} AE-Lock-Taste|{btn-aelock} AE lock button', 'Daumentaste zum Speichern der Belichtung.', 'sterntaste, ael, belichtungsspeicher'],
   ['^{btn-afframe} Taste für AF-Messfeldwahl|{btn-afframe} AF point selection button', 'Daumentaste ganz außen.', ''],
   ['^{btn-dof} Schärfentiefe-Prüftaste|{btn-dof} Depth-of-field preview button', 'Taste vorn neben dem Objektiv.', 'abblendtaste, abblenden'],
-  ['^{btn-magnify} Vergrößern/Verkleinern-Taste|{btn-magnify} Magnify/reduce button', 'Taste mit der Lupe.', 'lupe'],
+  ['^{btn-magnify} Vergrößern/Verkleinern-Taste|{btn-magnify} Magnify/reduce button', 'Taste mit der Lupe.', 'lupe, lupentaste'],
   ['^{btn-color} Farbmodustaste|{btn-color} Color mode button', 'Taste oben links neben MENU, bei der Wiedergabe für Bewertungen.', ''],
   ['^{btn-set} Einstelltaste|{btn-set} Set button', 'Taste in der Mitte von Schnellwahlrad 1.', 'set taste'],
   ['^{multi-controller} Multi-Controller|{multi-controller} Multi-controller', 'Kleiner Joystick auf der Rückseite.', 'joystick, af feld verschieben'],
@@ -56,7 +56,7 @@ const dialDirection = choice('{dial}{dial2}{sub-dial} Richtung für Einst.Tv/Av'
 const ringDirection = choice('{controlring} Richtung für Einst.Tv/Av', direction, 'Drehrichtung des Steuerungsrings für Zeit und Blende umkehren.', { man: '9_0030#Customize_0030_1-5', id: 'customize.richtung-ring', tags: 'drehrichtung, umgekehrt' });
 const swapShoot = choice('{dial}/{dial2} bei Aufn. umschalten', disable, 'Vertauscht Hauptwahlrad und Schnellwahlrad 2 beim Aufnehmen.', { man: '9_0030#Customize_0030_1-6', id: 'customize.tausch-aufnahme', tags: 'wahlräder tauschen' });
 
-const touchShutter = choice('Touch-Auslöser', disable, 'Antippen des Bildschirms stellt scharf und löst aus.', { man: '9_0030#Customize_0030_1-7', tags: 'touch auslösen, bildschirm auslösen' });
+const touchShutter = choice('Touch-Auslöser', disable, 'Antippen des Bildschirms stellt scharf und löst aus.', { man: '9_0030#Customize_0030_1-7', tags: 'touch auslösen, bildschirm auslösen, auslösen per fingertipp, mit dem finger auslösen' });
 const lock = multi('Multifunktionssperre', '~Hauptwahlrad|Main Dial ; *~Schnellwahlrad 2|Quick Control Dial 2 ; *~Schnellwahlrad 1|Quick Control Dial 1 ; *~Multi-Controller|Multi-controller ; ~Touch-Steuerung|Touch control ; *~Steuerungsring|Control ring', 'Welche Bedienelemente der Schalter LOCK sperrt.', { man: '9_0030#Customize_0030_1-8', tags: 'lock, sperren, tastensperre, versehentlich verstellt' });
 const zoomSide = name => menu(name, [choice('Zoomgeschwind.', '~Schnell|Fast ; ~Langsam|Slow'.replace('~Schnell', '*~Schnell'), 'Grundtempo.'), range('Geschwind.stufe', [1, 15, 8], 'Feinabstufung.', { note: 'Das Handbuch nennt keinen Standardwert.' })], name === 'Standby' ? 'Zoomtempo, solange nicht gefilmt wird.' : 'Zoomtempo während der Aufnahme.');
 const zoomSpeed = menu('Objektiv Geschw. opt. Zoom', [zoomSide('Standby'), zoomSide('Aufnahme')], 'Zoomtempo bei Objektiven mit Motorzoom.', { man: '9_0030#Customize_0030_1-9', note: 'Nur mit unterstütztem Objektiv.', tags: 'power zoom, motorzoom, pz' });
@@ -72,7 +72,7 @@ const sensitivity = range('{multi-controller-menu} Empfindlichk.-AF-Messfeldw.',
 const ringUse = menu('Fokus-/Steuerungsring', [
   choice('Fokus-/Steuerungsring', '*Verwenden als Fokusring ; Verwenden als Steuerungsring', 'Fokusring oder Steuerungsring.', { via: 'direct' }),
   choice('Fokusmodus AF, wenn als Steuerungsring verwend.', '*~Nein|No ; ~Ja|Yes', 'Mit Q umschaltbar: beschränkt den Fokussiermodus auf AF, solange der Ring als Steuerungsring dient.', { via: 'quick', note: 'Dazu erst „Verwenden als Steuerungsring“ wählen.' }),
-], 'Ob der Fokusring des Objektivs scharf stellt oder als Steuerungsring dient.', { man: '9_0030#Customize_0030_1-13', note: 'Erscheint nur bei passenden Objektiven ohne Schalter für den Fokus-/Steuerungsring.' });
+], 'Ob der Fokusring des Objektivs scharf stellt oder als Steuerungsring dient.', { man: '9_0030#Customize_0030_1-13', note: 'Erscheint nur bei passenden Objektiven ohne Schalter für den Fokus-/Steuerungsring.', tags: 'ring am objektiv umschalten' });
 const ringTurn = choice('Fokusring-Drehung', direction, 'Drehrichtung des Fokusrings.', { man: '9_0030#Customize_0030_1-14', tags: 'drehrichtung, umgekehrt, nikon' });
 const ringSense = choice('RF Obj. MF Fokusringempfindl.', '*Variiert mit Drehgeschwind. ; Mit Drehungsgrad verknüpft = Gleicher Drehweg ergibt immer gleiche Verlagerung, egal wie schnell gedreht wird.', 'Wie der elektronische Fokusring reagiert.', { man: '9_0030#Customize_0030_1-15', tags: 'linearer fokus, focus by wire, schärfe ziehen' });
 

@@ -13,9 +13,9 @@ const dualPixelRaw = choice('Dual Pixel RAW', disable, 'Speichert im RAW zusätz
 
 const cropAspect = menu('{still}Ausschnitt-/Seitenverhältnis', [
   choice('^Format|Format', '*Vollformat = Ganze Sensorfläche, 3:2. ; 1,6x (Ausschnitt) = Mittlerer Bereich wie bei einer APS-C-Kamera. ; 1:1 (Seitenverhältnis) = Quadrat ; 4:3 (Seitenverhältnis) ; 16:9 (Seitenverhältnis)', 'Auswahl von Bildausschnitt oder Seitenverhältnis.', { via: 'direct' }),
-  choice('Aufnahmebereich', '*Maskiert = Bereich außerhalb wird schwarz. ; Umrandet = Bereich außerhalb bleibt sichtbar, der Bildrand wird als Linie gezeigt.', 'Mit INFO erreichbar: bestimmt, wie der nicht aufgenommene Bereich angezeigt wird.', { via: 'info' }),
+  choice('Aufnahmebereich', '*Maskiert = Bereich außerhalb wird schwarz. ; Umrandet = Bereich außerhalb bleibt sichtbar, der Bildrand wird als Linie gezeigt.', 'Mit INFO erreichbar: bestimmt, wie der nicht aufgenommene Bereich angezeigt wird.', { via: 'info', tags: 'hilfslinien seitenverhältnis, bildrand anzeigen' }),
 ], 'Wählt, welcher Teil des Sensors aufgenommen wird: Vollformat, 1,6-facher Ausschnitt oder ein anderes Seitenverhältnis.',
-  { man: '4_0110', note: 'Mit RF-S- und EF-S-Objektiven gilt automatisch der 1,6-fache Ausschnitt.', tags: 'crop, aps-c, quadratisch, 16:9, 4:3, 1:1, bildformat, zuschneiden, aspect ratio' });
+  { man: '4_0110', note: 'Mit RF-S- und EF-S-Objektiven gilt automatisch der 1,6-fache Ausschnitt.', tags: 'crop, aps-c, quadratisch, 16:9, 4:3, 1:1, bildformat, zuschneiden, zuschnitt, aspect ratio' });
 
 const teleconverter = choice('Digital-Telekonv.', '*Aus ; ~2.0x|2.0x ; ~4.0x|4.0x', 'Vergrößert die Bildmitte digital auf das Zwei- oder Vierfache. Stärkere Vergrößerung mindert die Bildqualität.',
   { man: '4_0130', note: 'Nicht mit RAW-Aufnahme. Beim 1,6-fachen Ausschnitt gelten andere Stufen.', tags: 'digitalzoom foto, telekonverter, vergrößerung, zoom' });
@@ -32,7 +32,7 @@ const isoStill = menu('{still}ISO-Empfindl. Einstellungen', [
   menu('ISO-Bereich', [
     choice('Minimum', '~L(50)|L(50) ; *~100|100 ; ~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800 ; ~25600|25600 ; ~51200|51200', 'Kleinster Wert, der manuell gewählt werden kann.', { via: 'direct' }),
     choice('Maximum', '~100|100 ; ~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800 ; ~25600|25600 ; ~51200|51200 ; *~64000|64000 ; ~H(102400)|H(102400)', 'Größter Wert, der manuell gewählt werden kann. H erweitert den Bereich.', { via: 'direct' }),
-  ], 'Grenzen für die manuell einstellbaren ISO-Werte. Standard ist 100 bis 64000, erweiterbar auf 50 und 102400.', { tags: 'iso erweitern, iso 50, iso 102400' }),
+  ], 'Grenzen für die manuell einstellbaren ISO-Werte. Standard ist 100 bis 64000, erweiterbar auf 50 und 102400.', { tags: 'iso erweitern, höchste iso, iso 50, iso 102400' }),
   menu('Auto-Bereich', [
     choice('Minimum', '*~100|100 ; ~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; ~12800|12800 ; ~25600|25600 ; ~51200|51200', 'Untere Grenze der ISO-Automatik.', { via: 'direct' }),
     choice('Maximum', '~200|200 ; ~400|400 ; ~800|800 ; ~1600|1600 ; ~3200|3200 ; ~6400|6400 ; *~12800|12800 ; ~25600|25600 ; ~51200|51200 ; ~64000|64000', 'Obere Grenze der ISO-Automatik. Ein kleinerer Wert hält das Rauschen niedrig.', { tags: 'auto iso limit, max iso', via: 'direct' }),
@@ -206,7 +206,7 @@ const lensCorrection = still => menu('ObjektivAberrationskorrektur', [
   choice('Beugungskorrektur', enable, 'Gewinnt bei stark geschlossener Blende Schärfe zurück.', { ...(still && dloOff) }),
 ], 'Gleicht typische Objektivfehler in der Kamera aus.', { man: '4_0360', tags: 'vignettierung, verzeichnung, objektivkorrektur, dlo' });
 
-const longNoise = choice('Rauschred. bei Langzeitbel.', '*Deaktiv. ; Autom. = Nur wenn Rauschen erkannt wird. ; Aktivieren = Immer ab 1 Sekunde.', 'Vermindert Bildrauschen bei Belichtungen ab 1 Sekunde. Die Verarbeitung dauert etwa so lange wie die Belichtung.', { man: '4_0370', tags: 'bildrauschen, dunkelbild, hot pixel, astro, nachtaufnahme' });
+const longNoise = choice('Rauschred. bei Langzeitbel.', '*Deaktiv. ; Autom. = Nur wenn Rauschen erkannt wird. ; Aktivieren = Immer ab 1 Sekunde.', 'Vermindert Bildrauschen bei Belichtungen ab 1 Sekunde. Die Verarbeitung dauert etwa so lange wie die Belichtung.', { man: '4_0370', tags: 'bildrauschen, rauschen bei langzeitbelichtung, dunkelbild, hot pixel, astro, nachtaufnahme' });
 const highIso = choice('High ISO Rauschreduzierung', 'Deaktiv. ; Gering ; *Standard ; ~Stark|High', 'Mindert Rauschen, vor allem bei hohen ISO-Werten.', { man: '4_0380', tags: 'rauschen, bildrauschen verringern, bildrauschen reduzieren, entrauschen, nr' });
 const dustData = action('Staublöschungsdaten', 'Fotografiert eine weiße Fläche und merkt sich Staubflecken auf dem Sensor, damit Canons Software sie entfernen kann.', { man: '4_0390', tags: 'staub, sensorfleck, flecken' });
 
@@ -266,7 +266,7 @@ const imageReview = menu('Bildrückschau', [
   choice('Rückschauzeit', '~Aus|Off ; *2 Sek. ; 4 Sek. ; 8 Sek. ; Halten = So lange, bis der Bildschirm nach der Zeit im Stromsparmodus ausgeht.', 'Wie lange ein Foto nach der Aufnahme gezeigt wird.'),
   choice('Sucheranzeige', disable, 'Zeigt die Rückschau auch im Sucher.'),
 ], 'Zeigt das Foto direkt nach der Aufnahme an.', { man: '4_0590', tags: 'bild nach aufnahme anzeigen, vorschau, review, rückschau ausschalten' });
-const highSpeedDisplay = choice('{shooting-high2}Schnellanzeige', 'Aktivieren ; *Deaktiv.', 'Wechselt bei schnellen Serien zwischen aufgenommenem Bild und Livebild, damit sich Motive leichter verfolgen lassen.', { man: '4_0600', note: 'Nur mit Reihenaufnahme „hohe Geschwindigkeit“ und nicht mit elektronischem Verschluss. Nicht mit simuliertem optischem Sucher und nur bei bestimmten Einstellungen von „Simulation anzeigen“.' });
+const highSpeedDisplay = choice('{shooting-high2}Schnellanzeige', 'Aktivieren ; *Deaktiv.', 'Wechselt bei schnellen Serien zwischen aufgenommenem Bild und Livebild, damit sich Motive leichter verfolgen lassen.', { man: '4_0600', note: 'Nur mit Reihenaufnahme „hohe Geschwindigkeit“ und nicht mit elektronischem Verschluss. Nicht mit simuliertem optischem Sucher und nur bei bestimmten Einstellungen von „Simulation anzeigen“.', tags: 'flüssige anzeige bei serienbild' });
 const simulation = choice('Simulation anzeigen', 'Belichtung + Schärfentiefe ; *Belichtung = Livebild zeigt die spätere Helligkeit (Exp.SIM). ; Aufn. nur bei {dof} Schärfentiefe = Simulation nur, solange die Taste gedrückt ist. ; Deaktiv. = Livebild immer gut sichtbar hell, praktisch mit Studioblitz.', 'Ob das Livebild Belichtung und Schärfentiefe der Aufnahme zeigt.', { man: '4_0610', tags: 'belichtungssimulation, exp sim, livebild zu dunkel, studioblitz' });
 const ovfSim = choice('Opt.Sucher simul.', onOff, 'Zeigt im Sucher und auf dem Bildschirm ein natürliches Bild wie bei einem optischen Sucher.', { man: '4_0620', note: 'Belichtung und Farben weichen dann von der Aufnahme ab.', tags: 'ovf, optischer sucher' });
 const viewAssist = menu('{still}{mov}{playback} HDR/C.Log View Assist.', [
@@ -305,7 +305,7 @@ const shootingInfo = still => menu('Anzeige Aufn.info', [
 const quickEdit = (name, mode) => menu(name, [
   action('Layout bearbeiten', 'Elemente entfernen, hinzufügen und verschieben.'),
   action('Einstellungen zurücksetzen', 'Stellt Auswahl und Anordnung ab Werk wieder her.'),
-  action('Alle Elemente löschen', 'Leert den Schnelleinstellungsbildschirm.', { note: 'Danach zeigt die Taste Q nichts mehr an.' }),
+  action('Alle Elemente löschen', 'Leert den Schnelleinstellungsbildschirm.', { note: 'Danach zeigt die Taste Q nichts mehr an.', tags: 'schnelleinstellung leeren' }),
 ], `Passt an, was die Taste Q beim ${mode} zeigt.`, { man: '4_0680', tags: 'q taste, q-menü, quick menü, schnellmenü, quick control' });
 
 const displayRate = menu('{display-slash-finder} Display-Bildr. einst.', [
@@ -319,9 +319,9 @@ const autoOffTemp = choice('Autom.Absch.Temp.', '*Standard ; Hoch = Längere Auf
 // ---------- Movie ----------
 const movieSize = menu('Movie-Aufn.größe', [
   choice('^Auflösung|Resolution', '~4K-D Fine|4K-D Fine = Aus Übertastung, höchste Detailtreue. ; ~4K-D|4K-D = 4096×2160 ; ~4K-U Fine|4K-U Fine = Aus Übertastung, höchste Detailtreue. ; ~4K-U|4K-U = 3840×2160 ; ~2K-D|2K-D = 2048×1080 ; *~FHD|FHD = 1920×1080', 'Bildgröße des Movies. Bei RAW stattdessen 6960×3672.', { note: 'Fine-Formate nicht mit „Movie beschneiden“ und nicht mit RF-S-/EF-S-Objektiven.', tags: '4k, 7k, full hd, uhd, auflösung', via: 'direct' }),
-  choice('^Bildrate|Frame rate', '~150.0P|150.0P ; ~100.0P|100.0P ; ~50.00P|50.00P ; *~25.00P|25.00P ; ~24.00P|24.00P', 'Bilder pro Sekunde bei Systemfrequenz PAL. Bei NTSC: 179.8, 119.9, 59.94, 29.97, 24.00 und 23.98.', { note: 'Welche Bildrate möglich ist, hängt von Auflösung und Format ab.', tags: 'fps, 50p, 25p, 100p, 60p, 120p, zeitlupe', via: 'direct' }),
+  choice('^Bildrate|Frame rate', '~150.0P|150.0P ; ~100.0P|100.0P ; ~50.00P|50.00P ; *~25.00P|25.00P ; ~24.00P|24.00P', 'Bilder pro Sekunde bei Systemfrequenz PAL. Bei NTSC: 179.8, 119.9, 59.94, 29.97, 24.00 und 23.98.', { note: 'Welche Bildrate möglich ist, hängt von Auflösung und Format ab.', tags: 'fps, 24p, 50p, 25p, 100p, 60p, 120p, 150p, 180p, zeitlupe', via: 'direct' }),
   choice('^Kompression|Compression', '~Intra High|Intra High ; ~Intra Standard|Intra Standard ; ~Intra Light|Intra Light ; *~Standard Long GOP|Standard Long GOP ; ~Light Long GOP|Light Long GOP', 'Intra lässt sich leichter schneiden, Long GOP spart Speicherplatz.', { tags: 'bitrate, all-i, ipb', via: 'direct' }),
-], 'Auflösung, Bildrate und Kompression von Movies.', { man: '4_0050', tags: '4k, 7k, full hd, uhd, fps, bildrate, auflösung, video qualität, 50p, 25p, 100p, 60p, 120p, 24 fps, 25 fps, 50 fps, 60 fps, 100 fps, 120 fps' });
+], 'Auflösung, Bildrate und Kompression von Movies.', { man: '4_0050', tags: '4k, 7k, full hd, uhd, fps, bildrate, auflösung, video qualität, 24p, 50p, 25p, 100p, 60p, 120p, 150p, 180p, 23.98, 29.97, 59.94, 119.9, 179.8, 24 fps, 25 fps, 50 fps, 60 fps, 100 fps, 120 fps' });
 const movieFormat = choice('Movie-Aufn.format', 'RAW = 7K-Rohdaten, sehr große Dateien. ; XF-HEVC S YCC422 10bit = H.265, viel Spielraum für Farbkorrektur. ; XF-HEVC S YCC420 10bit ; XF-AVC S YCC422 10bit = H.264, 10 bit. ; *XF-AVC S YCC420 8bit = H.264, läuft auf fast allen Geräten.', 'Dateiformat und Farbtiefe von Movies.', { man: '4_0060', note: 'RAW nicht mit Digital-IS, „Movie beschneiden“, USB-Streaming oder RF-S-/EF-S-Objektiven. 8 bit nicht mit HDR PQ.', tags: 'codec, h.264, h.265, hevc, mp4, 10 bit, 422, raw video, cinema raw light' });
 const soundRecording = choice('Tonaufnahme', '*Ein ; Aus', 'Nimmt zu Movies Ton auf.', { man: '4_0140#Shooting_0140_1', tags: 'ton, audio, ton aus, stumm' });
 const audioFormat = choice('Audioformat', 'LPCM/24bit/4CH ; *AAC/16bit/2CH', 'Unkomprimierter Vierkanalton oder komprimierter Stereoton.', { man: '4_0140#Shooting_0140_2', tags: 'lpcm, aac, 4 kanal, ton' });
@@ -354,7 +354,7 @@ const autoLevel = choice('{mov}Aut.Wass.w.', 'Aktivieren ; *Deaktiv.', 'Hält de
 const keepAssist = choice('Kreativass.-Daten behalten', disable, 'Merkt sich die Effekte des Kreativassistenten für die nächsten Aufnahmen.', { man: '4_0780', only: 'A+', note: 'Erscheint nur, wenn das Modus-Wahlrad auf A+ steht. Sonst fehlt der Punkt im Kameramenü.', tags: 'vollautomatik, automatik, a+, kreativassistent speichern' });
 const recordingMode = choice('Aufnahmemodus', '~Movie mit glatter Haut|Smooth skin movie ; ~Movie für Nahaufnahme-Demos|Movie for close-up demos = Stellt auf Gegenstände scharf, die in die Kamera gehalten werden. ; ~Movie-IS-Modus|Movie IS mode ; ~HDR-Movie|HDR Movie ; *~{sf} Autom. Videobeli.|{sf} Movie auto exposure = Zeitlupe und Zeitraffer mit Automatik. ; ~S&F Tv|S&F Tv ; ~S&F Av|S&F Av ; ~S&F M|S&F M', 'Wählt das Motivprogramm (Wahlrad auf SCN) oder die Belichtungsart für Slow & Fast Motion (Wahlrad auf S&F).', { man: '4_0040', note: 'Nur wählbar, wenn das Modus-Wahlrad auf SCN oder S&F steht, sonst abgeblendet.', tags: 'zeitlupe, slow motion, slow and fast, s&f, scn', quiet: true });
 const openGate = choice('Open Gate', offOn, 'Filmt die ganze Sensorfläche im Format 3:2. Ideal, wenn später Quer- und Hochformat entstehen sollen.', { man: '4_0090', note: 'Formate RAW oder XF-HEVC S. Nicht mit beschnittenem Movie, HDMI-RAW, USB-Streaming oder RF-S-/EF-S-Objektiven.', tags: '3:2 video, 7k open gate, hochkant, ganzer sensor' });
-const movieCrop = choice('Movie beschneiden', disable, 'Filmt nur die Sensormitte; das Bild wirkt wie mit längerer Brennweite.', { man: '4_0100', tags: 'crop video, aps-c video, super 35' });
+const movieCrop = choice('Movie beschneiden', disable, 'Filmt nur die Sensormitte; das Bild wirkt wie mit längerer Brennweite.', { man: '4_0100', tags: 'crop video, zuschnitt video, aps-c video, super 35' });
 const digitalZoom = choice('Digitalzoom', offOn, 'Stufenloser digitaler Zoom von 1- bis 10-fach beim Filmen.', { man: '4_0120', note: 'Nur in Full HD mit 29,97 und 23,98 (NTSC) oder 25 Bildern/s (PAL).', tags: 'zoom video, 10x' });
 const exposureComp = range('Belichtungskorr.', [-3, 3, 0, 1 / 3], 'Macht Movies heller oder dunkler.', { man: '4_0150', unit: 'Stufen', tags: 'belichtungskorrektur, heller, dunkler' });
 const av18 = choice('{mov}Av 1/8-Einst.stuf.', disable, 'Stellt die Blende in feinen Achtelstufen ein, damit Helligkeitssprünge beim Filmen nicht auffallen.', { man: '4_0190', note: 'Mit RF-Objektiven in den Movie-Modi M, Av, S&F M und S&F Av.', tags: 'blende stufenlos, achtel' });

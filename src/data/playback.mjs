@@ -47,11 +47,11 @@ const print = menu('Druckauftrag', [
 
 const rawEdit = menu('RAW-Bildbearbeitung', [action('Bilder auswählen', 'Ein oder mehrere RAW-Bilder wählen, danach Helligkeit, Weißabgleich, Bildstil und mehr anpassen und als JPEG oder HEIF speichern.'), action('Bereich auswählen', 'Mehrere aufeinanderfolgende RAW-Bilder gemeinsam entwickeln.')],
   'Entwickelt RAW-Fotos in der Kamera zu JPEG oder HEIF. Das RAW bleibt unverändert.', { man: '6_0180', note: 'Nur für RAW- und CRAW-Fotos, nicht für RAW-Movies.', tags: 'raw entwickeln, raw konvertieren, raw zu jpeg' });
-const creative = action('Kreativassistent', 'Wendet fertige Looks mit wenigen Reglern auf ein RAW an und speichert ein JPEG.', { man: '6_0190', tags: 'filter, look, effekte' });
+const creative = action('Kreativassistent', 'Wendet fertige Looks mit wenigen Reglern auf ein RAW an und speichert ein JPEG.', { man: '6_0190', tags: 'filter, bildfilter, filter auf foto, look, effekte' });
 const quickRaw = choice('Schnelleinst. RAW-Verarbeit.', '*Kreativassistent ; RAW-Bildbearbeitung', 'Welche Art der RAW-Entwicklung die Taste Q bei der Wiedergabe anbietet.', { man: '6_0200', quiet: true });
 const resize = action('Größe ändern', 'Speichert eine kleinere Kopie eines JPEG oder HEIF.', { man: '6_0210', tags: 'bild verkleinern, foto verkleinern, resize' });
-const crop = action('Ausschnitt', 'Schneidet ein JPEG oder HEIF zu und speichert es als neues Bild. Neigung lässt sich um bis zu 10° korrigieren.', { man: '6_0220', tags: 'zuschneiden, crop, begradigen' });
-const heif = menu('Umwandlung HEIF→JPEG', acts(['Bilder auswählen', 'Einzelne HEIF-Bilder umwandeln.'], ['Bereich auswählen', 'Mehrere aufeinanderfolgende HEIF-Bilder umwandeln.']), 'Erzeugt aus HEIF-Bildern JPEG-Kopien.', { man: '6_0230', tags: 'heic, konvertieren' });
+const crop = action('Ausschnitt', 'Schneidet ein JPEG oder HEIF zu und speichert es als neues Bild. Neigung lässt sich um bis zu 10° korrigieren.', { man: '6_0220', tags: 'zuschneiden, zuschnitt, crop, begradigen' });
+const heif = menu('Umwandlung HEIF→JPEG', acts(['Bilder auswählen', 'Einzelne HEIF-Bilder umwandeln.'], ['Bereich auswählen', 'Mehrere aufeinanderfolgende HEIF-Bilder umwandeln.']), 'Erzeugt aus HEIF-Bildern JPEG-Kopien.', { man: '6_0230', tags: 'heic in jpg, heif in jpg, konvertieren' });
 const slideshow = menu('Diaschau', [
   menu('Einstellung', [
     choice('Anzeigedauer', '*1 Sek. ; 2 Sek. ; 3 Sek. ; 5 Sek. ; ~10 Sek.|10 sec. ; ~20 Sek.|20 sec.', 'Wie lange jedes Foto gezeigt wird.'),
@@ -63,7 +63,7 @@ const searchCond = menu('Suchkrit. f. Bilder festlegen', [
   action('Bewertung', 'Nur Bilder mit bestimmten Sternen.'), action('Datum', 'Nur Bilder eines Tages.'), action('Ordner', 'Nur Bilder eines Ordners.'), action('Schützen', 'Nur geschützte oder ungeschützte Bilder.'),
   action('Dateityp (1)', 'Nur Bilder einer Dateiart.'), action('Dateityp (2)', 'Weitere Auswahl nach Dateiart.'),
 ], 'Filtert die Wiedergabe. Nur passende Bilder werden gezeigt und zum Beispiel gelöscht oder geschützt.', { man: '6_0250', tags: 'bilder suchen, filtern, bildsuche' });
-const resume = choice('Anz.v. Betrachtet', '*Aktivieren = Beginnt beim zuletzt angesehenen Bild. ; Deaktiv. = Beginnt beim neuesten Bild.', 'Mit welchem Bild die Wiedergabe beginnt.', { man: '6_0260' });
+const resume = choice('Anz.v. Betrachtet', '*Aktivieren = Beginnt beim zuletzt angesehenen Bild. ; Deaktiv. = Beginnt beim neuesten Bild.', 'Mit welchem Bild die Wiedergabe beginnt.', { man: '6_0260', tags: 'zuletzt angesehenes bild, zuletzt gesehenes bild' });
 const magnify = menu('Vergrößerung', [
   choice('Vergrößerung(ca.)', '*~2x|2x ; ~4x|4x ; ~8x|8x ; ~10x|10x ; ~Tats. Größe|Actual size = Pixelgenau, ideal zur Schärfekontrolle. ; ~Wie letzte|Same as last', 'Startvergrößerung der Lupe.'),
   choice('Vergrößerte Position', 'Von Mitte ; *Vom Fokuspkt.', 'Wo die Lupe ansetzt.'),

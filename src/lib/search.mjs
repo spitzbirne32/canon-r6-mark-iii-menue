@@ -1,7 +1,7 @@
 // Suche über alle Menüpunkte und Optionen: beide Sprachen, Schlagwörter, Tippfehler.
 const STOP = new Set('wie was wo ist sind ich man mir mein meine den dem der die das des ein eine einen einer im in am an auf zu zum zur von mit fur bei beim als und oder kann stelle stellen finde the a to of how do i where is my'.split(' '));
 // Was man mit einer Einstellung tut („zebra einschalten“), sagt nichts darüber, wo sie liegt
-const VERBS = new Set('andern andere andert einstellen einstelle einstellung einstellungen setzen festlegen wahlen auswahlen wechseln umstellen verstellen aktivieren aktiviere deaktivieren deaktiviere einschalten ausschalten anschalten abschalten schalten anmachen ausmachen menu menupunkt'.split(' '));
+const VERBS = new Set('andern andere andert einstellen einstelle einstellung einstellungen setzen festlegen wahlen auswahlen wechseln umstellen verstellen aktivieren aktiviere deaktivieren deaktiviere einschalten ausschalten anschalten abschalten schalten anmachen ausmachen ausblenden einblenden einschranken menu menupunkt'.split(' '));
 // Symbole, nach denen man auch als Wort sucht
 const SPOKEN = { CP: 'cp', craw: 'craw', raw: 'raw' };
 
@@ -50,18 +50,22 @@ export function buildIndex(tabs, menu) {
 // Wege zu einem Punkt je Modus: { photo?: Path, movie?: Path }
 export const placesOf = (index, tab, id) => index.entries.get(`${tab}/${id}`).paths;
 
-// Kleinster Editierabstand zwischen dem Suchwort und einem Anfang des Worts, höchstens max
-function prefixDistance(token, word, max) {
-  let row = Array.from({ length: word.length + 1 }, (_, j) => j);
+// Editierabstände zwischen dem Suchwort und jedem Anfang des Worts; zwei vertauschte Nachbarn zählen als ein Fehler.
+// Der letzte Wert gilt für das ganze Wort. Leer, wenn alle über max liegen.
+function distances(token, word, max) {
+  let before, row = Array.from({ length: word.length + 1 }, (_, j) => j);
   for (let i = 1; i <= token.length; i++) {
-    let diagonal = row[0], low = (row[0] = i);
+    const next = [i];
+    let low = i;
     for (let j = 1; j <= word.length; j++) {
-      const cost = Math.min(row[j] + 1, row[j - 1] + 1, diagonal + (token[i - 1] === word[j - 1] ? 0 : 1));
-      diagonal = row[j]; row[j] = cost; low = Math.min(low, cost);
+      let cost = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (token[i - 1] === word[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && token[i - 1] === word[j - 2] && token[i - 2] === word[j - 1]) cost = Math.min(cost, before[j - 2] + 1);
+      next.push(cost); low = Math.min(low, cost);
     }
-    if (low > max) return Infinity;
+    if (low > max) return [];
+    before = row; row = next;
   }
-  return Math.min(...row);
+  return row;
 }
 
 function likeness(token, word) {
@@ -69,8 +73,37 @@ function likeness(token, word) {
   if (word.startsWith(token)) return 0.8 + 0.15 * (token.length / word.length);
   if (token.length >= 3 && word.includes(token)) return 0.6;
   const max = token.length >= 8 ? 2 : token.length >= 5 ? 1 : 0;
-  const d = max && token[0] === word[0] ? prefixDistance(token, word, max) : Infinity;
+  const d = max && token[0] === word[0] ? Math.min(...distances(token, word, max)) : Infinity;
   return d <= max ? 0.45 - 0.1 * (d - 1) : 0;
+}
+
+// Ein Suchwort und die Wörter des Menüs, die dazu passen
+function lookUp(token, vocabulary) {
+  const scores = new Map(vocabulary.map(w => [w, likeness(token, w)]).filter(([, s]) => s > 0));
+  const top = Math.max(0, ...scores.values());
+  // Kurze Tippfehler passen zu vielem. Verziehen werden sie nur gegen ganze Wörter und nur, wenn kein Wort so beginnt, bei drei Buchstaben: keines sie enthält.
+  if ((token.length === 4 && top <= 0.6) || (token.length === 3 && !top)) for (const w of vocabulary) {
+    if (!scores.has(w) && w[0] === token[0] && w.length > 2 && Math.abs(w.length - token.length) <= 1 && distances(token, w, 1).at(-1) <= 1) scores.set(w, 0.45);
+  }
+  // known: Das Wort kommt so vor. Ähnlich klingende Wörter sind dann nicht gemeint.
+  // Vier Buchstaben mitten in einem Wort sind oft Zufall („leel“ in „variableelectronic“) und zählen dafür nicht.
+  return Object.assign(scores, { known: top > (token.length === 4 ? 0.6 : 0.5), top, length: token.length });
+}
+
+// „tiererkennung“ steht nirgends, „tiere“ und „motiverkennung“ schon: zwei bekannte Teile.
+// Mit dem vorderen muss ein Wort beginnen, der hintere muss eines beginnen oder beenden.
+function takeApart(token, vocabulary) {
+  let winner = null;
+  for (let i = 4; i <= token.length - 4; i++) {
+    const head = lookUp(token.slice(0, i), vocabulary), end = token.slice(i);
+    if (head.top <= 0.6) break; // beginnt kein Wort so, dann auch keines mit noch mehr Buchstaben
+    if (!vocabulary.some(w => w.startsWith(end) || w.endsWith(end))) continue;
+    const tail = lookUp(end, vocabulary);
+    if (!winner || head.top + tail.top > winner[0].top + winner[1].top) winner = [head, tail];
+  }
+  // Ähnlich klingende Wörter bleiben hier weg, sonst träfe „nachtmodus“ auch jedes „nicht“.
+  for (const part of winner ?? []) for (const [w, s] of part) if (s <= 0.5) part.delete(w);
+  return winner;
 }
 
 const best = (field, scores) => field.words.reduce((top, w) => Math.max(top, scores.get(w) ?? 0), 0);
@@ -123,12 +156,14 @@ export function search(index, text, { mode = 'photo', limit = 30 } = {}) {
   // Bedienverben zählen nur, wenn sie wirklich so im Menü stehen („Movie-Rot.info ändern“).
   const topic = kept.filter(w => !VERBS.has(w)), phrase = kept.join(' ');
   const words = topic.length && topic.length < kept.length && !index.named.whole.has(phrase) && !index.named.part.some(n => ` ${n} `.includes(` ${phrase} `)) ? topic : kept.length ? kept : all;
-  // known: Das Wort kommt so vor. Ähnlich klingende Wörter sind dann nicht gemeint.
-  const tokens = words.map(token => {
-    const scores = new Map(index.vocabulary.map(w => [w, likeness(token, w)]).filter(([, s]) => s > 0));
-    return Object.assign(scores, { known: [...scores.values()].some(s => s > 0.5), length: token.length });
-  });
-  const queries = [all.join(' '), words.join(' ')];
+  // Ein Wort, das nirgends vorkommt, sagt nichts darüber, welcher Punkt gemeint ist, und zählt nicht mit.
+  const known = words.map(word => {
+    const scores = lookUp(word, index.vocabulary);
+    return { word, parts: scores.size ? [scores] : takeApart(word, index.vocabulary) ?? [] };
+  }).filter(w => w.parts.length);
+  if (!known.length) return [];
+  const tokens = known.flatMap(w => w.parts);
+  const queries = [all, words, known.map(w => w.word)].map(list => list.join(' '));
   const run = strict => {
     const rated = new Map();
     index.list.forEach(entry => { const r = rate(entry, tokens, queries, strict); if (r) rated.set(`${entry.paths.photo?.tab ?? entry.paths.movie.tab}/${entry.node.id}`, { entry, ...r }); });

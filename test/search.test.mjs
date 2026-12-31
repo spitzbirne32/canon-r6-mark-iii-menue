@@ -98,8 +98,8 @@ test('eine Funktion, die sich auf viele Tasten legen lässt, erscheint nur einma
 
 test('Bedienverben lenken die Suche nicht um', () => {
   const place = q => { const [h] = search(index, q, { mode: 'photo' }); return h && [h.path.tab, h.path.page, h.path.row].join('/'); }; // dieselbe Menüzeile genügt
-  const nouns = 'belichtungskorrektur;iso;weißabgleich;bildstil;zebra;datum;wlan;piepton;histogramm;serienbild;copyright;messmethode;canon log;bluetooth;sprache'.split(';');
-  for (const noun of nouns) for (const q of [`${noun} ändern`, `${noun} einstellen`, `${noun} ausschalten`, `${noun} aktivieren`, `wie ändere ich ${noun}`, `wo kann ich ${noun} einstellen`]) {
+  const nouns = 'belichtungskorrektur;iso;weißabgleich;bildstil;zebra;datum;wlan;piepton;histogramm;serienbild;copyright;messmethode;canon log;bluetooth;sprache;tipps;filter;lupe'.split(';');
+  for (const noun of nouns) for (const q of [`${noun} ändern`, `${noun} einstellen`, `${noun} ausschalten`, `${noun} aktivieren`, `wie ändere ich ${noun}`, `wo kann ich ${noun} einstellen`, ...['ausblenden', 'einschränken', 'ignorieren', 'umgehen'].map(v => `${noun} ${v}`)]) {
     assert.ok(place(noun), noun);
     assert.equal(place(q), place(noun), q);
   }
@@ -136,4 +136,39 @@ test('auch umschriebene Untermenüpunkte sind auffindbar', () => {
 
 test('liegen alle genauen Treffer unter der Anzeigeschwelle, springt die Ersatzsuche ein', () => {
   for (const q of ['standard speichern', 'als standard speichern']) assert.ok(names(q).length > 0, q);
+});
+
+test('zusammengesetzte Wörter, die so nirgends stehen, führen über ihre Teile ans Ziel', () => {
+  const want = { videoformat: 'Movie-Aufn.format', sprachauswahl: 'Sprache{language}', displayhelligkeit: 'Bildschirmhelligkeit', tiererkennung: 'Motiv z. Erkennen', fahrzeugerkennung: 'Motiv z. Erkennen', personenerkennung: 'Motiv z. Erkennen', vogelerkennung: 'Motiv z. Erkennen', beschnittlinien: 'Schneidedaten hinzufügen' };
+  const bad = Object.entries(want).filter(([q, name]) => first(q) !== name).map(([q, name]) => `${q} → ${name}, gefunden: ${names(q, 'photo', 3).join(' | ')}`);
+  assert.deepEqual(bad, []);
+});
+
+test('zerlegt wird nur, was sonst gar nichts trifft', () => {
+  // „bildstabilisatr“ ist ein Tippfehler und nicht „Bild“ + „stabil…“
+  assert.equal(first('bildstabilisatr'), first('bildstabilisator'));
+  // „kühlschrank“ ist nicht „kühler“ + „einschränken“, der hintere Teil muss ein Wort beginnen oder beenden
+  for (const q of ['kühlschrank', 'xyzxyzxyz', 'tierxyzxyz', 'xyzerkennung', 'qqqqqqqqqqqqqqqq']) assert.deepEqual(names(q), [], q);
+  // „nacht“ klingt wie „nicht“; das darf keinen Punkt nach vorn holen, in dessen Erklärung nur das steht
+  assert.match(first('nachtmodus'), /modus/i);
+});
+
+test('Umschreibungen führen auch dann ans Ziel, wenn kein Wort des Namens darin vorkommt', () => {
+  const want = { // Suche: gemeinter Punkt, unter den ersten drei
+    photo: {
+      'tiererkennung ausblenden': 'Zu erkenn. Motiv eingrenzen', 'af bereiche ausblenden': 'AF-Ber. begrenzen', 'fehlbelichtung vermeiden': 'Safety Shift', fehlbelichtung: 'Safety Shift',
+      zuschnitt: 'Ausschnitt', 'heif in jpg': 'Umwandlung HEIF→JPEG', 'heic in jpg': 'Umwandlung HEIF→JPEG', 'filter auf foto': 'Kreativassistent', bildfilter: 'Kreativassistent',
+      'hindernis vor motiv ignorieren': 'AI Servo Reaktion', 'vergrößerung aufheben beim auslösen': '{shutterbtn-halfpress}-Taste: MF-Vergröß. löschen', 'flüssige anzeige serienbild': '{shooting-high2}Schnellanzeige',
+      'zuletzt angesehenes bild': 'Anz.v. Betrachtet', 'löschen vorauswahl': 'Standard-Löschoption', 'auslösen per fingertipp': 'Touch-Auslöser', 'mit finger auslösen': 'Touch-Auslöser', 'iso drittelstufen': 'ISO-Einstellstufen',
+      'höchste iso festlegen': 'ISO-Bereich', 'langzeitbelichtung rauschen': 'Rauschred. bei Langzeitbel.', 'seitenverhältnis hilfslinien': 'Aufnahmebereich', 'schnelleinstellung leeren': 'Alle Elemente löschen',
+      'verbindung entfernen': 'Verbindungsinformationen löschen', 'computer verbindung entfernen': '{computer} Mit EOS Utility verbinden', 'ring am objektiv umschalten': 'Fokus-/Steuerungsring',
+    },
+    movie: { '23.98': '^', '23,98': '^', '24p': '^', '29.97': '^', '59.94': '^', 'zuschnitt video': 'Movie beschneiden' },
+  };
+  const bad = [];
+  for (const mode of ['photo', 'movie']) for (const [q, name] of Object.entries(want[mode])) {
+    const got = names(q, mode, 3), goal = name === '^' ? 'Movie-Aufn.größe' : name;
+    if (!got.includes(goal)) bad.push(`${q} → ${goal}, gefunden: ${got.join(' | ')}`);
+  }
+  assert.deepEqual(bad, []);
 });

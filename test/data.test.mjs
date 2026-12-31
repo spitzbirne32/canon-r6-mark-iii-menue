@@ -152,6 +152,8 @@ const CHECKED = [
   ['RAW-Bildbearbeitung', '6_0180', /RAW-Movies/, /dieser Kamera/],
   ['Zielserver vertrauen', '7_0070', /Stammzertifikat/, /fehlendem Zertifikat/],
   ['Autom. Übertragung', '7_0070', /Movies/],
+  ['Kameraname', '7_0140', /16 Zeichen/, /[Mm]odellname/],
+  ['Systemfrequenz', '8_0120', /PAL.*24.*NTSC.*23,98/],
   ['WLAN-Freq. band', '7_0120', /Gegenstelle/, /Reichweite|Schneller/],
   ['Komm.-Einst.a. Karte speich./lad.', '7_0190', /desselben Modells/],
   ['Movies › Benutzerdefiniert', '8_0060', /[Bb]is zu fünf/],

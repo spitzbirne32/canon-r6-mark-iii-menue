@@ -2,7 +2,7 @@ import { action, choice, info, menu, multi, page } from './dsl.mjs';
 
 const offOn = '*Aus ; Ein', enable = '*Aktivieren ; Deaktiv.', disable = '*Deaktiv. ; Aktivieren';
 const addDevice = action('Gerät für Verbindung hinzufügen', 'Startet die Kopplung Schritt für Schritt.');
-const forget = action('Verbindungsinformationen löschen', 'Entfernt die gespeicherte Verbindung.');
+const forget = action('Verbindungsinformationen löschen', 'Entfernt die gespeicherte Verbindung.', { tags: 'verbindung entfernen, entkoppeln' });
 const greyDevice = 'Abgeblendet, bis ein Gerät verbunden wurde.';
 
 const phone = menu('{smartphone} M. Smartphone verb.(Tablet)', [
@@ -88,7 +88,7 @@ const bluetooth = menu('Bluetooth-Einstell.', [
   info('Verbinden mit', 'Name und Zustand des verbundenen Geräts.'),
   info('Bluetooth-Adresse', 'Bluetooth-Adresse der Kamera.'),
 ], 'Bluetooth ein- und ausschalten und Verbindung anzeigen.', { man: '7_0130', tags: 'bt' });
-const cameraName = action('Kameraname', 'Name, unter dem die Kamera in WLAN und Bluetooth erscheint. Ab Werk der Modellname, bis zu 16 Zeichen.', { man: '7_0140', tags: 'gerätename, nickname' });
+const cameraName = action('Kameraname', 'Name, unter dem die Kamera in WLAN und Bluetooth erscheint. Bis zu 16 Zeichen.', { man: '7_0140', tags: 'gerätename, nickname' });
 const errorDetails = info('Fehlerdetails', 'Erklärt den letzten Verbindungsfehler.', { man: '7_0150', tags: 'verbindungsfehler, fehlercode, err' });
 
 const gps = menu('GPS-Geräteeinstellungen', [
