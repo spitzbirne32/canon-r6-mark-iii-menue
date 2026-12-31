@@ -105,3 +105,94 @@ test('Erklärungen, die dem Handbuch widersprachen, sagen jetzt dasselbe wie das
   const hold = nodes.find(n => n.de === 'Rückschauzeit').options.find(o => o.de === 'Halten');
   assert.match(hold.desc, /Stromsparmodus/); // 4_0590
 });
+
+// Jede Zeile: Ende des Menüwegs, Handbuchseite, was dastehen muss, was nicht mehr dastehen darf.
+// Trägt ein Untermenü denselben Namen wie sein Schalter, ist das Untermenü gemeint.
+const CHECKED = [
+  ['Bildqualität › RAW', '4_0070', /CRAW|kleinere Datei/, /kaum schlechter/],
+  ['Dual Pixel RAW', '4_0080', /elektronischem Verschluss/],
+  ['Digital-Telekonv.', '4_0130', /mindert die Bildqualität/, /ohne die Pixelanzahl/],
+  ['Digitalzoom', '4_0120', /Full HD.*29,97 und 23,98.*NTSC.*25.*PAL/, /und langsamer/],
+  ['Audiostatus', '4_0140', /aktive Mikrofon.*Kopfhörer/, /Filter/],
+  ['{mov}ISO-Empfindl. Einstellungen › ISO-Empfindlichk.', '4_0170', /M und S&F M/],
+  ['Längste Verschl.zeit › Manuell', '4_0180', /nicht länger belichtet/, /unterschreitet/],
+  ['{mov} Langzeitautomatik', '4_0200', /Movie Av/],
+  ['Anti-Flacker-Aufn', '4_0210', /Helligkeit und Farbe/, /am hellsten/],
+  ['Messmethode', '4_0230', /Gegenlicht/, /fokussierte Motiv/],
+  ['HLG Color', '4_0260', /BT\.2390/, /Kräftigere/],
+  ['Skin Detail › Chroma', '4_0260', /Sättigung/],
+  ['Skin Detail › Area', '4_0260', /Farbumfang/],
+  ['Skin Detail › Y Level', '4_0260', /Helligkeit/],
+  ['Datei {CP} bearb.', '4_0260', /C1 bis C4/, /C1 bis C6/],
+  ['{hdr-mode}HDR-Modus › {hdr-mode}HDR-Mod.-Aufn.', '4_0310', /Landschaft/, /größter Dynamikumfang/],
+  ['HDR fortsetzen', '4_0310', /Nur bei „Dyn\. Bereich“/],
+  ['Auto Bildabgleich', '4_0310', /Nur bei „Dyn\. Bereich“/],
+  ['{hdr-mode}HDR-Modus › Quellbild. speich', '4_0310', /Nur bei „Dyn\. Bereich“/],
+  ['Autom. Belichtungsoptimierung', '4_0320', /zu geringem oder zu hohem Kontrast/],
+  ['Weißabgleich-Einstellung › WB-Korr.einst.', '4_0350'],
+  ['Weißabgleich-Einstellung › WB-Korrektur', '4_0350'],
+  ['Bildauswahl Mehrfachbelichtung', '4_0440', /JPEG-Bild von der Karte.*Nicht wählbar.*RAW.*HEIF/, /vorhandenes RAW/],
+  ['Auslöser-Modus', '4_0500', /Leiser und erschütterungsärmer/, /Lautlos|= Leiser, weniger/],
+  ['Tally-Lampe', '4_0520', /[Bb]linkt/],
+  ['Datei {CP} hinzuf.', '4_0550', /nennt das Handbuch nicht/, /Custom Picture aktiv/],
+  ['{shooting-high2}Schnellanzeige', '4_0600', /elektronischem Verschluss/],
+  ['Fr. Sp.platz Karte (%) Anz.', '4_0660', /möglichen Aufnahmen/],
+  ['Fokusentfern.anzg.', '4_0660', /RF-S/],
+  ['Blitzzündung', '4_0820'],
+  ['Geschw.-Prior. synch.', '4_0820', /Synchronzeit.*1\/320.*Mechanisch/, /Mehr Tempo/],
+  ['Motiverkennung AF', '5_0050', /nicht erkannt/, /Bild verlässt/],
+  ['AF-Bereich', '5_0060', /darüber, darunter, links und rechts.*rundherum/, /vier Nachbar/],
+  ['Augenerkennung', '5_0060', /wählt das Auge selbst/, /geeignete/],
+  ['Pers.-Priorität registrieren', '5_0080', /„Personen“/, /Automatisch/],
+  ['Registr./abr. AF-Einstellungen', '5_0100', /Fokusassistent/, /komplette/],
+  ['Motiv-Umschaltempfindlichkeit', '5_0100', /am leichtesten/, /sofort/],
+  ['Movie-Servo-AF Geschwind.', '5_0100', /Movie-Servo-AF.*Aktivieren/],
+  ['Motivverfolgung nach Fokus.', '5_0100', /Drehen am Fokusring/],
+  ['{still} Bildkopie', '6_0160', /Movies/],
+  ['RAW-Bildbearbeitung', '6_0180', /RAW-Movies/, /dieser Kamera/],
+  ['Zielserver vertrauen', '7_0070', /Stammzertifikat/, /fehlendem Zertifikat/],
+  ['Autom. Übertragung', '7_0070', /Movies/],
+  ['WLAN-Freq. band', '7_0120', /Gegenstelle/, /Reichweite|Schneller/],
+  ['Komm.-Einst.a. Karte speich./lad.', '7_0190', /desselben Modells/],
+  ['Movies › Benutzerdefiniert', '8_0060', /[Bb]is zu fünf/],
+  ['Karte formatieren', '8_0070', /Löschtaste/, /Bei SD-Karten/],
+  ['Erläuterungen', '8_0140', /Schnelleinstellung/],
+  ['Lautst.Auslöser', '8_0160', /Immer Ton beim Auslösen/, /[Kk]ünstlich/],
+  ['Bildschirm-/Sucherfarbton', '8_0200', /nur Stufe 2/, /Warmer|Kühler/],
+  ['Auslöser bei Abschaltung', '8_0250', /leiser/],
+  ['Jetzt reinigen{clean-now}', '8_0260', null, /Rüttelt/],
+  ['Kam.-Einst.Karte speich./lad.', '8_0300', /anderer Firmware-Version/, /vor einem Firmware-Update/],
+  ['Protokoll anzeigen', '8_0330', /Änderungen an Kennwort, Netzwerk/, /Warnungen/],
+  ['Kennwortabfr.', '8_0340', /automatischer Abschaltung/],
+  ['Eingegebene Daten löschen', '8_0340', /Aufnahme- und Menüeinstellungen/, /persönliche/],
+  ['{btn-remote1} Taste 1 der Fernbedienung', '9_0030', /BR-E2/, /Griff/],
+  ['Objektiv Geschw. opt. Zoom', '9_0030', null, /Zoomadapter/],
+  ['Fokus-/Steuerungsring', '9_0030', /ohne Schalter/, /kombiniertem/],
+  ['Empf.v.Mess./ISO Auto-Limit', '10_0030', /den die Kamera/],
+  ['Bracketing-Sequenz', '10_0030', /Weißabgleichsreihe/],
+  ['Schneidedaten hinzufügen', '10_0030', /Digital Photo Professional.*Vollformat/, /im RAW/],
+  ['Standard-Löschoption', '10_0030', /genügt SET/, /Zweimal/],
+  ['Ohne Objektiv auslösen', '10_0030', /kein Objektiv angesetzt/, /nötig für/],
+  ['Obj. b. Abschalt. einziehen', '10_0030', /STM/],
+];
+
+for (const [path, page, want, not] of CHECKED) {
+  test(`Handbuch ${page}: ${path}`, () => {
+    const found = [];
+    each((n, where) => { if (` › ${where.split('/').slice(3).join('/')}`.endsWith(` › ${path}`)) found.push([where.split(' › ').length, n]); });
+    assert.ok(found.length, 'Punkt nicht gefunden');
+    const depth = Math.min(...found.map(f => f[0]));
+    for (const [, n] of found.filter(f => f[0] === depth)) {
+      const text = [n.desc, ...(n.options ?? []).map(o => `${o.de} = ${o.desc ?? ''}`), n.note ?? ''].join(' ');
+      assert.match(n.man, new RegExp(`^UG-0?${page.split('_')[0]}_\\D*${page.split('_')[1]}(#|$)`));
+      if (want) assert.match(text, want);
+      if (not) assert.doesNotMatch(text, not);
+    }
+  });
+}
+
+test('ohne Standardwert im Handbuch steht wie angekündigt die Mitte des Bereichs', () => {
+  const bad = [];
+  each((n, where) => { if (/hier steht die Mitte/.test(n.note ?? '') && Math.abs(n.def - (n.min + n.max) / 2) > n.step) bad.push(`${where}: ${n.def}`); });
+  assert.deepEqual([...new Set(bad)], []);
+});

@@ -6,18 +6,18 @@ const afOperation = choice('AF-Betrieb', '*One-Shot AF = Stellt einmal scharf, f
 
 const areas = ['Spot-AF', 'Einzelfeld AF', '~AF-Bereich erweitern:{area-cross}|Expand AF area:{area-cross}', '~AF-Bereich erweit.:Umgebg|Expand AF area: Around', 'AF flexible Zone 1', 'AF flexible Zone 2', 'AF flexible Zone 3', 'AF gesamter Bereich'];
 const noDetect = ['~{non-detect} Spot-AF|{non-detect} Spot AF', '~{non-detect} Einzelfeld AF|{non-detect} 1-point AF', '~{non-detect} AF-Ber. erweit.:{area-cross}|{non-detect} Expand AF area:{area-cross}', '~{non-detect} AF-Ber. erweit.:Umgb.|{non-detect} Expand AF area: Around'];
-const areaDesc = ['Sehr kleines Feld für präzises Arbeiten.', 'Ein frei verschiebbares Feld.', 'Einzelfeld mit vier Nachbarfeldern.', 'Einzelfeld mit allen Nachbarfeldern.', 'Zone, deren Größe sich anpassen lässt.', 'Zone, ab Werk hochkant.', 'Zone, ab Werk quer.', 'Kamera sucht das Motiv im ganzen Bild.'];
+const areaDesc = ['Sehr kleines Feld für präzises Arbeiten.', 'Ein frei verschiebbares Feld.', 'Einzelfeld und die Bereiche darüber, darunter, links und rechts.', 'Einzelfeld und der Bereich rundherum.', 'Zone, deren Größe sich anpassen lässt.', 'Zone, ab Werk hochkant.', 'Zone, ab Werk quer.', 'Kamera sucht das Motiv im ganzen Bild.'];
 const areaOptions = [...areas.map((a, i) => `${a} = ${areaDesc[i]}`), ...noDetect.map(a => `${a} = Ohne Motiverkennung.`)];
 const afArea = choice('AF-Bereich', areaOptions.map(a => (a.startsWith('AF gesamter') ? '*' : '') + a).join(' ; '), 'Größe und Form des Bereichs, in dem scharf gestellt wird.', { man: '5_0060#AF-Drive_0060_1', tags: 'fokusfeld, messfeld, af feld, spot, zone, fokuspunkt, af area, flexible zone' });
 const wholeArea = choice('Nachf. ges. Ber. Servo-AF', '*Ein = Motiv wird ab dem AF-Bereich im ganzen Bild weiterverfolgt. ; Aus = Verfolgung nur innerhalb des AF-Bereichs.', 'Verfolgt Motive bei Servo-AF über den gewählten Bereich hinaus.', { man: '5_0060#AF-Drive_0060_3', tags: 'tracking, verfolgung, whole area tracking' });
 const focusMode = choice('Fokussiermodus', '*AF ; MF', 'Automatisch oder von Hand scharf stellen.', { man: '5_0060#AF-Drive_0060_7', note: 'Nur bei Objektiven ohne AF/MF-Schalter, sonst gilt der Schalter am Objektiv.', tags: 'manueller fokus, mf, autofokus ausschalten, manuell fokussieren' });
 const movieServo = menu('Movie-Servo-AF', [
   choice('Movie-Servo-AF', enable, 'Stellt beim Filmen ständig scharf, auch ohne halb gedrückten Auslöser.'),
-  choice('Motiverkennung AF', '*Erkenn. Prio. = Bevorzugt erkannte Motive, fokussiert sonst auf den AF-Bereich. ; Nur Erkenn. = Fokussiert nur, solange ein Motiv erkannt wird.', 'Verhalten, wenn das Motiv das Bild verlässt.'),
+  choice('Motiverkennung AF', '*Erkenn. Prio. = Bevorzugt erkannte Motive, fokussiert sonst auf den AF-Bereich. ; Nur Erkenn. = Fokussiert nur, solange ein solches Motiv erkannt wird.', 'Ob weiter scharf gestellt wird, wenn das unter „Motiv z. Erkennen“ gewählte Motiv nicht erkannt wird.'),
 ], 'Kontinuierlicher Autofokus für Movies.', { man: '5_0050', tags: 'video autofokus, dauerfokus, kontinuierlicher autofokus' });
 
 const subject = choice('Motiv z. Erkennen', 'Automatisch = Wählt selbst zwischen den Motivarten. ; *Personen ; Tiere = Hunde, Katzen, Vögel und Pferde, danach Menschen. ; Fahrzeuge = Sportwagen, Motorräder, Flugzeuge und Züge. ; Keine = Keine Motiverkennung.', 'Welche Motive der Autofokus erkennt und bevorzugt.', { man: '5_0060#AF-Drive_0060_4', tags: 'motiverkennung, gesichtserkennung, tierauge, tiere, vögel, hund, katze, auto, flugzeug, zug, subject detection' });
-const eye = choice('Augenerkennung', 'Deaktiv. ; *Auto = Wählt das besser geeignete Auge. ; Rechtes Auge ; Linkes Auge', 'Stellt auf die Augen von Menschen oder Tieren scharf.', { man: '5_0060#AF-Drive_0060_5', tags: 'augen af, augen-af, augenautofokus, eye af, eye detection, porträt' });
+const eye = choice('Augenerkennung', 'Deaktiv. ; *Auto = Kamera wählt das Auge selbst. ; Rechtes Auge ; Linkes Auge', 'Stellt auf die Augen von Menschen oder Tieren scharf.', { man: '5_0060#AF-Drive_0060_5', tags: 'augen af, augen-af, augenautofokus, eye af, eye detection, porträt' });
 const people = menu('Pers.-Priorität registrieren', [
   choice('Pers.-Priorität registrieren', 'Aktivieren ; *Deaktiv.', 'Bevorzugt registrierte Personen beim Fokussieren.'),
   action('Pers. fotografieren und reg.', 'Gesicht jetzt aufnehmen und speichern.'),
@@ -29,8 +29,8 @@ const people = menu('Pers.-Priorität registrieren', [
     action('Von Karte laden (überschr.)', 'Ersetzt die vorhandenen Personen.'),
     action('Von Karte laden (hinzufügen)', 'Ergänzt die vorhandenen Personen.'),
   ], 'Personen sichern oder auf eine andere Kamera übertragen.'),
-], 'Speichert Gesichter von Personen, auf die bevorzugt scharf gestellt wird.', { man: '5_0080', note: 'Funktioniert, wenn als Motiv „Personen“ oder „Automatisch“ gewählt ist.', tags: 'gesicht registrieren, gesichter, hochzeit, person bevorzugen, register people priority', quiet: true });
-const switching = range('Motiv-Umschaltempfindlichkeit', [1, 5, 3], 'Wie schnell der Fokus beim Filmen auf ein anderes Motiv wechselt. 1 bleibt lange dran, 5 wechselt sofort.', { man: '5_0100#AF-Drive_0100_9-1', tags: 'fokus springt, motivwechsel' });
+], 'Speichert Gesichter von Personen, auf die bevorzugt scharf gestellt wird.', { man: '5_0080', note: 'Gilt, wenn unter „Motiv z. Erkennen“ „Personen“ gewählt ist. Sonst hat das dort gewählte Motiv Vorrang.', tags: 'gesicht registrieren, gesichter, hochzeit, person bevorzugen, register people priority', quiet: true });
+const switching = range('Motiv-Umschaltempfindlichkeit', [1, 5, 3], 'Wie leicht der Fokus beim Filmen auf ein anderes Motiv wechselt. 1 bleibt am längsten dran, 5 wechselt am leichtesten.', { man: '5_0100#AF-Drive_0100_9-1', tags: 'fokus springt, motivwechsel' });
 
 const caseAuto = menu('Case Auto', [
   range('Case Auto Charakter.', [-1, 1, 0], 'Reaktion insgesamt langsamer (−) oder schneller (+).', { man: '5_0090#AF-Drive_0090_1-1' }),
@@ -40,7 +40,7 @@ const caseManual = menu('Case Manuell', [
   range('Nachführ Beschl/Verzög', [-2, 2, 0], 'Plus für Motive, die plötzlich starten, stoppen oder die Richtung wechseln.', { man: '5_0090#AF-Drive_0090_2-2', tags: 'accel decel, beschleunigung' }),
 ], 'Reaktion und Nachführung der Servo-Verfolgung selbst einstellen.', { man: '5_0090#AF-Drive_0090_2', enter: 'color', cases: true, tags: 'servo case, nachführung, sport, case m' });
 const closeUp = choice('AF für Nahaufnahme-Demos', offOn, 'Stellt auf Gegenstände scharf, die nah vor die Kamera gehalten werden.', { man: '5_0100#AF-Drive_0100_10-2', tags: 'produktvideo, vlog, review, gegenstand' });
-const servoSpeed = range('Movie-Servo-AF Geschwind.', [1, 10, 7], 'Wie schnell der Fokus beim Filmen wechselt. Kleine Werte ergeben weiche Schärfeverlagerungen.', { man: '5_0100#AF-Drive_0100_10-1', tags: 'fokusgeschwindigkeit, schärfeverlagerung' });
+const servoSpeed = range('Movie-Servo-AF Geschwind.', [1, 10, 7], 'Wie schnell der Fokus beim Filmen wechselt. Kleine Werte ergeben langsame Schärfeverlagerungen.', { man: '5_0100#AF-Drive_0100_10-1', note: 'Wirkt nur, wenn Movie-Servo-AF auf „Aktivieren“ steht, und nur mit passenden Objektiven.', tags: 'fokusgeschwindigkeit, schärfeverlagerung' });
 
 const firstImage = choice('Servo Priorität 1. Bild', 'Auslösung = Löst sofort aus, auch wenn die Schärfe noch nicht sitzt. ; *Gleiche Priorität ; Fokus = Löst erst bei erreichter Schärfe aus.', 'Was beim ersten Bild einer Serie mit Servo-AF wichtiger ist.', { man: '5_0100#AF-Drive_0100_2-1', tags: 'auslösepriorität, schärfepriorität' });
 const oneShot = choice('One-Shot AF Prior.Auslösung', 'Auslösung = Löst auch ohne Schärfe aus. ; *Fokus = Löst erst bei erreichter Schärfe aus.', 'Was bei One-Shot AF wichtiger ist.', { man: '5_0100#AF-Drive_0100_2-2', tags: 'kamera löst nicht aus, auslösepriorität' });
@@ -61,11 +61,11 @@ const peaking = menu('Einst. für MF Peaking', [
 const focusGuide = choice('Fokusassistent', onOff, 'Zeigt mit einem Rahmen, in welche Richtung und wie weit gedreht werden muss.', { man: '5_0070#AF-Drive_0070_2', tags: 'focus guide, fokushilfe, manueller fokus' });
 const electronicMf = choice('Objektiv Electronic MF', 'Aus|Disable ; *Nach One-Shot deaktivieren ; One-Shot→aktiviert ; One-Shot→aktiv. (vergröß.) ; An (Tatsächliche Größe) ; An (One-Shot→vergrößern)', 'Ob der Fokusring nach oder während des Autofokus eingreifen darf.', { man: '5_0100#AF-Drive_0100_5-1', note: 'Nur bei Objektiven mit elektronischem Fokusring.', tags: 'fokusring, nachfokussieren, full-time manual, dmf' });
 const cancelMagnify = choice('{shutterbtn-halfpress}-Taste: MF-Vergröß. löschen', onOff, 'Beendet die Lupe beim manuellen Fokussieren, wenn der Auslöser halb gedrückt wird.', { man: '5_0100#AF-Drive_0100_6-1', tags: 'fokuslupe' });
-const afterFocus = choice('Motivverfolgung nach Fokus.', '*Ein (Nachführrahmen) ; Ein (kein Nachführrahmen) ; Aus', 'Ob ein Motiv nach manuellem Fokussieren weiter verfolgt und markiert wird.', { man: '5_0100#AF-Drive_0100_7-1' });
+const afterFocus = choice('Motivverfolgung nach Fokus.', '*Ein (Nachführrahmen) ; Ein (kein Nachführrahmen) ; Aus', 'Beim Filmen mit Autofokus: Drehen am Fokusring wechselt das Motiv, das danach verfolgt wird.', { man: '5_0100#AF-Drive_0100_7-1' });
 const registerAf = menu('Registr./abr. AF-Einstellungen', [
-  menu('Einstellungen registrieren', ['SET1', 'SET2', 'SET3', 'SET4', 'SET5', 'SET6'].map(s => action(`~${s}|${s}`, 'Speichert die aktuellen AF-Einstellungen auf diesem Platz. INFO vergibt einen Namen.')), 'Sechs Speicherplätze für komplette AF-Einstellungen.'),
+  menu('Einstellungen registrieren', ['SET1', 'SET2', 'SET3', 'SET4', 'SET5', 'SET6'].map(s => action(`~${s}|${s}`, 'Speichert die aktuellen AF-Einstellungen auf diesem Platz. INFO vergibt einen Namen.')), 'Sechs Speicherplätze für AF-Einstellungen.'),
   action('Abrufen', 'Lädt einen gespeicherten Satz AF-Einstellungen.', { note: 'Abgeblendet, bis etwas registriert wurde.' }),
-], 'Speichert komplette AF-Einstellungen, zum Beispiel für Sport und Porträt.', { man: '5_0100#AF-Drive_0100_8-1', tags: 'af speichern, af set, preset' });
+], 'Speichert AF-Einstellungen als Satz, zum Beispiel für Sport und Porträt.', { note: 'Nicht gespeichert werden Priorität bei One-Shot AF, Vorschau AF, AF-Hilfslicht, MF-Peaking und Fokusassistent.', man: '5_0100#AF-Drive_0100_8-1', tags: 'af speichern, af set, preset' });
 
 export const photo = [
   page('AF-Funkt./-Bereich', [afOperation, afArea, wholeArea, focusMode, movieServo]),

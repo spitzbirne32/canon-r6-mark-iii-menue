@@ -42,13 +42,13 @@ const ftp = menu('{ftp-server} Bilder zum FTP-Server übertr.', [
     menu('FTP-Server', [
       choice('Verzeichnisstruktur', '*Standard ; Kamera', 'Ordner auf dem Server wie eingestellt oder wie auf der Kamera.'),
       choice('Gleiche Datei ü.schr.', disable, 'Ersetzt vorhandene Dateien gleichen Namens.'),
-      choice('Zielserver vertrauen', disable, 'Verbindet sich auch bei fehlendem Zertifikat. Nur für eigene Server sinnvoll.'),
+      choice('Zielserver vertrauen', disable, 'Verbindet sich auch, wenn das Stammzertifikat das Vertrauen nicht bestätigt. Dann selbst für Sicherheit sorgen.'),
     ], 'Verhalten auf dem Server.'),
     forget,
   ], 'Gespeicherte Server verwalten.', { note: greyDevice }),
   action('Bildauswahl/übertr.', 'Bilder auswählen und zum Server schicken.'),
   menu('FTP-Übertragungseinstellungen', [
-    choice('Autom. Übertragung', disable, 'Sendet jedes Bild sofort nach der Aufnahme.'),
+    choice('Autom. Übertragung', disable, 'Sendet jedes Foto sofort nach der Aufnahme. Movies werden nicht automatisch gesendet.'),
     menu('Zu übertrag. Bilder', [
       choice('Separate JPEGs', '*Klein. JPEG ; Größ. JPEG', 'Welches JPEG gesendet wird, wenn beide Karten verschiedene Größen speichern.'),
       choice('Separate HEIFs', '*HEIF kleiner ; HEIF größer', 'Welches HEIF gesendet wird, wenn beide Karten verschiedene Größen speichern.'),
@@ -79,7 +79,7 @@ const hdmiStream = action('{computer} HDMI-Streaming', 'Gibt das Kamerabild übe
 const airplane = choice('Flugzeugmodus', offOn, 'Schaltet WLAN und Bluetooth gemeinsam ab.', { man: '7_0110', tags: 'flugmodus, funk aus, airplane mode, akku sparen' });
 const wifi = menu('WLAN-Einstellungen', [
   choice('WLAN', enable, 'Schaltet WLAN ein oder aus.', { tags: 'wifi ausschalten, wlan ausschalten', main: true }),
-  choice('WLAN-Freq. band', '*~2,4 GHz|2.4 GHz = Größere Reichweite. ; ~5 GHz|5 GHz = Schneller, weniger Störungen.', 'Funkband für WLAN.'),
+  choice('WLAN-Freq. band', '*~2,4 GHz|2.4 GHz ; ~5 GHz|5 GHz = Nur, wenn die Gegenstelle dieses Band kann.', 'Funkband für den Zugangspunkt der Kamera.'),
   menu('802.1X-Authentifizierung', [action('Einrichtungsassistent', 'Geführte Einrichtung mit Zertifikat.'), info('Einstell.bestätigen', 'Zeigt die Einstellungen.'), action('Einstellungen löschen', 'Entfernt die Anmeldung.', { note: 'Abgeblendet, bis eine Anmeldung eingerichtet ist.' })], 'Anmeldung in Firmennetzen.', { tags: 'radius, firmennetz' }),
   info('MAC-Adresse', 'Geräteadresse für die Freigabe im Router.'),
 ], 'WLAN ein- und ausschalten, Frequenzband, Firmennetz und MAC-Adresse.', { man: '7_0120', tags: 'wifi, wlan, wi-fi, 5 ghz' });
@@ -100,7 +100,7 @@ const gps = menu('GPS-Geräteeinstellungen', [
   ], 'Einstellungen des GPS-Empfängers.', { note: 'Nur bei gewähltem GPS-Empfänger.' }),
 ], 'Schreibt den Aufnahmeort in Bilder, per Smartphone oder GPS-Empfänger.', { man: '7_0170', tags: 'gps, standort, geotagging, ort' });
 const usbApp = choice('USB-Verbindungs-App wählen', '*Fotoimport/Fernbedienung ; UVC/UAC-Streaming ; Canon-App(s) für iPhone', 'Wofür die Kamera eine USB-Verbindung nutzt.', { man: '7_0180', tags: 'usb kabel, iphone kabel, computer erkennt kamera nicht, usb modus, webcam', dash: true });
-const saveLoad = menu('Komm.-Einst.a. Karte speich./lad.', [action('Auf Karte speichern', 'Sichert die Netzwerkeinstellungen.'), action('Von Karte laden', 'Übernimmt gesicherte Netzwerkeinstellungen.')], 'Netzwerkeinstellungen sichern oder auf eine andere Kamera übertragen.', { man: '7_0190', tags: 'backup' });
+const saveLoad = menu('Komm.-Einst.a. Karte speich./lad.', [action('Auf Karte speichern', 'Sichert die Netzwerkeinstellungen.'), action('Von Karte laden', 'Übernimmt gesicherte Netzwerkeinstellungen.')], 'Netzwerkeinstellungen sichern oder auf eine andere Kamera desselben Modells übertragen.', { man: '7_0190', tags: 'backup' });
 const reset = action('Kommunikat.einst. zurücksetzen', 'Löscht alle WLAN-, Bluetooth- und Serververbindungen. Vor einem Verkauf empfehlenswert.', { man: '7_0200', tags: 'wlan zurücksetzen, reset, verkauf' });
 
 export const pages = [
