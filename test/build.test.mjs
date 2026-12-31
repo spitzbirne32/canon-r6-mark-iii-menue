@@ -30,7 +30,11 @@ test('das Symbol für den Browser-Tab steckt in der Datei, sonst fragt der Brows
 });
 
 test('Sprache, Titel, Beschreibung und Hinweis ohne JavaScript sind da', () => {
-  for (const part of [/<html lang="de">/, /<title>[^<]{10,}<\/title>/, /<meta name="description" content="[^"]{30,}">/, /<title>[^<]+<\/title>\n<meta name="claude:search" content="[^"]{100,599}">/, /<meta name="viewport"/, /<noscript>/, /[Ii]noffiziell/]) assert.match(html, part);
+  for (const part of [/<html lang="de">/, /<title>[^<]{10,}<\/title>/, /<meta name="description" content="[^"]{30,}">/, /<meta name="viewport"/, /<noscript>/, /[Ii]noffiziell/]) assert.match(html, part);
+});
+
+test('nur Kopfangaben, die Browser und Suchmaschinen kennen', () => {
+  assert.deepEqual([...html.matchAll(/<meta name="([^"]+)"/g)].map(m => m[1]), ['viewport', 'description']);
 });
 
 test('Trefferzahl und „Nichts gefunden“ werden Screenreadern gemeldet', () => {
