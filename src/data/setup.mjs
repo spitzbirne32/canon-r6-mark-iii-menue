@@ -13,7 +13,7 @@ const recordFunc = menu('Aufn.funkt.+Karte/Ordner ausw', [
 const fileNumber = menu('{still}Datei-Nummer.', [
   choice('Nummerierung', '*Reihenauf. = Zählt über Karten und Ordner hinweg weiter. ; Auto reset = Beginnt bei jeder neuen Karte und jedem neuen Ordner bei 0001.', 'Wie Dateinummern vergeben werden.', { main: true }),
   action('Man. reset', 'Legt einen neuen Ordner an und beginnt wieder bei 0001.'),
-], 'Vierstellige Nummer im Dateinamen von Fotos.', { man: '8_0040', tags: 'dateinummer, zähler' });
+], 'Vierstellige Nummer im Dateinamen von Fotos.', { man: '8_0040', tags: 'dateinummer, zähler, bildnummer, bildnummer zurücksetzen' });
 const clipNumber = choice('{mov} Clip-Nummer', '*Reihenauf. ; Auto reset', 'Wie Movie-Dateien nummeriert werden.', { man: '8_0050' });
 const fileName = menu('Dateiname', [
   menu('Fotos', [
@@ -46,13 +46,13 @@ const systemFreq = choice('Systemfrequenz', '~59.94Hz:NTSC|59.94Hz:NTSC = Nordam
 const helpSize = choice('Hilfetextgröße', '*Klein ; Standard', 'Schriftgröße der Hilfe, die INFO im Menü öffnet.', { man: '8_0130#Set-up_0130_1', tags: 'schrift größer, schriftgröße' });
 const explain = choice('Erläuterungen', '*Aktivieren ; Deaktivieren', 'Zeigt kurze Erklärungen, wenn der Aufnahmemodus gewählt oder die Schnelleinstellung benutzt wird.', { man: '8_0140', tags: 'modus guide, hinweise ausschalten, tipps' });
 
-const beep = choice('Piep-Ton', enable, 'Signalton beim Scharfstellen, beim Selbstauslöser und bei Berührung.', { man: '8_0150', tags: 'piepton, ton aus, piepen ausschalten, lautlos, signalton, beep' });
-const vol = (name, def, desc) => range(name, [0, 5, def], desc);
+const beep = choice('Piep-Ton', enable, 'Signalton beim Scharfstellen, beim Selbstauslöser und bei Berührung.', { man: '8_0150', tags: 'piepton, ton aus, piepen ausschalten, lautlos, signalton, beep, töne aus, töne ausschalten' });
+const vol = (name, def, desc, extra) => range(name, [0, 5, def], desc, extra);
 const volume = menu('Lautstärke', [
   vol('Lautst.Auslöser', 2, 'Ton beim Auslösen. Mit INFO lässt sich „Immer Ton beim Auslösen“ ankreuzen, dann ertönt er bei jedem Auslöser-Modus.'),
-  vol('Piepton Fokus', 2, 'Ton bei erreichter Schärfe.'), vol('Touch-Töne', 0, 'Ton beim Berühren des Bildschirms.'),
+  vol('Piepton Fokus', 2, 'Ton bei erreichter Schärfe.'), vol('Touch-Töne', 0, 'Ton beim Berühren des Bildschirms.', { tags: 'tastentöne' }),
   vol('Selbstausl.Ton', 2, 'Ton beim Herunterzählen.'), vol('Piepton pro {time-lapse}', 2, 'Ton bei jeder Zeitraffer-Aufnahme.'),
-], 'Lautstärke aller Kameratöne einzeln.', { man: '8_0160', tags: 'ton, auslösegeräusch, piepton leiser, lautlos' });
+], 'Lautstärke aller Kameratöne einzeln.', { man: '8_0160', tags: 'ton, auslösegeräusch, piepton leiser, lautlos, töne, kameratöne' });
 const chHead = '*~CH1/CH2|CH1/CH2 ; ~CH1/CH1|CH1/CH1 ; ~CH2/CH2|CH2/CH2 ; ~CH1+2/CH1+2|CH1+2/CH1+2 ; ~CH3/CH4|CH3/CH4 ; ~CH3/CH3|CH3/CH3';
 const chHdmi = '*CH1/CH2 ; CH3/CH4';
 const audioMonitor = menu('Audioüberwachung', [
@@ -74,7 +74,7 @@ const tone = choice('Bildschirm-/Sucherfarbton', '~1 ; *~2 = Standard ; ~3 ; ~4'
 const toneFine = menu('Sucherfarbton-Feinabstimmung', [range('^Verschiebung B–A|Shift B–A', [-7, 7, 0], 'Blau oder Bernstein betonen.', { via: 'direct' }), range('^Verschiebung M–G|Shift M–G', [-7, 7, 0], 'Magenta oder Grün betonen.', { via: 'direct' })], 'Gleicht Sucher und Bildschirm farblich genauer an.', { man: '8_0210', dash: true, note: 'Den Zahlenbereich nennt das Handbuch nicht; ±7 ist hier angenommen.' });
 const screenVf = choice('Bildschirm-/Sucheranzeige', '*Auto 1 ({vari-angle}: nur Bildschirm) = Bei ausgeklapptem Bildschirm bleibt nur dieser an. ; Auto 2 ({vari-angle}: Auto-Umschalten) = Wechselt immer am Augensensor. ; Sucher ; Bildschirm', 'Wann Sucher oder Bildschirm benutzt wird.', { man: '8_0220', tags: 'augensensor, sucher umschalten, evf, sucher bleibt schwarz, display bleibt schwarz' });
 const uiZoom = choice('UI-Vergrößerung', 'Aktivieren ; *Deaktiv.', 'Vergrößert Menüs per Doppeltipp mit zwei Fingern.', { man: '8_0230', tags: 'schrift größer, menü vergrößern, bedienungshilfe' });
-const hdmiRes = choice('HDMI-Auflösung', '*Autom. ; 1080p ; 1080i', 'Auflösung für Fernseher oder Monitor.', { man: '8_0240', tags: 'fernseher, tv, externer monitor, kein bild hdmi' });
+const hdmiRes = choice('HDMI-Auflösung', '*Autom. ; 1080p ; 1080i', 'Auflösung für Fernseher oder Monitor.', { man: '8_0240', tags: 'fernseher, tv, externer monitor, kein bild hdmi, 4k über hdmi' });
 
 const shutterOff = choice('Auslöser bei Abschaltung', '*Geschlossen = Schützt den Sensor beim Objektivwechsel vor Staub. ; Offen = Kamera ist beim Ein- und Ausschalten leiser.', 'Ob der Verschluss bei ausgeschalteter Kamera zu ist.', { man: '8_0250', tags: 'verschluss geschlossen, staub, objektivwechsel, sensor schützen' });
 const cleaning = menu('Sensorreinigung', [
@@ -100,7 +100,7 @@ const resetCam = menu('Kam. zurücks.', [
 ], 'Setzt einzelne Bereiche oder die ganze Kamera zurück.', { man: '8_0280', tags: 'reset, werkseinstellungen, werkseinstellung, zurücksetzen' });
 const customModes = menu('Indiv. Aufnahmemodus (C1-C3)', [
   menu('Einstellungen registrieren', ['C1', 'C2', 'C3'].map(c => action(`Individual-Aufnahmemodus: ${c}`, `Speichert die aktuellen Einstellungen auf ${c} am Modus-Wahlrad.`)), 'Aktuelle Einstellungen auf das Modus-Wahlrad legen.'),
-  menu('Einstellungen löschen|Clear settings', ['C1', 'C2', 'C3'].map(c => action(`Individual-Aufnahmemodus: ${c}`, `Setzt ${c} auf den Auslieferungszustand zurück.`)), 'Speicherplatz leeren.'),
+  menu('Einstellungen löschen|Clear settings', ['C1', 'C2', 'C3'].map(c => action(`Individual-Aufnahmemodus: ${c}`, `Setzt ${c} auf den Auslieferungszustand zurück.`)), 'Speicherplatz leeren.', { tags: 'c1 zurücksetzen, c2 zurücksetzen, c3 zurücksetzen, c1 löschen, c2 löschen, c3 löschen' }),
   choice('Auto-Aktualisier.', disable, 'Übernimmt Änderungen, die im Modus C1 bis C3 gemacht werden, dauerhaft.'),
 ], 'Speichert komplette Kameraeinstellungen auf C1, C2 oder C3 am Modus-Wahlrad.', { man: '8_0290', tags: 'c1, c2, c3, custom modus, benutzereinstellung, eigene einstellungen speichern, preset, individualmodus' });
 const camSettings = menu('Kam.-Einst.Karte speich./lad.', [action('Auf Karte speichern', 'Sichert Aufnahme- und Menüeinstellungen und Individualfunktionen als Datei.'), action('Von Karte laden', 'Übernimmt eine gesicherte Datei.')], 'Sichert die Kameraeinstellungen auf der Karte, zum Beispiel für bestimmte Motive oder eine zweite R6 Mark III.', { man: '8_0300', note: 'Nur zwischen Kameras desselben Modells. Dateien einer Kamera mit anderer Firmware-Version lassen sich möglicherweise nicht laden.', tags: 'backup, einstellungen sichern, exportieren' });

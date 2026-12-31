@@ -43,7 +43,7 @@ const print = menu('Druckauftrag', [
     choice('Datum', offOn, 'Druckt das Aufnahmedatum mit.'),
     choice('Datei-Nr.', offOn, 'Druckt die Dateinummer mit.'),
   ], 'Angaben für den Ausdruck.'),
-], 'Merkt Bilder für den Druck vor (DPOF).', { man: '6_0170', note: 'Nur JPEG. RAW, HEIF und Movies lassen sich nicht vormerken.', tags: 'dpof, drucken' });
+], 'Merkt Bilder für den Druck vor (DPOF).', { man: '6_0170', note: 'Nur JPEG. RAW, HEIF und Movies lassen sich nicht vormerken.', tags: 'dpof, drucken, drucker' });
 
 const rawEdit = menu('RAW-Bildbearbeitung', [action('Bilder auswählen', 'Ein oder mehrere RAW-Bilder wählen, danach Helligkeit, Weißabgleich, Bildstil und mehr anpassen und als JPEG oder HEIF speichern.'), action('Bereich auswählen', 'Mehrere aufeinanderfolgende RAW-Bilder gemeinsam entwickeln.')],
   'Entwickelt RAW-Fotos in der Kamera zu JPEG oder HEIF. Das RAW bleibt unverändert.', { man: '6_0180', note: 'Nur für RAW- und CRAW-Fotos, nicht für RAW-Movies.', tags: 'raw entwickeln, raw konvertieren, raw zu jpeg' });
@@ -55,19 +55,19 @@ const heif = menu('Umwandlung HEIF→JPEG', acts(['Bilder auswählen', 'Einzelne
 const slideshow = menu('Diaschau', [
   menu('Einstellung', [
     choice('Anzeigedauer', '*1 Sek. ; 2 Sek. ; 3 Sek. ; 5 Sek. ; ~10 Sek.|10 sec. ; ~20 Sek.|20 sec.', 'Wie lange jedes Foto gezeigt wird.'),
-    choice('Wiederholen', enable, 'Beginnt nach dem letzten Bild von vorn.'),
+    choice('Wiederholen', enable, 'Beginnt nach dem letzten Bild von vorn.', { tags: 'diashow endlos, endlosschleife' }),
   ], 'Tempo und Wiederholung.'),
   action('Start', 'Startet die Diaschau.'),
-], 'Zeigt die Bilder der Karte nacheinander an.', { man: '6_0240', tags: 'slideshow, präsentation' });
+], 'Zeigt die Bilder der Karte nacheinander an.', { man: '6_0240', tags: 'slideshow, präsentation, diashow' });
 const searchCond = menu('Suchkrit. f. Bilder festlegen', [
   action('Bewertung', 'Nur Bilder mit bestimmten Sternen.'), action('Datum', 'Nur Bilder eines Tages.'), action('Ordner', 'Nur Bilder eines Ordners.'), action('Schützen', 'Nur geschützte oder ungeschützte Bilder.'),
-  action('Dateityp (1)', 'Nur Bilder einer Dateiart.'), action('Dateityp (2)', 'Weitere Auswahl nach Dateiart.'),
+  action('Dateityp (1)', 'Nur Bilder einer Dateiart.', { tags: 'nur raw anzeigen, nur jpeg anzeigen, nur jpg anzeigen, nur fotos anzeigen, nur videos anzeigen, nur movies anzeigen' }), action('Dateityp (2)', 'Weitere Auswahl nach Dateiart.'),
 ], 'Filtert die Wiedergabe. Nur passende Bilder werden gezeigt und zum Beispiel gelöscht oder geschützt.', { man: '6_0250', tags: 'bilder suchen, filtern, bildsuche' });
 const resume = choice('Anz.v. Betrachtet', '*Aktivieren = Beginnt beim zuletzt angesehenen Bild. ; Deaktiv. = Beginnt beim neuesten Bild.', 'Mit welchem Bild die Wiedergabe beginnt.', { man: '6_0260', tags: 'zuletzt angesehenes bild, zuletzt gesehenes bild' });
 const magnify = menu('Vergrößerung', [
   choice('Vergrößerung(ca.)', '*~2x|2x ; ~4x|4x ; ~8x|8x ; ~10x|10x ; ~Tats. Größe|Actual size = Pixelgenau, ideal zur Schärfekontrolle. ; ~Wie letzte|Same as last', 'Startvergrößerung der Lupe.'),
   choice('Vergrößerte Position', 'Von Mitte ; *Vom Fokuspkt.', 'Wo die Lupe ansetzt.'),
-  choice('Position halten', 'Aktivieren ; *Deaktiv.', 'Behält den Ausschnitt beim Blättern bei.'),
+  choice('Position halten', 'Aktivieren ; *Deaktiv.', 'Behält den Ausschnitt beim Blättern bei.', { tags: 'zoomposition beibehalten, zoom beim blättern' }),
 ], 'Wie stark und an welcher Stelle Bilder bei der Wiedergabe vergrößert werden.', { man: '6_0040', tags: 'zoom, lupe, schärfe prüfen, 100 prozent, reinzoomen' });
 
 const infoScreens = menu('Auf d. Infobildschirm wiedergeb.', [

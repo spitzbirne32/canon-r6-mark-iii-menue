@@ -172,3 +172,28 @@ test('Umschreibungen führen auch dann ans Ziel, wenn kein Wort des Namens darin
   }
   assert.deepEqual(bad, []);
 });
+
+test('Alltagswörter, die Canon anders nennt, führen ans Ziel', () => {
+  const want = { // Suche: gemeinter Punkt, unter den ersten drei
+    photo: {
+      diashow: 'Diaschau', 'dia show': 'Diaschau', 'diashow starten': 'Diaschau', 'diashow endlos': 'Wiederholen', 'mehr brennweite': 'Digital-Telekonv.', 'brennweite verlängern': 'Digital-Telekonv.',
+      'nur raw anzeigen': 'Dateityp (1)', 'nur videos anzeigen': 'Dateityp (1)', 'c1 zurücksetzen': 'Einstellungen löschen', 'c3 löschen': 'Einstellungen löschen',
+      'ständig fokussieren': 'Vorschau AF', 'dauernd scharfstellen': 'Vorschau AF', 'zoomposition beibehalten': 'Position halten', 'reihenfolge der personen': 'Prio. reg. Pers. ändern/löschen',
+      'auslösen obwohl unscharf': 'One-Shot AF Prior.Auslösung', 'unscharf auslösen': 'One-Shot AF Prior.Auslösung', 'sucher wie spiegelreflex': 'Opt.Sucher simul.', 'lupe beim filmen': 'Aufn.anzeige vergr.',
+      'auslöser beim filmen': 'Auslöserfunktion für Movies', 'schärfe nachträglich verschieben': 'Dual Pixel RAW', 'look beibehalten': 'Kreativass.-Daten behalten', 'iso beibehalten': 'Empf.v.Mess./ISO Auto-Limit', 'nur jpg anzeigen': 'Dateityp (1)', rauschunterdrückung: 'High ISO Rauschreduzierung', fokusreihe: 'Fokus-Bracketing',
+      wellenform: 'Helligkeits-Info', hotspot: 'WLAN-Einstellungen', router: 'WLAN-Einstellungen', laptop: '{computer} Mit EOS Utility verbinden', drucker: 'Druckauftrag',
+      farbsäume: 'Farbfehlerkorrektur', tastentöne: 'Touch-Töne', fotostil: 'Bildstil', '4k über hdmi': 'HDMI-Auflösung', autos: 'Motiv z. Erkennen',
+    },
+    movie: { diashow: 'Diaschau', 'ständig fokussieren': 'Movie-Servo-AF', 'lupe beim filmen': 'Aufn.anzeige vergr.', 'auslöser beim filmen': 'Auslöserfunktion für Movies', wellenform: 'Helligkeits-Info' },
+  };
+  const bad = [];
+  for (const mode of ['photo', 'movie']) for (const [q, name] of Object.entries(want[mode])) if (!names(q, mode, 3).includes(name)) bad.push(`${mode}: ${q} → ${name}, gefunden: ${names(q, mode, 3).join(' | ')}`);
+  assert.deepEqual(bad, []);
+});
+
+test('was nur ähnlich klingt, steht nicht vor dem gemeinten Punkt', () => {
+  const want = { 'scharf stellen': 'AF-Betrieb', verschieben: 'Touch & Drag AF-Einstell.', bildnummer: '{still}Datei-Nummer.', 'bildnummer zurücksetzen': '{still}Datei-Nummer.', töne: 'Lautstärke', 'töne aus': 'Piep-Ton', scharfstellen: 'AF-Betrieb', 'motiv im ganzen bild verfolgen': 'Nachf. ges. Ber. Servo-AF' };
+  const bad = [];
+  for (const [q, name] of Object.entries(want)) { const [hit] = search(index, q, { mode: 'photo' }); if (!hit || ![...hit.trail, hit.node].some(n => n.de === name)) bad.push(`${q} → ${name}, gefunden: ${names(q, 'photo', 3).join(' | ')}`); }
+  assert.deepEqual(bad, []);
+});
