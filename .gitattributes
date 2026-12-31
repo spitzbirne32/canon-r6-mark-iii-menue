@@ -1,0 +1,2 @@
+# Überall dieselben Zeilenenden, sonst gilt dist/index.html unter Windows nach jedem Bau als geändert
+* text=auto eol=lf
