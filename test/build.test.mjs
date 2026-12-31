@@ -2,39 +2,60 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
-import { build } from '../scripts/build.mjs';
+import { build, missingNames } from '../scripts/build.mjs';
 
-const html = await build();
-const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+const html = await build('index'), kamera = await build('kamera');
+const scriptsIn = page => [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 
-test('dist/index.html entspricht dem Quelltext', async () => {
-  const dist = (await readFile(new URL('../dist/index.html', import.meta.url), 'utf8')).replaceAll('\r\n', '\n');
-  assert.ok(dist === html, 'veraltet: npm run build ausführen');
+for (const [name, page] of Object.entries({ index: html, kamera })) {
+  test(`dist/${name}.html entspricht dem Quelltext`, async () => {
+    const dist = (await readFile(new URL(`../dist/${name}.html`, import.meta.url), 'utf8')).replaceAll('\r\n', '\n');
+    assert.ok(dist === page, 'veraltet: npm run build ausführen');
+  });
+
+  test(`${name}: das Skript ist eine Datei ohne Module und syntaktisch gültig`, () => {
+    const scripts = scriptsIn(page);
+    assert.equal(scripts.length, 1);
+    assert.doesNotMatch(scripts[0], /^\s*(import|export)\b/m);
+    new vm.Script(scripts[0]);
+  });
+
+  test(`${name}: die Seite lädt nichts nach und verweist nur auf Canons Handbuch`, () => {
+    assert.doesNotMatch(page, /<(link|img|iframe|script)[^>]+(src|href)=(?!"data:)/i);
+    assert.doesNotMatch(page, /\bfetch\(|XMLHttpRequest|@import|import\(/);
+    const hosts = new Set([...page.matchAll(/https?:\/\/([^/"'`\s)]+)/g)].map(m => m[1]));
+    assert.deepEqual([...hosts].filter(h => h !== 'www.w3.org'), ['cam.start.canon']);
+  });
+}
+
+test('der Menüfinder enthält nichts vom 3D-Modell, nur den Weg zur eigenen Seite', () => {
+  assert.doesNotMatch(html, /WebGL|vendor\/three|surfaceNet/);
+  assert.match(html, /<a [^>]*href="kamera\.html"/);
+  assert.match(kamera, /<a [^>]*href="index\.html"/);
 });
 
-test('das Skript ist eine Datei ohne Module und syntaktisch gültig', () => {
-  assert.equal(scripts.length, 1);
-  assert.doesNotMatch(scripts[0], /^\s*(import|export)\b/m);
-  new vm.Script(scripts[0]);
+test('ohne JavaScript bleibt die Liste der Tasten lesbar, die 3D-Teile sind dann ausgeblendet', () => {
+  assert.equal([...kamera.matchAll(/<details /g)].length, 24);
+  assert.match(kamera, /<noscript>/);
+  for (const id of ['show', 'filter']) assert.match(kamera, new RegExp(`id="${id}"[^>]* hidden`), id);
 });
 
-test('die Seite lädt nichts nach und verweist nur auf Canons Handbuch', () => {
-  assert.doesNotMatch(html, /<(link|img|iframe|script)[^>]+(src|href)=(?!"data:)/i);
-  assert.doesNotMatch(html, /\bfetch\(|XMLHttpRequest|@import|import\(/);
-  const hosts = new Set([...html.matchAll(/https?:\/\/([^/"'`\s)]+)/g)].map(m => m[1]));
-  assert.deepEqual([...hosts].filter(h => h !== 'www.w3.org'), ['cam.start.canon']);
+test('das Bauskript merkt, wenn ein importierter Name im Zielmodul nicht als eigener Export steht', () => {
+  assert.deepEqual(missingNames('{ A, b as c }', ['A', 'b']), []);
+  assert.deepEqual(missingNames('* as all', []), []);
+  assert.deepEqual(missingNames('{ A, B }', ['A']), ['B']);
 });
 
 test('das Symbol für den Browser-Tab steckt in der Datei, sonst fragt der Browser vergeblich nach favicon.ico', () => {
-  assert.match(html, /<link rel="icon" href="data:image\/svg\+xml,[^"<>#]+">/);
+  for (const page of [html, kamera]) assert.match(page, /<link rel="icon" href="data:image\/svg\+xml,[^"<>#]+">/);
 });
 
 test('Sprache, Titel, Beschreibung und Hinweis ohne JavaScript sind da', () => {
-  for (const part of [/<html lang="de">/, /<title>[^<]{10,}<\/title>/, /<meta name="description" content="[^"]{30,}">/, /<meta name="viewport"/, /<noscript>/, /[Ii]noffiziell/]) assert.match(html, part);
+  for (const part of [/<html lang="de">/, /<title>[^<]{10,}<\/title>/, /<meta name="description" content="[^"]{30,}">/, /<meta name="viewport"/, /<noscript>/, /[Ii]noffiziell/]) for (const page of [html, kamera]) assert.match(page, part);
 });
 
 test('nur Kopfangaben, die Browser und Suchmaschinen kennen', () => {
-  assert.deepEqual([...html.matchAll(/<meta name="([^"]+)"/g)].map(m => m[1]), ['viewport', 'description']);
+  for (const page of [html, kamera]) assert.deepEqual([...page.matchAll(/<meta name="([^"]+)"/g)].map(m => m[1]), ['viewport', 'description']);
 });
 
 test('Trefferzahl und „Nichts gefunden“ werden Screenreadern gemeldet', () => {

@@ -134,11 +134,15 @@ export const DRUMS = {
   dial2: drum([112, 57.4], 9.3, 21.6, 15.8),
   switch: drum([18, 59], 6, 20.4, 17.2),
 };
+// Hauptwahlrad: liegt quer im Griffkopf, nur der obere Rand schaut heraus
+const MAIN_AT = above([119, 22]);
+export const MAIN = { x: MAIN_AT[0], y: up(12.6) - 9.4, z: MAIN_AT[1], r: 9.4, half: 2.1 };
 export const SHOE = { x: 69.2 - 50.3, from: 49.5 - 72, to: 49.5 - 45.4, half: 10.5, top: HEIGHT };
 
 export function solid(x, y, z) {
   let d = Math.min(body(x, y, z), z < -28 ? cup(x, y, z) : Infinity);
   if (y > 70) {
+    d = Math.min(d, Math.max(Math.hypot(y - MAIN.y, z - MAIN.z) - MAIN.r, Math.abs(x - MAIN.x) - MAIN.half * 2));
     for (const c of Object.values(DRUMS)) d = Math.min(d, cylinder(x, y, z, c));
     d = Math.min(d, Math.max(Math.abs(x - SHOE.x) - SHOE.half, slab(z, SHOE.from, SHOE.to), slab(y, 80, SHOE.top)));
   }

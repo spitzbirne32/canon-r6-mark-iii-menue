@@ -1,8 +1,8 @@
 // Das sichtbare Modell: Gehäusenetz, Tasten, Räder und die Teile, an denen man die Kamera erkennt
 import { THREE } from '../vendor/three.mjs';
-import { body, cup, normal, up, fromFront, fromRear, fromAbove, MOUNT, DRUMS, SHOE } from '../lib/shape.mjs';
+import { body, cup, normal, up, fromFront, fromRear, fromAbove, MOUNT, DRUMS, MAIN, SHOE } from '../lib/shape.mjs';
 import { surfaceNet } from '../lib/mesh.mjs';
-import { SPOTS, WHEEL, MAIN, LEVER } from '../lib/keyspots.mjs';
+import { SPOTS, WHEEL, LEVER } from '../lib/keyspots.mjs';
 import { shapes } from './icons.mjs';
 
 const { Mesh, Group, Vector3 } = THREE;
@@ -288,15 +288,17 @@ const BUILD = {
       c.restore();
     })), half + 0.02);
     lid.rotation.z = Math.PI;
-    g.add(knurled(r, half, { teeth: 100, rows: 8 }), lid, lathe([[r - 0.4, half - 0.35], [r - 0.9, half + 0.02]], M.key, 72));
+    g.add(knurled(r, half, { teeth: 100, rows: 8 }), lid, lathe([[r - 0.4, half - 0.35], [r - 0.9, half + 0.02]], M.key, 72), lathe([[r - 0.8, -half - 2.6], [r - 0.8, -half + 0.4]], M.dark, 48));
     return g;
   },
   power() {
-    const { x, z } = DRUMS.dial2, g = new Group(), s = new THREE.Shape(), arm = LEVER.reach;
-    s.absarc(0, 0, 9.4, 1.95, 1.2, false); s.lineTo(2.6, arm - 1.4); s.quadraticCurveTo(2.2, arm, 0.6, arm); s.lineTo(-1.4, arm); s.quadraticCurveTo(-2.6, arm, -2.8, arm - 1.6); s.closePath();
+    // Flacher Ring unter dem geriffelten Rad, daran der Hebel
+    const { x, z, r } = DRUMS.dial2, g = new Group(), s = new THREE.Shape(), arm = LEVER.reach, foot = r + 0.4;
+    s.moveTo(-2.8, foot); s.lineTo(2.6, foot); s.lineTo(2.6, arm - 1.4); s.quadraticCurveTo(2.2, arm, 0.6, arm); s.lineTo(-1.4, arm); s.quadraticCurveTo(-2.6, arm, -2.8, arm - 1.6); s.closePath();
     const lever = new Mesh(new THREE.ExtrudeGeometry(s, { depth: up(16.6) - up(20.6), bevelSize: 0.4, bevelThickness: 0.4, bevelSegments: 3, curveSegments: 24 }), M.key);
     lever.rotation.x = Math.PI / 2; lever.position.y = up(16.6);
-    const turn = new Group(); turn.add(lever); turn.rotation.y = -LEVER.angle; turn.position.set(x, 0, z);
+    const collar = lathe([[r - 0.5, up(22)], [r + 0.5, up(22)], [r + 0.5, up(20.9)], [r + 0.2, up(20.6)], [r - 0.5, up(20.6)]], M.key, 72);
+    const turn = new Group(); turn.add(lever, collar); turn.rotation.y = -LEVER.angle; turn.position.set(x, 0, z);
     g.add(turn);
     return g;
   },
@@ -316,8 +318,10 @@ const BUILD = {
   },
   diopter() {
     const [x, y, z] = SPOTS.diopter.at, g = new Group(), wheel = knurled(5.4, 2, { teeth: 24, depth: 0.7, rows: 2, cross: false });
-    wheel.rotation.x = Math.PI / 2; wheel.position.set(x + 2.6, y, z);
-    g.add(wheel);
+    const whole = new Group(); whole.rotation.x = Math.PI / 2; whole.position.set(x + 2.6, y, z);
+    // Das Rad liegt in einer runden Fassung, die aus dem Gehäuse kommt
+    whole.add(wheel, lathe([[0, -1.9], [4.6, -1.9]], M.key), lathe([[5.7, 1.6], [6.1, -0.9], [6.7, -1.2], [7.2, -0.7], [7.5, 2], [7.9, 14]], M.plastic, 64));
+    g.add(whole);
     return g;
   },
   stick() {

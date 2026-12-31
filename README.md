@@ -2,7 +2,7 @@
 
 Eine Webseite, die das Kameramenü nachbildet und zu jeder Einstellung zeigt, wo sie liegt und wie man an der Kamera dorthin kommt.
 
-**[Menüfinder öffnen](https://spitzbirne32.github.io/canon-r6-mark-iii-menue/)**
+**[Menüfinder öffnen](https://spitzbirne32.github.io/canon-r6-mark-iii-menue/)** · **[Tasten in 3D öffnen](https://spitzbirne32.github.io/canon-r6-mark-iii-menue/kamera.html)**
 
 Inoffizielle Hilfe, kein Angebot von Canon.
 
@@ -10,16 +10,18 @@ Inoffizielle Hilfe, kein Angebot von Canon.
 - **Suche:** findet Einstellungen über ihre deutsche oder englische Bezeichnung, über Alltagswörter („Augen-AF“, „Karte löschen“, „C-Log“) und auch mit Tippfehlern. Ein Treffer springt direkt in das richtige Untermenü.
 - **Weg an der Kamera:** Schritt für Schritt, welche Taste oder welches Rad an der Reihe ist. „Weg abspielen“ führt es auf dem Bildschirm vor.
 - **Menüsprache:** Deutsch oder Englisch, je nachdem, wie die Kamera eingestellt ist.
+- **Tasten in 3D:** ein drehbares Modell der Kamera auf einer eigenen Seite. Nach dem Loslassen sind alle sichtbaren Tasten, Räder und Schalter beschriftet. Antippen zeigt, was eine Taste macht, womit sie ab Werk belegt ist und wo sich das im Menü ändern lässt.
 
 ## Benutzen
 
-Die [Webseite](https://spitzbirne32.github.io/canon-r6-mark-iii-menue/) läuft am PC und am Handy. Ohne Internet geht es auch: [dist/index.html](dist/index.html) herunterladen und mit einem Doppelklick öffnen. Ausgewählte Werte merkt sich nur der eigene Browser.
+Die [Webseite](https://spitzbirne32.github.io/canon-r6-mark-iii-menue/) läuft am PC und am Handy. Ohne Internet geht es auch: [dist/index.html](dist/index.html) und [dist/kamera.html](dist/kamera.html) in denselben Ordner herunterladen und mit einem Doppelklick öffnen. Ausgewählte Werte merkt sich nur der eigene Browser.
 
 ## Was die Seite nicht kann
 
 - Sie zeigt das volle Menü der Kreativ-Programme (P, Tv, Av, M, C1 bis C3). In A+ und SCN blendet die Kamera einen Teil der Punkte aus.
 - Punkte, die die Kamera je nach Objektiv, Karte oder anderen Einstellungen abblendet, sind hier immer wählbar. Die Bedingung steht unter „Zu beachten“.
 - Vorgänge wie Formatieren oder WLAN-Verbindungen werden nur bis zu ihrem Start gezeigt.
+- Das 3D-Modell ist nachgezeichnet, ohne Objektiv und mit eingeklapptem Bildschirm. Die Außenmaße stammen aus dem Handbuch, die Lage der Tasten kann um ein paar Millimeter abweichen.
 - Aufbau und Bezeichnungen sind mit dem Handbuch abgeglichen, aber nicht an einer echten Kamera überprüft. Stimmt etwas nicht, hilft ein [Hinweis](https://github.com/spitzbirne32/canon-r6-mark-iii-menue/issues) mit Registerkarte und Seite.
 
 ## Weiterentwickeln
@@ -28,18 +30,19 @@ Voraussetzung ist Node.js ab Version 22, weitere Pakete sind nicht nötig.
 
 ```
 npm test        # alle Prüfungen
-npm run build   # baut dist/index.html aus src/
+npm run build   # baut dist/index.html und dist/kamera.html aus src/
 ```
 
 | Ordner | Inhalt |
 | --- | --- |
-| `src/data/` | Menüdaten, eine Datei je Registerkarte. Die Kurzschreibweise erklärt der Kopf von `dsl.mjs`. |
-| `src/lib/` | Menülogik, Suche, Wegbeschreibung, Werte. Läuft ohne Browser. |
-| `src/ui/` | Kamerabildschirm, Zettel, Suchfeld, Symbole, Gestaltung. |
-| `scripts/` | `build.mjs` baut die Seite, `extract-manual.mjs` gleicht Bezeichnungen mit einer lokalen Kopie des Handbuchs ab. |
+| `src/data/` | Menüdaten, eine Datei je Registerkarte. Die Kurzschreibweise erklärt der Kopf von `dsl.mjs`. Die Tasten der Kamera stehen in `keys.mjs`. |
+| `src/lib/` | Menülogik, Suche, Wegbeschreibung, Werte. Für das Modell Gehäuseform, Lage der Tasten und Beschriftung. Läuft ohne Browser. |
+| `src/ui/` | Kamerabildschirm, Zettel, Suchfeld, Symbole, Gestaltung. Die 3D-Seite besteht aus `kamera.mjs`, `model.mjs` und `keylist.mjs`. |
+| `src/vendor/` | three.js, auf die benötigten Teile gekürzt, mit Lizenz (MIT). Nur die 3D-Seite enthält es. |
+| `scripts/` | `build.mjs` baut die Seite, `extract-manual.mjs` gleicht Bezeichnungen mit einer lokalen Kopie des Handbuchs ab, `vendor-three.mjs` erneuert three.js. |
 | `data/` | Seitenaufbau und Bezeichnungen aus dem Handbuch. Damit vergleichen die Tests die Menüdaten. |
 
-Nach jeder Änderung `npm run build` ausführen. Ein Test meldet, wenn `dist/index.html` nicht mehr zum Quelltext passt. Was auf `main` landet, geht nach bestandenen Tests von selbst online.
+Nach jeder Änderung `npm run build` ausführen. Ein Test meldet, wenn die Dateien in `dist/` nicht mehr zum Quelltext passen. Was auf `main` landet, geht nach bestandenen Tests von selbst online.
 
 ## Quelle
 

@@ -21,5 +21,8 @@ const { outputFiles } = buildSync({
 });
 const code = outputFiles[0].text.trim().replace(/^var THREE=/, 'export const THREE=');
 if (!code.startsWith('export const THREE=')) throw new Error('unerwarteter Aufbau der gebauten Datei');
-await writeFile(path.join(root, 'src/vendor/three.mjs'), `/*! three.js ${version}, gekürzt mit scripts/vendor-three.mjs. Copyright © 2010-2026 three.js authors, SPDX-License-Identifier: MIT, Lizenztext in src/vendor/LICENSE */\n${code}\n`);
+// Die Lizenz verlangt ihren vollen Text in jeder Kopie, also auch in der gebauten Seite
+const license = await readFile(path.join(modules, 'three/LICENSE'), 'utf8');
+await writeFile(path.join(root, 'src/vendor/LICENSE'), license);
+await writeFile(path.join(root, 'src/vendor/three.mjs'), `/*! three.js ${version}, gekürzt mit scripts/vendor-three.mjs\n\n${license.trim()}\n*/\n${code}\n`);
 console.log(`three.js ${version}: ${Math.round(code.length / 1024)} KB`);

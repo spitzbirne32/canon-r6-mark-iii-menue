@@ -14,3 +14,11 @@ export function factory(index, key) {
   if (photo && photo.value === movie?.value) return rows.filter(r => r !== movie).map(r => (r === photo ? { ...r, when: 'Foto und Movie' } : r));
   return rows;
 }
+
+// Sprung von außen: index.html#kennung wird zum Weg im Menü, im eingestellten Modus, sofern es den Punkt dort gibt
+export function linked(index, hash, mode) {
+  let id;
+  try { id = decodeURIComponent(hash.slice(1)); } catch { return null; }
+  const paths = index.list.find(e => e.node.id === id)?.paths;
+  return paths ? paths[mode] ?? Object.values(paths).find(Boolean) : null;
+}

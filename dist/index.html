@@ -68,6 +68,8 @@ a { color: inherit; text-decoration-color: var(--color-accent-2); text-decoratio
 /* Kopf */
 .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); max-width: var(--container); margin-inline: auto; padding: var(--space-md) var(--gutter) 0; }
 h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
+.bar h1 { margin-right: auto; }
+.bar .quiet { display: inline-flex; align-items: center; margin-top: 0; font-size: var(--text-sm); text-decoration: none; }
 .choice { display: flex; align-items: center; gap: var(--space-2xs); padding: var(--space-3xs); font-size: var(--text-sm); }
 .choice-name { color: var(--color-muted); padding-inline: var(--space-xs); }
 .choice button { min-height: 36px; padding-inline: var(--space-sm); border-radius: var(--radius-stock); color: var(--color-ink-2); font-weight: 500; }
@@ -247,6 +249,9 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
   :root { --gutter: 12px; --radius-body: 16px; }
   .bar { flex-wrap: wrap; row-gap: var(--space-2xs); padding-top: var(--space-sm); }
   .choice { padding: 0; margin-left: calc(var(--space-xs) * -1); }
+  /* Überschrift und Knopf teilen sich eine Zeile, die Sprachwahl steht darunter */
+  .bar h1 { flex: 1 1 0; min-width: 0; text-wrap: balance; }
+  .bar .choice { flex-basis: 100%; }
   .choice button { min-height: 44px; }
   .bench { gap: var(--space-sm); padding-top: var(--space-xs); }
   .find-key { display: none; }
@@ -283,6 +288,7 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 <body>
 <header class="bar">
   <h1>Menüfinder für die EOS R6 Mark III</h1>
+  <a class="quiet" href="kamera.html">Tasten in 3D</a>
   <div class="choice" role="group" aria-label="Menüsprache der Kamera">
     <span class="choice-name">Kameramenü auf</span>
     <button type="button" data-lang="de" aria-pressed="true">Deutsch</button>
@@ -3051,8 +3057,37 @@ function route(tabs, menu, path, currentMode, lang = 'de') {
 
 return { route };
 })();
-// src/ui/icons.mjs
+// src/lib/keys.mjs
 const m17 = (() => {
+// Verknüpft die Bedienelemente mit dem Menü: Werksbelegung und Sprungziele
+function target(index, id) {
+  const entry = index.list.find(e => e.node.id === id);
+  if (!entry) throw new Error(`Menüpunkt fehlt: ${id}`);
+  return entry;
+}
+
+const shown = node => [node.def].flat().map(i => node.options[i].de).join(', ');
+
+// Werksbelegung als [{ when, value, id }]. Gilt für Foto und Movie dasselbe, steht es nur einmal da.
+function factory(index, key) {
+  const rows = (key.set ?? []).map(([when, id]) => ({ when, id, value: shown(target(index, id).node) }));
+  const [photo, movie] = ['Foto', 'Movie'].map(when => rows.find(r => r.when === when));
+  if (photo && photo.value === movie?.value) return rows.filter(r => r !== movie).map(r => (r === photo ? { ...r, when: 'Foto und Movie' } : r));
+  return rows;
+}
+
+// Sprung von außen: index.html#kennung wird zum Weg im Menü, im eingestellten Modus, sofern es den Punkt dort gibt
+function linked(index, hash, mode) {
+  let id;
+  try { id = decodeURIComponent(hash.slice(1)); } catch { return null; }
+  const paths = index.list.find(e => e.node.id === id)?.paths;
+  return paths ? paths[mode] ?? Object.values(paths).find(Boolean) : null;
+}
+
+return { target, factory, linked };
+})();
+// src/ui/icons.mjs
+const m18 = (() => {
 // Eigene, vereinfachte Zeichnungen der Symbole. Klasse „f“ füllt die Fläche statt der Linie.
 const { parts, plain } = m16;
 
@@ -3122,6 +3157,15 @@ const TEXT = {
 };
 
 const drawn = name => Boolean(SVG[name] || TEXT[name]);
+
+// Dieselbe Zeichnung als Pfade für eine Zeichenfläche (Aufdrucke am 3D-Modell)
+const shapes = name => [...SVG[name].matchAll(/<(path|circle|rect|ellipse)([^>]*)>/g)].map(([, tag, rest]) => {
+  const at = Object.fromEntries([...rest.matchAll(/([\w-]+)="([^"]*)"/g)].map(m => [m[1], m[2]])), n = key => Number(at[key] ?? 0), path = new Path2D(tag === 'path' ? at.d : undefined);
+  if (tag === 'circle') path.arc(n('cx'), n('cy'), n('r'), 0, 7);
+  if (tag === 'ellipse') path.ellipse(n('cx'), n('cy'), n('rx'), n('ry'), 0, 0, 7);
+  if (tag === 'rect') path.roundRect(n('x'), n('y'), n('width'), n('height'), n('rx'));
+  return { path, filled: at.class === 'f' };
+});
 const escape = text => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // Zeichnungen sind Schmuck; wer sie nicht sieht, bekommt plain() als Bezeichnung.
@@ -3139,10 +3183,10 @@ const rich = text => text.split(/([^\s{}]*(?:\{[^}]+\})+ ?[^\s{}/-]*(?:-|\/(?!\p
 // Dieselbe Bezeichnung als aria-label: ohne Zeichnungen, die Symbole beim Namen genannt
 const spoken = text => escape(plain(text));
 
-return { drawn, icon, rich, spoken };
+return { drawn, shapes, icon, rich, spoken };
 })();
 // src/lib/values.mjs
-const m19 = (() => {
+const m20 = (() => {
 // Werte so, wie die Kamera sie rechts in der Menüzeile zeigt
 const { getValue, isChanged } = m13;
 
@@ -3175,14 +3219,14 @@ function valueText(s, node, lang) {
 return { formatNumber, valueText };
 })();
 // src/ui/screen.mjs
-const m18 = (() => {
+const m19 = (() => {
 // Zeichnet den Kamerabildschirm: Menüseite, Untermenü, Auswahl, Regler, Vorgang oder Anzeige.
 // data-focus trägt der Knopf, den Enter an der Tastatur auslösen soll: die markierte Zeile, sonst SET.
 const { TABS, MENU } = m1;
 const { currentPage, screen, getValue } = m13;
-const { valueText, formatNumber } = m19;
+const { valueText, formatNumber } = m20;
 const { plain } = m16;
-const { icon, rich, spoken } = m17;
+const { icon, rich, spoken } = m18;
 
 function menuHead(s, lang) {
   const pages = MENU[s.mode][s.tab];
@@ -3247,13 +3291,13 @@ function drawScreen(lcd, s, lang) {
 return { drawScreen };
 })();
 // src/ui/panel.mjs
-const m20 = (() => {
+const m21 = (() => {
 // Der Zettel neben der Kamera: Name, Weg an der Kamera, Erklärung
 const { TABS } = m1;
 const { getValue, isChanged } = m13;
-const { formatNumber } = m19;
+const { formatNumber } = m20;
 const { named } = m16;
-const { icon, rich, spoken } = m17;
+const { icon, rich, spoken } = m18;
 
 const MANUAL = 'https://cam.start.canon/de/C022/manual/html/';
 const WHERE = {
@@ -3311,11 +3355,11 @@ function drawPanel(slip, { s, node, path, places, steps, current, playing, lang 
 return { drawPanel };
 })();
 // src/ui/searchbox.mjs
-const m21 = (() => {
+const m22 = (() => {
 // Suchfeld mit Trefferliste (Combobox: Pfeile, Enter, Esc)
 const { search } = m14;
 const { named, plain } = m16;
-const { rich, spoken } = m17;
+const { rich, spoken } = m18;
 
 const COMMON = ['Augen-AF', 'Serienbild', 'Karte formatieren', 'Canon Log', 'Handy verbinden', 'Focus Stacking', 'Zebra', 'Tasten belegen'];
 const MODE = { photo: 'Foto', movie: 'Movie' };
@@ -3398,10 +3442,11 @@ const { createState, setMode, move, open, back, jump, screen, currentPage, openN
 const { buildIndex, placesOf } = m14;
 const { route } = m15;
 const { plain } = m16;
-const { icon } = m17;
-const { drawScreen } = m18;
-const { drawPanel } = m20;
-const { searchBox } = m21;
+const { linked } = m17;
+const { icon } = m18;
+const { drawScreen } = m19;
+const { drawPanel } = m21;
+const { searchBox } = m22;
 
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 const STEP_MS = 1500;
@@ -3587,19 +3632,23 @@ document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click'
 document.querySelectorAll('[data-icon]').forEach(el => { el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)); });
 const box = searchBox({
   index, getMode: () => s.mode, getLang: () => lang,
-  onPick: hit => {
-    stopTrip();
-    jump(s, hit.path);
-    say(HELP);
-    draw({ focus: true });
-    const row = lcd.querySelector('.row-active');
-    row?.classList.add('found');
-    row?.addEventListener('animationend', () => row.classList.remove('found'), { once: true });
-    showCamera();
-  },
+  onPick: hit => goTo(hit.path),
 });
-say(HELP);
-draw();
+function goTo(path) {
+  stopTrip();
+  jump(s, path);
+  say(HELP);
+  draw({ focus: true });
+  const row = lcd.querySelector('.row-active');
+  row?.classList.add('found');
+  row?.addEventListener('animationend', () => row.classList.remove('found'), { once: true });
+  showCamera();
+}
+
+// Sprung von der 3D-Seite: index.html#kennung öffnet den Menüpunkt
+function follow() { const path = linked(index, location.hash, s.mode); if (path) goTo(path); return Boolean(path); }
+window.addEventListener('hashchange', follow);
+if (!follow()) { say(HELP); draw(); }
 
 return {  };
 })();

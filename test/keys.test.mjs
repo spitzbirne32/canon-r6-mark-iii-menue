@@ -27,7 +27,7 @@ test('die Liste läuft Seite für Seite: vorn, oben, hinten', () => {
 
 test('Kurztexte passen in eine Beschriftung, Erklärungen sind ganze Sätze', () => {
   for (const k of KEYS) {
-    assert.ok(plain(k.short).length <= 34, `${k.id}: ${k.short}`);
+    assert.ok(plain(k.short).length <= 29, `${k.id}: ${k.short}`);
     assert.doesNotMatch(k.short, /\.$/, k.id);
     assert.match(k.text, /^[A-ZÄÖÜ].{30,}\.$/u, k.id);
   }
