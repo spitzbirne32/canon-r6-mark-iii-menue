@@ -28,7 +28,11 @@
       <button type="button" data-view="grip">Griffseite</button>
       <button type="button" data-view="ports">Anschlüsse</button>
     </div>
-    <div class="stage" id="stage" tabindex="0" role="application" aria-label="3D-Modell, mit den Pfeiltasten drehen" aria-describedby="hint">
+    <div class="choice zoom" id="zoom" role="group" aria-label="Zoom">
+      <button type="button" data-zoom="out" aria-label="Weiter weg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button type="button" data-zoom="in" aria-label="Näher heran"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+    </div>
+    <div class="stage" id="stage" tabindex="0" role="application" aria-label="3D-Modell, mit den Pfeiltasten drehen, mit Plus und Minus zoomen" aria-describedby="hint">
       <canvas id="canvas"></canvas>
       <div class="tags" id="tags" aria-hidden="true" hidden></div>
       <p class="wait" id="wait">Das Modell wird aufgebaut …</p>

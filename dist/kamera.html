@@ -287,13 +287,17 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 /* ---- Seite „Tasten in 3D“, ergänzt die Gestaltung des Menüfinders ---- */
 .turntable { --stage: clamp(560px, 100dvh - 190px, 700px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 360px); gap: var(--space-md) var(--space-lg); max-width: var(--container); margin-inline: auto; padding: var(--space-md) var(--gutter) var(--space-xl); align-items: start; }
 .no-model { grid-column: 1 / -1; max-width: 60ch; }
-.show { position: sticky; top: var(--space-sm); z-index: var(--z-raised); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); min-width: 0; }
-.show .choice { justify-content: center; flex-wrap: wrap; }
-.stage { position: relative; height: var(--stage); border-radius: var(--radius-body); background: radial-gradient(closest-side, var(--color-cotton), transparent); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.show { position: sticky; top: var(--space-sm); z-index: var(--z-raised); display: grid; grid-template: "gap views zoom" "stage stage stage" "hint hint hint" / minmax(0, 1fr) max-content minmax(max-content, 1fr); gap: var(--space-xs); min-width: 0; }
+.show .choice { grid-area: views; justify-content: center; flex-wrap: wrap; }
+.stage { grid-area: stage; position: relative; height: var(--stage); border-radius: var(--radius-body); background: radial-gradient(closest-side, var(--color-cotton), transparent); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .stage.is-turning { cursor: grabbing; }
-.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
 .wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--color-muted); }
-.say { min-height: 1.5em; margin-inline: auto; text-align: center; font-size: var(--text-sm); color: var(--color-ink-2); }
+.say { grid-area: hint; min-height: 1.5em; margin-inline: auto; text-align: center; font-size: var(--text-sm); color: var(--color-ink-2); }
+.show .zoom { grid-area: zoom; justify-self: end; flex-wrap: nowrap; gap: var(--space-xs); }
+.show .zoom button { display: grid; place-items: center; width: 44px; padding: 0; background: var(--color-cotton); box-shadow: var(--edge-stock), var(--cast-stock); font-size: 1.1rem; }
+.show .zoom button[aria-disabled="true"] { background: none; box-shadow: none; color: var(--color-muted); cursor: default; }
+@media (pointer: coarse) { .show .zoom button { min-height: 44px; } }
 
 .tags { position: absolute; inset: 0; animation: shown var(--dur-short) var(--ease-out) 1; }
 @keyframes shown { from { opacity: 0; } }
@@ -303,7 +307,6 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .tags circle { fill: var(--color-accent-2); stroke: var(--color-cotton); stroke-width: 1.5; }
 .tag { position: absolute; left: 0; top: 0; display: grid; align-content: center; padding-inline: var(--space-xs); border-radius: 6px; background: color-mix(in oklab, var(--color-cotton) 82%, transparent); font-size: var(--text-sm); line-height: 1.2; cursor: pointer; }
 .tag.left { text-align: right; }
-.tag:hover { background: var(--color-mark); }
 .tag b { margin-right: 0.15em; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--color-muted); }
 .tag > * { overflow: hidden; text-overflow: ellipsis; }
 .tag-name { font-weight: 600; white-space: nowrap; }
@@ -311,7 +314,13 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .tags:not([data-kind="full"]) small { display: none; }
 .tags[data-kind="number"] .tag { padding: 0; border-radius: 16px; background: var(--color-cotton); box-shadow: var(--edge-stock); text-align: center; font-size: 0; }
 .tags[data-kind="number"] b { margin: 0; font-size: var(--text-sm); font-weight: 600; color: var(--color-ink); }
-.tag.is-picked, .tags[data-kind="number"] .tag.is-picked { background: var(--color-accent-2); color: var(--color-cotton); }
+.tags[data-kind="near"] .tag { background: color-mix(in oklab, var(--color-cotton) 92%, transparent); text-align: center; }
+/* Nur mit der Maus: nach dem Antippen bliebe die Farbe stehen, Abgewähltes sähe weiter ausgewählt aus */
+@media (hover: hover) {
+  .show .zoom button:not([aria-disabled="true"]):hover, .tags[data-kind] .tag:hover { background: var(--color-mark); }
+  .key-row:not([open]) summary:hover { background: color-mix(in oklab, var(--color-mark) 55%, transparent); }
+}
+.tag.is-picked, .tags[data-kind] .tag.is-picked { background: var(--color-accent-2); color: var(--color-cotton); }
 .tag.is-picked b, .tag.is-picked small, .tags[data-kind="number"] .is-picked b { color: inherit; }
 
 .keys { min-width: 0; padding: var(--space-md) var(--space-md) var(--space-lg); border-radius: var(--radius-stock); background: linear-gradient(100deg, var(--color-cotton), var(--color-paper)); color: var(--color-print); box-shadow: var(--edge-stock), var(--cast-body); }
@@ -324,7 +333,6 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .key-row { border-top: 1px solid var(--color-rule); scroll-margin-block: var(--space-md); }
 .key-row summary { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: var(--space-xs); min-height: 52px; padding: var(--space-2xs) var(--space-xs); border-radius: 6px; line-height: 1.3; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
 .key-row summary::-webkit-details-marker { display: none; }
-.key-row summary:hover { background: color-mix(in oklab, var(--color-mark) 55%, transparent); }
 .key-row[open] summary { background: var(--color-mark); }
 .key-nr { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 13px; font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; background: var(--color-desk); }
 .key-row[open] .key-nr { background: var(--color-accent-2); color: var(--color-cotton); }
@@ -356,9 +364,11 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 }
 @media (max-width: 45rem) {
   .turntable { --stage: clamp(320px, 44svh, 420px); gap: var(--space-xs); padding-top: var(--space-2xs); }
-  .show { gap: 0; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .show { grid-template: "views views" "stage stage" "hint zoom" / minmax(0, 1fr) auto; gap: 0 var(--space-xs); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
   .show .choice { flex-wrap: nowrap; margin-left: 0; gap: 0; }
   .show .choice button { padding-inline: clamp(4px, 2.6vw, var(--space-xs)); }
+  .show .zoom { gap: var(--space-2xs); }
+  .say { align-self: center; margin-inline: 0; text-align: left; line-height: 1.35; }
   .keys { padding-inline: var(--space-xs); }
   .key-text .values a, .key-menu a { padding-block: 10px; }
 }
@@ -387,7 +397,11 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
       <button type="button" data-view="grip">Griffseite</button>
       <button type="button" data-view="ports">Anschlüsse</button>
     </div>
-    <div class="stage" id="stage" tabindex="0" role="application" aria-label="3D-Modell, mit den Pfeiltasten drehen" aria-describedby="hint">
+    <div class="choice zoom" id="zoom" role="group" aria-label="Zoom">
+      <button type="button" data-zoom="out" aria-label="Weiter weg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button type="button" data-zoom="in" aria-label="Näher heran"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+    </div>
+    <div class="stage" id="stage" tabindex="0" role="application" aria-label="3D-Modell, mit den Pfeiltasten drehen, mit Plus und Minus zoomen" aria-describedby="hint">
       <canvas id="canvas"></canvas>
       <div class="tags" id="tags" aria-hidden="true" hidden></div>
       <p class="wait" id="wait">Das Modell wird aufgebaut …</p>
@@ -5075,6 +5089,7 @@ const m3 = (() => {
 // Blick auf das Modell: Standort, Projektion, Sichtbarkeit der Tasten und Platz für die Beschriftung. Läuft ohne Browser.
 const { solid, march } = m4;
 const { SPOTS } = m5;
+const { KEYS } = m2;
 
 const CENTER = [0, 47, 5];
 const FOV = 20;
@@ -5086,6 +5101,7 @@ const VIEWS = {
   ports: { name: 'Anschlussseite', yaw: Math.PI / 2 + 0.25, pitch: 0.3 },
 };
 const PITCH = [-1.2, 1.45];
+const ZOOM = 4;
 
 // yaw 0 blickt von vorn auf das Objektiv, positive Winkel gehen zur Anschlussseite; pitch hebt den Blick nach oben
 const eyeAt = ({ yaw, pitch }, distance) => [
@@ -5104,20 +5120,31 @@ const SIZES = [
   { kind: 'number', w: 26, h: 24, from: 0 },
 ];
 const room = (h, size) => Math.floor((h - 2 * EDGE + GAP) / (size.h + GAP));
-const sizeFor = ({ w, h }, count) => {
-  const fitting = SIZES.filter(s => w >= s.from);
+const sizeFor = ({ w, h }, count, sizes = SIZES) => {
+  const fitting = sizes.filter(s => w >= s.from);
   return fitting.find(s => count <= 2 * room(h, s)) ?? fitting.at(-1);
 };
 
 // Bildpunkte je Millimeter: Die Kamera soll zwischen die beiden Spalten der Beschriftung passen
 const scaleFor = ({ w, h }) => Math.min((w - 2 * SIZES.find(s => w >= s.from).w - 24) / 152, (h - 24) / 122);
 
+// zoom vergrößert das Bild, ohne dass die Kamera näher rückt. So bleibt sichtbar, was vorher sichtbar war, und nichts verzerrt.
+// focus ist der Punkt, der dabei in der Mitte stehen soll, soweit der Ausschnitt (crop) noch im ganzen Bild liegt.
 function lens(view, { w, h, scale = scaleFor({ w, h }) }) {
   const reach = h / scale / 2 / Math.tan((FOV * Math.PI) / 360), eye = eyeAt(view, reach);
-  const { yaw, pitch } = view, focal = reach * scale;
+  const { yaw, pitch, zoom = 1, focus = CENTER } = view, focal = reach * scale;
   const right = [Math.cos(yaw), 0, -Math.sin(yaw)], rise = [-Math.sin(yaw) * Math.sin(pitch), Math.cos(pitch), -Math.cos(yaw) * Math.sin(pitch)];
   const back = eye.map((v, i) => (v - CENTER[i]) / reach), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-  return { eye, reach, scale, project: p => { const q = p.map((v, i) => v - CENTER[i]), depth = reach - dot(q, back); return [w / 2 + (dot(q, right) * focal) / depth, h / 2 - (dot(q, rise) * focal) / depth]; } };
+  const depth = p => reach - dot(p.map((v, i) => v - CENTER[i]), back);
+  const flat = p => { const q = p.map((v, i) => v - CENTER[i]), far = depth(p); return [w / 2 + (dot(q, right) * focal) / far, h / 2 - (dot(q, rise) * focal) / far]; };
+  const [mx, my] = flat(focus), cw = w / zoom, ch = h / zoom, keep = (v, most) => Math.max(0, Math.min(most, v));
+  const crop = [keep(mx - cw / 2, w - cw), keep(my - ch / 2, h - ch), cw, ch];
+  return {
+    eye, reach, zoom, crop, depth, scale: scale * zoom,
+    project: p => { const [x, y] = flat(p); return [(x - crop[0]) * zoom, (y - crop[1]) * zoom]; },
+    // Umkehrung: der Punkt, der in der Tiefe far unter dem Bildpunkt liegt
+    lift: ([x, y], far) => { const a = ((crop[0] + x / zoom - w / 2) * far) / focal, b = ((h / 2 - crop[1] - y / zoom) * far) / focal; return CENTER.map((v, i) => v + right[i] * a + rise[i] * b + back[i] * (reach - far)); },
+  };
 }
 
 // Der Zielpunkt der Taste, der dem Betrachter am besten zugewandt und nicht verdeckt ist, sonst null
@@ -5140,8 +5167,8 @@ const cross = (a, b) => {
 const short = (from, { at, inset = 0 }) => { const far = Math.hypot(from[0] - at[0], from[1] - at[1]) || 1; return at.map((v, i) => v + ((from[i] - v) / far) * Math.min(inset, far)); };
 
 // Verteilt die Beschriftungen auf eine linke und eine rechte Spalte, jede möglichst auf Höhe ihrer Taste.
-function layout(items, { w, h }) {
-  const size = sizeFor({ w, h }, items.length), most = room(h, size), pitch = size.h + GAP;
+function layout(items, { w, h }, sizes = SIZES) {
+  const size = sizeFor({ w, h }, items.length, sizes), most = room(h, size), pitch = size.h + GAP;
   const sorted = [...items].sort((a, b) => a.at[0] - b.at[0]);
   let split = sorted.findIndex(i => i.at[0] >= w / 2);
   if (split < 0) split = sorted.length;
@@ -5161,15 +5188,128 @@ function layout(items, { w, h }) {
       again = false;
       for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (cross([[edge, slots[i]], list[i].at], [[edge, slots[j]], list[j].at])) { [list[i], list[j]] = [list[j], list[i]]; again = true; }
     }
-    return list.map((item, i) => ({ id: item.id, left, x, y: slots[i] - size.h / 2, line: [edge, slots[i], ...short([edge, slots[i]], item)] }));
+    return list.map((item, i) => ({ id: item.id, left, w: size.w, h: size.h, x, y: slots[i] - size.h / 2, line: [edge, slots[i], ...short([edge, slots[i]], item)] }));
   };
-  return { ...size, boxes: [...column(sorted.slice(0, split), true), ...column(sorted.slice(split), false)] };
+  return { kind: size.kind, w: size.w, h: size.h, boxes: [...column(sorted.slice(0, split), true), ...column(sorted.slice(split), false)] };
 }
 
-return { CENTER, FOV, VIEWS, PITCH, eyeAt, nearest, sizeFor, scaleFor, lens, seen, layout };
+// ---- Vergrößert: Die Kamera reicht unter die Spalten, dafür ist zwischen den Tasten Platz für die Namen ----
+const LINE = 24, FRAME = 10;
+const RINGS = [5, 18, 34, 54, 80, 110, 150, 200];
+const WAYS = [[1, 0, 0], [-1, 0, 0], [1, 1, 0], [1, -1, 0], [-1, 1, 0], [-1, -1, 0], ...[0, 0.25, -0.25, 0.48, -0.48].flatMap(shift => [[0, 1, shift], [0, -1, shift]])];
+const clash = (a, b) => a.x < b.x + b.w + GAP && b.x < a.x + a.w + GAP && a.y < b.y + b.h + GAP && b.y < a.y + a.h + GAP;
+const edgeOf = (b, [x, y]) => [Math.max(b.x, Math.min(b.x + b.w, x)), Math.max(b.y, Math.min(b.y + b.h, y))];
+const cuts = (line, b) => { const c = [[b.x, b.y], [b.x + b.w, b.y], [b.x + b.w, b.y + b.h], [b.x, b.y + b.h]]; return c.some((p, i) => cross(line, [p, c[(i + 1) % 4]])); };
+const gapTo = ([p, q], at) => { const way = [q[0] - p[0], q[1] - p[1]], t = Math.max(0, Math.min(1, ((at[0] - p[0]) * way[0] + (at[1] - p[1]) * way[1]) / (way[0] ** 2 + way[1] ** 2 || 1))); return Math.hypot(p[0] + way[0] * t - at[0], p[1] + way[1] * t - at[1]); };
+
+// Alle Plätze rund um eine Taste, die im Bild liegen und keine Taste verdecken, die nächsten zuerst
+function places(item, seen, { w, h }) {
+  const all = RINGS.flatMap(ring => WAYS.map(([dx, dy, shift]) => {
+    const far = (item.r + ring) * (dx && dy ? 0.72 : 1);
+    const b = { id: item.id, w: item.w, h: LINE, x: item.at[0] + dx * (far + item.w / 2) + (shift - 0.5) * item.w, y: item.at[1] + dy * (far + LINE / 2) - LINE / 2 };
+    b.ray = [edgeOf(b, item.at), item.at];
+    // Eine Linie quer über eine andere Taste ist erlaubt, aber nur, wenn sonst nichts frei ist
+    b.cost = ring + (dx ? 0 : 2) + (seen.some(o => o !== item && gapTo(b.ray, o.at) < o.r * 0.9) ? 60 : 0);
+    return b;
+  }));
+  return all.filter(b => b.x >= EDGE && b.y >= EDGE && b.x + b.w <= w - EDGE && b.y + b.h <= h - EDGE
+    && seen.every(o => { const [x, y] = edgeOf(b, o.at); return Math.hypot(x - o.at[0], y - o.at[1]) >= o.r; })).sort((a, b) => a.cost - b.cost);
+}
+
+// Stellt jeden Namen an seine Taste. Der Reihe nach bekommt jede den besten noch freien Platz. Bleibt für eine keiner übrig,
+// kommt sie beim nächsten Versuch zuerst dran. Von den gelungenen Anordnungen gewinnt die mit den kürzesten Wegen.
+function beside(items, seen, size) {
+  const all = items.map(item => ({ at: item.at, item, open: places(item, seen, size) }));
+  if (all.some(a => !a.open.length)) return null;
+  let best = null, least = Infinity;
+  const attempt = order => {
+    const done = [];
+    let sum = 0;
+    for (const one of order) {
+      const b = one.open.find(o => done.every(d => !clash(o, d) && !cross(o.ray, d.ray) && !cuts(o.ray, d) && !cuts(d.ray, o)));
+      if (!b) return one;
+      sum += b.cost;
+      done.push({ ...b, line: [...b.ray[0], ...short(b.ray[0], one.item)] });
+    }
+    if (sum < least) { least = sum; best = done; }
+    return null;
+  };
+  for (const order of [(a, b) => a.at[0] - b.at[0], (a, b) => b.at[0] - a.at[0], (a, b) => a.at[1] - b.at[1], (a, b) => b.at[1] - a.at[1]]) attempt([...all].sort(order));
+  let order = [...all].sort((a, b) => a.open.length - b.open.length);
+  for (let stuck = attempt(order), tries = 0; stuck && !best && tries < 24; tries++) { order = [stuck, ...order.filter(o => o !== stuck)]; stuck = attempt(order); }
+  return best;
+}
+
+// Breite eines Schilds, nach schmalen, breiten und übrigen Zeichen geschätzt. Reicht in Segoe UI und Arial für alle Namen.
+const textWidth = text => Math.ceil([...text].reduce((sum, c) => sum + (/[iljtfr,./ -]/.test(c) ? 5 : /[mwMW]/.test(c) ? 12.5 : 8.2), 18));
+// Die Tasten, die man von hier sieht, mit ihrem Ort im Bild; r ist der Platz, den ein Schild frei lassen muss
+const WIDTH = Object.fromEntries(KEYS.map((k, i) => [k.id, textWidth(`${i + 1} ${k.tag ?? k.name}`)]));
+function marks(view, size) {
+  const { eye, scale, project } = lens(view, size);
+  return KEYS.flatMap(({ id }) => {
+    const spot = seen(id, eye);
+    return spot ? [{ id, spot: spot.at, at: project(spot.at), inset: spot.inset * scale, r: (SPOTS[id].inset ? SPOTS[id].r : 3) * scale, w: WIDTH[id] }] : [];
+  });
+}
+
+// Beschriftet, was im Ausschnitt liegt: mit Namen in den Spalten, solange alle Tasten dazwischen passen, sonst direkt daneben,
+// und wo dafür kein Platz ist, mit Nummern am Rand.
+function label(items, size, zoom) {
+  if (zoom === 1) return layout(items, size);
+  const inside = edge => items.filter(({ at: [x, y] }) => x > edge && x < size.w - edge && y > FRAME && y < size.h - FRAME);
+  const { kind, w } = sizeFor(size, items.length), numbers = SIZES.filter(s => s.kind === 'number');
+  if (kind !== 'number' && inside(EDGE + w + 6).length === items.length) return layout(items, size);
+  const boxes = beside(inside(FRAME), items, size);
+  return boxes ? { kind: 'near', boxes } : layout(inside(EDGE + numbers[0].w + 6), size, numbers);
+}
+
+return { CENTER, FOV, VIEWS, PITCH, ZOOM, eyeAt, nearest, sizeFor, scaleFor, lens, seen, layout, marks, label };
+})();
+// src/lib/zoom.mjs
+const m6 = (() => {
+// Heranzoomen, Verschieben und Drehen um das, was man gerade ansieht. Läuft ohne Browser.
+const { solid, march } = m4;
+const { CENTER, ZOOM, lens } = m3;
+
+const within = zoom => Math.max(1, Math.min(ZOOM, zoom));
+
+// Neuer Blick, bei dem unter dem Bildpunkt to liegt, was vorher unter from lag
+function grab(view, size, zoom, from, to = from) {
+  const old = lens(view, size), now = within(zoom), ratio = old.zoom / now, half = [size.w / 2, size.h / 2];
+  // Was nachher in der Bildmitte steht, in den Bildpunkten von vorher
+  const middle = half.map((m, i) => from[i] + (m - to[i]) * ratio);
+  return { ...view, zoom: now, focus: old.lift(middle, old.depth(view.focus ?? CENTER)) };
+}
+
+// Der Punkt des Gehäuses in der Bildmitte. Dreht man um ihn, läuft er beim Drehen nicht aus dem Bild.
+function anchor(view, size) {
+  const { zoom, reach, eye, lift } = lens(view, size);
+  if (zoom === 1) return CENTER;
+  const at = lift([size.w / 2, size.h / 2], reach), way = at.map((v, i) => v - eye[i]), far = Math.hypot(...way), dir = way.map(v => v / far);
+  return march(solid, at.map((v, i) => v - dir[i] * 130), dir, 260)?.at ?? at;
+}
+
+// Faktor für eine Bewegung am Mausrad. Das Auseinanderziehen auf dem Touchpad meldet der Browser als Mausrad mit Strg.
+const UNIT = [1, 40, 400];
+const notch = ({ deltaY, deltaMode, ctrlKey }) => Math.exp(-Math.max(-0.3, Math.min(0.3, deltaY * UNIT[deltaMode] * (ctrlKey ? 0.01 : 0.002))));
+
+// Nächste Stufe für die Knöpfe, way ist 1 oder -1
+function step(zoom, way) {
+  const at = Math.log(zoom) / Math.log(Math.SQRT2), next = way > 0 ? Math.floor(at + 0.25) + 1 : Math.ceil(at - 0.25) - 1;
+  return within(Math.SQRT2 ** next);
+}
+
+// Blick auf dem Weg von a nach b, t läuft von 0 bis 1
+function blend(a, b, t) {
+  if (t <= 0 || t >= 1) return { ...(t <= 0 ? a : b) };
+  const mix = (x, y) => x + (y - x) * t;
+  return { ...b, yaw: mix(a.yaw, b.yaw), pitch: mix(a.pitch, b.pitch), zoom: a.zoom * (b.zoom / a.zoom) ** t, focus: a.focus.map((v, i) => mix(v, b.focus[i])) };
+}
+
+return { grab, anchor, notch, step, blend };
 })();
 // src/lib/mesh.mjs
-const m7 = (() => {
+const m8 = (() => {
 // Zieht über die Nullfläche einer Abstandsfunktion ein Netz (Surface Nets): ein Punkt je Zelle, durch die die Fläche geht.
 const { normal } = m4;
 
@@ -5239,7 +5379,7 @@ function surfaceNet(f, [low, high], step) {
 return { surfaceNet };
 })();
 // src/lib/symbols.mjs
-const m9 = (() => {
+const m10 = (() => {
 // Symbole in Menübezeichnungen stehen als {name}. Hier stehen ihre Namen zum Vorlesen,
 // gezeichnet werden sie in src/ui/icons.mjs.
 const SYMBOLS = {
@@ -5282,9 +5422,9 @@ function named(text) {
 return { SYMBOLS, parts, plain, named };
 })();
 // src/ui/icons.mjs
-const m8 = (() => {
+const m9 = (() => {
 // Eigene, vereinfachte Zeichnungen der Symbole. Klasse „f“ füllt die Fläche statt der Linie.
-const { parts, plain } = m9;
+const { parts, plain } = m10;
 
 const CAMERA = '<path class="f" fill-rule="evenodd" d="M4 7h3.2l1.6-2.4h6.4L16.8 7H20a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 7Zm8 2.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/>';
 const FILM = '<path class="f" d="M2.5 11h12.5v8H2.5zM16.5 14l5-3v8l-5-3zM6.2 5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM11.7 5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/>';
@@ -5381,13 +5521,13 @@ const spoken = text => escape(plain(text));
 return { drawn, shapes, icon, rich, spoken };
 })();
 // src/ui/model.mjs
-const m6 = (() => {
+const m7 = (() => {
 // Das sichtbare Modell: Gehäusenetz, Tasten, Räder und die Teile, an denen man die Kamera erkennt
 const { THREE } = m1;
 const { body, cup, normal, up, fromFront, fromRear, fromAbove, MOUNT, DRUMS, MAIN, SHOE } = m4;
-const { surfaceNet } = m7;
+const { surfaceNet } = m8;
 const { SPOTS, WHEEL, LEVER } = m5;
-const { shapes } = m8;
+const { shapes } = m9;
 
 const { Mesh, Group, Vector3 } = THREE;
 const Z = new Vector3(0, 0, 1);
@@ -5847,57 +5987,63 @@ return { buildModel, studio };
 })();
 // src/ui/kamera.mjs
 const m0 = (() => {
-// Seite „Tasten in 3D“: Drehen, Beschriften, Antippen. Gezeichnet wird nur, wenn sich etwas ändert.
+// Seite „Tasten in 3D“: Drehen, Zoomen, Beschriften, Antippen. Gezeichnet wird nur, wenn sich etwas ändert.
 const { THREE } = m1;
 const { KEYS } = m2;
-const { CENTER, FOV, PITCH, VIEWS, layout, lens, nearest, seen } = m3;
-const { buildModel, studio } = m6;
+const { CENTER, FOV, PITCH, VIEWS, ZOOM, label, lens, marks, nearest, seen } = m3;
+const { anchor, blend, grab, notch, step } = m6;
+const { buildModel, studio } = m7;
 
 const $ = id => document.getElementById(id);
 const stage = $('stage'), tags = $('tags'), hint = $('hint'), list = $('keys');
-const calm = window.matchMedia('(prefers-reduced-motion: reduce)'), small = window.matchMedia('(max-width: 45rem)');
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)'), small = window.matchMedia('(max-width: 45rem)'), finger = window.matchMedia('(pointer: coarse)');
 const rows = new Map([...list.querySelectorAll('[data-id]')].map(r => [r.dataset.id, r]));
 const byId = new Map(KEYS.map((k, i) => [k.id, { ...k, nr: i + 1 }]));
 
 // Schild am Modell; bei wenig Platz blendet die Gestaltung alles bis auf die Nummer aus
 const plate = key => `<span class="tag-name"><b>${key.nr}</b> ${key.tag ?? key.name}</span><small>${key.short}</small>`;
 
-const view = { yaw: VIEWS.front.yaw, pitch: VIEWS.front.pitch };
+const view = { yaw: VIEWS.front.yaw, pitch: VIEWS.front.pitch, zoom: 1, focus: CENTER };
 let size = { w: 0, h: 0 }, scene3d = null, frame = 0, glide = 0;
 let shown = [], picked = null, onlySeen = small.matches;
-let drag = null, turned = false, keyTurn = false;
+let goal = null, grip = null, swiped = false, keyTurn = false, pause = 0;
 
 // ---- Zeichnen ----
 function draw() { if (scene3d && !frame) frame = requestAnimationFrame(paint); }
 function paint() {
   frame = 0;
-  const { renderer, scene, camera } = scene3d, { eye } = lens(view, size);
-  camera.aspect = size.w / size.h;
+  const { renderer, scene, camera } = scene3d, { eye, crop } = lens(view, size);
   camera.position.set(...eye);
   camera.lookAt(...CENTER);
-  camera.updateProjectionMatrix();
+  camera.setViewOffset(size.w, size.h, ...crop);
   renderer.render(scene, camera);
 }
 
 // ---- Beschriften ----
 function hideTags() { tags.hidden = true; }
 function settle() {
-  const { eye, scale, project } = lens(view, size);
-  const items = KEYS.flatMap(k => { const spot = seen(k.id, eye); return spot ? [{ id: k.id, at: project(spot.at), inset: spot.inset * scale }] : []; });
-  shown = items.map(i => i.id);
-  const { kind, w, h, boxes } = layout(items, size), n = v => v.toFixed(1);
+  // Mit zwei Fingern trifft niemand die ganze Kamera genau
+  if (view.zoom < 1.01) view.zoom = 1;
+  const { kind, boxes } = label(marks(view, size), size, view.zoom), n = v => v.toFixed(1);
   const ends = b => { const [x1, y1, x2, y2] = b.line.map(n); return `x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"`; };
+  shown = boxes.map(b => b.id);
   tags.dataset.kind = kind;
   tags.innerHTML = `<svg>${boxes.map(b => `<line class="halo" ${ends(b)}/><line ${ends(b)}/>`).join('')}${boxes.map(b => `<circle cx="${n(b.line[2])}" cy="${n(b.line[3])}" r="3"/>`).join('')}</svg>${
-    boxes.map(b => `<span class="tag${b.left ? ' left' : ''}" data-id="${b.id}" style="width:${w}px;height:${h}px;transform:translate(${n(b.x)}px,${n(b.y)}px)">${plate(byId.get(b.id))}</span>`).join('')}`;
+    boxes.map(b => `<span class="tag${b.left ? ' left' : ''}" data-id="${b.id}" style="width:${b.w}px;height:${b.h}px;transform:translate(${n(b.x)}px,${n(b.y)}px)">${plate(byId.get(b.id))}</span>`).join('')}`;
   tags.hidden = !scene3d;
-  hint.textContent = shown.length
-    ? `Zu sehen: ${shown.length} von ${KEYS.length}. Ziehen dreht, Antippen erklärt.`
-    : 'Von hier ist keine Taste zu sehen. Ziehen dreht weiter.';
+  limitZoom(view.zoom);
   markPicked();
   filterList();
 }
-function markPicked() { tags.querySelectorAll('.tag').forEach(t => t.classList.toggle('is-picked', t.dataset.id === picked)); }
+function markPicked() {
+  tags.querySelectorAll('.tag').forEach(t => t.classList.toggle('is-picked', t.dataset.id === picked));
+  const how = !finger.matches ? 'Ziehen dreht, Scrollen zoomt, Anklicken erklärt.' : small.matches ? 'Ziehen dreht, Antippen erklärt.' : 'Ziehen dreht, zwei Finger zoomen, Antippen erklärt.';
+  hint.textContent = shown.length
+    ? `Zu sehen: ${shown.length} von ${KEYS.length}. ${shown.includes(picked) ? `Nochmal ${finger.matches ? 'antippen' : 'anklicken'} wählt ab.` : how}`
+    : `${view.zoom > 1 ? 'In diesem Ausschnitt' : 'Von hier'} ist keine Taste zu sehen. Ziehen dreht weiter.`;
+}
+// Beschriftet wird erst, wenn niemand mehr dreht oder zoomt
+function rest() { if (!held.size && !glide && !keyTurn && !pause) settle(); }
 
 // ---- Liste ----
 function filterList() {
@@ -5923,7 +6069,7 @@ function pick(id) {
   picked = id;
   for (const [key, row] of rows) row.open = key === id;
   if (id) tint(id, true);
-  if (id && !shown.includes(id)) turnTo(VIEWS[byId.get(id).side]);
+  if (id && !shown.includes(id)) bring(id);
   else { markPicked(); filterList(); draw(); }
   if (id) rows.get(id).scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
 }
@@ -5938,9 +6084,21 @@ $('filter').addEventListener('click', e => {
   if (which) { onlySeen = which === 'seen'; filterList(); }
 });
 
+// Holt eine Taste ins Bild. Ist sie vergrößert nur aus dem Ausschnitt gerutscht, genügt Verschieben, sonst dreht sich die Kamera.
+function bring(id) {
+  const spot = v => seen(id, lens(v, size).eye)?.at, side = VIEWS[byId.get(id).side], here = view.zoom > 1 && spot(view);
+  turnTo(here ? { ...view, focus: here } : { ...side, zoom: view.zoom, focus: spot(side) });
+}
+
 // ---- Drehen ----
+const same = (a, b) => Math.abs(nearest(a.yaw, b.yaw) - a.yaw) < 1e-6 && Math.abs(a.pitch - b.pitch) < 1e-6;
 const pressView = name => document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === name)));
-function stopGlide() { const was = glide !== 0; cancelAnimationFrame(glide); glide = 0; return was; }
+function stopGlide() {
+  if (!glide) return;
+  cancelAnimationFrame(glide);
+  glide = 0;
+  if (!same(view, goal)) pressView(null);
+}
 function turnBy(yaw, pitch) {
   view.yaw = yaw;
   view.pitch = Math.max(PITCH[0], Math.min(PITCH[1], pitch));
@@ -5948,66 +6106,129 @@ function turnBy(yaw, pitch) {
   hideTags();
   draw();
 }
-function turnTo(goal) {
+function turnTo({ yaw, pitch, zoom = 1, focus = CENTER }) {
   stopGlide();
-  const from = { ...view }, yaw = nearest(from.yaw, goal.yaw), start = performance.now(), ms = calm.matches || !scene3d ? 0 : 450;
-  pressView(Object.keys(VIEWS).find(name => VIEWS[name] === goal));
+  const from = { ...view }, start = performance.now(), ms = calm.matches || !scene3d ? 0 : 450;
+  goal = { yaw: nearest(from.yaw, yaw), pitch, zoom, focus };
+  pressView(Object.keys(VIEWS).find(name => same(VIEWS[name], goal)));
+  limitZoom(zoom);
   hideTags();
-  (function step(now) {
-    const t = ms ? Math.max(0, Math.min(1, (now - start) / ms)) : 1, e = 1 - (1 - t) ** 3;
-    view.yaw = from.yaw + (yaw - from.yaw) * e;
-    view.pitch = from.pitch + (goal.pitch - from.pitch) * e;
+  (function move(now) {
+    const t = ms ? Math.max(0, Math.min(1, (now - start) / ms)) : 1;
+    Object.assign(view, blend(from, goal, 1 - (1 - t) ** 3));
     draw();
-    glide = t < 1 ? requestAnimationFrame(step) : 0;
-    if (!glide) settle();
+    glide = t < 1 ? requestAnimationFrame(move) : 0;
+    if (!glide) rest();
   })(start);
 }
 $('views').addEventListener('click', e => { const name = e.target.closest('button')?.dataset.view; if (name) turnTo(VIEWS[name]); });
 
+// Ein Zeiger dreht, zwei Finger zoomen und verschieben. held merkt sich, wo sie gerade sind, grip, wie es beim Zufassen war.
+const held = new Map();
+const points = () => { const box = stage.getBoundingClientRect(); return [...held.values()].map(([x, y]) => [x - box.left, y - box.top]); };
+const middle = p => [0, 1].map(i => p.reduce((sum, q) => sum + q[i], 0) / p.length);
+const spread = ([a, b]) => Math.max(30, Math.hypot(a[0] - b[0], a[1] - b[1]));
+function take() {
+  const p = points();
+  grip = p.length ? { at: middle(p), wide: p.length === 2 ? spread(p) : 0, turning: false, view: { ...view } } : null;
+}
 stage.addEventListener('pointerdown', e => {
-  if (!e.isPrimary || e.button !== 0) return;
-  turned = false;
-  drag = { pointer: e.pointerId, x: e.clientX, y: e.clientY, moved: stopGlide(), ...view };
+  if (e.button !== 0) return;
+  if (e.isPrimary) { held.clear(); swiped = false; }
+  if (held.size === 2) return;
+  stopGlide();
+  held.set(e.pointerId, [e.clientX, e.clientY]);
+  take();
+  if (held.size < 2) return;
+  swiped = true;
+  for (const id of held.keys()) stage.setPointerCapture(id);
 });
 stage.addEventListener('pointermove', e => {
-  if (drag?.pointer !== e.pointerId) return;
+  if (!held.has(e.pointerId)) return;
   if (!e.buttons) return drop(e);
-  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-  if (!turned) {
+  held.set(e.pointerId, [e.clientX, e.clientY]);
+  const p = points(), at = middle(p);
+  if (p.length === 2) {
+    Object.assign(view, grab(grip.view, size, (grip.view.zoom * spread(p)) / grip.wide, grip.at, at));
+    hideTags();
+    return draw();
+  }
+  const dx = at[0] - grip.at[0], dy = at[1] - grip.at[1];
+  if (!grip.turning) {
     // Ein kurzes Verwackeln beim Antippen soll noch nichts drehen
     if (Math.hypot(dx, dy) < 6) return;
-    turned = drag.moved = true;
+    grip.turning = swiped = true;
+    view.focus = anchor(view, size);
     stage.setPointerCapture(e.pointerId);
     stage.classList.add('is-turning');
   }
   const speed = Math.PI / Math.min(size.w, 560);
-  turnBy(drag.yaw - dx * speed, drag.pitch + dy * speed);
+  turnBy(grip.view.yaw - dx * speed, grip.view.pitch + dy * speed);
 });
 function drop(e) {
-  if (drag?.pointer !== e.pointerId) return;
-  const { moved } = drag;
-  drag = null;
+  if (!held.delete(e.pointerId)) return;
   stage.classList.remove('is-turning');
-  if (moved) settle();
+  take();
+  if (tags.hidden) rest();
 }
 for (const type of ['pointerup', 'pointercancel']) stage.addEventListener(type, drop);
+// Ohne das hält Chrome schnelles Wischen für angestoßenes Scrollen und verschluckt den nächsten Tipp, auch den auf einen Knopf
+stage.addEventListener('touchmove', e => { if (swiped) e.preventDefault(); }, { passive: false });
 // Ein Finger gehört zuerst dem Bild darunter. Übernimmt ihn die Fläche, meldet das Bild den Verlust, losgelassen ist er damit nicht.
 stage.addEventListener('lostpointercapture', e => { if (e.target === stage) drop(e); });
 
-const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
+// ---- Zoomen ----
+function limitZoom(zoom) { for (const [way, end] of [['in', ZOOM], ['out', 1]]) $('zoom').querySelector(`[data-zoom="${way}"]`).setAttribute('aria-disabled', String(zoom === end)); }
+function zoomAt(e, by) {
+  const box = stage.getBoundingClientRect(), next = grab(view, size, view.zoom * by, [e.clientX - box.left, e.clientY - box.top]);
+  if (next.zoom === view.zoom) return;
+  stopGlide();
+  Object.assign(view, next, { yaw: view.yaw, pitch: view.pitch });
+  hideTags();
+  draw();
+  clearTimeout(pause);
+  pause = setTimeout(() => { pause = 0; rest(); }, 180);
+}
+// Ist die ganze Kamera zu sehen, scrollt das Mausrad nach unten weiter die Seite. Eine Bewegung bleibt bei dem, womit sie angefangen hat.
+let rolled = -Infinity, zooming = false;
+stage.addEventListener('wheel', e => {
+  const by = notch(e);
+  if (by === 1) return;
+  if (e.timeStamp - rolled > 250) zooming = view.zoom > 1 || by > 1;
+  rolled = e.timeStamp;
+  if (!zooming && !e.ctrlKey) return;
+  e.preventDefault();
+  zoomAt(e, by);
+}, { passive: false });
+// Safari auf dem Mac meldet das Auseinanderziehen auf dem Touchpad als eigene Geste, auf dem iPhone zusätzlich zu den Fingern
+let pulled = 1;
+stage.addEventListener('gesturestart', e => { e.preventDefault(); pulled = 1; });
+stage.addEventListener('gesturechange', e => { e.preventDefault(); if (!held.size) zoomAt(e, e.scale / pulled); pulled = e.scale; });
+// Knöpfe und Tastatur: auf die ausgewählte Taste zu, wenn sie im Bild ist, sonst auf die Bildmitte
+function zoomStep(way) {
+  const from = glide ? goal : view, zoom = step(from.zoom, way), { eye, project } = lens(from, size), spot = picked && seen(picked, eye);
+  if (zoom === from.zoom) return;
+  const [x, y] = spot ? project(spot.at) : [-1, -1];
+  turnTo(grab(from, size, zoom, x > 0 && x < size.w && y > 0 && y < size.h ? [x, y] : [size.w / 2, size.h / 2]));
+}
+$('zoom').addEventListener('click', e => { const way = e.target.closest('button')?.dataset.zoom; if (way) zoomStep(way === 'in' ? 1 : -1); });
+
+const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }, SIGNS = { '+': 1, '=': 1, '-': -1 };
 stage.addEventListener('keydown', e => {
   const way = ARROWS[e.key];
-  if (!way || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!way && !SIGNS[e.key] || e.ctrlKey || e.metaKey || e.altKey) return;
   e.preventDefault();
+  if (!way) return zoomStep(SIGNS[e.key]);
   stopGlide();
+  if (!keyTurn) view.focus = anchor(view, size);
   keyTurn = true;
   turnBy(view.yaw - way[0] * 0.14, view.pitch + way[1] * 0.14);
 });
-const keyDone = () => { if (keyTurn) { keyTurn = false; settle(); } };
+const keyDone = () => { if (keyTurn) { keyTurn = false; rest(); } };
 stage.addEventListener('keyup', keyDone);
 stage.addEventListener('blur', keyDone);
 
-// ---- Antippen: Schild, sonst die Taste am Modell, sonst die nächste in Fingerbreite ----
+// ---- Antippen wählt aus, noch einmal wählt wieder ab: Schild, sonst die Taste am Modell, sonst die nächste in Fingerbreite ----
 function keyAt(e) {
   const box = stage.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
   const { camera, model } = scene3d, ray = new THREE.Raycaster();
@@ -6020,9 +6241,9 @@ function keyAt(e) {
   return near && near[0] < 22 ? near[1] : null;
 }
 stage.addEventListener('click', e => {
-  if (turned || !scene3d) return;
+  if (swiped || !scene3d) return;
   const id = e.target.closest('[data-id]')?.dataset.id ?? keyAt(e);
-  if (id) pick(id);
+  if (id) pick(id === picked ? null : id);
 });
 
 // ---- Start: erst die Seite zeigen, dann das Modell aufbauen ----
@@ -6030,7 +6251,7 @@ function measure() {
   size = { w: stage.clientWidth, h: stage.clientHeight };
   if (!size.w || !size.h) return;
   scene3d?.renderer.setSize(size.w, size.h, false);
-  if (!drag && !glide && !keyTurn) settle();
+  rest();
   draw();
 }
 function start() {
