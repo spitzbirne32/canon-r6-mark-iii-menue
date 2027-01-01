@@ -2,7 +2,7 @@
 // Rückgabe: [{ control, text, at }]
 //   control  'switch' | 'mode' | 'menu' | 'dial2' | 'main' | 'dial1' | 'set' | 'info' | 'quick' | 'color' | 'here'
 //   text     Anweisung auf Deutsch, Menünamen in der gewählten Menüsprache (können Symbole wie {still} enthalten)
-//   at       { path, open }: Bildschirm nach dem Schritt, also jump(path) und bei open zusätzlich open()
+//   at       { path, open }: Bildschirm nach dem Schritt, also jump(path) und bei open zusätzlich enter()
 import { named } from './symbols.mjs';
 
 const quote = name => `„${named(name)}“`;
@@ -22,7 +22,8 @@ export function route(tabs, menu, path, currentMode, lang = 'de') {
     steps.push({ control, text, at: { path: here, open } });
   };
   const enter = node => {
-    if (node.enter !== 'info') add('set', 'SET drücken', {}, true);
+    // Bei den Cases wählt SET nur aus
+    if (node.enter !== 'info') add('set', 'SET drücken', {}, node.enter !== 'color');
     if (node.enter) add(node.enter, KEY[node.enter](node[lang]), {}, true);
   };
 
@@ -37,7 +38,12 @@ export function route(tabs, menu, path, currentMode, lang = 'de') {
   add('dial1', `Schnellwahlrad 1 drehen bis ${quote(node[lang])}${only ? '' : `, ${row + 1}. Zeile`}`, { row });
   sub.forEach((id, depth) => {
     if (!opened) enter(node);
-    const index = node.children.findIndex(c => c.id === id), change = { sub: sub.slice(0, depth + 1) };
+    const index = node.children.findIndex(c => c.id === id), change = { sub: sub.slice(0, depth + 1), option: undefined };
+    const { needs } = node.children[index], from = needs && node.children.find(c => c.via === 'direct' && c.options.some(o => o.de === needs));
+    if (from) {
+      const first = from.options.findIndex(o => o.de === needs);
+      add('here', `${quote(from.options[first][lang])} auswählen`, { sub: [...sub.slice(0, depth), from.id], option: first });
+    }
     node = node.children[index];
     opened = Boolean(node.via);
     if (node.via === 'direct') add('here', `${quote(node[lang])} auf diesem Bildschirm einstellen`, change);

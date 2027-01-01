@@ -15,8 +15,17 @@ function load(storage) {
     return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
   } catch { return {}; }
 }
-function save({ storage, values }) {
-  try { storage?.setItem(KEY, JSON.stringify(values)); } catch { /* ohne Speicher gelten die Werte bis zum Schließen */ }
+// apart: Speichern geht nicht, dann gelten die Werte bis zum Schließen nur in diesem Fenster
+function save(s) {
+  try { s.storage.setItem(KEY, JSON.stringify(s.values)); s.apart = false; } catch { s.apart = true; }
+}
+
+// Übernimmt, was ein zweites Fenster inzwischen gespeichert hat; true, wenn sich dadurch etwas ändert
+export function refresh(s) {
+  if (s.apart) return false;
+  const before = JSON.stringify(s.values);
+  s.values = load(s.storage);
+  return JSON.stringify(s.values) !== before;
 }
 
 const pages = s => s.menu[s.mode][s.tab];
@@ -47,6 +56,7 @@ export function getValue(s, node) {
 
 const snap = (node, v) => clamp(+(Math.round((v - node.min) / node.step) * node.step + node.min).toFixed(4), node.min, node.max);
 export function setValue(s, node, value) {
+  refresh(s);
   if (node.type === 'choice') s.values[node.id] = node.options[value].de;
   if (node.type === 'multi') s.values[node.id] = [...value].sort((a, b) => a - b).map(i => node.options[i].de);
   if (node.type === 'range') s.values[node.id] = snap(node, value);
@@ -65,6 +75,26 @@ export const isChanged = (s, node) => JSON.stringify(getValue(s, node)) !== JSON
 export function resetAll(s) {
   s.values = {};
   try { s.storage?.removeItem(KEY); } catch { /* siehe save */ }
+}
+
+// Nimmt das Zurücksetzen zurück. Was seitdem eingestellt wurde, bleibt.
+export function restore(s, values) {
+  refresh(s);
+  s.values = { ...values, ...s.values };
+  save(s);
+}
+
+// Von den Karten Case Auto und Case Manuell gilt immer eine, ab Werk die erste. Auf Seiten ohne Cases undefined.
+const CASE = 'af.case';
+export function activeCase(s) {
+  const cases = currentPage(s).items.filter(n => n.cases);
+  return cases.find(n => n.de === s.values[CASE]) ?? cases[0];
+}
+function chooseCase(s, node) {
+  refresh(s);
+  delete s.values[CASE];
+  if (node !== activeCase(s)) s.values[CASE] = node.de;
+  save(s);
 }
 
 export function setMode(s, mode) {
@@ -97,12 +127,19 @@ export function move(s, dir) {
 
 const startCursor = (s, node) => (node.type === 'choice' || node.type === 'range' ? getValue(s, node) : 0);
 
-// SET: markierten Punkt öffnen oder die Eingabe der offenen Ansicht übernehmen
+// Öffnet den markierten Punkt, gleich mit welcher Taste die Kamera das tut
+export function enter(s) {
+  const { items, cursor } = screen(s);
+  s.stack.push(items[cursor].id);
+  s.cursor = startCursor(s, items[cursor]);
+}
+
+// SET: markierten Punkt öffnen, einen Case auswählen oder die Eingabe der offenen Ansicht übernehmen
 export function open(s) {
   const { node, items, cursor } = screen(s);
   if (!node || node.type === 'menu') {
-    s.stack.push(items[cursor].id);
-    s.cursor = startCursor(s, items[cursor]);
+    if (items[cursor].cases) chooseCase(s, items[cursor]);
+    else enter(s);
   } else if (node.type === 'multi') {
     const on = getValue(s, node);
     setValue(s, node, on.includes(cursor) ? on.filter(i => i !== cursor) : [...on, cursor]);
@@ -138,24 +175,27 @@ export function pathOf(s) {
 }
 
 // Unterpunkt der offenen Ansicht öffnen, den die Kamera nur über INFO oder Q zeigt
+// Ein Wert mit via 'direct' steht auf dem Bildschirm des Punkts darüber, also gelten dessen Tasten
 function openVia(s, via) {
-  const { node, items } = screen(s);
-  const index = node?.type === 'menu' ? items.findIndex(n => n.via === via) : -1;
+  const open = openNodes(s), direct = open.at(-1)?.via === 'direct', node = open.at(direct ? -2 : -1);
+  const index = node?.type === 'menu' ? node.children.findIndex(n => n.via === via) : -1;
   if (index < 0) return false;
+  if (direct) back(s);
   s.cursor = index;
-  open(s);
+  enter(s);
   return true;
 }
 function openWith(s, key) {
   const { node, items, cursor } = screen(s);
   if ((node && node.type !== 'menu') || items[cursor]?.enter !== key) return false;
-  open(s);
+  enter(s);
   return true;
 }
 
 // INFO, Q und Farbmodus-Taste; false, wenn die Taste an dieser Stelle nichts öffnet
 export const pressInfo = s => openWith(s, 'info') || openVia(s, 'info');
-export const pressColor = s => openWith(s, 'color');
+// Aus den Parametern eines Cases führt die Farbmodus-Taste auch wieder zurück
+export const pressColor = s => (screen(s).node?.cases ? back(s) : openWith(s, 'color'));
 export function pressQuick(s) {
   if (s.stack.length) return openVia(s, 'quick');
   move(s, 'tab+');

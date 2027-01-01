@@ -1,7 +1,7 @@
 // Zeichnet den Kamerabildschirm: Menüseite, Untermenü, Auswahl, Regler, Vorgang oder Anzeige.
 // data-focus trägt der Knopf, den Enter an der Tastatur auslösen soll: die markierte Zeile, sonst SET.
 import { TABS, MENU } from '../data/index.mjs';
-import { currentPage, screen, getValue } from '../lib/menu.mjs';
+import { activeCase, currentPage, screen, getValue } from '../lib/menu.mjs';
 import { valueText, formatNumber } from '../lib/values.mjs';
 import { plain } from '../lib/symbols.mjs';
 import { icon, rich, spoken } from './icons.mjs';
@@ -19,11 +19,11 @@ function rows(s, view, lang) {
   const value = node && node.type !== 'menu' ? getValue(s, node) : undefined;
   return items.map((item, i) => {
     const active = i === cursor;
-    const on = Array.isArray(value) ? value.includes(i) : value === i;
+    const on = item.cases ? item === activeCase(s) : Array.isArray(value) ? value.includes(i) : value === i;
     const right = value === undefined ? valueText(s, item, lang) : '';
     const box = Array.isArray(value) ? `<span class="box${on ? ' box-on' : ''}">${on ? icon('check') : ''}</span>` : '';
-    const state = value === undefined ? '' : `aria-pressed="${on}"`;
-    return `<li><button type="button" class="row${active ? ' row-active' : ''}${value !== undefined && on ? ' row-on' : ''}${item.only ? ' row-only' : ''}" data-row="${i}" tabindex="${active ? 0 : -1}" ${active ? 'aria-current="true" data-focus' : ''} ${state}
+    const state = value === undefined && !item.cases ? '' : `aria-pressed="${on}"`;
+    return `<li><button type="button" class="row${active ? ' row-active' : ''}${on ? ' row-on' : ''}${item.only ? ' row-only' : ''}" data-row="${i}" tabindex="${active ? 0 : -1}" ${active ? 'aria-current="true" data-focus' : ''} ${state}
       aria-label="${spoken(item[lang])}${right ? `: ${spoken(right)}` : ''}">${box}<span class="row-name">${rich(item[lang])}</span>${right ? `<span class="row-value${plain(right).length > 20 ? ' long' : ''}">${rich(right)}</span>` : ''}</button></li>`;
   }).join('');
 }
@@ -49,9 +49,10 @@ export function drawScreen(lcd, s, lang) {
   const place = `${s.mode}/${s.tab}/${s.page}/${s.stack.join('/')}`;
   const scroll = lcd.dataset.place === place && list ? list.scrollTop : 0;
   const head = node ? `<p class="lcd-title">${rich(node[lang])}</p>` : menuHead(s, lang);
+  // Zu den Parametern eines Cases und zurück führt dieselbe Taste
   const foot = node
-    ? `<button type="button" data-press="menu"><b>MENU</b>${icon('back')}</button>${node.type === 'menu' ? '' : `<button type="button" data-press="set" ${set}><b>SET</b>${node.type === 'multi' ? icon('check') : 'OK'}</button>`}`
-    : `<button type="button" data-press="info"><b>INFO</b>Hilfe</button><button type="button" data-press="set"><b>SET</b>OK</button>`;
+    ? `${node.cases ? `<button type="button" data-press="color"><b>COLOR</b>${icon('back')}</button>` : `<button type="button" data-press="menu"><b>MENU</b>${icon('back')}</button>`}${node.type === 'menu' ? '' : `<button type="button" data-press="set" ${set}><b>SET</b>${node.type === 'multi' ? icon('check') : 'OK'}</button>`}`
+    : `${view.items[view.cursor].cases ? '<button type="button" data-press="color"><b>COLOR</b>Parameter</button>' : '<button type="button" data-press="info"><b>INFO</b>Hilfe</button>'}<button type="button" data-press="set"><b>SET</b>OK</button>`;
   lcd.innerHTML = `${head}<div class="lcd-body">${body(s, view, lang)}</div><div class="lcd-foot">${foot}</div>`;
   lcd.dataset.place = place;
   lcd.dataset.tab = TABS[s.tab].id;

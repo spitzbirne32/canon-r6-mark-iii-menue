@@ -1422,7 +1422,9 @@ const m2 = (() => {
 // Zugang:      Unterpunkte öffnet normalerweise SET. Ausnahmen:
 //   via 'direct'          steht ohne weiteren Schritt auf dem Bildschirm des übergeordneten Punkts
 //   via 'info' | 'quick'  wird dort mit der INFO- bzw. Q-Taste erreicht
+//   needs 'Aktivieren'    diese Taste wirkt erst, wenn dort dieser Wert markiert ist
 //   enter 'info'|'color'  der Punkt selbst öffnet sich mit INFO bzw. der Farbmodus-Taste statt mit SET
+//   cases: true           SET wählt die Karte nur aus, von den Geschwistern gilt immer eine
 // Wert in der Menüzeile (siehe lib/values.mjs):
 //   main: true   Schalter im Untermenü, dessen Wert die Zeile des Untermenüs zeigt
 //   dash: true   Zeile zeigt nur - (unverändert) oder * (geändert)
@@ -1721,14 +1723,16 @@ const preShooting = choice('Voraufnahme', disable, 'Speichert bei schnellen Seri
 
 const intervalTimer = menu('Intervall-Timer', [
   choice('Intervall-Timer', disable, 'Schaltet den Timer ein.', { via: 'direct' }),
-  info('Intervall', 'Abstand zwischen den Aufnahmen, von 00:00:01 bis 99:59:59. Standard ist 00:00:10.', { value: '00:00:10', via: 'info' }),
-  info('Anzahl Aufn.', 'Anzahl der Aufnahmen, 1 bis 9999 oder unbegrenzt (Standard).', { value: 'Unbegrenzt', via: 'info' }),
-], 'Löst in festen Abständen automatisch aus. Die Werte öffnet INFO.', { man: '4_0470', tags: 'zeitraffer foto, timelapse, intervallaufnahme, astro' });
+  menu('~Interv./Aufn. einst.|Adjust interval/shots', [
+    info('Intervall', 'Abstand zwischen den Aufnahmen, von 00:00:01 bis 99:59:59. Standard ist 00:00:10.', { value: '00:00:10', id: 'shooting.intervall-timer.intervall' }),
+    info('Anzahl Aufn.', 'Anzahl der Aufnahmen, 1 bis 9999 oder unbegrenzt (Standard).', { value: 'Unbegrenzt', id: 'shooting.intervall-timer.anzahl-aufn' }),
+  ], 'Mit INFO erreichbar: Abstand und Anzahl der Aufnahmen, beides auf einem Bildschirm.', { via: 'info', needs: 'Aktivieren' }),
+], 'Löst in festen Abständen automatisch aus. Abstand und Anzahl öffnet INFO, sobald „Aktivieren“ ausgewählt ist.', { man: '4_0470', tags: 'zeitraffer foto, timelapse, intervallaufnahme, astro' });
 
 const bulbTimer = menu('Langzeitb.-Timer', [
   choice('Langzeitb.-Timer', disable, 'Schaltet den Timer ein.', { via: 'direct' }),
-  info('Belicht.zeit', 'Gewünschte Belichtungsdauer in Stunden, Minuten und Sekunden.', { value: '00:00:01', via: 'info' }),
-], 'Stellt die Dauer einer Langzeitbelichtung vorher ein, ohne den Auslöser zu halten.', { man: '4_0480', note: 'Nur im Modus B (Bulb), sonst abgeblendet.', tags: 'bulb, langzeitbelichtung, nachtaufnahme, astro' });
+  info('Belicht.zeit', 'Gewünschte Belichtungsdauer in Stunden, Minuten und Sekunden.', { value: '00:00:01', via: 'info', needs: 'Aktivieren' }),
+], 'Stellt die Dauer einer Langzeitbelichtung vorher ein, ohne den Auslöser zu halten. Die Zeit öffnet INFO, sobald „Aktivieren“ ausgewählt ist.', { man: '4_0480', note: 'Nur im Modus B (Bulb), sonst abgeblendet.', tags: 'bulb, langzeitbelichtung, nachtaufnahme, astro' });
 
 const silentShutter = choice('Funktion Leiser Auslöser', onOff, 'Schaltet Auslösegeräusch, Piepton, Blitz und AF-Hilfslicht gemeinsam ab.', { man: '4_0490', note: 'Nutzt den elektronischen Verschluss; schnelle Bewegungen können verzerrt erscheinen.', tags: 'lautlos, geräuschlos, leise, stumm, silent' });
 const shutterMode = choice('Auslöser-Modus', 'Mechanisch ; *Elek.1.Verschl. = Kann Verwacklungen durch Erschütterung mindern, erlaubt eine kürzere Blitzsynchronzeit. ; Elektronisch{es} = Leiser und erschütterungsärmer, erlaubt die kürzesten Zeiten. Bewegungen können sich verzerren.', 'Wie der Verschluss arbeitet.', { man: '4_0500', tags: 'mechanischer verschluss, elektronischer verschluss, efcs, verschluss, rolling shutter, lautlos' });
@@ -1794,7 +1798,7 @@ const quickEdit = (name, mode) => menu(name, [
 
 const displayRate = menu('{display-slash-finder} Display-Bildr. einst.', [
   choice('{display-slash-finder} Display-Bildr. einst.', '*Stromsparend ; Flüssig = Höhere Bildrate, höherer Verbrauch.', 'Sparsame oder hohe Bildrate.', { via: 'direct' }),
-  choice('Geringere Bildrate verm.', '*~Nein|No ; ~Ja|Yes', 'Mit INFO umschaltbar: hält die Bildrate auch bei wenig Licht hoch.', { via: 'info', note: 'Dazu erst „Flüssig“ wählen. Kostet Akku und kann bei wenig Licht das Anzeigebild abdunkeln sowie Autofokus, Belichtungsmessung und Motiverkennung verschlechtern.' }),
+  choice('Geringere Bildrate verm.', '*~Nein|No ; ~Ja|Yes', 'Mit INFO umschaltbar: hält die Bildrate auch bei wenig Licht hoch.', { via: 'info', needs: 'Flüssig', note: 'Dazu erst „Flüssig“ wählen. Kostet Akku und kann bei wenig Licht das Anzeigebild abdunkeln sowie Autofokus, Belichtungsmessung und Motiverkennung verschlechtern.' }),
 ], 'Bildrate von Bildschirm und Sucher beim Fotografieren.', { man: '4_0690', tags: '120 fps sucher, sucher bildrate, flüssige anzeige, akku sparen' });
 const vfFormat = choice('Sucher-Anz.format', '*Anzeige 1 ; Anzeige 2', 'Wählt eine von zwei Anordnungen für Bild und Angaben im Sucher.', { man: '4_0700', tags: 'brille, sucher kleiner, sucheranzeige', quiet: true });
 const mirror = choice('Display spiegeln', '*Ein ; Aus', 'Spiegelt das Bild, wenn der Bildschirm nach vorn gedreht ist.', { man: '4_0710', tags: 'selfie, vlog, spiegelverkehrt' });
@@ -1947,7 +1951,7 @@ const movieServo = menu('Movie-Servo-AF', [
   choice('Motiverkennung AF', '*Erkenn. Prio. = Bevorzugt erkannte Motive, fokussiert sonst auf den AF-Bereich. ; Nur Erkenn. = Fokussiert nur, solange ein solches Motiv erkannt wird.', 'Ob weiter scharf gestellt wird, wenn das unter „Motiv z. Erkennen“ gewählte Motiv nicht erkannt wird.'),
 ], 'Kontinuierlicher Autofokus für Movies.', { man: '5_0050', tags: 'video autofokus, autofokus filmen, autofokus movie, dauerfokus, kontinuierlicher autofokus, ständig fokussieren, dauernd scharfstellen' });
 
-const subject = choice('Motiv z. Erkennen', 'Automatisch = Wählt selbst zwischen den Motivarten. ; *Personen ; Tiere = Hunde, Katzen, Vögel und Pferde, danach Menschen. ; Fahrzeuge = Sportwagen, Motorräder, Flugzeuge und Züge. ; Keine = Keine Motiverkennung.', 'Welche Motive der Autofokus erkennt und bevorzugt.', { man: '5_0060#AF-Drive_0060_4', tags: 'motiverkennung, gesichtserkennung, tierauge, tiere, vögel, hund, katze, auto, flugzeug, zug, subject detection, autos' });
+const subject = choice('Motiv z. Erkennen', 'Automatisch = Wählt selbst zwischen den Motivarten. ; *Personen ; Tiere = Hunde, Katzen, Vögel und Pferde, danach Menschen. ; Fahrzeuge = Sportwagen, Motorräder, Flugzeuge und Züge. INFO schaltet hier die Spot-Erkennung für wichtige Fahrzeugdetails ein oder aus. ; Keine = Keine Motiverkennung.', 'Welche Motive der Autofokus erkennt und bevorzugt.', { man: '5_0060#AF-Drive_0060_4', tags: 'motiverkennung, gesichtserkennung, tierauge, tiere, vögel, hund, katze, auto, flugzeug, zug, subject detection, autos, spoterkennung' });
 const eye = choice('Augenerkennung', 'Deaktiv. ; *Auto = Kamera wählt das Auge selbst. ; Rechtes Auge ; Linkes Auge', 'Stellt auf die Augen von Menschen oder Tieren scharf.', { man: '5_0060#AF-Drive_0060_5', tags: 'augen af, augen-af, augenautofokus, augenfokus, eye af, eye detection, porträt' });
 const people = menu('Pers.-Priorität registrieren', [
   choice('Pers.-Priorität registrieren', 'Aktivieren ; *Deaktiv.', 'Bevorzugt registrierte Personen beim Fokussieren.'),
@@ -2547,7 +2551,7 @@ const areaControl = choice('Auswahlsteuerung AF-Bereich', '*~{area-frame}→M-Fn
 const sensitivity = range('{multi-controller-menu} Empfindlichk.-AF-Messfeldw.', [-1, 1, 0], 'Wie schnell der Joystick das AF-Feld bewegt.', { man: '9_0030#Customize_0030_1-12', tags: 'joystick, multi-controller schneller' });
 const ringUse = menu('Fokus-/Steuerungsring', [
   choice('Fokus-/Steuerungsring', '*Verwenden als Fokusring ; Verwenden als Steuerungsring', 'Fokusring oder Steuerungsring.', { via: 'direct' }),
-  choice('Fokusmodus AF, wenn als Steuerungsring verwend.', '*~Nein|No ; ~Ja|Yes', 'Mit Q umschaltbar: beschränkt den Fokussiermodus auf AF, solange der Ring als Steuerungsring dient.', { via: 'quick', note: 'Dazu erst „Verwenden als Steuerungsring“ wählen.' }),
+  choice('Fokusmodus AF, wenn als Steuerungsring verwend.', '*~Nein|No ; ~Ja|Yes', 'Mit Q umschaltbar: beschränkt den Fokussiermodus auf AF, solange der Ring als Steuerungsring dient.', { via: 'quick', needs: 'Verwenden als Steuerungsring', note: 'Dazu erst „Verwenden als Steuerungsring“ wählen.' }),
 ], 'Ob der Fokusring des Objektivs scharf stellt oder als Steuerungsring dient.', { man: '9_0030#Customize_0030_1-13', note: 'Erscheint nur bei passenden Objektiven ohne Schalter für den Fokus-/Steuerungsring.', tags: 'ring am objektiv umschalten' });
 const ringTurn = choice('Fokusring-Drehung', direction, 'Drehrichtung des Fokusrings.', { man: '9_0030#Customize_0030_1-14', tags: 'drehrichtung, umgekehrt, nikon' });
 const ringSense = choice('RF Obj. MF Fokusringempfindl.', '*Variiert mit Drehgeschwind. ; Mit Drehungsgrad verknüpft = Gleicher Drehweg ergibt immer gleiche Verlagerung, egal wie schnell gedreht wird.', 'Wie der elektronische Fokusring reagiert.', { man: '9_0030#Customize_0030_1-15', tags: 'linearer fokus, focus by wire, schärfe ziehen' });
@@ -2683,8 +2687,17 @@ function load(storage) {
     return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
   } catch { return {}; }
 }
-function save({ storage, values }) {
-  try { storage?.setItem(KEY, JSON.stringify(values)); } catch { /* ohne Speicher gelten die Werte bis zum Schließen */ }
+// apart: Speichern geht nicht, dann gelten die Werte bis zum Schließen nur in diesem Fenster
+function save(s) {
+  try { s.storage.setItem(KEY, JSON.stringify(s.values)); s.apart = false; } catch { s.apart = true; }
+}
+
+// Übernimmt, was ein zweites Fenster inzwischen gespeichert hat; true, wenn sich dadurch etwas ändert
+function refresh(s) {
+  if (s.apart) return false;
+  const before = JSON.stringify(s.values);
+  s.values = load(s.storage);
+  return JSON.stringify(s.values) !== before;
 }
 
 const pages = s => s.menu[s.mode][s.tab];
@@ -2715,6 +2728,7 @@ function getValue(s, node) {
 
 const snap = (node, v) => clamp(+(Math.round((v - node.min) / node.step) * node.step + node.min).toFixed(4), node.min, node.max);
 function setValue(s, node, value) {
+  refresh(s);
   if (node.type === 'choice') s.values[node.id] = node.options[value].de;
   if (node.type === 'multi') s.values[node.id] = [...value].sort((a, b) => a - b).map(i => node.options[i].de);
   if (node.type === 'range') s.values[node.id] = snap(node, value);
@@ -2733,6 +2747,26 @@ const isChanged = (s, node) => JSON.stringify(getValue(s, node)) !== JSON.string
 function resetAll(s) {
   s.values = {};
   try { s.storage?.removeItem(KEY); } catch { /* siehe save */ }
+}
+
+// Nimmt das Zurücksetzen zurück. Was seitdem eingestellt wurde, bleibt.
+function restore(s, values) {
+  refresh(s);
+  s.values = { ...values, ...s.values };
+  save(s);
+}
+
+// Von den Karten Case Auto und Case Manuell gilt immer eine, ab Werk die erste. Auf Seiten ohne Cases undefined.
+const CASE = 'af.case';
+function activeCase(s) {
+  const cases = currentPage(s).items.filter(n => n.cases);
+  return cases.find(n => n.de === s.values[CASE]) ?? cases[0];
+}
+function chooseCase(s, node) {
+  refresh(s);
+  delete s.values[CASE];
+  if (node !== activeCase(s)) s.values[CASE] = node.de;
+  save(s);
 }
 
 function setMode(s, mode) {
@@ -2765,12 +2799,19 @@ function move(s, dir) {
 
 const startCursor = (s, node) => (node.type === 'choice' || node.type === 'range' ? getValue(s, node) : 0);
 
-// SET: markierten Punkt öffnen oder die Eingabe der offenen Ansicht übernehmen
+// Öffnet den markierten Punkt, gleich mit welcher Taste die Kamera das tut
+function enter(s) {
+  const { items, cursor } = screen(s);
+  s.stack.push(items[cursor].id);
+  s.cursor = startCursor(s, items[cursor]);
+}
+
+// SET: markierten Punkt öffnen, einen Case auswählen oder die Eingabe der offenen Ansicht übernehmen
 function open(s) {
   const { node, items, cursor } = screen(s);
   if (!node || node.type === 'menu') {
-    s.stack.push(items[cursor].id);
-    s.cursor = startCursor(s, items[cursor]);
+    if (items[cursor].cases) chooseCase(s, items[cursor]);
+    else enter(s);
   } else if (node.type === 'multi') {
     const on = getValue(s, node);
     setValue(s, node, on.includes(cursor) ? on.filter(i => i !== cursor) : [...on, cursor]);
@@ -2806,31 +2847,34 @@ function pathOf(s) {
 }
 
 // Unterpunkt der offenen Ansicht öffnen, den die Kamera nur über INFO oder Q zeigt
+// Ein Wert mit via 'direct' steht auf dem Bildschirm des Punkts darüber, also gelten dessen Tasten
 function openVia(s, via) {
-  const { node, items } = screen(s);
-  const index = node?.type === 'menu' ? items.findIndex(n => n.via === via) : -1;
+  const open = openNodes(s), direct = open.at(-1)?.via === 'direct', node = open.at(direct ? -2 : -1);
+  const index = node?.type === 'menu' ? node.children.findIndex(n => n.via === via) : -1;
   if (index < 0) return false;
+  if (direct) back(s);
   s.cursor = index;
-  open(s);
+  enter(s);
   return true;
 }
 function openWith(s, key) {
   const { node, items, cursor } = screen(s);
   if ((node && node.type !== 'menu') || items[cursor]?.enter !== key) return false;
-  open(s);
+  enter(s);
   return true;
 }
 
 // INFO, Q und Farbmodus-Taste; false, wenn die Taste an dieser Stelle nichts öffnet
 const pressInfo = s => openWith(s, 'info') || openVia(s, 'info');
-const pressColor = s => openWith(s, 'color');
+// Aus den Parametern eines Cases führt die Farbmodus-Taste auch wieder zurück
+const pressColor = s => (screen(s).node?.cases ? back(s) : openWith(s, 'color'));
 function pressQuick(s) {
   if (s.stack.length) return openVia(s, 'quick');
   move(s, 'tab+');
   return true;
 }
 
-return { createState, currentPage, openNodes, screen, getValue, setValue, showValue, isChanged, resetAll, setMode, move, open, back, jump, pathOf, pressInfo, pressColor, pressQuick };
+return { createState, refresh, currentPage, openNodes, screen, getValue, setValue, showValue, isChanged, resetAll, restore, activeCase, setMode, move, enter, open, back, jump, pathOf, pressInfo, pressColor, pressQuick };
 })();
 // src/lib/symbols.mjs
 const m15 = (() => {
@@ -3094,7 +3138,7 @@ const m16 = (() => {
 // Rückgabe: [{ control, text, at }]
 //   control  'switch' | 'mode' | 'menu' | 'dial2' | 'main' | 'dial1' | 'set' | 'info' | 'quick' | 'color' | 'here'
 //   text     Anweisung auf Deutsch, Menünamen in der gewählten Menüsprache (können Symbole wie {still} enthalten)
-//   at       { path, open }: Bildschirm nach dem Schritt, also jump(path) und bei open zusätzlich open()
+//   at       { path, open }: Bildschirm nach dem Schritt, also jump(path) und bei open zusätzlich enter()
 const { named } = m15;
 
 const quote = name => `„${named(name)}“`;
@@ -3114,7 +3158,8 @@ function route(tabs, menu, path, currentMode, lang = 'de') {
     steps.push({ control, text, at: { path: here, open } });
   };
   const enter = node => {
-    if (node.enter !== 'info') add('set', 'SET drücken', {}, true);
+    // Bei den Cases wählt SET nur aus
+    if (node.enter !== 'info') add('set', 'SET drücken', {}, node.enter !== 'color');
     if (node.enter) add(node.enter, KEY[node.enter](node[lang]), {}, true);
   };
 
@@ -3129,7 +3174,12 @@ function route(tabs, menu, path, currentMode, lang = 'de') {
   add('dial1', `Schnellwahlrad 1 drehen bis ${quote(node[lang])}${only ? '' : `, ${row + 1}. Zeile`}`, { row });
   sub.forEach((id, depth) => {
     if (!opened) enter(node);
-    const index = node.children.findIndex(c => c.id === id), change = { sub: sub.slice(0, depth + 1) };
+    const index = node.children.findIndex(c => c.id === id), change = { sub: sub.slice(0, depth + 1), option: undefined };
+    const { needs } = node.children[index], from = needs && node.children.find(c => c.via === 'direct' && c.options.some(o => o.de === needs));
+    if (from) {
+      const first = from.options.findIndex(o => o.de === needs);
+      add('here', `${quote(from.options[first][lang])} auswählen`, { sub: [...sub.slice(0, depth), from.id], option: first });
+    }
     node = node.children[index];
     opened = Boolean(node.via);
     if (node.via === 'direct') add('here', `${quote(node[lang])} auf diesem Bildschirm einstellen`, change);
@@ -3325,7 +3375,7 @@ const m19 = (() => {
 // Zeichnet den Kamerabildschirm: Menüseite, Untermenü, Auswahl, Regler, Vorgang oder Anzeige.
 // data-focus trägt der Knopf, den Enter an der Tastatur auslösen soll: die markierte Zeile, sonst SET.
 const { TABS, MENU } = m1;
-const { currentPage, screen, getValue } = m13;
+const { activeCase, currentPage, screen, getValue } = m13;
 const { valueText, formatNumber } = m20;
 const { plain } = m15;
 const { icon, rich, spoken } = m18;
@@ -3343,11 +3393,11 @@ function rows(s, view, lang) {
   const value = node && node.type !== 'menu' ? getValue(s, node) : undefined;
   return items.map((item, i) => {
     const active = i === cursor;
-    const on = Array.isArray(value) ? value.includes(i) : value === i;
+    const on = item.cases ? item === activeCase(s) : Array.isArray(value) ? value.includes(i) : value === i;
     const right = value === undefined ? valueText(s, item, lang) : '';
     const box = Array.isArray(value) ? `<span class="box${on ? ' box-on' : ''}">${on ? icon('check') : ''}</span>` : '';
-    const state = value === undefined ? '' : `aria-pressed="${on}"`;
-    return `<li><button type="button" class="row${active ? ' row-active' : ''}${value !== undefined && on ? ' row-on' : ''}${item.only ? ' row-only' : ''}" data-row="${i}" tabindex="${active ? 0 : -1}" ${active ? 'aria-current="true" data-focus' : ''} ${state}
+    const state = value === undefined && !item.cases ? '' : `aria-pressed="${on}"`;
+    return `<li><button type="button" class="row${active ? ' row-active' : ''}${on ? ' row-on' : ''}${item.only ? ' row-only' : ''}" data-row="${i}" tabindex="${active ? 0 : -1}" ${active ? 'aria-current="true" data-focus' : ''} ${state}
       aria-label="${spoken(item[lang])}${right ? `: ${spoken(right)}` : ''}">${box}<span class="row-name">${rich(item[lang])}</span>${right ? `<span class="row-value${plain(right).length > 20 ? ' long' : ''}">${rich(right)}</span>` : ''}</button></li>`;
   }).join('');
 }
@@ -3373,9 +3423,10 @@ function drawScreen(lcd, s, lang) {
   const place = `${s.mode}/${s.tab}/${s.page}/${s.stack.join('/')}`;
   const scroll = lcd.dataset.place === place && list ? list.scrollTop : 0;
   const head = node ? `<p class="lcd-title">${rich(node[lang])}</p>` : menuHead(s, lang);
+  // Zu den Parametern eines Cases und zurück führt dieselbe Taste
   const foot = node
-    ? `<button type="button" data-press="menu"><b>MENU</b>${icon('back')}</button>${node.type === 'menu' ? '' : `<button type="button" data-press="set" ${set}><b>SET</b>${node.type === 'multi' ? icon('check') : 'OK'}</button>`}`
-    : `<button type="button" data-press="info"><b>INFO</b>Hilfe</button><button type="button" data-press="set"><b>SET</b>OK</button>`;
+    ? `${node.cases ? `<button type="button" data-press="color"><b>COLOR</b>${icon('back')}</button>` : `<button type="button" data-press="menu"><b>MENU</b>${icon('back')}</button>`}${node.type === 'menu' ? '' : `<button type="button" data-press="set" ${set}><b>SET</b>${node.type === 'multi' ? icon('check') : 'OK'}</button>`}`
+    : `${view.items[view.cursor].cases ? '<button type="button" data-press="color"><b>COLOR</b>Parameter</button>' : '<button type="button" data-press="info"><b>INFO</b>Hilfe</button>'}<button type="button" data-press="set"><b>SET</b>OK</button>`;
   lcd.innerHTML = `${head}<div class="lcd-body">${body(s, view, lang)}</div><div class="lcd-foot">${foot}</div>`;
   lcd.dataset.place = place;
   lcd.dataset.tab = TABS[s.tab].id;
@@ -3534,7 +3585,7 @@ return { searchBox };
 // src/ui/app.mjs
 const m0 = (() => {
 const { TABS, MENU } = m1;
-const { createState, setMode, move, open, back, jump, screen, currentPage, openNodes, setValue, resetAll, showValue, pathOf, pressInfo, pressQuick, pressColor } = m13;
+const { createState, setMode, move, open, enter, back, jump, screen, setValue, resetAll, refresh, restore, showValue, pathOf, pressInfo, pressQuick, pressColor } = m13;
 const { buildIndex, caption, placesOf } = m14;
 const { route } = m16;
 const { named, plain } = m15;
@@ -3628,7 +3679,7 @@ function showStep(step) {
   trip.step = step;
   showBanner(true);
   jump(s, at.path);
-  if (at.open) open(s);
+  if (at.open) enter(s);
   say(`Schritt ${step + 1}: ${plain(text)}`);
 }
 function play() {
@@ -3664,8 +3715,13 @@ function turn(dir) {
   if (node && !dir.startsWith('row')) return act(() => {}, 'In einem geöffneten Punkt wechselt dieses Rad keine Seite. Mit MENU geht es zurück.');
   act(() => move(s, dir));
 }
+function confirm() {
+  act(() => open(s));
+  const { node, items, cursor } = screen(s);
+  if (!node && items[cursor].cases) say(`„${items[cursor][lang]}“ ist ausgewählt. Die Parameter öffnet die Farbmodus-Taste.`);
+}
 const PRESS = {
-  set: () => act(() => open(s)),
+  set: confirm,
   menu: () => act(() => { if (!back(s)) return; }, s.stack.length ? HELP : 'An der Kamera beendet MENU hier das Menü.'),
   info: () => {
     let opened;
@@ -3683,10 +3739,8 @@ function showSlip(block) {
 $('to-slip').addEventListener('click', () => showSlip('start'));
 
 function pickRow(row) {
-  act(() => {
-    if (s.stack.length) s.cursor = row; else s.row = row;
-    open(s);
-  });
+  if (s.stack.length) s.cursor = row; else s.row = row;
+  confirm();
 }
 
 camera.addEventListener('click', e => {
@@ -3743,15 +3797,15 @@ reset.addEventListener('click', () => {
   act(() => { resetAll(s); showValue(s); }, 'Alle Werte stehen wieder auf Standard.');
   const undo = document.createElement('button');
   undo.type = 'button'; undo.className = 'link'; undo.textContent = 'Rückgängig';
-  undo.addEventListener('click', () => { restore(before); });
+  undo.addEventListener('click', () => {
+    act(() => { restore(s, before); showValue(s); }, 'Die eigenen Werte sind wieder da.');
+    reset.focus({ preventScroll: true });
+  });
   hint.append(' ', undo);
   undo.focus({ preventScroll: true });
 });
-function restore(values) {
-  act(() => { s.values = values; showValue(s); }, 'Die eigenen Werte sind wieder da.');
-  try { store?.setItem('r6m3-menue.werte', JSON.stringify(values)); } catch { /* gilt dann bis zum Schließen */ }
-  reset.focus({ preventScroll: true });
-}
+// Ein zweites Fenster mit dieser Seite hat etwas eingestellt
+window.addEventListener('storage', () => { if (refresh(s)) draw(); });
 
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
   lang = b.dataset.lang;

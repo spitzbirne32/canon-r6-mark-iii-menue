@@ -1,5 +1,5 @@
 import { TABS, MENU } from '../data/index.mjs';
-import { createState, setMode, move, open, back, jump, screen, currentPage, openNodes, setValue, resetAll, showValue, pathOf, pressInfo, pressQuick, pressColor } from '../lib/menu.mjs';
+import { createState, setMode, move, open, enter, back, jump, screen, setValue, resetAll, refresh, restore, showValue, pathOf, pressInfo, pressQuick, pressColor } from '../lib/menu.mjs';
 import { buildIndex, caption, placesOf } from '../lib/search.mjs';
 import { route } from '../lib/route.mjs';
 import { named, plain } from '../lib/symbols.mjs';
@@ -93,7 +93,7 @@ function showStep(step) {
   trip.step = step;
   showBanner(true);
   jump(s, at.path);
-  if (at.open) open(s);
+  if (at.open) enter(s);
   say(`Schritt ${step + 1}: ${plain(text)}`);
 }
 function play() {
@@ -129,8 +129,13 @@ function turn(dir) {
   if (node && !dir.startsWith('row')) return act(() => {}, 'In einem geöffneten Punkt wechselt dieses Rad keine Seite. Mit MENU geht es zurück.');
   act(() => move(s, dir));
 }
+function confirm() {
+  act(() => open(s));
+  const { node, items, cursor } = screen(s);
+  if (!node && items[cursor].cases) say(`„${items[cursor][lang]}“ ist ausgewählt. Die Parameter öffnet die Farbmodus-Taste.`);
+}
 const PRESS = {
-  set: () => act(() => open(s)),
+  set: confirm,
   menu: () => act(() => { if (!back(s)) return; }, s.stack.length ? HELP : 'An der Kamera beendet MENU hier das Menü.'),
   info: () => {
     let opened;
@@ -148,10 +153,8 @@ function showSlip(block) {
 $('to-slip').addEventListener('click', () => showSlip('start'));
 
 function pickRow(row) {
-  act(() => {
-    if (s.stack.length) s.cursor = row; else s.row = row;
-    open(s);
-  });
+  if (s.stack.length) s.cursor = row; else s.row = row;
+  confirm();
 }
 
 camera.addEventListener('click', e => {
@@ -208,15 +211,15 @@ reset.addEventListener('click', () => {
   act(() => { resetAll(s); showValue(s); }, 'Alle Werte stehen wieder auf Standard.');
   const undo = document.createElement('button');
   undo.type = 'button'; undo.className = 'link'; undo.textContent = 'Rückgängig';
-  undo.addEventListener('click', () => { restore(before); });
+  undo.addEventListener('click', () => {
+    act(() => { restore(s, before); showValue(s); }, 'Die eigenen Werte sind wieder da.');
+    reset.focus({ preventScroll: true });
+  });
   hint.append(' ', undo);
   undo.focus({ preventScroll: true });
 });
-function restore(values) {
-  act(() => { s.values = values; showValue(s); }, 'Die eigenen Werte sind wieder da.');
-  try { store?.setItem('r6m3-menue.werte', JSON.stringify(values)); } catch { /* gilt dann bis zum Schließen */ }
-  reset.focus({ preventScroll: true });
-}
+// Ein zweites Fenster mit dieser Seite hat etwas eingestellt
+window.addEventListener('storage', () => { if (refresh(s)) draw(); });
 
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
   lang = b.dataset.lang;

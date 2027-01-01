@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MENU } from '../src/data/index.mjs';
-import { createState, setMode, move, open, back, jump, screen, getValue, setValue, isChanged, resetAll, showValue, pathOf, pressInfo, pressQuick, pressColor } from '../src/lib/menu.mjs';
+import { createState, setMode, move, open, back, jump, screen, getValue, setValue, isChanged, resetAll, showValue, pathOf, enter, pressInfo, pressQuick, pressColor, activeCase, refresh, restore } from '../src/lib/menu.mjs';
 
 const memory = (start = {}) => {
   const data = { ...start };
@@ -141,6 +141,45 @@ test('kaputter oder gesperrter Speicher führt zu Standardwerten statt zum Abstu
   resetAll(s); assert.equal(getValue(s, node), node.def);
 });
 
+// ---- Die Seite ist in zwei Fenstern offen ----
+const [first, second] = [MENU.photo[0][5].items[0], MENU.photo[0][5].items[5]];
+test('zwei Fenster überschreiben einander keine Werte', () => {
+  const store = memory(), a = createState(MENU, store), b = createState(MENU, store);
+  setValue(a, first, 3); setValue(b, second, 0);
+  for (const s of [b, createState(MENU, store)]) assert.deepEqual([getValue(s, first), getValue(s, second)], [3, 0]);
+  setValue(b, first, first.def);
+  assert.equal(getValue(createState(MENU, store), first), first.def, 'auch das Zurückstellen gilt');
+  assert.equal(getValue(createState(MENU, store), second), 0);
+});
+
+test('refresh holt, was ein anderes Fenster gespeichert hat, und sagt, ob sich etwas geändert hat', () => {
+  const store = memory(), a = createState(MENU, store), b = createState(MENU, store);
+  assert.equal(refresh(a), false);
+  setValue(b, first, 3);
+  assert.equal(refresh(a), true); assert.equal(getValue(a, first), 3);
+  resetAll(b);
+  assert.equal(refresh(a), true); assert.deepEqual(a.values, {});
+});
+
+test('Zurücksetzen lässt sich rückgängig machen, ohne Neueres aus einem anderen Fenster zu verlieren', () => {
+  const store = memory(), a = createState(MENU, store), b = createState(MENU, store);
+  setValue(a, first, 3);
+  const before = a.values;
+  resetAll(a); setValue(b, second, 0); restore(a, before);
+  const later = createState(MENU, store);
+  for (const s of [a, later]) assert.deepEqual([getValue(s, first), getValue(s, second)], [3, 0]);
+});
+
+test('lässt sich nichts speichern, gelten alle Werte bis zum Schließen', () => {
+  const full = { getItem: () => null, setItem() { throw new Error('voll'); }, removeItem() {} };
+  for (const store of [full, undefined]) {
+    const s = createState(MENU, store);
+    setValue(s, first, 3); setValue(s, second, 0);
+    assert.equal(refresh(s), false);
+    assert.deepEqual([getValue(s, first), getValue(s, second)], [3, 0]);
+  }
+});
+
 // ---- Weg zum markierten Punkt ----
 const pathTo = (mode, id) => {
   for (const [tab, pages] of MENU[mode].entries()) for (const [page, p] of pages.entries()) for (const [row, n] of p.items.entries()) {
@@ -195,12 +234,61 @@ test('Q wechselt auf der Menüseite die Registerkarte und schaltet bei Tonwert P
   assert.equal(pressQuick(s), false);
 });
 
-test('die Farbmodus-Taste öffnet nur die Parameter der Cases', () => {
-  const s = createState(MENU);
+test('die Farbmodus-Taste öffnet nur die Parameter der Cases und führt von dort zurück', () => {
+  const s = createState(MENU), path = pathTo('photo', 'af.case-manuell');
   assert.equal(pressColor(s), false);
-  jump(s, pathTo('photo', 'af.case-manuell'));
+  jump(s, path);
   assert.equal(pressColor(s), true);
   assert.equal(screen(s).node.id, 'af.case-manuell');
+  assert.equal(pressColor(s), true);
+  assert.deepEqual([s.stack, s.row], [[], path.row]);
+});
+
+// Handbuch UG-05_AF-Drive_0090: SET wählt den Case, erst die Farbmodus-Taste führt zu den Parametern
+test('SET wählt einen Case aus, ohne ihn zu öffnen, und die Wahl bleibt gespeichert', () => {
+  const store = memory(), s = createState(MENU, store), manual = pathTo('photo', 'af.case-manuell');
+  jump(s, pathTo('photo', 'af.case-auto'));
+  assert.equal(activeCase(s).id, 'af.case-auto', 'ab Werk');
+  jump(s, manual); open(s);
+  assert.deepEqual([s.stack, s.row, activeCase(s).id], [[], manual.row, 'af.case-manuell']);
+  const later = createState(MENU, store); jump(later, manual);
+  assert.equal(activeCase(later).id, 'af.case-manuell');
+  jump(s, pathTo('photo', 'af.case-auto')); open(s);
+  assert.deepEqual([activeCase(s).id, s.values], ['af.case-auto', {}], 'zurück auf Standard ist nichts mehr geändert');
+  jump(s, manual); open(s); resetAll(s);
+  assert.equal(activeCase(s).id, 'af.case-auto');
+  jump(s, { mode: 'photo', tab: 0, page: 0, row: 0 });
+  assert.equal(activeCase(s), undefined, 'auf anderen Seiten gibt es keinen');
+});
+
+test('enter öffnet auch einen Case, damit ein gezeigter Weg bei den Parametern ankommt', () => {
+  const s = createState(MENU);
+  jump(s, pathTo('photo', 'af.case-manuell')); enter(s);
+  assert.deepEqual([s.stack, s.values], [['af.case-manuell'], {}]);
+});
+
+// Handbuch UG-04_Shooting_0470: INFO öffnet „Interv./Aufn. einst.“ mit beiden Werten
+test('INFO zeigt beim Intervall-Timer Intervall und Anzahl auf einem Bildschirm', () => {
+  const s = createState(MENU), names = () => screen(s).items.map(n => n.de);
+  jump(s, pathTo('photo', 'shooting.intervall-timer')); open(s);
+  assert.equal(pressInfo(s), true);
+  assert.deepEqual([screen(s).node.de, names()], ['Interv./Aufn. einst.', ['Intervall', 'Anzahl Aufn.']]);
+  move(s, 'row+'); open(s);
+  assert.equal(screen(s).node.de, 'Anzahl Aufn.');
+});
+
+test('INFO und Q wirken auch, während der Wert markiert ist, der auf demselben Bildschirm steht', () => {
+  const s = createState(MENU);
+  for (const [id, press, target] of [['shooting.intervall-timer', pressInfo, 'Interv./Aufn. einst.'], ['shooting.langzeitb-timer', pressInfo, 'Belicht.zeit'], ['customize.fokus-steuerungsring', pressQuick, 'Fokusmodus AF, wenn als Steuerungsring verwend.']]) {
+    jump(s, pathTo('photo', id)); open(s); open(s); move(s, 'row+');
+    assert.equal(screen(s).node.via, 'direct', id);
+    assert.equal(press(s), true, id);
+    assert.deepEqual([screen(s).node.de, s.stack.length, s.values], [target, 2, {}]);
+    back(s); assert.equal(screen(s).node.id, id);
+  }
+  jump(s, pathTo('photo', 'shooting.bildqualitaet')); open(s); open(s);
+  const before = structuredClone([s.stack, s.cursor]);
+  assert.equal(pressInfo(s), false); assert.deepEqual([s.stack, s.cursor], before, 'ohne solche Taste bleibt alles stehen');
 });
 
 test('Blättern innerhalb einer Registerkarte geht genau eine Seite weiter und zurück', () => {

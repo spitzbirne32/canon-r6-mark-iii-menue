@@ -6,7 +6,9 @@
 // Zugang:      Unterpunkte öffnet normalerweise SET. Ausnahmen:
 //   via 'direct'          steht ohne weiteren Schritt auf dem Bildschirm des übergeordneten Punkts
 //   via 'info' | 'quick'  wird dort mit der INFO- bzw. Q-Taste erreicht
+//   needs 'Aktivieren'    diese Taste wirkt erst, wenn dort dieser Wert markiert ist
 //   enter 'info'|'color'  der Punkt selbst öffnet sich mit INFO bzw. der Farbmodus-Taste statt mit SET
+//   cases: true           SET wählt die Karte nur aus, von den Geschwistern gilt immer eine
 // Wert in der Menüzeile (siehe lib/values.mjs):
 //   main: true   Schalter im Untermenü, dessen Wert die Zeile des Untermenüs zeigt
 //   dash: true   Zeile zeigt nur - (unverändert) oder * (geändert)
