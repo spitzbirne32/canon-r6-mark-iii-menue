@@ -22,9 +22,10 @@ function rows(s, view, lang) {
     const on = item.cases ? item === activeCase(s) : Array.isArray(value) ? value.includes(i) : value === i;
     const right = value === undefined ? valueText(s, item, lang) : '';
     const box = Array.isArray(value) ? `<span class="box${on ? ' box-on' : ''}">${on ? icon('check') : ''}</span>` : '';
+    const tick = on && !box ? `<span class="tick">${icon('check')}</span>` : '';
     const state = value === undefined && !item.cases ? '' : `aria-pressed="${on}"`;
     return `<li><button type="button" class="row${active ? ' row-active' : ''}${on ? ' row-on' : ''}${item.only ? ' row-only' : ''}" data-row="${i}" tabindex="${active ? 0 : -1}" ${active ? 'aria-current="true" data-focus' : ''} ${state}
-      aria-label="${spoken(item[lang])}${right ? `: ${spoken(right)}` : ''}">${box}<span class="row-name">${rich(item[lang])}</span>${right ? `<span class="row-value${plain(right).length > 20 ? ' long' : ''}">${rich(right)}</span>` : ''}</button></li>`;
+      aria-label="${spoken(item[lang])}${right ? `: ${spoken(right)}` : ''}">${box}<span class="row-name">${rich(item[lang])}</span>${right ? `<span class="row-value${plain(right).length > 20 ? ' long' : ''}">${rich(right)}</span>` : ''}${tick}</button></li>`;
   }).join('');
 }
 

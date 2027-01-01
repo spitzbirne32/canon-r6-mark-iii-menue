@@ -11,6 +11,7 @@ Inoffizielle Hilfe, kein Angebot von Canon.
 - **Weg an der Kamera:** Schritt für Schritt, welche Taste oder welches Rad an der Reihe ist. „Weg abspielen“ führt es auf dem Bildschirm vor.
 - **Menüsprache:** Deutsch oder Englisch, je nachdem, wie die Kamera eingestellt ist.
 - **Tasten in 3D:** ein drehbares Modell der Kamera auf einer eigenen Seite. Zoomen geht mit dem Mausrad, auf dem Touchpad, mit zwei Fingern oder über die Knöpfe Plus und Minus. Nach dem Loslassen sind alle sichtbaren Tasten, Räder und Schalter beschriftet. Antippen zeigt, was eine Taste macht, womit sie ab Werk belegt ist und wo sich das im Menü ändern lässt, nochmaliges Antippen wählt sie wieder ab.
+- **Anzeige nach Geräteeinstellung:** Beide Seiten folgen dem Gerät bei heller oder dunkler Ansicht, Schriftgröße, stärkerem Kontrast und reduzierter Bewegung.
 
 ## Benutzen
 
