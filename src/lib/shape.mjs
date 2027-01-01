@@ -13,17 +13,19 @@ export const fromFront = (X, Y) => front([X, Y]);
 export const fromRear = (X, Y) => rear([X, Y]);
 export const fromAbove = (X, D) => above([X, D]);
 
-// Umriss mit gerundeten Ecken: Jede Ecke wird durch einen Bogen mit höchstens r Abstand zur Ecke ersetzt
-function outline(points, r) {
+// Umriss mit gerundeten Ecken: Jede Ecke wird durch einen Bogen mit höchstens r Abstand zur Ecke ersetzt. Ein dritter Wert am Punkt gilt nur für ihn.
+export function rounded(points, round) {
   const n = points.length, out = [];
   points.forEach((p, i) => {
-    const a = points[(i + n - 1) % n], b = points[(i + 1) % n];
+    const a = points[(i + n - 1) % n], b = points[(i + 1) % n], r = p[2] ?? round;
+    if (!r) { out.push([p[0], p[1]]); return; }
     const cut = q => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]), t = Math.min(r, l * 0.45) / l; return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; };
     const s = cut(a), e = cut(b);
     for (const t of [0, 1 / 3, 2 / 3, 1]) out.push([0, 1].map(k => (1 - t) ** 2 * s[k] + 2 * t * (1 - t) * p[k] + t * t * e[k]));
   });
-  return raster(Float64Array.from(out.flat()));
+  return out;
 }
+export const outline = (points, round = 0) => raster(Float64Array.from(rounded(points, round).flat()));
 
 // Der Abstand zum Umriss wird einmal auf ein Raster gelegt und danach nur noch abgelesen; das ist rund 30-mal schneller
 const CELL = 0.8, MARGIN = 14;
@@ -35,7 +37,8 @@ function raster(v) {
   return { grid, w, h, x0, y0 };
 }
 
-function polygon({ grid, w, h, x0, y0 }, x, y) {
+// Abstand zum Umriss, innen negativ
+export function polygon({ grid, w, h, x0, y0 }, x, y) {
   const u = (x - x0) / CELL, t = (y - y0) / CELL;
   const cu = u < 0 ? 0 : u > w - 1.001 ? w - 1.001 : u, ct = t < 0 ? 0 : t > h - 1.001 ? h - 1.001 : t;
   const i = cu | 0, j = ct | 0, fu = cu - i, ft = ct - j, n = i + j * w;

@@ -1,16 +1,18 @@
 // Blick auf das Modell: Standort, Projektion, Sichtbarkeit der Tasten und Platz für die Beschriftung. Läuft ohne Browser.
 import { solid, march } from './shape.mjs';
+import { hidden, opened } from './openings.mjs';
 import { SPOTS } from './keyspots.mjs';
 import { KEYS } from '../data/keys.mjs';
 
 export const CENTER = [0, 47, 5];
 export const FOV = 20;
+// open: Diese Ansicht öffnet die Klappen, hinter denen Anschlüsse und Karten liegen
 export const VIEWS = {
   front: { name: 'Vorn', yaw: -0.32, pitch: 0.24 },
   back: { name: 'Hinten', yaw: Math.PI + 0.12, pitch: 0.12 },
   top: { name: 'Oben', yaw: Math.PI, pitch: 1.4 },
-  grip: { name: 'Griffseite', yaw: -Math.PI / 2 - 0.25, pitch: 0.3 },
-  ports: { name: 'Anschlussseite', yaw: Math.PI / 2 + 0.25, pitch: 0.3 },
+  grip: { name: 'Griffseite', yaw: -Math.PI / 2 - 0.36, pitch: 0.3, open: 1 },
+  ports: { name: 'Anschlussseite', yaw: Math.PI / 2 + 0.25, pitch: 0.3, open: 1 },
 };
 export const PITCH = [-1.2, 1.45];
 export const ZOOM = 4;
@@ -30,6 +32,7 @@ const SIZES = [
   { kind: 'name', w: 190, h: 24, from: 620 },   // nur der Name
   { kind: 'number', w: 32, h: 32, from: 0 },    // Nummer aus der Liste
   { kind: 'number', w: 26, h: 24, from: 0 },
+  { kind: 'number', w: 26, h: 20, from: 0 },    // schräg von hinten mit offenen Klappen sind es am Handy bis zu 25
 ];
 const room = (h, size) => Math.floor((h - 2 * EDGE + GAP) / (size.h + GAP));
 export const sizeFor = ({ w, h }, count, sizes = SIZES) => {
@@ -59,14 +62,19 @@ export function lens(view, { w, h, scale = scaleFor({ w, h }) }) {
   };
 }
 
-// Der Zielpunkt der Taste, der dem Betrachter am besten zugewandt und nicht verdeckt ist, sonst null
+// Der Zielpunkt der Taste, der dem Betrachter am besten zugewandt und nicht verdeckt ist, sonst null.
+// Anschlüsse und Karten sind erst zu sehen, wenn die Klappen mehr als halb offen stehen (open von 0 bis 1).
 const FACING = 0.34;
-export function seen(id, eye) {
-  const open = SPOTS[id].tips.map(({ at, dir }) => {
+export function seen(id, eye, open = 0) {
+  const wide = open > 0.5;
+  if (SPOTS[id].flap && !wide) return null;
+  const turned = SPOTS[id].tips.map(({ at, dir }) => {
     const way = eye.map((v, i) => v - at[i]), far = Math.hypot(...way), to = way.map(v => v / far);
     return { at, to, turn: to[0] * dir[0] + to[1] * dir[1] + to[2] * dir[2] };
   }).filter(t => t.turn > FACING).sort((a, b) => b.turn - a.turn);
-  const free = open.find(({ at, to }) => !march(solid, at.map((v, i) => v + to[i] * 0.4), to, 200));
+  // Die Linie zum Schild endet links oder rechts am Rand der Taste, auch dort darf keine offene Klappe davor stehen
+  const covered = ({ at, to, turn }) => { const reach = (SPOTS[id].inset * turn) / Math.hypot(to[0], to[2]); return [-1, 0, 1].some(k => hidden([at[0] + to[2] * k * reach, at[1], at[2] - to[0] * k * reach], to)); };
+  const free = turned.find(t => !march(wide ? opened : solid, t.at.map((v, i) => v + t.to[i] * 0.4), t.to, 200) && !(wide && covered(t)));
   return free ? { at: free.at, inset: SPOTS[id].inset * free.turn } : null;
 }
 
@@ -159,7 +167,7 @@ const WIDTH = Object.fromEntries(KEYS.map((k, i) => [k.id, textWidth(`${i + 1} $
 export function marks(view, size) {
   const { eye, scale, project } = lens(view, size);
   return KEYS.flatMap(({ id }) => {
-    const spot = seen(id, eye);
+    const spot = seen(id, eye, view.open);
     return spot ? [{ id, spot: spot.at, at: project(spot.at), inset: spot.inset * scale, r: (SPOTS[id].inset ? SPOTS[id].r : 3) * scale, w: WIDTH[id] }] : [];
   });
 }

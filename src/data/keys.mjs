@@ -1,13 +1,14 @@
-// Tasten, Räder und Schalter am Gehäuse für die 3D-Ansicht. Namen und Nummern nach der Teileliste des Handbuchs
+// Tasten, Räder, Schalter, Anschlüsse und Kartenschächte für die 3D-Ansicht. Namen und Nummern nach der Teileliste des Handbuchs
 // (Seite UG-00_Before_0120), die Erklärungen sind selbst geschrieben.
 //   mark    Aufschrift an der Kamera als Text oder {Symbol}
 //   fig, nr Abbildung der Teileliste und Nummer darin
 //   tag     kürzerer Name für das Schild am Modell
 //   short   ein paar Wörter für die Beschriftung am Modell
 //   set     Werksbelegung: [wann, Kennung des Menüpunkts]; den Wert liefern die Menüdaten
-//   menu    Menüpunkt zum Anpassen, falls keine Werksbelegung schon dorthin führt
+//   menu    passender Menüpunkt oder mehrere, falls keine Werksbelegung schon dorthin führt
+//   facts   technische Daten als [was, Wert], nach UG-11_Reference_0090, UG-00_Before_0090 und UG-05_AF-Drive_0140
 export const PARTS = 'UG-00_Before_0120.html';
-export const SIDES = { front: 'Vorn', top: 'Oben', back: 'Hinten' };
+export const SIDES = { front: 'Vorn', top: 'Oben', back: 'Hinten', ports: 'Anschlüsse', grip: 'Speicherkarten' };
 
 const shoot = name => [['Foto', `customize.tasten-photo.${name}`], ['Movie', `customize.tasten-movie.${name}`]];
 const play = name => ['Wiedergabe', `customize.tasten-fuer-wiederg-anp.${name}`];
@@ -83,4 +84,27 @@ export const KEYS = [
   { id: 'trash', side: 'back', fig: 3, nr: 6, name: 'Löschtaste', mark: '{erase}', short: 'Löscht das gezeigte Bild',
     text: 'Löscht bei der Wiedergabe das gezeigte Bild, sobald man „Löschen“ bestätigt. Gelöschte Bilder lassen sich nicht wiederherstellen. In einigen Menüs setzt die Taste Werte zurück.',
     menu: 'playback.bilder-loeschen' },
+
+  { id: 'mic', side: 'ports', fig: 2, nr: 17, name: 'Eingang für externes Mikrofon', tag: 'Mikrofon', mark: 'MIC', short: 'Ton vom externen Mikrofon',
+    text: 'Nimmt beim Filmen den Ton eines externen Mikrofons auf. Den Stecker ganz hineinschieben und hier nur ein Mikrofon anschließen.',
+    facts: [['Buchse', 'Klinke 3,5 mm, Stereo, 3-polig']], menu: 'shooting.audioeinst.externes-mikrofon' },
+  { id: 'phones', side: 'ports', fig: 2, nr: 19, name: 'Kopfhöreranschluss', tag: 'Kopfhörer', mark: '{headphones}', short: 'Ton beim Filmen mithören',
+    text: 'Gibt den Ton beim Filmen und bei der Wiedergabe aus. Wie laut er ist, stellt man im Menü als Tonpegel ein.',
+    facts: [['Buchse', 'Klinke 3,5 mm, Stereo']], menu: 'setup.audioueberwachung.kopfhoerer.tonpegel' },
+  { id: 'remote', side: 'ports', fig: 2, nr: 21, name: 'Fernbedienungsbuchse', tag: 'Fernbedienung', mark: '{release-cable}', short: 'Auslösen per Kabel',
+    text: 'Hier kommt ein Auslösekabel hinein, mit dem man aus der Ferne auslöst. Die Buchse liegt unter einer eigenen kleinen Klappe. Drahtlose Fernbedienungen verbindet man stattdessen über Bluetooth.',
+    facts: [['Buchse', 'Canon E3'], ['Auslösekabel', 'RS-80E3, RS-60E3']], menu: 'network.remote-ctrl-mit-drahtlos-fernbed-verbind' },
+  { id: 'usb', side: 'ports', fig: 2, nr: 18, name: 'Digital-Anschluss', tag: 'USB-C', mark: '{usb}', short: 'Daten und Strom über USB',
+    text: 'Verbindet die Kamera mit einem Computer oder Smartphone. Mit einem USB-Netzadapter lädt hier der Akku, oder die Kamera bekommt darüber ihren Strom. Ein Akku muss immer eingesetzt sein.',
+    facts: [['Buchse', 'USB-C'], ['Tempo', 'USB 3.2 Gen 2, 10 Gbit/s'], ['Netzadapter', 'PD-E2, PD-E1']], menu: 'network.usb-verbindungs-app-waehlen' },
+  { id: 'hdmi', side: 'ports', fig: 2, nr: 20, name: 'HDMI-Ausgang', mark: 'HDMI OUT', short: 'Bild und Ton zum Fernseher',
+    text: 'Zeigt Fotos und Movies auf einem Fernseher. Kamera und Fernseher ausschalten, bevor man das Kabel ein- oder aussteckt. Solange es steckt, reagiert der Touchscreen der Kamera nicht.',
+    facts: [['Buchse', 'HDMI Typ A']], menu: ['setup.hdmi-aufloesung', 'shooting.hdmi-anzeige'] },
+
+  { id: 'card1', side: 'grip', fig: 3, nr: 12, name: 'Kartensteckplatz 1', tag: 'Karte 1: CFexpress', mark: '{card1}', short: 'CFexpress Typ B, hinten',
+    text: 'Der hintere Schacht nimmt nur CFexpress-Karten vom Typ B. Einige Movie-Einstellungen lassen sich nur auf so eine Karte aufnehmen. Zum Herausnehmen die graue Auswurftaste drücken.',
+    facts: [['Karte', 'CFexpress 2.0, Typ B'], ['Größe', 'bis 8 TB'], ['Für Movies', 'am besten mit VPG400']], menu: ['setup.aufn-funkt-+karte-ordner-ausw', 'setup.karte-formatieren'] },
+  { id: 'card2', side: 'grip', fig: 3, nr: 13, name: 'Kartensteckplatz 2', tag: 'Karte 2: SD', mark: '{card2}', short: 'SD, SDHC oder SDXC, vorn',
+    text: 'Der vordere Schacht nimmt SD-Karten. Sie rasten beim Hineinschieben ein und kommen nach leichtem Drücken wieder heraus. Stecken zwei Karten, speichert die Kamera auf eine davon oder dasselbe Bild auf beide.',
+    facts: [['Karte', 'SD, SDHC, SDXC'], ['Tempo', 'UHS-I und UHS-II'], ['Geht nicht', 'MMC']], menu: ['setup.aufn-funkt-+karte-ordner-ausw', 'setup.karte-formatieren'] },
 ];
