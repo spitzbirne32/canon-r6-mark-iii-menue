@@ -218,6 +218,28 @@ test('Reihenfolge und Voreinstellung entsprechen den Bildschirmfotos des Handbuc
   assert.deepEqual([bad, seen.size], [[], Object.keys(want).length]);
 });
 
+test('was INFO bei den Fahrzeugen umschaltet, steht dabei und lässt sich suchen', () => { // 5_0060
+  const found = [];
+  each(n => { if (n.de === 'Motiv z. Erkennen') found.push(n); });
+  assert.equal(found.length, 2);
+  for (const n of found) {
+    assert.match(n.options.find(o => o.de === 'Fahrzeuge').desc, /INFO.*Spot-Erkennung/);
+    assert.ok(n.tags.includes('spoterkennung'));
+  }
+});
+
+test('der Wert, den eine weitere Taste voraussetzt, steht auf demselben Bildschirm zur Auswahl', () => {
+  let checked = 0;
+  each((n, where) => {
+    for (const c of n.children ?? []) if (c.needs) {
+      checked++;
+      assert.ok(['info', 'quick'].includes(c.via), where);
+      assert.ok(n.children.some(x => x.via === 'direct' && x.options.some(o => o.de === c.needs)), `${where} › ${c.de}`);
+    }
+  });
+  assert.ok(checked >= 4, `${checked} geprüft`);
+});
+
 test('Zusatzoptionen, die eine weitere Taste brauchen, stehen im Menü', () => {
   const want = [ // Untermenü, Zusatzoption, Taste, Voreinstellung, Handbuchseite
     ['{display-slash-finder} Display-Bildr. einst.', 'Geringere Bildrate verm.', 'info', 'Nein', '4_0690'],

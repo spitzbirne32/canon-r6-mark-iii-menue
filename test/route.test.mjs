@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { TABS, MENU } from '../src/data/index.mjs';
 import { route } from '../src/lib/route.mjs';
-import { createState, jump, open, screen, openNodes, currentPage } from '../src/lib/menu.mjs';
+import { createState, jump, enter, screen, openNodes, currentPage } from '../src/lib/menu.mjs';
 
 const controls = steps => steps.map(s => s.control);
 
@@ -95,6 +95,21 @@ test('Case-Parameter öffnet die Farbmodus-Taste', () => {
   assert.deepEqual(way('af.case-manuell.ai-servo-reaktion'), ['dial1', 'set', 'color', 'dial1', 'set']);
 });
 
+// Handbuch UG-04_Shooting_0470, 0480, 0690, UG-09_Customize_0030: Die zusätzliche Taste wirkt erst, wenn der passende Wert markiert ist
+test('vor INFO oder Q nennt der Weg den Wert, der dafür ausgewählt sein muss', () => {
+  for (const [id, first, control] of [
+    ['shooting.intervall-timer.anzahl-aufn', 'Aktivieren', 'info'], ['shooting.langzeitb-timer.belicht-zeit', 'Aktivieren', 'info'],
+    ['shooting.display-slash-finder-display-bildr-einst.geringere-bildrate-verm', 'Flüssig', 'info'], ['customize.fokus-steuerungsring.fokusmodus-af-wenn-als-steuerungsring-verwend', 'Verwenden als Steuerungsring', 'quick'],
+  ]) {
+    const path = locate('photo', id), steps = route(TABS, MENU, path, 'photo', 'de'), at = steps.findIndex(s => s.control === control), s = createState(MENU);
+    assert.deepEqual([steps[at - 2].control, steps[at - 1].control, steps[at - 1].text], ['set', 'here', `„${first}“ auswählen`], id);
+    jump(s, steps[at - 1].at.path);
+    assert.equal(screen(s).items[screen(s).cursor].de, first, id);
+    assert.equal(steps[at].at.path.option, undefined, id);
+  }
+  assert.deepEqual(way('shooting.intervall-timer.anzahl-aufn'), ['dial1', 'set', 'here', 'info', 'dial1', 'set']);
+});
+
 test('jeder Knoten hat einen vollständigen Weg in beiden Sprachen', () => {
   for (const mode of ['photo', 'movie']) MENU[mode].forEach(pages => pages.forEach(p => p.items.forEach(function visit(n) {
     for (const lang of ['de', 'en']) for (const s of route(TABS, MENU, locate(mode, n.id), mode, lang)) {
@@ -109,9 +124,14 @@ test('Werte auf einem gemeinsamen Bildschirm nennen kein Rad, weil es je nach Fe
 });
 
 // ---- Was der Bildschirm nach jedem Schritt zeigt ----
+test('beim Case zeigt SET noch die Menüseite, erst die Farbmodus-Taste die Parameter', () => {
+  const s = createState(MENU), seen = route(TABS, MENU, locate('photo', 'af.case-auto.case-auto-charakter'), 'photo', 'de').slice(4).map(({ control, at }) => { jump(s, at.path); if (at.open) enter(s); return [control, screen(s).node?.id]; });
+  assert.deepEqual(seen, [['set', undefined], ['color', 'af.case-auto'], ['dial1', 'af.case-auto'], ['set', 'af.case-auto.case-auto-charakter']]);
+});
+
 const play = path => {
   const s = createState(MENU);
-  return route(TABS, MENU, path, path.mode, 'de').map(({ at }) => { jump(s, at.path); if (at.open) open(s); return s.stack.length + ':' + (screen(s).node?.id ?? `${s.tab}/${s.page}/${s.row}`) + '@' + screen(s).cursor; });
+  return route(TABS, MENU, path, path.mode, 'de').map(({ at }) => { jump(s, at.path); if (at.open) enter(s); return s.stack.length + ':' + (screen(s).node?.id ?? `${s.tab}/${s.page}/${s.row}`) + '@' + screen(s).cursor; });
 };
 
 test('jeder Schritt kennt den Bildschirm danach', () => {
@@ -123,7 +143,7 @@ test('der Weg endet immer beim gesuchten Punkt', () => {
   for (const mode of ['photo', 'movie']) MENU[mode].forEach(pages => pages.forEach(p => p.items.forEach(function visit(n) {
     const path = locate(mode, n.id), s = createState(MENU);
     const { at } = route(TABS, MENU, path, mode, 'de').at(-1);
-    jump(s, at.path); if (at.open) open(s);
+    jump(s, at.path); if (at.open) enter(s);
     const reached = [...openNodes(s), screen(s).node ? screen(s).items[screen(s).cursor] : currentPage(s).items[s.row]].filter(Boolean).map(x => x.id);
     assert.ok(reached.includes(n.id), `${mode} ${n.id}: ${reached}`);
     (n.children ?? []).forEach(visit);

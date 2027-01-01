@@ -16,7 +16,7 @@ const plate = key => `<span class="tag-name"><b>${key.nr}</b> ${key.tag ?? key.n
 
 const view = { yaw: VIEWS.front.yaw, pitch: VIEWS.front.pitch, zoom: 1, focus: CENTER };
 let size = { w: 0, h: 0 }, scene3d = null, frame = 0, glide = 0;
-let shown = [], picked = null, onlySeen = small.matches;
+let shown = [], dots = [], picked = null, onlySeen = small.matches;
 let goal = null, grip = null, swiped = false, keyTurn = false, pause = 0;
 
 // ---- Zeichnen ----
@@ -31,13 +31,16 @@ function paint() {
 }
 
 // ---- Beschriften ----
+// Die Schilder, wie sie jetzt stehen oder nach der laufenden Drehung stehen werden
+const labels = (v = glide ? goal : view) => label(marks(v, size), size, v.zoom);
 function hideTags() { tags.hidden = true; }
 function settle() {
   // Mit zwei Fingern trifft niemand die ganze Kamera genau
   if (view.zoom < 1.01) view.zoom = 1;
-  const { kind, boxes } = label(marks(view, size), size, view.zoom), n = v => v.toFixed(1);
+  const { kind, boxes } = labels(), n = v => v.toFixed(1);
   const ends = b => { const [x1, y1, x2, y2] = b.line.map(n); return `x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"`; };
   shown = boxes.map(b => b.id);
+  dots = boxes.map(b => [b.id, b.line[2], b.line[3]]);
   tags.dataset.kind = kind;
   tags.innerHTML = `<svg>${boxes.map(b => `<line class="halo" ${ends(b)}/><line ${ends(b)}/>`).join('')}${boxes.map(b => `<circle cx="${n(b.line[2])}" cy="${n(b.line[3])}" r="3"/>`).join('')}</svg>${
     boxes.map(b => `<span class="tag${b.left ? ' left' : ''}" data-id="${b.id}" style="width:${b.w}px;height:${b.h}px;transform:translate(${n(b.x)}px,${n(b.y)}px)">${plate(byId.get(b.id))}</span>`).join('')}`;
@@ -80,7 +83,7 @@ function pick(id) {
   picked = id;
   for (const [key, row] of rows) row.open = key === id;
   if (id) tint(id, true);
-  if (id && !shown.includes(id)) bring(id);
+  if (id && !labels().boxes.some(b => b.id === id)) bring(id);
   else { markPicked(); filterList(); draw(); }
   if (id) rows.get(id).scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
 }
@@ -97,8 +100,8 @@ $('filter').addEventListener('click', e => {
 
 // Holt eine Taste ins Bild. Ist sie vergrößert nur aus dem Ausschnitt gerutscht, genügt Verschieben, sonst dreht sich die Kamera.
 function bring(id) {
-  const spot = v => seen(id, lens(v, size).eye)?.at, side = VIEWS[byId.get(id).side], here = view.zoom > 1 && spot(view);
-  turnTo(here ? { ...view, focus: here } : { ...side, zoom: view.zoom, focus: spot(side) });
+  const spot = v => seen(id, lens(v, size).eye)?.at, side = VIEWS[byId.get(id).side], from = glide ? goal : view, here = from.zoom > 1 && spot(from);
+  turnTo(here ? { ...from, focus: here } : { ...side, zoom: from.zoom, focus: spot(side) });
 }
 
 // ---- Drehen ----
@@ -239,17 +242,18 @@ const keyDone = () => { if (keyTurn) { keyTurn = false; rest(); } };
 stage.addEventListener('keyup', keyDone);
 stage.addEventListener('blur', keyDone);
 
-// ---- Antippen wählt aus, noch einmal wählt wieder ab: Schild, sonst die Taste am Modell, sonst die nächste in Fingerbreite ----
+// ---- Antippen wählt aus, noch einmal wählt wieder ab: Schild oder sein Punkt, sonst die Taste am Modell, sonst die nächste in Fingerbreite ----
+const nearby = (list, x, y, far) => list.map(([id, px, py]) => [Math.hypot(px - x, py - y), id]).filter(([d]) => d < far).sort((a, b) => a[0] - b[0])[0]?.[1] ?? null;
 function keyAt(e) {
-  const box = stage.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+  const box = stage.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top, { eye, project } = lens(view, size);
+  const middles = shown.map(id => [id, ...project(seen(id, eye).at)]);
+  // Flach von der Seite ragt am Modell manchmal schon die Nachbartaste vor die beschriftete Stelle
+  const labelled = nearby([...dots, ...middles], x, y, 6);
+  if (labelled) return labelled;
   const { camera, model } = scene3d, ray = new THREE.Raycaster();
   camera.updateMatrixWorld();
   ray.setFromCamera(new THREE.Vector2((x / size.w) * 2 - 1, 1 - (y / size.h) * 2), camera);
-  const hit = ray.intersectObject(model, true)[0]?.object.userData.key;
-  if (hit) return hit;
-  const { eye, project } = lens(view, size);
-  const near = shown.map(id => { const [px, py] = project(seen(id, eye).at); return [Math.hypot(px - x, py - y), id]; }).sort((a, b) => a[0] - b[0])[0];
-  return near && near[0] < 22 ? near[1] : null;
+  return ray.intersectObject(model, true)[0]?.object.userData.key ?? nearby(middles, x, y, 22);
 }
 stage.addEventListener('click', e => {
   if (swiped || !scene3d) return;
@@ -264,9 +268,17 @@ document.addEventListener('touchstart', () => {}, { passive: true });
 function measure() {
   size = { w: stage.clientWidth, h: stage.clientHeight };
   if (!size.w || !size.h) return;
-  scene3d?.renderer.setSize(size.w, size.h, false);
+  if (scene3d) {
+    const { renderer } = scene3d, dense = Math.min(window.devicePixelRatio, 2);
+    if (renderer.getPixelRatio() !== dense) renderer.setPixelRatio(dense);
+    renderer.setSize(size.w, size.h, false);
+  }
   rest();
   draw();
+}
+// Zoomen im Browser und ein anderer Bildschirm ändern die Pixeldichte, nicht immer auch die Fläche
+function watchDensity() {
+  window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`).addEventListener('change', () => { watchDensity(); measure(); }, { once: true });
 }
 function start() {
   let renderer;
@@ -276,7 +288,6 @@ function start() {
     onlySeen = false;
     return filterList();
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(FOV, 1, 10, 9000), lamp = new THREE.DirectionalLight(0xffffff, 1.7);
   scene.environment = studio(renderer);
@@ -293,7 +304,7 @@ function start() {
   $('wait').hidden = true;
   measure();
 }
-$('show').hidden = $('filter').hidden = false;
 pressView('front');
 new ResizeObserver(measure).observe(stage);
+watchDensity();
 requestAnimationFrame(() => setTimeout(start));

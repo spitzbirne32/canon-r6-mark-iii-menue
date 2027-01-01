@@ -456,6 +456,7 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
     </div>
     <p class="say" id="hint" role="status"></p>
   </section>
+  <script>document.getElementById('show').hidden = false;</script>
 
   <section class="keys" id="keys" aria-labelledby="keys-head">
     <div class="keys-bar">
@@ -465,6 +466,7 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
         <button type="button" data-filter="all">Alle 24</button>
       </div>
     </div>
+    <script>document.getElementById('filter').hidden = false;</script>
     <p class="only" id="none" hidden>Von hier ist keine Taste zu sehen.</p>
 <section class="key-side"><h3>Vorn</h3><details class="key-row" name="taste" data-id="shutter"><summary><span class="key-nr">1</span><span class="key-name">Auslöser<small>Stellt scharf und löst aus</small></span></summary><div class="key-text"><p>Halb gedrückt stellt die Kamera scharf und misst die Belichtung, ganz gedrückt nimmt sie das Foto auf. Aus dem Menü und der Wiedergabe führt halbes Drücken sofort zurück zur Aufnahme.</p><h4>Werksbelegung</h4><dl class="values"><div><dt>Foto, halb gedrückt</dt><dd>Messung und AF Start <a href="index.html#customize.tasten-photo.shutterbtn-halfpress-ausloeser-halb-gedrueckt">Im Menü zeigen<span class="visually-hidden">: Foto, halb gedrückt</span></a></dd></div><div><dt>Movie, halb gedrückt</dt><dd>Nur Messung <a href="index.html#customize.ausloeserfunktion-fuer-movies.halb-druecken">Im Menü zeigen<span class="visually-hidden">: Movie, halb gedrückt</span></a></dd></div><div><dt>Movie, ganz gedrückt</dt><dd>Keine Funktion <a href="index.html#customize.ausloeserfunktion-fuer-movies.voll-druecken">Im Menü zeigen<span class="visually-hidden">: Movie, ganz gedrückt</span></a></dd></div></dl></div></details>
 <details class="key-row" name="taste" data-id="dof"><summary><span class="key-nr">2</span><span class="key-name">Schärfentiefe-Prüftaste<small>Zeigt, was scharf wird</small></span></summary><div class="key-text"><p>Schließt die Blende auf den eingestellten Wert. So sieht man schon vor dem Foto, welcher Bereich scharf wird. Beim Filmen zeigt die Taste den Audiostatus.</p><h4>Werksbelegung</h4><dl class="values"><div><dt>Foto</dt><dd>Schärfentiefe-Kontrolle <a href="index.html#customize.tasten-photo.btn-dof-schaerfentiefe-prueftaste">Im Menü zeigen<span class="visually-hidden">: Foto</span></a></dd></div><div><dt>Movie</dt><dd>Audiostatus <a href="index.html#customize.tasten-movie.btn-dof-schaerfentiefe-prueftaste">Im Menü zeigen<span class="visually-hidden">: Movie</span></a></dd></div><div><dt>Wiedergabe</dt><dd>Wie Benutzerdef. Taste b. Aufn. <a href="index.html#customize.tasten-fuer-wiederg-anp.btn-dof-schaerfentiefe-prueftaste">Im Menü zeigen<span class="visually-hidden">: Wiedergabe</span></a></dd></div></dl></div></details>
@@ -6053,7 +6055,7 @@ const plate = key => `<span class="tag-name"><b>${key.nr}</b> ${key.tag ?? key.n
 
 const view = { yaw: VIEWS.front.yaw, pitch: VIEWS.front.pitch, zoom: 1, focus: CENTER };
 let size = { w: 0, h: 0 }, scene3d = null, frame = 0, glide = 0;
-let shown = [], picked = null, onlySeen = small.matches;
+let shown = [], dots = [], picked = null, onlySeen = small.matches;
 let goal = null, grip = null, swiped = false, keyTurn = false, pause = 0;
 
 // ---- Zeichnen ----
@@ -6068,13 +6070,16 @@ function paint() {
 }
 
 // ---- Beschriften ----
+// Die Schilder, wie sie jetzt stehen oder nach der laufenden Drehung stehen werden
+const labels = (v = glide ? goal : view) => label(marks(v, size), size, v.zoom);
 function hideTags() { tags.hidden = true; }
 function settle() {
   // Mit zwei Fingern trifft niemand die ganze Kamera genau
   if (view.zoom < 1.01) view.zoom = 1;
-  const { kind, boxes } = label(marks(view, size), size, view.zoom), n = v => v.toFixed(1);
+  const { kind, boxes } = labels(), n = v => v.toFixed(1);
   const ends = b => { const [x1, y1, x2, y2] = b.line.map(n); return `x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"`; };
   shown = boxes.map(b => b.id);
+  dots = boxes.map(b => [b.id, b.line[2], b.line[3]]);
   tags.dataset.kind = kind;
   tags.innerHTML = `<svg>${boxes.map(b => `<line class="halo" ${ends(b)}/><line ${ends(b)}/>`).join('')}${boxes.map(b => `<circle cx="${n(b.line[2])}" cy="${n(b.line[3])}" r="3"/>`).join('')}</svg>${
     boxes.map(b => `<span class="tag${b.left ? ' left' : ''}" data-id="${b.id}" style="width:${b.w}px;height:${b.h}px;transform:translate(${n(b.x)}px,${n(b.y)}px)">${plate(byId.get(b.id))}</span>`).join('')}`;
@@ -6117,7 +6122,7 @@ function pick(id) {
   picked = id;
   for (const [key, row] of rows) row.open = key === id;
   if (id) tint(id, true);
-  if (id && !shown.includes(id)) bring(id);
+  if (id && !labels().boxes.some(b => b.id === id)) bring(id);
   else { markPicked(); filterList(); draw(); }
   if (id) rows.get(id).scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
 }
@@ -6134,8 +6139,8 @@ $('filter').addEventListener('click', e => {
 
 // Holt eine Taste ins Bild. Ist sie vergrößert nur aus dem Ausschnitt gerutscht, genügt Verschieben, sonst dreht sich die Kamera.
 function bring(id) {
-  const spot = v => seen(id, lens(v, size).eye)?.at, side = VIEWS[byId.get(id).side], here = view.zoom > 1 && spot(view);
-  turnTo(here ? { ...view, focus: here } : { ...side, zoom: view.zoom, focus: spot(side) });
+  const spot = v => seen(id, lens(v, size).eye)?.at, side = VIEWS[byId.get(id).side], from = glide ? goal : view, here = from.zoom > 1 && spot(from);
+  turnTo(here ? { ...from, focus: here } : { ...side, zoom: from.zoom, focus: spot(side) });
 }
 
 // ---- Drehen ----
@@ -6276,17 +6281,18 @@ const keyDone = () => { if (keyTurn) { keyTurn = false; rest(); } };
 stage.addEventListener('keyup', keyDone);
 stage.addEventListener('blur', keyDone);
 
-// ---- Antippen wählt aus, noch einmal wählt wieder ab: Schild, sonst die Taste am Modell, sonst die nächste in Fingerbreite ----
+// ---- Antippen wählt aus, noch einmal wählt wieder ab: Schild oder sein Punkt, sonst die Taste am Modell, sonst die nächste in Fingerbreite ----
+const nearby = (list, x, y, far) => list.map(([id, px, py]) => [Math.hypot(px - x, py - y), id]).filter(([d]) => d < far).sort((a, b) => a[0] - b[0])[0]?.[1] ?? null;
 function keyAt(e) {
-  const box = stage.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+  const box = stage.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top, { eye, project } = lens(view, size);
+  const middles = shown.map(id => [id, ...project(seen(id, eye).at)]);
+  // Flach von der Seite ragt am Modell manchmal schon die Nachbartaste vor die beschriftete Stelle
+  const labelled = nearby([...dots, ...middles], x, y, 6);
+  if (labelled) return labelled;
   const { camera, model } = scene3d, ray = new THREE.Raycaster();
   camera.updateMatrixWorld();
   ray.setFromCamera(new THREE.Vector2((x / size.w) * 2 - 1, 1 - (y / size.h) * 2), camera);
-  const hit = ray.intersectObject(model, true)[0]?.object.userData.key;
-  if (hit) return hit;
-  const { eye, project } = lens(view, size);
-  const near = shown.map(id => { const [px, py] = project(seen(id, eye).at); return [Math.hypot(px - x, py - y), id]; }).sort((a, b) => a[0] - b[0])[0];
-  return near && near[0] < 22 ? near[1] : null;
+  return ray.intersectObject(model, true)[0]?.object.userData.key ?? nearby(middles, x, y, 22);
 }
 stage.addEventListener('click', e => {
   if (swiped || !scene3d) return;
@@ -6301,9 +6307,17 @@ document.addEventListener('touchstart', () => {}, { passive: true });
 function measure() {
   size = { w: stage.clientWidth, h: stage.clientHeight };
   if (!size.w || !size.h) return;
-  scene3d?.renderer.setSize(size.w, size.h, false);
+  if (scene3d) {
+    const { renderer } = scene3d, dense = Math.min(window.devicePixelRatio, 2);
+    if (renderer.getPixelRatio() !== dense) renderer.setPixelRatio(dense);
+    renderer.setSize(size.w, size.h, false);
+  }
   rest();
   draw();
+}
+// Zoomen im Browser und ein anderer Bildschirm ändern die Pixeldichte, nicht immer auch die Fläche
+function watchDensity() {
+  window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`).addEventListener('change', () => { watchDensity(); measure(); }, { once: true });
 }
 function start() {
   let renderer;
@@ -6313,7 +6327,6 @@ function start() {
     onlySeen = false;
     return filterList();
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(FOV, 1, 10, 9000), lamp = new THREE.DirectionalLight(0xffffff, 1.7);
   scene.environment = studio(renderer);
@@ -6330,9 +6343,9 @@ function start() {
   $('wait').hidden = true;
   measure();
 }
-$('show').hidden = $('filter').hidden = false;
 pressView('front');
 new ResizeObserver(measure).observe(stage);
+watchDensity();
 requestAnimationFrame(() => setTimeout(start));
 
 return {  };

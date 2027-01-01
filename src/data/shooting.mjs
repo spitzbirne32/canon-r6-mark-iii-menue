@@ -237,14 +237,16 @@ const preShooting = choice('Voraufnahme', disable, 'Speichert bei schnellen Seri
 
 const intervalTimer = menu('Intervall-Timer', [
   choice('Intervall-Timer', disable, 'Schaltet den Timer ein.', { via: 'direct' }),
-  info('Intervall', 'Abstand zwischen den Aufnahmen, von 00:00:01 bis 99:59:59. Standard ist 00:00:10.', { value: '00:00:10', via: 'info' }),
-  info('Anzahl Aufn.', 'Anzahl der Aufnahmen, 1 bis 9999 oder unbegrenzt (Standard).', { value: 'Unbegrenzt', via: 'info' }),
-], 'Löst in festen Abständen automatisch aus. Die Werte öffnet INFO.', { man: '4_0470', tags: 'zeitraffer foto, timelapse, intervallaufnahme, astro' });
+  menu('~Interv./Aufn. einst.|Adjust interval/shots', [
+    info('Intervall', 'Abstand zwischen den Aufnahmen, von 00:00:01 bis 99:59:59. Standard ist 00:00:10.', { value: '00:00:10', id: 'shooting.intervall-timer.intervall' }),
+    info('Anzahl Aufn.', 'Anzahl der Aufnahmen, 1 bis 9999 oder unbegrenzt (Standard).', { value: 'Unbegrenzt', id: 'shooting.intervall-timer.anzahl-aufn' }),
+  ], 'Mit INFO erreichbar: Abstand und Anzahl der Aufnahmen, beides auf einem Bildschirm.', { via: 'info', needs: 'Aktivieren' }),
+], 'Löst in festen Abständen automatisch aus. Abstand und Anzahl öffnet INFO, sobald „Aktivieren“ ausgewählt ist.', { man: '4_0470', tags: 'zeitraffer foto, timelapse, intervallaufnahme, astro' });
 
 const bulbTimer = menu('Langzeitb.-Timer', [
   choice('Langzeitb.-Timer', disable, 'Schaltet den Timer ein.', { via: 'direct' }),
-  info('Belicht.zeit', 'Gewünschte Belichtungsdauer in Stunden, Minuten und Sekunden.', { value: '00:00:01', via: 'info' }),
-], 'Stellt die Dauer einer Langzeitbelichtung vorher ein, ohne den Auslöser zu halten.', { man: '4_0480', note: 'Nur im Modus B (Bulb), sonst abgeblendet.', tags: 'bulb, langzeitbelichtung, nachtaufnahme, astro' });
+  info('Belicht.zeit', 'Gewünschte Belichtungsdauer in Stunden, Minuten und Sekunden.', { value: '00:00:01', via: 'info', needs: 'Aktivieren' }),
+], 'Stellt die Dauer einer Langzeitbelichtung vorher ein, ohne den Auslöser zu halten. Die Zeit öffnet INFO, sobald „Aktivieren“ ausgewählt ist.', { man: '4_0480', note: 'Nur im Modus B (Bulb), sonst abgeblendet.', tags: 'bulb, langzeitbelichtung, nachtaufnahme, astro' });
 
 const silentShutter = choice('Funktion Leiser Auslöser', onOff, 'Schaltet Auslösegeräusch, Piepton, Blitz und AF-Hilfslicht gemeinsam ab.', { man: '4_0490', note: 'Nutzt den elektronischen Verschluss; schnelle Bewegungen können verzerrt erscheinen.', tags: 'lautlos, geräuschlos, leise, stumm, silent' });
 const shutterMode = choice('Auslöser-Modus', 'Mechanisch ; *Elek.1.Verschl. = Kann Verwacklungen durch Erschütterung mindern, erlaubt eine kürzere Blitzsynchronzeit. ; Elektronisch{es} = Leiser und erschütterungsärmer, erlaubt die kürzesten Zeiten. Bewegungen können sich verzerren.', 'Wie der Verschluss arbeitet.', { man: '4_0500', tags: 'mechanischer verschluss, elektronischer verschluss, efcs, verschluss, rolling shutter, lautlos' });
@@ -310,7 +312,7 @@ const quickEdit = (name, mode) => menu(name, [
 
 const displayRate = menu('{display-slash-finder} Display-Bildr. einst.', [
   choice('{display-slash-finder} Display-Bildr. einst.', '*Stromsparend ; Flüssig = Höhere Bildrate, höherer Verbrauch.', 'Sparsame oder hohe Bildrate.', { via: 'direct' }),
-  choice('Geringere Bildrate verm.', '*~Nein|No ; ~Ja|Yes', 'Mit INFO umschaltbar: hält die Bildrate auch bei wenig Licht hoch.', { via: 'info', note: 'Dazu erst „Flüssig“ wählen. Kostet Akku und kann bei wenig Licht das Anzeigebild abdunkeln sowie Autofokus, Belichtungsmessung und Motiverkennung verschlechtern.' }),
+  choice('Geringere Bildrate verm.', '*~Nein|No ; ~Ja|Yes', 'Mit INFO umschaltbar: hält die Bildrate auch bei wenig Licht hoch.', { via: 'info', needs: 'Flüssig', note: 'Dazu erst „Flüssig“ wählen. Kostet Akku und kann bei wenig Licht das Anzeigebild abdunkeln sowie Autofokus, Belichtungsmessung und Motiverkennung verschlechtern.' }),
 ], 'Bildrate von Bildschirm und Sucher beim Fotografieren.', { man: '4_0690', tags: '120 fps sucher, sucher bildrate, flüssige anzeige, akku sparen' });
 const vfFormat = choice('Sucher-Anz.format', '*Anzeige 1 ; Anzeige 2', 'Wählt eine von zwei Anordnungen für Bild und Angaben im Sucher.', { man: '4_0700', tags: 'brille, sucher kleiner, sucheranzeige', quiet: true });
 const mirror = choice('Display spiegeln', '*Ein ; Aus', 'Spiegelt das Bild, wenn der Bildschirm nach vorn gedreht ist.', { man: '4_0710', tags: 'selfie, vlog, spiegelverkehrt' });

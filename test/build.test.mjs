@@ -5,7 +5,9 @@ import vm from 'node:vm';
 import { build, missingNames } from '../scripts/build.mjs';
 
 const html = await build('index'), kamera = await build('kamera');
-const scriptsIn = page => [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+// Kurze Zeilen, die schon beim Laden etwas einblenden, zählen nicht zum Programm
+const EARLY = /^document\.getElementById\('\w+'\)\.hidden = false;$/;
+const scriptsIn = page => [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).filter(code => !EARLY.test(code));
 
 for (const [name, page] of Object.entries({ index: html, kamera })) {
   test(`dist/${name}.html entspricht dem Quelltext`, async () => {
@@ -38,6 +40,12 @@ test('ohne JavaScript bleibt die Liste der Tasten lesbar, die 3D-Teile sind dann
   assert.equal([...kamera.matchAll(/<details /g)].length, 24);
   assert.match(kamera, /<noscript>/);
   for (const id of ['show', 'filter']) assert.match(kamera, new RegExp(`id="${id}"[^>]* hidden`), id);
+});
+
+test('Modell und Filter haben schon beim Laden ihren Platz, sonst spränge die Liste nach unten', () => {
+  const early = kamera.slice(0, kamera.indexOf('<details '));
+  for (const id of ['show', 'filter']) assert.match(early, new RegExp(`id="${id}"[\\s\\S]+<script>document\\.getElementById\\('${id}'\\)\\.hidden = false;</script>`), id);
+  assert.ok(early.indexOf("('show').hidden") < early.indexOf('id="keys"'), 'vor der Liste');
 });
 
 test('das Bauskript merkt, wenn ein importierter Name im Zielmodul nicht als eigener Export steht', () => {
