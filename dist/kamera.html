@@ -6763,7 +6763,7 @@ function zoomAt(e, by) {
   const box = stage.getBoundingClientRect(), next = grab(view, size, view.zoom * by, [e.clientX - box.left, e.clientY - box.top]);
   if (next.zoom === view.zoom) return;
   stopGlide();
-  Object.assign(view, next, { yaw: view.yaw, pitch: view.pitch });
+  Object.assign(view, next, { yaw: view.yaw, pitch: view.pitch, open: view.open });
   hideTags();
   draw();
   clearTimeout(pause);
