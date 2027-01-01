@@ -37,7 +37,7 @@ test('der Menüfinder enthält nichts vom 3D-Modell, nur den Weg zur eigenen Sei
 });
 
 test('ohne JavaScript bleibt die Liste der Tasten lesbar, die 3D-Teile sind dann ausgeblendet', () => {
-  assert.equal([...kamera.matchAll(/<details /g)].length, 24);
+  assert.equal([...kamera.matchAll(/<details /g)].length, 31);
   assert.match(kamera, /<noscript>/);
   for (const id of ['show', 'filter']) assert.match(kamera, new RegExp(`id="${id}"[^>]* hidden`), id);
 });
@@ -79,4 +79,9 @@ test('am Handy führt eine Kurzinfo unter der Suche zur Erklärung, und der Hinw
   assert.ok(order.every((at, i) => at > (order[i - 1] ?? 0)), order.join(' '));
   assert.match(html, /<div class="brief" id="brief" hidden>/);
   assert.match(html, /<button type="button" [^>]*id="trip" hidden>/);
+});
+
+test('der Knopf für die Klappen nennt, was er tut, und ob sie offen sind', () => {
+  assert.match(kamera, /<button type="button" id="flaps" aria-pressed="false"[^>]*>/);
+  assert.match(kamera, /<button type="button" data-filter="all">Alle 31<\/button>/);
 });

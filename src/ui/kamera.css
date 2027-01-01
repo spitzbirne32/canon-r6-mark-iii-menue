@@ -1,11 +1,11 @@
 
-/* ---- Seite „Tasten in 3D“, ergänzt die Gestaltung des Menüfinders ---- */
+/* ---- Seite „Kamera in 3D“, ergänzt die Gestaltung des Menüfinders ---- */
 :root { --stage: clamp(560px, 100dvh - 190px, 700px); --glow: radial-gradient(closest-side, var(--color-cotton), transparent); }
 /* Im Dunkeln steht die schwarze Kamera vor einem helleren Schein, sonst verschwände ihr Umriss */
 @media (prefers-color-scheme: dark) { :root { --glow: radial-gradient(closest-side, oklch(62% 0.01 60), oklch(34% 0.01 50) 62%, transparent); } }
 .turntable { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 360px); gap: var(--space-md) var(--space-lg); max-width: var(--container); margin-inline: auto; padding: var(--space-md) var(--gutter) var(--space-xl); align-items: start; }
 .no-model { grid-column: 1 / -1; max-width: 60ch; }
-.show { position: sticky; top: var(--space-sm); z-index: var(--z-raised); display: grid; grid-template: "gap views zoom" "stage stage stage" "hint hint hint" / minmax(0, 1fr) max-content minmax(max-content, 1fr); gap: var(--space-xs); min-width: 0; }
+.show { position: sticky; top: var(--space-sm); z-index: var(--z-raised); display: grid; grid-template: "lids views zoom" "stage stage stage" "hint hint hint" / minmax(max-content, 1fr) max-content minmax(max-content, 1fr); gap: var(--space-xs); min-width: 0; }
 .show .choice { grid-area: views; justify-content: center; flex-wrap: wrap; }
 .stage { grid-area: stage; position: relative; height: var(--stage); border-radius: var(--radius-body); background: var(--glow); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .stage.is-turning { cursor: grabbing; }
@@ -14,6 +14,8 @@
 /* Solange kein Modell da ist, deckt der Hinweis den Schein ab, sonst stünde graue Schrift auf Grau */
 @media (prefers-color-scheme: dark) { .wait { background: var(--color-desk); } }
 .say { grid-area: hint; min-height: 1.5em; margin-inline: auto; text-align: center; font-size: var(--text-sm); color: var(--color-ink-2); }
+.show .lids { grid-area: lids; justify-self: start; }
+.show .lids button { display: flex; align-items: center; gap: var(--space-2xs); }
 .show .zoom { grid-area: zoom; justify-self: end; flex-wrap: nowrap; gap: var(--space-xs); }
 .show .zoom button { display: grid; place-items: center; width: 44px; padding: 0; background: var(--color-cotton); box-shadow: var(--edge-stock), var(--cast-stock); font-size: 1.1rem; }
 .show .zoom button[aria-disabled="true"] { background: none; box-shadow: none; color: var(--color-muted); cursor: default; }
@@ -87,10 +89,13 @@
 @media (max-width: 45rem) {
   :root { --stage: clamp(320px, 44svh, 420px); }
   .turntable { gap: var(--space-xs); padding-top: var(--space-2xs); }
-  .show { grid-template: "views views" "stage stage" "hint zoom" / minmax(0, 1fr) auto; gap: 0 var(--space-xs); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .show { grid-template: "views views views" "stage stage stage" "hint lids zoom" / minmax(0, 1fr) auto auto; gap: 0 var(--space-xs); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
   .show .choice { margin-left: 0; gap: 0; }
   .show .choice button { --pad: clamp(4px, 10vw - 28px, var(--space-xs)); }
   .show .zoom { gap: var(--space-2xs); }
+  /* Neben dem Hinweis ist nur Platz für das Zeichen, der Name steht im aria-label */
+  .show .lids button { --pad: var(--space-xs); width: 44px; padding-inline: 0; justify-content: center; }
+  .show .lids span { display: none; }
   .say { align-self: center; margin-inline: 0; text-align: left; line-height: 1.35; }
   .keys { padding-inline: var(--space-xs); }
 }

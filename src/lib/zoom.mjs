@@ -34,5 +34,5 @@ export function step(zoom, way) {
 export function blend(a, b, t) {
   if (t <= 0 || t >= 1) return { ...(t <= 0 ? a : b) };
   const mix = (x, y) => x + (y - x) * t;
-  return { ...b, yaw: mix(a.yaw, b.yaw), pitch: mix(a.pitch, b.pitch), zoom: a.zoom * (b.zoom / a.zoom) ** t, focus: a.focus.map((v, i) => mix(v, b.focus[i])) };
+  return { ...b, yaw: mix(a.yaw, b.yaw), pitch: mix(a.pitch, b.pitch), open: mix(a.open ?? 0, b.open ?? 0), zoom: a.zoom * (b.zoom / a.zoom) ** t, focus: a.focus.map((v, i) => mix(v, b.focus[i])) };
 }

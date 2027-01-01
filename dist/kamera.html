@@ -6,8 +6,8 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ebe5df">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15100e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23231e1c'/%3E%3Crect x='6' y='7' width='20' height='4' rx='1' fill='%23d01c28'/%3E%3Cpath d='M6 15h20M6 20h20M6 25h12' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
-<title>Tasten der Canon EOS R6 Mark III in 3D</title>
-<meta name="description" content="Die EOS R6 Mark III zum Drehen: alle Tasten, Räder und Schalter beschriftet, mit Erklärung und Werksbelegung.">
+<title>Canon EOS R6 Mark III in 3D: Tasten, Anschlüsse, Karten</title>
+<meta name="description" content="Die EOS R6 Mark III zum Drehen: alle Tasten, Räder, Anschlüsse und Kartenschächte beschriftet, mit Erklärung, Werksbelegung und passender Speicherkarte.">
 <style>
 /* Hallmark · shape: app screen · genre: modern-minimal · theme: Coral
  * nav: title bar with the menu language · signature: the camera back whose dials light up along the way · states: empty search, no hit, hit list, menu page, submenu, choice, slider, playing
@@ -381,13 +381,13 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 
-/* ---- Seite „Tasten in 3D“, ergänzt die Gestaltung des Menüfinders ---- */
+/* ---- Seite „Kamera in 3D“, ergänzt die Gestaltung des Menüfinders ---- */
 :root { --stage: clamp(560px, 100dvh - 190px, 700px); --glow: radial-gradient(closest-side, var(--color-cotton), transparent); }
 /* Im Dunkeln steht die schwarze Kamera vor einem helleren Schein, sonst verschwände ihr Umriss */
 @media (prefers-color-scheme: dark) { :root { --glow: radial-gradient(closest-side, oklch(62% 0.01 60), oklch(34% 0.01 50) 62%, transparent); } }
 .turntable { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 360px); gap: var(--space-md) var(--space-lg); max-width: var(--container); margin-inline: auto; padding: var(--space-md) var(--gutter) var(--space-xl); align-items: start; }
 .no-model { grid-column: 1 / -1; max-width: 60ch; }
-.show { position: sticky; top: var(--space-sm); z-index: var(--z-raised); display: grid; grid-template: "gap views zoom" "stage stage stage" "hint hint hint" / minmax(0, 1fr) max-content minmax(max-content, 1fr); gap: var(--space-xs); min-width: 0; }
+.show { position: sticky; top: var(--space-sm); z-index: var(--z-raised); display: grid; grid-template: "lids views zoom" "stage stage stage" "hint hint hint" / minmax(max-content, 1fr) max-content minmax(max-content, 1fr); gap: var(--space-xs); min-width: 0; }
 .show .choice { grid-area: views; justify-content: center; flex-wrap: wrap; }
 .stage { grid-area: stage; position: relative; height: var(--stage); border-radius: var(--radius-body); background: var(--glow); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .stage.is-turning { cursor: grabbing; }
@@ -396,6 +396,8 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 /* Solange kein Modell da ist, deckt der Hinweis den Schein ab, sonst stünde graue Schrift auf Grau */
 @media (prefers-color-scheme: dark) { .wait { background: var(--color-desk); } }
 .say { grid-area: hint; min-height: 1.5em; margin-inline: auto; text-align: center; font-size: var(--text-sm); color: var(--color-ink-2); }
+.show .lids { grid-area: lids; justify-self: start; }
+.show .lids button { display: flex; align-items: center; gap: var(--space-2xs); }
 .show .zoom { grid-area: zoom; justify-self: end; flex-wrap: nowrap; gap: var(--space-xs); }
 .show .zoom button { display: grid; place-items: center; width: 44px; padding: 0; background: var(--color-cotton); box-shadow: var(--edge-stock), var(--cast-stock); font-size: 1.1rem; }
 .show .zoom button[aria-disabled="true"] { background: none; box-shadow: none; color: var(--color-muted); cursor: default; }
@@ -469,10 +471,13 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 @media (max-width: 45rem) {
   :root { --stage: clamp(320px, 44svh, 420px); }
   .turntable { gap: var(--space-xs); padding-top: var(--space-2xs); }
-  .show { grid-template: "views views" "stage stage" "hint zoom" / minmax(0, 1fr) auto; gap: 0 var(--space-xs); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .show { grid-template: "views views views" "stage stage stage" "hint lids zoom" / minmax(0, 1fr) auto auto; gap: 0 var(--space-xs); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
   .show .choice { margin-left: 0; gap: 0; }
   .show .choice button { --pad: clamp(4px, 10vw - 28px, var(--space-xs)); }
   .show .zoom { gap: var(--space-2xs); }
+  /* Neben dem Hinweis ist nur Platz für das Zeichen, der Name steht im aria-label */
+  .show .lids button { --pad: var(--space-xs); width: 44px; padding-inline: 0; justify-content: center; }
+  .show .lids span { display: none; }
   .say { align-self: center; margin-inline: 0; text-align: left; line-height: 1.35; }
   .keys { padding-inline: var(--space-xs); }
 }
@@ -491,14 +496,14 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 </head>
 <body>
 <header class="bar">
-  <h1>Tasten der EOS R6 Mark III in 3D</h1>
+  <h1>EOS R6 Mark III in 3D</h1>
   <a class="quiet" href="index.html">Zum Menüfinder</a>
 </header>
 
-<noscript><p class="noscript">Das 3D-Modell braucht JavaScript. Die Liste der Tasten mit allen Erklärungen steht hier trotzdem.</p></noscript>
+<noscript><p class="noscript">Das 3D-Modell braucht JavaScript. Die Liste der Tasten und Anschlüsse mit allen Erklärungen steht hier trotzdem.</p></noscript>
 
 <main class="turntable">
-  <p class="no-model" id="no-model" hidden>Dieser Browser kann das 3D-Modell nicht anzeigen. Die Liste enthält trotzdem alle Tasten mit ihren Erklärungen.</p>
+  <p class="no-model" id="no-model" hidden>Dieser Browser kann das 3D-Modell nicht anzeigen. Die Liste enthält trotzdem alle Tasten und Anschlüsse mit ihren Erklärungen.</p>
   <section class="show" id="show" aria-label="3D-Modell der Kamera" hidden>
     <div class="choice" id="views" role="group" aria-label="Ansicht">
       <button type="button" data-view="front">Vorn</button>
@@ -507,6 +512,7 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
       <button type="button" data-view="grip">Griffseite</button>
       <button type="button" data-view="ports">Anschlüsse</button>
     </div>
+    <div class="choice lids"><button type="button" id="flaps" aria-pressed="false" aria-label="Klappen offen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h7v15H4zM11 4.5l8.5-2v15l-8.5 2M16 9.5v2.5"/></svg><span>Klappen</span></button></div>
     <div class="choice zoom" id="zoom" role="group" aria-label="Zoom">
       <button type="button" data-zoom="out" aria-label="Weiter weg"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
       <button type="button" data-zoom="in" aria-label="Näher heran"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
@@ -522,10 +528,10 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 
   <section class="keys" id="keys" aria-labelledby="keys-head">
     <div class="keys-bar">
-      <h2 id="keys-head">Tasten, Räder und Schalter</h2>
+      <h2 id="keys-head">Tasten und Anschlüsse</h2>
       <div class="choice" id="filter" role="group" aria-label="Liste eingrenzen" hidden>
         <button type="button" data-filter="seen">Zu sehen</button>
-        <button type="button" data-filter="all">Alle 24</button>
+        <button type="button" data-filter="all">Alle 31</button>
       </div>
     </div>
     <script>document.getElementById('filter').hidden = false;</script>
@@ -533,6 +539,13 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 <section class="key-side"><h3>Vorn</h3><details class="key-row" name="taste" data-id="shutter"><summary><span class="key-nr">1</span><span class="key-name">Auslöser<small>Stellt scharf und löst aus</small></span></summary><div class="key-text"><p>Halb gedrückt stellt die Kamera scharf und misst die Belichtung, ganz gedrückt nimmt sie das Foto auf. Aus dem Menü und der Wiedergabe führt halbes Drücken sofort zurück zur Aufnahme.</p><h4>Werksbelegung</h4><dl class="values"><div><dt>Foto, halb gedrückt</dt><dd>Messung und AF Start <a href="index.html#customize.tasten-photo.shutterbtn-halfpress-ausloeser-halb-gedrueckt">Im Menü zeigen<span class="visually-hidden">: Foto, halb gedrückt</span></a></dd></div><div><dt>Movie, halb gedrückt</dt><dd>Nur Messung <a href="index.html#customize.ausloeserfunktion-fuer-movies.halb-druecken">Im Menü zeigen<span class="visually-hidden">: Movie, halb gedrückt</span></a></dd></div><div><dt>Movie, ganz gedrückt</dt><dd>Keine Funktion <a href="index.html#customize.ausloeserfunktion-fuer-movies.voll-druecken">Im Menü zeigen<span class="visually-hidden">: Movie, ganz gedrückt</span></a></dd></div></dl></div></details>
 <details class="key-row" name="taste" data-id="dof"><summary><span class="key-nr">2</span><span class="key-name">Schärfentiefe-Prüftaste<small>Zeigt, was scharf wird</small></span></summary><div class="key-text"><p>Schließt die Blende auf den eingestellten Wert. So sieht man schon vor dem Foto, welcher Bereich scharf wird. Beim Filmen zeigt die Taste den Audiostatus.</p><h4>Werksbelegung</h4><dl class="values"><div><dt>Foto</dt><dd>Schärfentiefe-Kontrolle <a href="index.html#customize.tasten-photo.btn-dof-schaerfentiefe-prueftaste">Im Menü zeigen<span class="visually-hidden">: Foto</span></a></dd></div><div><dt>Movie</dt><dd>Audiostatus <a href="index.html#customize.tasten-movie.btn-dof-schaerfentiefe-prueftaste">Im Menü zeigen<span class="visually-hidden">: Movie</span></a></dd></div><div><dt>Wiedergabe</dt><dd>Wie Benutzerdef. Taste b. Aufn. <a href="index.html#customize.tasten-fuer-wiederg-anp.btn-dof-schaerfentiefe-prueftaste">Im Menü zeigen<span class="visually-hidden">: Wiedergabe</span></a></dd></div></dl></div></details>
 <details class="key-row" name="taste" data-id="release"><summary><span class="key-nr">3</span><span class="key-name">Objektiventriegelungstaste<small>Löst das Objektiv</small></span></summary><div class="key-text"><p>Taste drücken und das Objektiv dabei bis zum Anschlag drehen, dann lässt es sich abnehmen.</p></div></details>
+
+
+
+
+
+
+
 
 
 
@@ -577,6 +590,13 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 
 
 
+
+
+
+
+
+
+
 </section>
 <section class="key-side"><h3>Hinten</h3>
 
@@ -601,13 +621,82 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 <details class="key-row" name="taste" data-id="dial1"><summary><span class="key-nr">21</span><span class="key-name">Schnellwahlrad 1<small>Belichtung, in M die Blende</small></span><span class="cap key-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span></summary><div class="key-text"><p>Stellt die Belichtungskorrektur ein, im Modus M die Blende. Im Menü wählt es die Zeile, bei der Wiedergabe das nächste oder vorige Bild.</p><h4>Werksbelegung</h4><dl class="values"><div><dt>Aufnahme</dt><dd>Blendeneinstellung im M-Modus <a href="index.html#customize.wahlraed-st-ring-anpassen.sub-dial-schnellwahlrad-1">Im Menü zeigen<span class="visually-hidden">: Aufnahme</span></a></dd></div></dl></div></details>
 <details class="key-row" name="taste" data-id="set"><summary><span class="key-nr">22</span><span class="key-name">Einstelltaste<small>Bestätigt und verfolgt Motive</small></span><span class="cap key-mark">SET</span></summary><div class="key-text"><p>Bestätigt im Menü die Auswahl. Bei der Aufnahme startet und beendet sie die Motivverfolgung, bei der Wiedergabe öffnet sie ein Movie zum Abspielen.</p><h4>Werksbelegung</h4><dl class="values"><div><dt>Foto und Movie</dt><dd>AF-Nachf. ges. Ber. start./<wbr>stopp. <a href="index.html#customize.tasten-photo.btn-set-einstelltaste">Im Menü zeigen<span class="visually-hidden">: Foto und Movie</span></a></dd></div><div><dt>Wiedergabe, zusätzlich</dt><dd>Keine Funktion (deaktiviert) <a href="index.html#customize.tasten-fuer-wiederg-anp.btn-set-einstelltaste">Im Menü zeigen<span class="visually-hidden">: Wiedergabe, zusätzlich</span></a></dd></div></dl></div></details>
 <details class="key-row" name="taste" data-id="play"><summary><span class="key-nr">23</span><span class="key-name">Wiedergabetaste<small>Zeigt die Aufnahmen</small></span><span class="cap key-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path class="f" d="M9.5 8.5v7l6-3.5z"/></svg></span></summary><div class="key-text"><p>Zeigt das zuletzt aufgenommene oder angesehene Bild. Erneutes Drücken führt zurück zur Aufnahme.</p></div></details>
-<details class="key-row" name="taste" data-id="trash"><summary><span class="key-nr">24</span><span class="key-name">Löschtaste<small>Löscht das gezeigte Bild</small></span><span class="cap key-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13.5h10L18 7M10 11v6M14 11v6"/></svg></span></summary><div class="key-text"><p>Löscht bei der Wiedergabe das gezeigte Bild, sobald man „Löschen“ bestätigt. Gelöschte Bilder lassen sich nicht wiederherstellen. In einigen Menüs setzt die Taste Werte zurück.</p><p class="key-menu"><a href="index.html#playback.bilder-loeschen">Im Menü zeigen: Bilder löschen</a></p></div></details></section>
+<details class="key-row" name="taste" data-id="trash"><summary><span class="key-nr">24</span><span class="key-name">Löschtaste<small>Löscht das gezeigte Bild</small></span><span class="cap key-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13.5h10L18 7M10 11v6M14 11v6"/></svg></span></summary><div class="key-text"><p>Löscht bei der Wiedergabe das gezeigte Bild, sobald man „Löschen“ bestätigt. Gelöschte Bilder lassen sich nicht wiederherstellen. In einigen Menüs setzt die Taste Werte zurück.</p><p class="key-menu"><a href="index.html#playback.bilder-loeschen">Im Menü zeigen: Bilder löschen</a></p></div></details>
+
+
+
+
+
+
+</section>
+<section class="key-side"><h3>Anschlüsse</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<details class="key-row" name="taste" data-id="mic"><summary><span class="key-nr">25</span><span class="key-name">Eingang für externes Mikrofon<small>Ton vom externen Mikrofon</small></span><span class="cap key-mark">MIC</span></summary><div class="key-text"><p>Nimmt beim Filmen den Ton eines externen Mikrofons auf. Den Stecker ganz hineinschieben und hier nur ein Mikrofon anschließen.</p><h4>Technische Daten</h4><dl class="values"><div><dt>Buchse</dt><dd>Klinke 3,5 mm, Stereo, 3-polig</dd></div></dl><p class="key-menu"><a href="index.html#shooting.audioeinst.externes-mikrofon">Im Menü zeigen: Externes Mikrofon</a></p></div></details>
+<details class="key-row" name="taste" data-id="phones"><summary><span class="key-nr">26</span><span class="key-name">Kopfhöreranschluss<small>Ton beim Filmen mithören</small></span><span class="cap key-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><path class="f" d="M3 13.5h4v7H5.5A2.5 2.5 0 0 1 3 18zM17 13.5h4V18a2.5 2.5 0 0 1-2.5 2.5H17z"/></svg></span></summary><div class="key-text"><p>Gibt den Ton beim Filmen und bei der Wiedergabe aus. Wie laut er ist, stellt man im Menü als Tonpegel ein.</p><h4>Technische Daten</h4><dl class="values"><div><dt>Buchse</dt><dd>Klinke 3,5 mm, Stereo</dd></div></dl><p class="key-menu"><a href="index.html#setup.audioueberwachung.kopfhoerer.tonpegel">Im Menü zeigen: Tonpegel</a></p></div></details>
+<details class="key-row" name="taste" data-id="remote"><summary><span class="key-nr">27</span><span class="key-name">Fernbedienungsbuchse<small>Auslösen per Kabel</small></span><span class="cap key-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="8" height="12.5" rx="3"/><circle class="f" cx="10" cy="7" r="1.8"/><path d="M10 15v2.5a3.8 3.8 0 0 0 7.6 0V13"/></svg></span></summary><div class="key-text"><p>Hier kommt ein Auslösekabel hinein, mit dem man aus der Ferne auslöst. Die Buchse liegt unter einer eigenen kleinen Klappe. Drahtlose Fernbedienungen verbindet man stattdessen über Bluetooth.</p><h4>Technische Daten</h4><dl class="values"><div><dt>Buchse</dt><dd>Canon E3</dd></div><div><dt>Auslösekabel</dt><dd>RS-80E3, RS-60E3</dd></div></dl><p class="key-menu"><a href="index.html#network.remote-ctrl-mit-drahtlos-fernbed-verbind">Im Menü zeigen: <span class="tie"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10.5 9.5 4 4-6 7-5.5-5z"/><path d="M15 9a4 4 0 0 0-3-3M19 8.5A8 8 0 0 0 13 2.5"/><circle class="f" cx="10" cy="14" r="1.3"/></svg> Mit</span> drahtlos.Fernbed.verbind.</a></p></div></details>
+<details class="key-row" name="taste" data-id="usb"><summary><span class="key-nr">28</span><span class="key-name">Digital-Anschluss<small>Daten und Strom über USB</small></span><span class="cap key-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M12 16l-5.5-3.5V10M12 13.5l5.5-3.5V8"/><path class="f" d="m12 1.5 2.5 4.3h-5z"/><circle class="f" cx="12" cy="20" r="2.2"/><circle class="f" cx="6.5" cy="8.8" r="1.9"/><path class="f" d="M15.7 5h3.6v3.6h-3.6z"/></svg></span></summary><div class="key-text"><p>Verbindet die Kamera mit einem Computer oder Smartphone. Mit einem USB-Netzadapter lädt hier der Akku, oder die Kamera bekommt darüber ihren Strom. Ein Akku muss immer eingesetzt sein.</p><h4>Technische Daten</h4><dl class="values"><div><dt>Buchse</dt><dd>USB-C</dd></div><div><dt>Tempo</dt><dd>USB 3.2 Gen 2, 10 Gbit/s</dd></div><div><dt>Netzadapter</dt><dd>PD-E2, PD-E1</dd></div></dl><p class="key-menu"><a href="index.html#network.usb-verbindungs-app-waehlen">Im Menü zeigen: USB-Verbindungs-App wählen</a></p></div></details>
+<details class="key-row" name="taste" data-id="hdmi"><summary><span class="key-nr">29</span><span class="key-name">HDMI-Ausgang<small>Bild und Ton zum Fernseher</small></span><span class="cap key-mark">HDMI OUT</span></summary><div class="key-text"><p>Zeigt Fotos und Movies auf einem Fernseher. Kamera und Fernseher ausschalten, bevor man das Kabel ein- oder aussteckt. Solange es steckt, reagiert der Touchscreen der Kamera nicht.</p><h4>Technische Daten</h4><dl class="values"><div><dt>Buchse</dt><dd>HDMI Typ A</dd></div></dl><p class="key-menu"><a href="index.html#setup.hdmi-aufloesung">Im Menü zeigen: HDMI-Auflösung</a></p><p class="key-menu"><a href="index.html#shooting.hdmi-anzeige">Im Menü zeigen: HDMI-Anzeige</a></p></div></details>
+
+</section>
+<section class="key-side"><h3>Speicherkarten</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<details class="key-row" name="taste" data-id="card1"><summary><span class="key-nr">30</span><span class="key-name">Kartensteckplatz 1<small>CFexpress Typ B, hinten</small></span><span class="cap key-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.5h11l4 4v13h-15z"/><text x="12" y="17.5">1</text></svg></span></summary><div class="key-text"><p>Der hintere Schacht nimmt nur CFexpress-Karten vom Typ B. Einige Movie-Einstellungen lassen sich nur auf so eine Karte aufnehmen. Zum Herausnehmen die graue Auswurftaste drücken.</p><h4>Technische Daten</h4><dl class="values"><div><dt>Karte</dt><dd>CFexpress 2.0, Typ B</dd></div><div><dt>Größe</dt><dd>bis 8 TB</dd></div><div><dt>Für Movies</dt><dd>am besten mit VPG400</dd></div></dl><p class="key-menu"><a href="index.html#setup.aufn-funkt-+karte-ordner-ausw">Im Menü zeigen: Aufn.funkt.+Karte/<wbr>Ordner ausw</a></p><p class="key-menu"><a href="index.html#setup.karte-formatieren">Im Menü zeigen: Karte formatieren</a></p></div></details>
+<details class="key-row" name="taste" data-id="card2"><summary><span class="key-nr">31</span><span class="key-name">Kartensteckplatz 2<small>SD, SDHC oder SDXC, vorn</small></span><span class="cap key-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.5h11l4 4v13h-15z"/><text x="12" y="17.5">2</text></svg></span></summary><div class="key-text"><p>Der vordere Schacht nimmt SD-Karten. Sie rasten beim Hineinschieben ein und kommen nach leichtem Drücken wieder heraus. Stecken zwei Karten, speichert die Kamera auf eine davon oder dasselbe Bild auf beide.</p><h4>Technische Daten</h4><dl class="values"><div><dt>Karte</dt><dd>SD, SDHC, SDXC</dd></div><div><dt>Tempo</dt><dd>UHS-I und UHS-II</dd></div><div><dt>Geht nicht</dt><dd>MMC</dd></div></dl><p class="key-menu"><a href="index.html#setup.aufn-funkt-+karte-ordner-ausw">Im Menü zeigen: Aufn.funkt.+Karte/<wbr>Ordner ausw</a></p><p class="key-menu"><a href="index.html#setup.karte-formatieren">Im Menü zeigen: Karte formatieren</a></p></div></details></section>
   </section>
 </main>
 
 <footer class="foot">
   <p>Inoffizielle Hilfe, kein Angebot von Canon. Namen nach der <a href="https://cam.start.canon/de/C022/manual/html/UG-00_Before_0120.html" target="_blank" rel="noopener noreferrer">Teileliste im Benutzerhandbuch der EOS R6 Mark III</a>, die Erklärungen sind selbst geschrieben.</p>
-  <p>Das Modell ist nachgezeichnet, ohne Objektiv und mit eingeklapptem Bildschirm. Die Außenmaße stammen aus dem Handbuch, die Lage der Tasten kann um ein paar Millimeter abweichen. Die Werksbelegung ändert sich, sobald man Tasten in der Kamera umbelegt.</p>
+  <p>Das Modell ist nachgezeichnet, ohne Objektiv und mit eingeklapptem Bildschirm. Die Außenmaße stammen aus dem Handbuch, die Lage der Tasten und Anschlüsse kann um ein paar Millimeter abweichen. Die Karten ragen hier weiter heraus als in der Kamera, damit man sie erkennt. Die Werksbelegung ändert sich, sobald man Tasten in der Kamera umbelegt.</p>
 </footer>
 
 <script>
@@ -4869,16 +4958,17 @@ return { THREE };
 })();
 // src/data/keys.mjs
 const m2 = (() => {
-// Tasten, Räder und Schalter am Gehäuse für die 3D-Ansicht. Namen und Nummern nach der Teileliste des Handbuchs
+// Tasten, Räder, Schalter, Anschlüsse und Kartenschächte für die 3D-Ansicht. Namen und Nummern nach der Teileliste des Handbuchs
 // (Seite UG-00_Before_0120), die Erklärungen sind selbst geschrieben.
 //   mark    Aufschrift an der Kamera als Text oder {Symbol}
 //   fig, nr Abbildung der Teileliste und Nummer darin
 //   tag     kürzerer Name für das Schild am Modell
 //   short   ein paar Wörter für die Beschriftung am Modell
 //   set     Werksbelegung: [wann, Kennung des Menüpunkts]; den Wert liefern die Menüdaten
-//   menu    Menüpunkt zum Anpassen, falls keine Werksbelegung schon dorthin führt
+//   menu    passender Menüpunkt oder mehrere, falls keine Werksbelegung schon dorthin führt
+//   facts   technische Daten als [was, Wert], nach UG-11_Reference_0090, UG-00_Before_0090 und UG-05_AF-Drive_0140
 const PARTS = 'UG-00_Before_0120.html';
-const SIDES = { front: 'Vorn', top: 'Oben', back: 'Hinten' };
+const SIDES = { front: 'Vorn', top: 'Oben', back: 'Hinten', ports: 'Anschlüsse', grip: 'Speicherkarten' };
 
 const shoot = name => [['Foto', `customize.tasten-photo.${name}`], ['Movie', `customize.tasten-movie.${name}`]];
 const play = name => ['Wiedergabe', `customize.tasten-fuer-wiederg-anp.${name}`];
@@ -4954,6 +5044,29 @@ const KEYS = [
   { id: 'trash', side: 'back', fig: 3, nr: 6, name: 'Löschtaste', mark: '{erase}', short: 'Löscht das gezeigte Bild',
     text: 'Löscht bei der Wiedergabe das gezeigte Bild, sobald man „Löschen“ bestätigt. Gelöschte Bilder lassen sich nicht wiederherstellen. In einigen Menüs setzt die Taste Werte zurück.',
     menu: 'playback.bilder-loeschen' },
+
+  { id: 'mic', side: 'ports', fig: 2, nr: 17, name: 'Eingang für externes Mikrofon', tag: 'Mikrofon', mark: 'MIC', short: 'Ton vom externen Mikrofon',
+    text: 'Nimmt beim Filmen den Ton eines externen Mikrofons auf. Den Stecker ganz hineinschieben und hier nur ein Mikrofon anschließen.',
+    facts: [['Buchse', 'Klinke 3,5 mm, Stereo, 3-polig']], menu: 'shooting.audioeinst.externes-mikrofon' },
+  { id: 'phones', side: 'ports', fig: 2, nr: 19, name: 'Kopfhöreranschluss', tag: 'Kopfhörer', mark: '{headphones}', short: 'Ton beim Filmen mithören',
+    text: 'Gibt den Ton beim Filmen und bei der Wiedergabe aus. Wie laut er ist, stellt man im Menü als Tonpegel ein.',
+    facts: [['Buchse', 'Klinke 3,5 mm, Stereo']], menu: 'setup.audioueberwachung.kopfhoerer.tonpegel' },
+  { id: 'remote', side: 'ports', fig: 2, nr: 21, name: 'Fernbedienungsbuchse', tag: 'Fernbedienung', mark: '{release-cable}', short: 'Auslösen per Kabel',
+    text: 'Hier kommt ein Auslösekabel hinein, mit dem man aus der Ferne auslöst. Die Buchse liegt unter einer eigenen kleinen Klappe. Drahtlose Fernbedienungen verbindet man stattdessen über Bluetooth.',
+    facts: [['Buchse', 'Canon E3'], ['Auslösekabel', 'RS-80E3, RS-60E3']], menu: 'network.remote-ctrl-mit-drahtlos-fernbed-verbind' },
+  { id: 'usb', side: 'ports', fig: 2, nr: 18, name: 'Digital-Anschluss', tag: 'USB-C', mark: '{usb}', short: 'Daten und Strom über USB',
+    text: 'Verbindet die Kamera mit einem Computer oder Smartphone. Mit einem USB-Netzadapter lädt hier der Akku, oder die Kamera bekommt darüber ihren Strom. Ein Akku muss immer eingesetzt sein.',
+    facts: [['Buchse', 'USB-C'], ['Tempo', 'USB 3.2 Gen 2, 10 Gbit/s'], ['Netzadapter', 'PD-E2, PD-E1']], menu: 'network.usb-verbindungs-app-waehlen' },
+  { id: 'hdmi', side: 'ports', fig: 2, nr: 20, name: 'HDMI-Ausgang', mark: 'HDMI OUT', short: 'Bild und Ton zum Fernseher',
+    text: 'Zeigt Fotos und Movies auf einem Fernseher. Kamera und Fernseher ausschalten, bevor man das Kabel ein- oder aussteckt. Solange es steckt, reagiert der Touchscreen der Kamera nicht.',
+    facts: [['Buchse', 'HDMI Typ A']], menu: ['setup.hdmi-aufloesung', 'shooting.hdmi-anzeige'] },
+
+  { id: 'card1', side: 'grip', fig: 3, nr: 12, name: 'Kartensteckplatz 1', tag: 'Karte 1: CFexpress', mark: '{card1}', short: 'CFexpress Typ B, hinten',
+    text: 'Der hintere Schacht nimmt nur CFexpress-Karten vom Typ B. Einige Movie-Einstellungen lassen sich nur auf so eine Karte aufnehmen. Zum Herausnehmen die graue Auswurftaste drücken.',
+    facts: [['Karte', 'CFexpress 2.0, Typ B'], ['Größe', 'bis 8 TB'], ['Für Movies', 'am besten mit VPG400']], menu: ['setup.aufn-funkt-+karte-ordner-ausw', 'setup.karte-formatieren'] },
+  { id: 'card2', side: 'grip', fig: 3, nr: 13, name: 'Kartensteckplatz 2', tag: 'Karte 2: SD', mark: '{card2}', short: 'SD, SDHC oder SDXC, vorn',
+    text: 'Der vordere Schacht nimmt SD-Karten. Sie rasten beim Hineinschieben ein und kommen nach leichtem Drücken wieder heraus. Stecken zwei Karten, speichert die Kamera auf eine davon oder dasselbe Bild auf beide.',
+    facts: [['Karte', 'SD, SDHC, SDXC'], ['Tempo', 'UHS-I und UHS-II'], ['Geht nicht', 'MMC']], menu: ['setup.aufn-funkt-+karte-ordner-ausw', 'setup.karte-formatieren'] },
 ];
 
 return { PARTS, SIDES, KEYS };
@@ -4975,17 +5088,19 @@ const fromFront = (X, Y) => front([X, Y]);
 const fromRear = (X, Y) => rear([X, Y]);
 const fromAbove = (X, D) => above([X, D]);
 
-// Umriss mit gerundeten Ecken: Jede Ecke wird durch einen Bogen mit höchstens r Abstand zur Ecke ersetzt
-function outline(points, r) {
+// Umriss mit gerundeten Ecken: Jede Ecke wird durch einen Bogen mit höchstens r Abstand zur Ecke ersetzt. Ein dritter Wert am Punkt gilt nur für ihn.
+function rounded(points, round) {
   const n = points.length, out = [];
   points.forEach((p, i) => {
-    const a = points[(i + n - 1) % n], b = points[(i + 1) % n];
+    const a = points[(i + n - 1) % n], b = points[(i + 1) % n], r = p[2] ?? round;
+    if (!r) { out.push([p[0], p[1]]); return; }
     const cut = q => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]), t = Math.min(r, l * 0.45) / l; return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; };
     const s = cut(a), e = cut(b);
     for (const t of [0, 1 / 3, 2 / 3, 1]) out.push([0, 1].map(k => (1 - t) ** 2 * s[k] + 2 * t * (1 - t) * p[k] + t * t * e[k]));
   });
-  return raster(Float64Array.from(out.flat()));
+  return out;
 }
+const outline = (points, round = 0) => raster(Float64Array.from(rounded(points, round).flat()));
 
 // Der Abstand zum Umriss wird einmal auf ein Raster gelegt und danach nur noch abgelesen; das ist rund 30-mal schneller
 const CELL = 0.8, MARGIN = 14;
@@ -4997,6 +5112,7 @@ function raster(v) {
   return { grid, w, h, x0, y0 };
 }
 
+// Abstand zum Umriss, innen negativ
 function polygon({ grid, w, h, x0, y0 }, x, y) {
   const u = (x - x0) / CELL, t = (y - y0) / CELL;
   const cu = u < 0 ? 0 : u > w - 1.001 ? w - 1.001 : u, ct = t < 0 ? 0 : t > h - 1.001 ? h - 1.001 : t;
@@ -5129,12 +5245,130 @@ function march(f, p, dir, far) {
   return null;
 }
 
-return { up, fromFront, fromRear, fromAbove, MOUNT, body, cup, DRUMS, MAIN, SHOE, solid, normal, march };
+return { up, fromFront, fromRear, fromAbove, rounded, outline, polygon, MOUNT, body, cup, DRUMS, MAIN, SHOE, solid, normal, march };
+})();
+// src/lib/openings.mjs
+const m5 = (() => {
+// Was hinter den Klappen steckt: Anschlüsse und Kartenschacht, und wie die Klappen aufgehen. Maße in Millimetern, läuft ohne Browser.
+//
+// Im Handbuch belegt (cam.start.canon/de/C022/manual/html): Art der Anschlüsse und Karten (UG-11_Reference_0090), ihre Reihenfolge
+// (Teileliste UG-00_Before_0120, Zeichnungen in UG-11_Reference_0040 und UG-06_Playback_0090), die eigene Klappe der Fernbedienung, die nach
+// vorn schwingt (UG-05_AF-Drive_0140), Karte 1 hinten und Karte 2 vorn, die Tür vorn angeschlagen, erst schieben, dann schwenken (UG-01_Preparations_0040).
+// Genormt: die Öffnungen von HDMI Typ A, USB-C und 3,5-mm-Klinke, die Größe der Karten.
+// Geschätzt nach den Zeichnungen, Canon nennt keine Maße: die Lage der Buchsen und Schächte, die Tiefe der Mulden, der Winkel der Klappen.
+// Vereinfacht: Die Gummiklappen hängen am Gerät an einer Lasche, hier schwingen sie zur Seite. Die Karten ragen weiter heraus als am Gerät.
+const { body, march, normal, outline, polygon, rounded, solid, up } = m4;
+
+const ports = points => rounded(points.map(([D, Y, r]) => [49.5 - D, up(Y), r]), 3);
+const clamp = v => Math.max(0, Math.min(1, v));
+
+// Boden der Mulden hinter den Anschlussklappen und des Kartenschachts, Rand des Schachts auf der Rückseite
+const FLOOR = 66.8;
+const SHAFT = { floor: -57.5, rim: -59.2, back: -20, front: 11.5, low: up(90), high: up(40.8) };
+// So weit reicht die Kartentür höchstens um die Ecke auf die Rückseite
+const WRAP = -27;
+
+// line: Umriss als [z, y]; hinge: Drehachse [x, z]; swing: Winkel offen; slide: Weg nach hinten davor; thick: Wandstärke
+const flap = f => { const shape = outline(f.line); return { ...f, shape: (z, y) => polygon(shape, z, y) }; };
+const FLAPS = {
+  audio: flap({ side: 1, line: ports([[31.4, 35], [43.8, 35], [43.8, 77, 0], [28.4, 77, 0], [28.4, 44]]), hinge: [67.4, 20.8], swing: -2.6, slide: 0, thick: 1.5 }),
+  remote: flap({ side: 1, line: ports([[43.8, 77, 0], [43.8, 92.6, 0], [29.3, 92.6, 0], [28.4, 91, 1], [28.4, 77, 0]]), hinge: [67.4, 20.8], swing: -2.6, slide: 0, thick: 1.5 }),
+  digital: flap({ side: 1, line: ports([[45, 37.2], [57, 37.2], [63, 42.6], [63, 95.4], [47.6, 95.4], [45, 92]]), hinge: [69.1, -13.4], swing: 2.6, slide: 0, thick: 1.5 }),
+  card: flap({ side: -1, line: [[SHAFT.front, SHAFT.high], [SHAFT.front, SHAFT.low], [WRAP, SHAFT.low], [WRAP, SHAFT.high]], hinge: [-69.2, SHAFT.front], swing: 2.2, slide: 3, thick: 1.4 }),
+};
+
+// Buchsen: Mitte der Öffnung [D von vorn, Y von oben], Höhe und Breite der Öffnung
+const port = (name, D, Y, tall, wide) => ({ flap: name, z: 49.5 - D, y: up(Y), tall, wide });
+const PORTS = {
+  mic: port('audio', 36.6, 46, 3.5, 3.5),
+  phones: port('audio', 36.6, 68, 3.5, 3.5),
+  remote: port('remote', 36.2, 86, 2.5, 2.5),
+  usb: port('digital', 54.6, 48.6, 8.34, 2.56),
+  hdmi: port('digital', 54.6, 79, 14, 4.55),
+};
+// Karten: long zeigt in den Schacht, tip ist das äußere Ende bei geschlossener und bei offener Tür
+const CARDS = {
+  card1: { y: up(61.4), z: -14.5, long: 38.5, tall: 29.6, thick: 3.8, tip: [-64.4, -73] },
+  card2: { y: up(58.6), z: -5.5, long: 32, tall: 24, thick: 2.1, tip: [-66, -73.6] },
+};
+
+// ---- Bewegung: open läuft von 0 (zu) bis 1 (offen) ----
+const pose = ({ slide, swing }, open) => ({ slide: slide * clamp(open / 0.2), angle: swing * clamp(slide ? (open - 0.2) / 0.8 : open) });
+// Die Karten kommen erst, wenn die Tür aus dem Weg ist
+const tipOf = ({ tip: [shut, out] }, open) => shut + (out - shut) * clamp((open - 0.5) / 0.5);
+
+const spin = ([x, y, z], [hx, hz], a) => { const u = x - hx, v = z - hz; return [hx + u * Math.cos(a) + v * Math.sin(a), y, hz - u * Math.sin(a) + v * Math.cos(a)]; };
+// Wohin ein Punkt der geschlossenen Klappe beim Öffnen wandert
+function moved(f, open, p) { const { slide, angle } = pose(f, open), [x, y, z] = spin(p, f.hinge, angle); return [x, y, z - slide]; }
+const unmoved = (f, open, [x, y, z]) => { const { slide, angle } = pose(f, open); return spin([x, y, z + slide], f.hinge, -angle); };
+
+// ---- Gehäuse mit offenen Klappen ----
+const WELLS = ['audio', 'remote', 'digital'].map(name => FLAPS[name].shape);
+const inShaft = (x, y, z) => Math.max(SHAFT.low - y, y - SHAFT.high, z - SHAFT.front, Math.min(x - SHAFT.rim, Math.max(x - SHAFT.floor, SHAFT.back - z)));
+const inCard = ({ y, z, tall, thick, long }, out, px, py, pz) => Math.max(out - px, px - out - long, Math.abs(py - y) - tall / 2, Math.abs(pz - z) - thick / 2);
+function opened(x, y, z) {
+  let d = solid(x, y, z);
+  if (x > 55) { let well = Infinity; for (const shape of WELLS) well = Math.min(well, shape(z, y)); return Math.max(d, -Math.max(well, FLOOR - x)); }
+  if (x < -50) {
+    d = Math.max(d, -inShaft(x, y, z));
+    for (const card of Object.values(CARDS)) d = Math.min(d, inCard(card, card.tip[1], x, y, z));
+  }
+  return d;
+}
+
+// Liegt ein Punkt der Hülle dort, wo bei offenen Klappen ein Loch ist?
+const pierced = (x, y, z) => (x > 60 ? WELLS.some(shape => shape(z, y) < 0) : x < SHAFT.rim && z < SHAFT.front && y > SHAFT.low && y < SHAFT.high);
+
+// ---- Außenfläche einer Klappe als Gitter aus Reihen gleicher Höhe, abgenommen vom geschlossenen Gehäuse.
+// Von außen gesehen laufen die Reihen von rechts nach links und stapeln sich nach oben, danach richtet sich die Vorderseite der Fläche. ----
+const spread = (from, to, step) => { const n = Math.max(1, Math.ceil(Math.abs(to - from) / step)); return Array.from({ length: n }, (_, i) => from + ((to - from) * i) / n); };
+// Am Griff schießt der Strahl bis zu 0,4 mm über die Oberfläche hinaus, darum wird der Treffer eingegabelt
+function cell(from, dir) {
+  const on = t => from.map((v, i) => v + dir[i] * t), { t } = march(body, from, dir, 120);
+  let near = t - 2, far = t;
+  for (let i = 0; i < 12; i++) { const mid = (near + far) / 2; if (body(...on(mid)) > 0) near = mid; else far = mid; }
+  return { at: on(far), dir: normal(body, ...on(far), 0.6) };
+}
+
+function patch(f) {
+  const stops = [...new Set(f.line.map(([, y]) => y))].sort((a, b) => a - b).filter((y, i, all) => !i || y - all[i - 1] > 1e-6);
+  const heights = [...stops.slice(1).flatMap((y, i) => spread(stops[i], y, 3.5)), stops.at(-1)];
+  if (f === FLAPS.card) {
+    // Strahlen von außen auf die innere Ecke der Öffnung zu: der erste trifft genau die Vorderkante, der letzte den Rand auf der Rückseite
+    const turns = Array.from({ length: 37 }, (_, i) => (i / 36) * (Math.PI / 2));
+    return { rows: heights.map(y => turns.map(a => cell([SHAFT.rim - Math.cos(a) * 60, y, SHAFT.front - Math.sin(a) * 60], [Math.cos(a), 0, Math.sin(a)]))) };
+  }
+  const span = y => {
+    const zs = f.line.flatMap(([z, h], i) => { const [z2, h2] = f.line[(i + 1) % f.line.length]; return Math.min(h, h2) > y + 1e-9 || Math.max(h, h2) < y - 1e-9 ? [] : Math.abs(h - h2) < 1e-9 ? [z, z2] : [z + ((z2 - z) * (y - h)) / (h2 - h)]; });
+    return [Math.min(...zs), Math.max(...zs)];
+  };
+  return { rows: heights.map(y => { const [a, b] = span(y); return Array.from({ length: 13 }, (_, i) => cell([72, y, a + ((b - a) * i) / 12], [-1, 0, 0])); }) };
+}
+
+// ---- Was offene Klappen verdecken ----
+// Jede Klappe als Linienzug im Grundriss [x, z], einmal außen und einmal innen, abgenommen in halber Höhe
+const WALLS = Object.values(FLAPS).map(f => {
+  const { rows } = patch(f), row = rows[rows.length >> 1].filter((_, i) => i % 3 === 0), line = lift => row.map(({ at, dir }) => [at[0] - dir[0] * lift, at[2] - dir[2] * lift]);
+  return { f, edges: [0, f.thick].flatMap(lift => line(lift).slice(1).map((b, i) => [line(lift)[i], b])) };
+});
+// Steht eine offene Klappe zwischen dem Punkt und dem Betrachter? dir zeigt zu ihm.
+function hidden(at, dir, open = 1) {
+  return WALLS.some(({ f, edges }) => {
+    const [x, y, z] = unmoved(f, open, at), q = unmoved(f, open, at.map((v, i) => v + dir[i])), u = q[0] - x, v = q[1] - y, w = q[2] - z;
+    return edges.some(([a, b]) => {
+      const ex = b[0] - a[0], ez = b[1] - a[1], ax = a[0] - x, az = a[1] - z, det = u * ez - w * ex, t = (ax * ez - az * ex) / det, s = (ax * w - az * u) / det;
+      return t > 0.5 && s >= 0 && s <= 1 && f.shape(z + w * t, y + v * t) < 0;
+    });
+  });
+}
+
+return { FLOOR, SHAFT, FLAPS, PORTS, CARDS, pose, tipOf, moved, opened, pierced, patch, hidden };
 })();
 // src/lib/keyspots.mjs
-const m5 = (() => {
+const m6 = (() => {
 // Lage der Bedienelemente auf dem Gehäuse, ausgemessen in den Blattkoordinaten der Ansichten (siehe shape.mjs)
 const { body, solid, march, normal, fromFront, fromRear, fromAbove, up, DRUMS, MAIN } = m4;
+const { CARDS, FLOOR, PORTS, opened } = m5;
 
 const land = (from, dir) => {
   const { at } = march(body, from, dir, 200);
@@ -5183,12 +5417,16 @@ const RAW = {
   set: { ...fixed([dx, dy, WHEEL.z - 1.6], [0, 0, -1]), r: 4.3 },
   play: { ...rear(100.4, 94.3), r: 3.2 },
   trash: { ...rear(110, 94.3), r: 3.2 },
+  // Hinter den Klappen: Buchsen und die Enden der Karten, r reicht bis zum Rand der schmalen Seite
+  ...Object.fromEntries(Object.entries(PORTS).map(([id, { y, z, wide, flap }]) => [id, { ...fixed([FLOOR, y, z], [1, 0, 0]), r: wide / 2 + 1, flap }])),
+  ...Object.fromEntries(Object.entries(CARDS).map(([id, { y, z, tip }]) => [id, { ...fixed([tip[1], y, z], [-1, 0, 0]), r: 2, flap: 'card' }])),
 };
 
 const SPOTS = Object.fromEntries(Object.entries(RAW).map(([id, { more = [], ...spot }]) => {
   // Der Zielpunkt liegt so weit vor der Oberfläche, dass ihn der eigene Knopf nicht verdeckt
+  const around = spot.flap ? opened : solid;
   let lift = 0.8, tip;
-  do tip = spot.at.map((v, i) => v + spot.dir[i] * (lift += 0.4)); while (solid(...tip) < 0.8 && lift < 6);
+  do tip = spot.at.map((v, i) => v + spot.dir[i] * (lift += 0.4)); while (around(...tip) < 0.8 && lift < 6);
   // Bei Knöpfen endet die Linie am Rand, damit die Aufschrift frei bleibt; bei Rädern und Schaltern am Zielpunkt selbst
   const button = !more.length && !['power', 'dial1', 'diopter'].includes(id);
   return [id, { ...spot, inset: button ? spot.r * 0.85 : 0, tips: [{ at: tip, dir: spot.dir }, ...more.filter(t => solid(...t.at) > 0.5)] }];
@@ -5200,17 +5438,19 @@ return { WHEEL, LEVER, SPOTS };
 const m3 = (() => {
 // Blick auf das Modell: Standort, Projektion, Sichtbarkeit der Tasten und Platz für die Beschriftung. Läuft ohne Browser.
 const { solid, march } = m4;
-const { SPOTS } = m5;
+const { hidden, opened } = m5;
+const { SPOTS } = m6;
 const { KEYS } = m2;
 
 const CENTER = [0, 47, 5];
 const FOV = 20;
+// open: Diese Ansicht öffnet die Klappen, hinter denen Anschlüsse und Karten liegen
 const VIEWS = {
   front: { name: 'Vorn', yaw: -0.32, pitch: 0.24 },
   back: { name: 'Hinten', yaw: Math.PI + 0.12, pitch: 0.12 },
   top: { name: 'Oben', yaw: Math.PI, pitch: 1.4 },
-  grip: { name: 'Griffseite', yaw: -Math.PI / 2 - 0.25, pitch: 0.3 },
-  ports: { name: 'Anschlussseite', yaw: Math.PI / 2 + 0.25, pitch: 0.3 },
+  grip: { name: 'Griffseite', yaw: -Math.PI / 2 - 0.36, pitch: 0.3, open: 1 },
+  ports: { name: 'Anschlussseite', yaw: Math.PI / 2 + 0.25, pitch: 0.3, open: 1 },
 };
 const PITCH = [-1.2, 1.45];
 const ZOOM = 4;
@@ -5230,6 +5470,7 @@ const SIZES = [
   { kind: 'name', w: 190, h: 24, from: 620 },   // nur der Name
   { kind: 'number', w: 32, h: 32, from: 0 },    // Nummer aus der Liste
   { kind: 'number', w: 26, h: 24, from: 0 },
+  { kind: 'number', w: 26, h: 20, from: 0 },    // schräg von hinten mit offenen Klappen sind es am Handy bis zu 25
 ];
 const room = (h, size) => Math.floor((h - 2 * EDGE + GAP) / (size.h + GAP));
 const sizeFor = ({ w, h }, count, sizes = SIZES) => {
@@ -5259,14 +5500,19 @@ function lens(view, { w, h, scale = scaleFor({ w, h }) }) {
   };
 }
 
-// Der Zielpunkt der Taste, der dem Betrachter am besten zugewandt und nicht verdeckt ist, sonst null
+// Der Zielpunkt der Taste, der dem Betrachter am besten zugewandt und nicht verdeckt ist, sonst null.
+// Anschlüsse und Karten sind erst zu sehen, wenn die Klappen mehr als halb offen stehen (open von 0 bis 1).
 const FACING = 0.34;
-function seen(id, eye) {
-  const open = SPOTS[id].tips.map(({ at, dir }) => {
+function seen(id, eye, open = 0) {
+  const wide = open > 0.5;
+  if (SPOTS[id].flap && !wide) return null;
+  const turned = SPOTS[id].tips.map(({ at, dir }) => {
     const way = eye.map((v, i) => v - at[i]), far = Math.hypot(...way), to = way.map(v => v / far);
     return { at, to, turn: to[0] * dir[0] + to[1] * dir[1] + to[2] * dir[2] };
   }).filter(t => t.turn > FACING).sort((a, b) => b.turn - a.turn);
-  const free = open.find(({ at, to }) => !march(solid, at.map((v, i) => v + to[i] * 0.4), to, 200));
+  // Die Linie zum Schild endet links oder rechts am Rand der Taste, auch dort darf keine offene Klappe davor stehen
+  const covered = ({ at, to, turn }) => { const reach = (SPOTS[id].inset * turn) / Math.hypot(to[0], to[2]); return [-1, 0, 1].some(k => hidden([at[0] + to[2] * k * reach, at[1], at[2] - to[0] * k * reach], to)); };
+  const free = turned.find(t => !march(wide ? opened : solid, t.at.map((v, i) => v + t.to[i] * 0.4), t.to, 200) && !(wide && covered(t)));
   return free ? { at: free.at, inset: SPOTS[id].inset * free.turn } : null;
 }
 
@@ -5359,7 +5605,7 @@ const WIDTH = Object.fromEntries(KEYS.map((k, i) => [k.id, textWidth(`${i + 1} $
 function marks(view, size) {
   const { eye, scale, project } = lens(view, size);
   return KEYS.flatMap(({ id }) => {
-    const spot = seen(id, eye);
+    const spot = seen(id, eye, view.open);
     return spot ? [{ id, spot: spot.at, at: project(spot.at), inset: spot.inset * scale, r: (SPOTS[id].inset ? SPOTS[id].r : 3) * scale, w: WIDTH[id] }] : [];
   });
 }
@@ -5378,7 +5624,7 @@ function label(items, size, zoom) {
 return { CENTER, FOV, VIEWS, PITCH, ZOOM, eyeAt, nearest, sizeFor, scaleFor, lens, seen, layout, marks, label };
 })();
 // src/lib/zoom.mjs
-const m6 = (() => {
+const m7 = (() => {
 // Heranzoomen, Verschieben und Drehen um das, was man gerade ansieht. Läuft ohne Browser.
 const { solid, march } = m4;
 const { CENTER, ZOOM, lens } = m3;
@@ -5415,13 +5661,13 @@ function step(zoom, way) {
 function blend(a, b, t) {
   if (t <= 0 || t >= 1) return { ...(t <= 0 ? a : b) };
   const mix = (x, y) => x + (y - x) * t;
-  return { ...b, yaw: mix(a.yaw, b.yaw), pitch: mix(a.pitch, b.pitch), zoom: a.zoom * (b.zoom / a.zoom) ** t, focus: a.focus.map((v, i) => mix(v, b.focus[i])) };
+  return { ...b, yaw: mix(a.yaw, b.yaw), pitch: mix(a.pitch, b.pitch), open: mix(a.open ?? 0, b.open ?? 0), zoom: a.zoom * (b.zoom / a.zoom) ** t, focus: a.focus.map((v, i) => mix(v, b.focus[i])) };
 }
 
 return { grab, anchor, notch, step, blend };
 })();
 // src/lib/mesh.mjs
-const m8 = (() => {
+const m9 = (() => {
 // Zieht über die Nullfläche einer Abstandsfunktion ein Netz (Surface Nets): ein Punkt je Zelle, durch die die Fläche geht.
 const { normal } = m4;
 
@@ -5491,7 +5737,7 @@ function surfaceNet(f, [low, high], step) {
 return { surfaceNet };
 })();
 // src/lib/symbols.mjs
-const m10 = (() => {
+const m13 = (() => {
 // Symbole in Menübezeichnungen stehen als {name}. Hier stehen ihre Namen zum Vorlesen,
 // gezeichnet werden sie in src/ui/icons.mjs.
 const SYMBOLS = {
@@ -5505,6 +5751,7 @@ const SYMBOLS = {
   'shutterbtn-halfpress': 'Auslöser', 'btn-rec': 'Movie-Aufnahmetaste', 'btn-mfn': 'Multifunktionstaste', 'btn-afon': 'AF-Start-Taste', 'btn-aelock': 'AE-Lock-Taste',
   'btn-afframe': 'Taste für AF-Messfeldwahl', 'btn-dof': 'Schärfentiefe-Prüftaste', 'btn-magnify': 'Vergrößern/Verkleinern-Taste', 'btn-color': 'Farbmodustaste', 'btn-set': 'Einstelltaste',
   'btn-lfn': 'Objektivfunktionstaste', 'btn-remote1': 'Taste 1 der Fernbedienung', 'btn-remote2': 'Taste 2 der Fernbedienung', 'btn-smn': 'Speedlite-Taste', erase: 'Löschen',
+  headphones: 'Kopfhörer', 'release-cable': 'Auslösekabel', usb: 'USB',
 };
 
 const parts = text => text.split(/(\{[^}]+\})/).filter(Boolean).map(t => (/^\{.+\}$/.test(t) ? { symbol: t.slice(1, -1) } : { text: t }));
@@ -5534,9 +5781,9 @@ function named(text) {
 return { SYMBOLS, parts, plain, named };
 })();
 // src/ui/icons.mjs
-const m9 = (() => {
+const m12 = (() => {
 // Eigene, vereinfachte Zeichnungen der Symbole. Klasse „f“ füllt die Fläche statt der Linie.
-const { parts, plain } = m10;
+const { parts, plain } = m13;
 
 const CAMERA = '<path class="f" fill-rule="evenodd" d="M4 7h3.2l1.6-2.4h6.4L16.8 7H20a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 7Zm8 2.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/>';
 const FILM = '<path class="f" d="M2.5 11h12.5v8H2.5zM16.5 14l5-3v8l-5-3zM6.2 5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM11.7 5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/>';
@@ -5587,6 +5834,10 @@ const SVG = {
   'btn-remote1': '<circle cx="12" cy="12" r="9"/><text x="12" y="16.2">1</text>', 'btn-remote2': '<circle cx="12" cy="12" r="9"/><text x="12" y="16.2">2</text>',
   'btn-smn': '<path class="f" d="M13.5 2 5 13.5h5.5L9 22l9-12h-5.8z"/>',
   erase: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13.5h10L18 7M10 11v6M14 11v6"/>',
+  // Anschlüsse
+  headphones: '<path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><path class="f" d="M3 13.5h4v7H5.5A2.5 2.5 0 0 1 3 18zM17 13.5h4V18a2.5 2.5 0 0 1-2.5 2.5H17z"/>',
+  'release-cable': '<rect x="6" y="2.5" width="8" height="12.5" rx="3"/><circle class="f" cx="10" cy="7" r="1.8"/><path d="M10 15v2.5a3.8 3.8 0 0 0 7.6 0V13"/>',
+  usb: '<path d="M12 19V5M12 16l-5.5-3.5V10M12 13.5l5.5-3.5V8"/><path class="f" d="m12 1.5 2.5 4.3h-5z"/><circle class="f" cx="12" cy="20" r="2.2"/><circle class="f" cx="6.5" cy="8.8" r="1.9"/><path class="f" d="M15.7 5h3.6v3.6h-3.6z"/>',
   // Registerkarten und Oberfläche
   'tab-shooting': CAMERA, 'tab-playback': `${FRAME}<path class="f" d="M9.5 8.5v7l6-3.5z"/>`,
   'tab-network': '<path d="M3 16c2.5-9 6-9 9-4s6.5 5 9-4M2.5 11.5 3 16l4.5-1M21.5 12.5 21 8l-4.5 1"/>',
@@ -5632,17 +5883,13 @@ const spoken = text => escape(plain(text));
 
 return { drawn, shapes, icon, rich, spoken };
 })();
-// src/ui/model.mjs
-const m7 = (() => {
-// Das sichtbare Modell: Gehäusenetz, Tasten, Räder und die Teile, an denen man die Kamera erkennt
+// src/ui/kit.mjs
+const m11 = (() => {
+// Werkstoffe, Aufdrucke und Grundkörper, aus denen das Modell gebaut ist
 const { THREE } = m1;
-const { body, cup, normal, up, fromFront, fromRear, fromAbove, MOUNT, DRUMS, MAIN, SHOE } = m4;
-const { surfaceNet } = m8;
-const { SPOTS, WHEEL, LEVER } = m5;
-const { shapes } = m9;
+const { shapes } = m12;
 
 const { Mesh, Group, Vector3 } = THREE;
-const Z = new Vector3(0, 0, 1);
 
 const paint = (color, roughness, metalness = 0, more) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...more });
 const M = {
@@ -5651,7 +5898,6 @@ const M = {
   glass: paint(0x121418, 0.16, 0.2), sensor: paint(0x2f6f6b, 0.12, 0.55), lens: paint(0x4a3a68, 0.12, 0.75), plastic: paint(0x292a2d, 0.56),
 };
 
-// ---- Flächen und Aufdrucke ----
 function canvas(w, h, scale, draw) {
   const c = document.createElement('canvas');
   c.width = Math.ceil(w * scale); c.height = Math.ceil(h * scale);
@@ -5681,7 +5927,9 @@ function stamp(g, what, x, y, size, color) {
     g.fillText(what, x, y);
   }
 }
-const WHITE = '#eef0f2', BLUE = '#7fc4ee';
+
+const WHITE = '#eef0f2';
+const BLUE = '#7fc4ee';
 function print(what, at, dir, size, { color = WHITE, turn = 0, wide = what === 'Q' ? 1.1 : what.length * 0.72 } = {}) {
   const w = what.startsWith('{') ? size * 1.1 : size * wide + 1, h = size * 1.35;
   const map = canvas(w, h, 28, g => stamp(g, what, w / 2, h / 2, size, color));
@@ -5691,6 +5939,7 @@ function print(what, at, dir, size, { color = WHITE, turn = 0, wide = what === '
   mesh.rotateZ(turn);
   return mesh;
 }
+
 // Stellt etwas, das nach +z zeigt, auf die Fläche; oben bleibt oben. Auf waagerechten Flächen zeigt oben nach vorn, wie beim Blick von hinten.
 function place(object, at, dir) {
   const d = new Vector3(...dir).normalize(), rise = Math.abs(d.y) > 0.9 ? new Vector3(0, 0, 1) : new Vector3(0, 1, 0);
@@ -5699,13 +5948,215 @@ function place(object, at, dir) {
   object.position.set(...at);
   return object;
 }
+
+function geometry({ position, normal: n, index }, shade) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(position, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(n, 3));
+  if (shade) g.setAttribute('shade', new THREE.BufferAttribute(shade, 1));
+  g.setIndex(new THREE.BufferAttribute(index, 1));
+  return g;
+}
+
+// Punkte [Halbmesser, Höhe] von außen unten nach innen oben, sonst zeigen die Flächen nach innen
+const lathe = (points, material, segments = 48) => new Mesh(new THREE.LatheGeometry(points.map(p => new THREE.Vector2(...p)), segments), material);
+const box = (w, h, d, material, x = 0, y = 0, z = 0) => { const m = new Mesh(new THREE.BoxGeometry(w, h, d), material); m.position.set(x, y, z); return m; };
+// Drehteile entstehen um die y-Achse; hier zeigt ihre Achse nach +z, damit place() sie aufsetzen kann
+const upright = mesh => { const g = new Group(); mesh.rotation.x = Math.PI / 2; g.add(mesh); return g; };
+
+function slabShape(w, h, r) {
+  const s = new THREE.Shape(), x = w / 2, y = h / 2;
+  s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0); s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2);
+  s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5);
+  return s;
+}
+const panel = (w, h, depth, r, material, bevel = 0.4) => new Mesh(new THREE.ExtrudeGeometry(slabShape(w - bevel * 2, h - bevel * 2, r), { depth, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 8 }), material);
+
+return { paint, M, canvas, stamp, WHITE, BLUE, print, place, geometry, lathe, box, upright, slabShape, panel };
+})();
+// src/ui/flaps.mjs
+const m10 = (() => {
+// Was erst bei offenen Klappen zu sehen ist: die Klappen selbst, Mulden, Buchsen, Kartenschacht und Karten.
+// Lage, Maße und Bewegung stehen in lib/openings.mjs, samt dem, was davon belegt und was geschätzt ist.
+const { THREE } = m1;
+const { CARDS, FLAPS, FLOOR, PORTS, SHAFT, patch, pose, tipOf } = m5;
+const { M, box, canvas, geometry, lathe, paint, panel, place, print, slabShape, upright } = m11;
+
+const { Mesh, Group } = THREE;
+const OUT = [1, 0, 0], IN = [-1, 0, 0];
+const both = { side: THREE.DoubleSide };
+const well = paint(0x1b1c1e, 0.72, 0, both), deep = paint(0x141516, 0.8, 0, both), bore = paint(0x08080a, 0.6, 0, both), lining = paint(0x3c3e42, 0.5, 0.6), edge = paint(0x242528, 0.62, 0, both), inner = paint(0x2b2c2f, 0.66), rubber = paint(0x3a3b3f, 0.78);
+const grey = paint(0x8d9095, 0.5), cardSkin = paint(0x1d1e22, 0.45), sdSkin = paint(0x22304a, 0.45);
+
+// ---- Flächen aus Punkten ----
+const faces = list => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(list.flat()), 3)); g.computeVertexNormals(); return g; };
+// Band zwischen zwei gleich langen, geschlossenen Linien
+const band = (a, b, material) => new Mesh(faces(a.flatMap((p, i) => { const j = (i + 1) % a.length; return [p, a[j], b[j], p, b[j], b[i]]; })), material);
+// Rand eines Gitters, einmal herum
+const border = rows => [...rows[0], ...rows.slice(1, -1).map(r => r.at(-1)), ...[...rows.at(-1)].reverse(), ...rows.slice(1, -1).reverse().map(r => r[0])];
+
+// Gitter als Fläche. lift versetzt sie nach innen, dann zeigt sie auch dorthin.
+function surface(rows, lift = 0) {
+  const all = rows.flat(), n = rows[0].length, way = lift ? -1 : 1, index = [];
+  for (let j = 0; j < rows.length - 1; j++) for (let i = 0; i < n - 1; i++) { const a = i + j * n, b = a + 1, c = a + n, d = c + 1; index.push(...(lift ? [a, b, d, a, d, c] : [a, d, b, a, c, d])); }
+  return { position: new Float32Array(all.flatMap(({ at, dir }) => at.map((v, k) => v - dir[k] * lift))), normal: new Float32Array(all.flatMap(({ dir }) => dir.map(v => v * way))), index: new Uint32Array(index) };
+}
+
+const shape = points => { const s = new THREE.Shape(); points.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y))); return s; };
+const round = (r, x = 0, y = 0) => { const s = new THREE.Shape(); s.absarc(x, y, r, 0, Math.PI * 2); return s; };
+const moveShape = (s, x, y) => shape(s.getPoints(8).map(p => [p.x + x, p.y + y]));
+const block = (s, depth, material) => new Mesh(new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: false, curveSegments: 16 }), material);
+const ring = (out, hole, depth, material) => { out.holes.push(hole); return block(out, depth, material); };
+
+// Viele gleiche Kontakte als ein einziges Teil
+function pins(list, [w, h, d]) {
+  const one = new THREE.BoxGeometry(w, h, d).toNonIndexed(), p = one.attributes.position, points = [];
+  for (const [x, y, z] of list) for (let i = 0; i < p.count; i++) points.push([p.getX(i) + x, p.getY(i) + y, p.getZ(i) + z]);
+  return new Mesh(faces(points), M.gold);
+}
+
+// ---- Buchsen: gezeichnet nach +z, x zeigt am eingebauten Teil nach hinten zum Bildschirm ----
+function jack(r, rim) {
+  const g = new Group();
+  g.add(upright(lathe([[rim, -1.2], [rim, 0.45], [rim - 0.3, 0.75], [rim - 0.9, 0.75], [rim - 1.1, 0.3]], M.key)), upright(lathe([[rim - 1, 0.3], [r + 0.15, 0.3], [r, 0.1], [r, -0.8]], M.steel)),
+    upright(lathe([[r, -9], [r, -0.7]], bore, 32)), upright(lathe([[r, -9], [0, -9]], bore, 32)), upright(lathe([[r - 0.02, -3.4], [r - 0.3, -3], [r - 0.02, -2.6]], M.gold, 32)));
+  return g;
+}
+// Breite Seite zum Objektiv, schmale zum Bildschirm
+const HDMI = g => [[-2.275 - g, 7 + g], [0.2, 7 + g], [2.275 + g, 5.1 + g * 0.6], [2.275 + g, -5.1 - g * 0.6], [0.2, -7 - g], [-2.275 - g, -7 - g]];
+const SOCKET = {
+  mic: () => jack(PORTS.mic.tall / 2, 3.5),
+  phones: () => jack(PORTS.phones.tall / 2, 3.5),
+  remote() {
+    const g = jack(PORTS.remote.tall / 2, 2.9);
+    g.add(ring(slabShape(9.2, 9.6, 2.2), slabShape(7.6, 8, 1.6), 0.5, M.key));
+    return g;
+  },
+  usb() {
+    const { tall, wide } = PORTS.usb, g = new Group(), shell = ring(slabShape(wide + 0.7, tall + 0.7, (wide + 0.69) / 2), slabShape(wide, tall, wide / 2 - 0.01), 6.3, M.steel), at = [-1, 1].flatMap(s => Array.from({ length: 12 }, (_, i) => [s * 0.38, (i - 5.5) * 0.5, -2.9]));
+    shell.position.z = -6;
+    g.add(shell, box(wide, tall, 0.2, bore, 0, 0, -5.8), box(0.7, 6.69, 4.6, M.dark, 0, 0, -3.3), pins(at, [0.14, 0.26, 3.6]));
+    return g;
+  },
+  hdmi() {
+    const g = new Group(), shell = ring(shape(HDMI(0.5)), shape(HDMI(0)), 7.3, M.steel), row = (n, x) => Array.from({ length: n }, (_, i) => [x, (i - (n - 1) / 2) * 1, -3]);
+    shell.position.z = -7;
+    g.add(shell, box(4.4, 13.6, 0.2, bore, 0, 0, -6.6), box(1.6, 11.4, 5.4, M.dark, -0.1, 0, -3.8), pins([...row(10, -0.98), ...row(9, 0.78)], [0.2, 0.42, 4]));
+    return g;
+  },
+};
+// Aussparung im Boden der Mulde, in der die Buchse sitzt
+const CUTOUT = { mic: () => round(3.4), phones: () => round(3.4), remote: () => round(2.8), usb: () => slabShape(3.2, 9, 1.59), hdmi: () => shape(HDMI(0.45)) };
+
+// ---- Mulde mit Boden in der Tiefe x. into sagt, wo die Wand unten ankommt. Sie reicht durch den Boden hindurch, sonst blitzt in der Kante der Hintergrund durch. ----
+function tub(f, rows, x, into, holes, material) {
+  const g = new Group(), rim = border(rows).map(p => p.at), dir = f.side > 0 ? OUT : IN, flat = f.side > 0 ? ([z, y]) => [-z, y] : ([z, y]) => [z, y];
+  const plate = shape(f.line.map(([z, y]) => flat([Math.max(z, f.side > 0 ? z : SHAFT.back), y])));
+  for (const h of holes) plate.holes.push(h);
+  g.add(band(rim, rim.map(p => [x - f.side * 0.6, ...into(p)]), material), place(block(plate, 1, material), [x - f.side, 0, 0], dir));
+  return g;
+}
+
+function terminals() {
+  const g = new Group(), keys = {};
+  for (const name of ['audio', 'remote', 'digital']) {
+    const mine = Object.entries(PORTS).filter(([, p]) => p.flap === name);
+    g.add(tub(FLAPS[name], patch(FLAPS[name]).rows, FLOOR, ([, y, z]) => [y, z], mine.map(([id, { y, z }]) => moveShape(CUTOUT[id](), -z, y)), well));
+    for (const [id, { y, z }] of mine) g.add(keys[id] = place(SOCKET[id](), [FLOOR, y, z], OUT));
+  }
+  const on = (what, { y, z }, back, rise, size, more) => g.add(print(what, [FLOOR + 0.06, y + rise, z - back], OUT, size, more));
+  on('MIC', PORTS.mic, 0, 6.2, 2.5); on('{headphones}', PORTS.phones, 0, 6.6, 3.8); on('{release-cable}', PORTS.remote, 5.1, 2.6, 2.9);
+  on('{usb}', PORTS.usb, 0, -8.4, 4.4); on('HDMI OUT', PORTS.hdmi, -5, 0, 1.9, { turn: Math.PI / 2 });
+  return { group: g, keys };
+}
+
+// ---- Karten ----
+const TYPES = {
+  card1: { skin: cardSkin, lines: [['CFexpress', 4.6], ['Typ B', 3.6]], ground: '#e6e4de', ink: '#17181a', edge: 'CFexpress' },
+  card2: { skin: sdSkin, lines: [['SD', 7], ['UHS-II', 3.4]], ground: '#e6e4de', ink: '#17181a', edge: 'SD' },
+};
+function card(id) {
+  const { long, tall, thick, tip } = CARDS[id], { skin, lines, ground, ink, edge: word } = TYPES[id], g = new Group(), bevel = 0.3;
+  const shell = new Mesh(new THREE.ExtrudeGeometry(moveShape(slabShape(long - bevel * 2, tall - bevel * 2, 1), long / 2, 0), { depth: thick - bevel * 2, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 2, curveSegments: 6 }), skin);
+  shell.position.z = bevel - thick / 2;
+  // Der Aufkleber zeigt nach hinten zum Betrachter, so wie das Handbuch die Karten einsetzen lässt
+  const w = SHAFT.floor - tip[1] - 2.4, h = tall - 3, map = canvas(w, h, 24, c => {
+    c.fillStyle = ground; c.fillRect(0, 0, w, h);
+    c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.translate(w / 2, h / 2); c.rotate(-Math.PI / 2);
+    const full = lines.reduce((sum, [, size]) => sum + size * 1.15, 0);
+    let y = -full / 2;
+    for (const [text, size] of lines) { c.font = `700 ${size}px "Segoe UI", system-ui, Arial, sans-serif`; c.fillText(text, 0, y + size * 0.6); y += size * 1.15; }
+  });
+  map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
+  const label = new Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map, roughness: 0.6 }));
+  g.add(shell, place(label, [w / 2 + 1.2, 0, -thick / 2 - 0.03], [0, 0, -1]), print(word, [-0.03, 0, 0], IN, thick * 0.62, { turn: Math.PI / 2 }));
+  g.position.set(0, CARDS[id].y, CARDS[id].z);
+  return g;
+}
+
+function shaft() {
+  const g = new Group(), { floor, back, front } = SHAFT, rows = patch(FLAPS.card).rows, slots = Object.entries(CARDS), keys = {}, slides = {};
+  g.add(tub(FLAPS.card, rows, floor, ([, y, z]) => [y, Math.max(back, Math.min(front, z))], slots.map(([, { y, z, tall, thick }]) => moveShape(slabShape(thick + 0.7, tall + 0.7, 0.4), z, y)), deep));
+  slots.forEach(([id, { y, z, tall, thick }]) => {
+    const lip = place(ring(slabShape(thick + 2.6, tall + 2.6, 0.9), slabShape(thick + 0.7, tall + 0.7, 0.4), 0.9, lining), [floor, y, z], IN);
+    g.add(lip, box(1, tall + 2, thick + 1, bore, floor + 9, y, z));
+    slides[id] = card(id);
+    keys[id] = new Group(); keys[id].add(slides[id]); g.add(keys[id]);
+  });
+  // Graue Auswurftaste unter der CFexpress-Karte, sie steht heraus, solange die Karte steckt
+  const { y, z, tall } = CARDS.card1;
+  keys.card1.add(place(panel(3.4, 4.6, 6, 0.6, grey, 0.3), [floor, y - tall / 2 - 4.4, z], IN));
+  return { group: g, keys, slide: open => { for (const [id, part] of Object.entries(slides)) part.position.x = tipOf(CARDS[id], open); } };
+}
+
+// ---- Klappen ----
+function lid(name, skin, shades) {
+  const f = FLAPS[name], { rows } = patch(f), arm = new Group(), hold = new Group(), loop = border(rows), outside = surface(rows), [hx, hz] = f.hinge;
+  hold.add(new Mesh(geometry(outside, shades(outside)), skin), new Mesh(geometry(surface(rows, f.thick)), f.side > 0 ? rubber : inner), band(loop.map(p => p.at), loop.map(({ at, dir }) => at.map((v, k) => v - dir[k] * f.thick)), edge));
+  if (f.side > 0) {
+    // Gummistopfen, die in die Buchsen greifen
+    for (const { flap, y, z, tall, wide } of Object.values(PORTS)) if (flap === name) hold.add(place(panel(Math.max(1.6, wide - 0.5), tall - 0.5, 1.2, Math.min(wide, tall) / 2 - 0.55, M.rubber, 0.25), [69.3 - f.thick, y, z], IN));
+  } else {
+    // Rippen und die Zeichen der beiden Karten: 1 nah am Scharnier, 2 versetzt darüber, wie in der Zeichnung im Handbuch
+    for (const y of [20, 27, 34, 41, 48]) hold.add(box(0.7, 0.8, 11, inner, -67.5, y, -3));
+    for (const [what, y, z] of [['1', 15.2, 7.6], ['2', 17.4, 2.6]]) hold.add(print('{card1}', [-67.3, y, z], OUT, 4.4), print(what, [-67.25, y - 0.5, z], OUT, 1.9));
+  }
+  hold.traverse(o => { o.userData.flap = name; });
+  hold.position.set(-hx, 0, -hz);
+  arm.add(hold);
+  return { arm, turn: open => { const { slide, angle } = pose(f, open); arm.rotation.y = angle; arm.position.set(hx, 0, hz - slide); } };
+}
+
+// skin: Außenhaut des Gehäuses ohne Löcher, shades: wie frei eine Stelle liegt
+function buildFlaps(skin, shades) {
+  const group = new Group(), ports = terminals(), cards = shaft(), lids = Object.keys(FLAPS).map(name => lid(name, skin, shades));
+  group.add(ports.group, cards.group, ...lids.map(l => l.arm));
+  return { group, keys: { ...ports.keys, ...cards.keys }, swing: open => { lids.forEach(l => l.turn(open)); cards.slide(open); } };
+}
+
+return { buildFlaps };
+})();
+// src/ui/model.mjs
+const m8 = (() => {
+// Das sichtbare Modell: Gehäusenetz, Tasten, Räder und die Teile, an denen man die Kamera erkennt
+const { THREE } = m1;
+const { body, cup, normal, up, fromFront, fromRear, fromAbove, MOUNT, DRUMS, MAIN, SHOE } = m4;
+const { surfaceNet } = m9;
+const { SPOTS, WHEEL, LEVER } = m6;
+const { FLAPS, SHAFT, pierced } = m5;
+const { buildFlaps } = m10;
+const { BLUE, M, WHITE, box, canvas, geometry, lathe, paint, panel, place, print, slabShape, stamp, upright } = m11;
+
+const { Mesh, Group, Vector3 } = THREE;
+
+// ---- Flächen und Aufdrucke ----
 const beside = (id, dx, dy, lift = 0.3) => {
   const probe = place(new Group(), SPOTS[id].at, SPOTS[id].dir), p = new Vector3(dx, dy, 0).applyQuaternion(probe.quaternion).add(probe.position);
   const n = normal(body, p.x, p.y, p.z, 0.6), d = body(p.x, p.y, p.z);
   return { at: [p.x - n[0] * (d - lift), p.y - n[1] * (d - lift), p.z - n[2] * (d - lift)], dir: n };
 };
 
-// Welche Stellen Leder tragen (rot) und wo Fugen laufen (grün), je Ansicht als Bild
+// Welche Stellen Leder tragen (rot), wo Fugen laufen (grün) und wo bei offenen Klappen ein Loch ist (blau), je Ansicht als Bild
 const SHEET = 7;
 function sheet(draw) {
   const map = canvas(140, 104, SHEET, g => {
@@ -5713,18 +6164,22 @@ function sheet(draw) {
     g.globalCompositeOperation = 'lighter'; g.lineJoin = 'round';
     const path = (points, r = 3) => { g.beginPath(); points.forEach((p, i) => { const q = points[(i + 1) % points.length], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; if (i) g.arcTo(...p, ...m, r); else { const l = points.at(-1); g.moveTo((l[0] + p[0]) / 2, (l[1] + p[1]) / 2); g.arcTo(...p, ...m, r); } }); g.closePath(); };
     const seam = (width = 0.35) => { g.strokeStyle = '#0f0'; g.lineWidth = width; g.stroke(); };
-    draw({ g, leather: (points, r) => { path(points, r); g.fillStyle = '#f00'; g.fill(); seam(); }, cover: (points, r) => { path(points, r); seam(0.45); }, line: (...points) => { g.beginPath(); points.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); seam(); }, ring: (x, y, r, w = 0.8) => { g.beginPath(); g.arc(x, y, r, 0, 7); seam(w); } });
+    // Das Loch endet 0,15 mm vor der Wand der Mulde, sonst blitzt zwischen Hülle und Wand der Hintergrund durch
+    const gap = points => { g.save(); g.beginPath(); points.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath(); g.fillStyle = '#00f'; g.fill(); g.globalCompositeOperation = 'source-over'; g.strokeStyle = '#000'; g.lineWidth = 0.3; g.stroke(); g.restore(); };
+    draw({ g, gap, leather: (points, r) => { path(points, r); g.fillStyle = '#f00'; g.fill(); seam(); }, cover: (points, r) => { path(points, r); seam(0.45); }, line: (...points) => { g.beginPath(); points.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); seam(); }, ring: (x, y, r, w = 0.8) => { g.beginPath(); g.arc(x, y, r, 0, 7); seam(w); } });
   });
   map.anisotropy = 8;
   return map;
 }
+const down = y => (98.4 - y) / 0.97, DOOR = [down(SHAFT.high), down(SHAFT.low)];
 const sheets = () => ({
   front: sheet(({ leather, line }) => {
     leather([[-4, 30.8], [62, 30.8], [70, 40], [70, 56], [80, 76], [88, 82], [100, 80], [114, 79.6], [118, 83], [118, 98], [32.6, 98], [31, 99.4], [-4, 99.4]], 2.5);
     line([113.6, 98], [113.6, 104]); line([32.6, 98], [32.6, 104]);
     line([113, 30.6], [140, 30.6]);
   }),
-  back: sheet(({ leather, cover, ring }) => {
+  back: sheet(({ leather, cover, ring, gap }) => {
+    gap([[69.2 - SHAFT.rim, DOOR[0]], [144, DOOR[0]], [144, DOOR[1]], [69.2 - SHAFT.rim, DOOR[1]]]);
     leather([[107.4, 30], [115.4, 29], [117.4, 36.6], [127, 38.4], [127.4, 90.6], [140, 90.6], [140, 99], [122, 99], [117.4, 94], [118.6, 84], [121, 74], [117, 64], [110.6, 60], [112, 53], [110, 49], [103, 47.6], [102.6, 38], [106, 36]], 2.5);
     cover([[128.4, 42.8], [142, 42.8], [142, 89.4], [128.4, 89.4]], 1);
     cover([[-3, 59.6], [8, 59.6], [8, 83.8], [-3, 83.8]], 0.6);
@@ -5738,14 +6193,16 @@ const sheets = () => ({
     for (const [x, y] of [[20.6, 42.6], [19.4, 43.9], [20.6, 45.2], [22, 43.9], [21, 34], [79, 34]]) { g.beginPath(); g.arc(x, y, 0.5, 0, 7); g.fill(); }
     line([28.6, 76.6], [74, 76.6]); line([0, 61], [6, 62.6], [10, 66], [28, 66.6]);
   }),
-  grip: sheet(({ leather, cover, line }) => {
+  grip: sheet(({ leather, cover, line, gap }) => {
+    gap([[-2, DOOR[0]], [SHAFT.front + 38.9, DOOR[0]], [SHAFT.front + 38.9, DOOR[1]], [-2, DOOR[1]]]);
     leather([[50.4, 30.8], [92, 30.8], [92, 99.4], [50.4, 99.4]], 3);
     line([0, 40.8], [50, 40.8]); line([0, 90], [50.4, 90]); line([50.4, 40], [50.4, 101]);
     cover([[40.4, 53.4], [50.4, 53.4], [50.4, 77.6], [40.4, 77.6]], 1.2); cover([[26.4, 53], [39, 53], [39, 78], [26.4, 78]], 2.4);
     leather([[14, 91], [34.4, 91], [34.4, 99], [14, 99]], 1.5);
     line([22, 22.8], [29, 25], [33, 29], [50, 30.4]);
   }),
-  ports: sheet(({ cover, line }) => {
+  ports: sheet(({ cover, line, gap }) => {
+    for (const { side, line: edge } of Object.values(FLAPS)) if (side > 0) gap(edge.map(([z, y]) => [49.5 - z, down(y)]));
     cover([[31.4, 35], [43.8, 35], [43.8, 95.4], [31, 95.4], [28.4, 91], [28.4, 44]], 3); line([28.4, 77], [43.8, 77]); line([28.8, 92.6], [43.8, 92.6]);
     cover([[45, 37.2], [57, 37.2], [63, 42.6], [63, 95.4], [47.6, 95.4], [45, 92]], 3);
     line([26, 30.4], [62, 30.4], [61, 36], [65.4, 42], [65.4, 100]);
@@ -5773,25 +6230,28 @@ function grain() {
   return t;
 }
 
-function skin() {
-  const material = paint(0x2c2d30, 0.56), maps = sheets();
+// open.value 1 lässt die Löcher hinter den Klappen frei
+function skin(maps, pattern, open) {
+  const material = paint(0x2c2d30, 0.56);
   material.onBeforeCompile = shader => {
     for (const [name, map] of Object.entries(maps)) shader.uniforms[`u_${name}`] = { value: map };
-    shader.uniforms.u_grain = { value: grain() };
+    shader.uniforms.u_grain = { value: pattern };
+    shader.uniforms.u_open = open;
     shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float shade; varying float vShade; varying vec3 vAt, vOut;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShade = shade; vAt = position; vOut = normal;');
     shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
       varying float vShade; varying vec3 vAt, vOut;
       uniform sampler2D u_front, u_back, u_top, u_grip, u_ports, u_grain;
+      uniform float u_open;
       vec2 sheetUv(vec2 mm) { return vec2(mm.x / 140.0, 1.0 - mm.y / 104.0); }
-      vec2 skinUv; vec2 zone;
+      vec2 skinUv; vec3 zone;
       void findZone() {
         vec3 a = abs(vOut); float Y = (98.4 - vAt.y) / 0.97;
-        if (a.z >= a.x && a.z >= a.y) { skinUv = vAt.xy; zone = vOut.z > 0.0 ? texture2D(u_front, sheetUv(vec2(vAt.x + 69.2, Y))).rg : texture2D(u_back, sheetUv(vec2(69.2 - vAt.x, Y))).rg; }
-        else if (a.x >= a.y) { skinUv = vAt.zy; zone = vOut.x < 0.0 ? texture2D(u_grip, sheetUv(vec2(vAt.z + 38.9, Y))).rg : texture2D(u_ports, sheetUv(vec2(49.5 - vAt.z, Y))).rg; }
-        else { skinUv = vAt.xz; zone = vOut.y > 0.0 ? texture2D(u_top, sheetUv(vec2(69.2 - vAt.x, 49.5 - vAt.z))).rg : vec2(0.0); }
+        if (a.z >= a.x && a.z >= a.y) { skinUv = vAt.xy; zone = vOut.z > 0.0 ? texture2D(u_front, sheetUv(vec2(vAt.x + 69.2, Y))).rgb : texture2D(u_back, sheetUv(vec2(69.2 - vAt.x, Y))).rgb; }
+        else if (a.x >= a.y) { skinUv = vAt.zy; zone = vOut.x < 0.0 ? texture2D(u_grip, sheetUv(vec2(vAt.z + 38.9, Y))).rgb : texture2D(u_ports, sheetUv(vec2(49.5 - vAt.z, Y))).rgb; }
+        else { skinUv = vAt.xz; zone = vOut.y > 0.0 ? texture2D(u_top, sheetUv(vec2(69.2 - vAt.x, 49.5 - vAt.z))).rgb : vec3(0.0); }
       }`)
-      .replace('#include <map_fragment>', 'findZone(); float grainAt = texture2D(u_grain, skinUv / 26.0).r;\ndiffuseColor.rgb *= mix(1.0, 0.62 + 0.3 * grainAt, zone.r) * (1.0 - 0.86 * zone.g);')
+      .replace('#include <map_fragment>', 'findZone(); if (u_open > 0.5 && zone.b > 0.8 && abs(vAt.x) > 55.0) discard;\nfloat grainAt = texture2D(u_grain, skinUv / 26.0).r;\ndiffuseColor.rgb *= mix(1.0, 0.62 + 0.3 * grainAt, zone.r) * (1.0 - 0.86 * zone.g);')
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(roughness, 0.7, zone.r);')
       .replace('#include <normal_fragment_maps>', `
         float bump = grainAt * zone.r * 0.2;
@@ -5802,14 +6262,6 @@ function skin() {
   return material;
 }
 
-function geometry({ position, normal: n, index }, shade) {
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(position, 3));
-  g.setAttribute('normal', new THREE.BufferAttribute(n, 3));
-  if (shade) g.setAttribute('shade', new THREE.BufferAttribute(shade, 1));
-  g.setIndex(new THREE.BufferAttribute(index, 1));
-  return g;
-}
 // Wie frei eine Stelle liegt: In Kehlen kommt der Abstand zur Fläche langsamer hoch als im Freien
 function shades({ position: p, normal: n }) {
   const out = new Float32Array(p.length / 3);
@@ -5822,20 +6274,6 @@ function shades({ position: p, normal: n }) {
 }
 
 // ---- Bauteile ----
-// Punkte [Halbmesser, Höhe] von außen unten nach innen oben, sonst zeigen die Flächen nach innen
-const lathe = (points, material, segments = 48) => new Mesh(new THREE.LatheGeometry(points.map(p => new THREE.Vector2(...p)), segments), material);
-const box = (w, h, d, material, x = 0, y = 0, z = 0) => { const m = new Mesh(new THREE.BoxGeometry(w, h, d), material); m.position.set(x, y, z); return m; };
-// Drehteile entstehen um die y-Achse; hier zeigt ihre Achse nach +z, damit place() sie aufsetzen kann
-const upright = mesh => { const g = new Group(); mesh.rotation.x = Math.PI / 2; g.add(mesh); return g; };
-
-function slabShape(w, h, r) {
-  const s = new THREE.Shape(), x = w / 2, y = h / 2;
-  s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0); s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2);
-  s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5);
-  return s;
-}
-const panel = (w, h, depth, r, material, bevel = 0.4) => new Mesh(new THREE.ExtrudeGeometry(slabShape(w - bevel * 2, h - bevel * 2, r), { depth, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 8 }), material);
-
 // Runder Knopf mit gewölbter Kante; crown < 0 ergibt eine Mulde
 function cap(r, height, material = M.key, crown = 0.25) {
   const e = Math.min(0.6, r * 0.25), points = [[r, -2], [r, height - e]];
@@ -6071,17 +6509,30 @@ function prints() {
 }
 
 // step: Maschenweite des Gehäuses in Millimetern
+// Zurück kommen auch swing(open), das die Klappen stellt (0 zu, 1 offen), und hit(strahl), das sagt, was man am Modell trifft
 function buildModel(step = 1.5) {
   const model = new Group(), keys = {}, net = surfaceNet(body, [[-73, -4, -44], [73, 102, 54]], step);
-  const shell = new Mesh(geometry(net, shades(net)), skin());
+  const maps = sheets(), pattern = grain(), gaps = { value: 0 };
+  const shell = new Mesh(geometry(net, shades(net)), skin(maps, pattern, gaps)), flaps = buildFlaps(skin(maps, pattern, { value: 0 }), shades);
   model.add(shell, mount(), shoe(), finder(), monitor(), lugs(), prints());
-  for (const [id, build] of Object.entries(BUILD)) {
-    const part = build();
-    part.traverse(o => { o.userData.key = id; });
-    keys[id] = part;
-    model.add(part);
-  }
-  return { model, keys };
+  for (const [id, build] of Object.entries(BUILD)) model.add(keys[id] = build());
+  Object.assign(keys, flaps.keys);
+  for (const [id, part] of Object.entries(keys)) part.traverse(o => { o.userData.key = id; });
+  const swing = open => {
+    gaps.value = open > 0 ? 1 : 0;
+    flaps.swing(open);
+    if (open > 0) model.add(flaps.group); else model.remove(flaps.group);
+  };
+  const hit = ray => {
+    for (const { object, point } of ray.intersectObject(model, true)) {
+      const hole = object === shell && pierced(point.x, point.y, point.z);
+      // Bei offenen Klappen geht der Strahl durch das Loch in der Hülle weiter
+      if (hole && gaps.value) continue;
+      return { key: object.userData.key, flap: hole || Boolean(object.userData.flap) };
+    }
+    return {};
+  };
+  return { model, keys, swing, hit };
 }
 
 // Weiches Studiolicht als Umgebung: große helle Flächen, die sich in den Kanten spiegeln
@@ -6099,23 +6550,27 @@ return { buildModel, studio };
 })();
 // src/ui/kamera.mjs
 const m0 = (() => {
-// Seite „Tasten in 3D“: Drehen, Zoomen, Beschriften, Antippen. Gezeichnet wird nur, wenn sich etwas ändert.
+// Seite „Kamera in 3D“: Drehen, Zoomen, Beschriften, Antippen, Klappen öffnen. Gezeichnet wird nur, wenn sich etwas ändert.
 const { THREE } = m1;
 const { KEYS } = m2;
 const { CENTER, FOV, PITCH, VIEWS, ZOOM, label, lens, marks, nearest, seen } = m3;
-const { anchor, blend, grab, notch, step } = m6;
-const { buildModel, studio } = m7;
+const { anchor, blend, grab, notch, step } = m7;
+const { buildModel, studio } = m8;
 
 const $ = id => document.getElementById(id);
 const stage = $('stage'), tags = $('tags'), hint = $('hint'), list = $('keys');
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)'), small = window.matchMedia('(max-width: 45rem)'), finger = window.matchMedia('(pointer: coarse)');
 const rows = new Map([...list.querySelectorAll('[data-id]')].map(r => [r.dataset.id, r]));
 const byId = new Map(KEYS.map((k, i) => [k.id, { ...k, nr: i + 1 }]));
+// Was hinter den Klappen liegt, ist auf schmalen Flächen nur wenige Bildpunkte groß und wird beim Auswählen herangeholt
+const ASIDE = new Set(['ports', 'grip']), CLOSE = 2.2;
+const nearer = id => (size.w < 620 && ASIDE.has(byId.get(id).side) ? CLOSE : 1);
 
 // Schild am Modell; bei wenig Platz blendet die Gestaltung alles bis auf die Nummer aus
 const plate = key => `<span class="tag-name"><b>${key.nr}</b> ${key.tag ?? key.name}</span><small>${key.short}</small>`;
 
-const view = { yaw: VIEWS.front.yaw, pitch: VIEWS.front.pitch, zoom: 1, focus: CENTER };
+// open: 0 sind die Klappen zu, 1 sind sie offen, dazwischen schwingen sie gerade
+const view = { yaw: VIEWS.front.yaw, pitch: VIEWS.front.pitch, zoom: 1, focus: CENTER, open: 0 };
 let size = { w: 0, h: 0 }, scene3d = null, frame = 0, glide = 0;
 let shown = [], dots = [], picked = null, onlySeen = small.matches;
 let goal = null, grip = null, swiped = false, keyTurn = false, pause = 0;
@@ -6124,7 +6579,8 @@ let goal = null, grip = null, swiped = false, keyTurn = false, pause = 0;
 function draw() { if (scene3d && !frame) frame = requestAnimationFrame(paint); }
 function paint() {
   frame = 0;
-  const { renderer, scene, camera } = scene3d, { eye, crop } = lens(view, size);
+  const { renderer, scene, camera, swing } = scene3d, { eye, crop } = lens(view, size);
+  swing(view.open);
   camera.position.set(...eye);
   camera.lookAt(...CENTER);
   camera.setViewOffset(size.w, size.h, ...crop);
@@ -6153,9 +6609,11 @@ function settle() {
 function markPicked() {
   tags.querySelectorAll('.tag').forEach(t => t.classList.toggle('is-picked', t.dataset.id === picked));
   const how = !finger.matches ? 'Ziehen dreht, Scrollen zoomt, Anklicken erklärt.' : small.matches ? 'Ziehen dreht, Antippen erklärt.' : 'Ziehen dreht, zwei Finger zoomen, Antippen erklärt.';
+  // Von der Seite sieht man geschlossene Klappen, sonst gibt es dahinter nichts zu entdecken
+  const behind = !view.open && marks({ ...view, open: 1 }, size).some(m => !shown.includes(m.id) && ASIDE.has(byId.get(m.id).side)), lift = `Klappe ${finger.matches ? 'antippen' : 'anklicken'} öffnet sie.`;
   hint.textContent = shown.length
-    ? `Zu sehen: ${shown.length} von ${KEYS.length}. ${shown.includes(picked) ? `Nochmal ${finger.matches ? 'antippen' : 'anklicken'} wählt ab.` : how}`
-    : `${view.zoom > 1 ? 'In diesem Ausschnitt' : 'Von hier'} ist keine Taste zu sehen. Ziehen dreht weiter.`;
+    ? `Zu sehen: ${shown.length} von ${KEYS.length}. ${shown.includes(picked) ? `Nochmal ${finger.matches ? 'antippen' : 'anklicken'} wählt ab.` : behind ? lift : how}`
+    : `${view.zoom > 1 ? 'In diesem Ausschnitt' : 'Von hier'} ist keine Taste zu sehen. ${behind ? lift : 'Ziehen dreht weiter.'}`;
 }
 // Beschriftet wird erst, wenn niemand mehr dreht oder zoomt
 function rest() { if (!held.size && !glide && !keyTurn && !pause) settle(); }
@@ -6184,7 +6642,7 @@ function pick(id) {
   picked = id;
   for (const [key, row] of rows) row.open = key === id;
   if (id) tint(id, true);
-  if (id && !labels().boxes.some(b => b.id === id)) bring(id);
+  if (id && (!labels().boxes.some(b => b.id === id) || (glide ? goal : view).zoom < nearer(id))) bring(id);
   else { markPicked(); filterList(); draw(); }
   if (id) rows.get(id).scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
 }
@@ -6201,8 +6659,8 @@ $('filter').addEventListener('click', e => {
 
 // Holt eine Taste ins Bild. Ist sie vergrößert nur aus dem Ausschnitt gerutscht, genügt Verschieben, sonst dreht sich die Kamera.
 function bring(id) {
-  const spot = v => seen(id, lens(v, size).eye)?.at, side = VIEWS[byId.get(id).side], from = glide ? goal : view, here = from.zoom > 1 && spot(from);
-  turnTo(here ? { ...from, focus: here } : { ...side, zoom: from.zoom, focus: spot(side) });
+  const spot = v => seen(id, lens(v, size).eye, v.open)?.at, side = VIEWS[byId.get(id).side], from = glide ? goal : view, zoom = Math.max(from.zoom, nearer(id)), here = zoom > 1 && spot(from);
+  turnTo(here ? { ...from, zoom, focus: here } : { ...side, zoom, focus: spot(side) });
 }
 
 // ---- Drehen ----
@@ -6213,6 +6671,8 @@ function stopGlide() {
   cancelAnimationFrame(glide);
   glide = 0;
   if (!same(view, goal)) pressView(null);
+  // Wer mitten im Schwenk zufasst, soll keine halb offenen Klappen behalten
+  view.open = goal.open;
 }
 function turnBy(yaw, pitch) {
   view.yaw = yaw;
@@ -6221,10 +6681,12 @@ function turnBy(yaw, pitch) {
   hideTags();
   draw();
 }
-function turnTo({ yaw, pitch, zoom = 1, focus = CENTER }) {
+function turnTo({ yaw, pitch, zoom = 1, focus = CENTER, open = 0 }) {
+  const from = { ...view };
   stopGlide();
-  const from = { ...view }, start = performance.now(), ms = calm.matches || !scene3d ? 0 : 450;
-  goal = { yaw: nearest(from.yaw, yaw), pitch, zoom, focus };
+  const start = performance.now(), ms = calm.matches || !scene3d ? 0 : 450;
+  goal = { yaw: nearest(from.yaw, yaw), pitch, zoom, focus, open };
+  $('flaps').setAttribute('aria-pressed', String(open > 0));
   pressView(Object.keys(VIEWS).find(name => same(VIEWS[name], goal)));
   limitZoom(zoom);
   hideTags();
@@ -6237,6 +6699,9 @@ function turnTo({ yaw, pitch, zoom = 1, focus = CENTER }) {
   })(start);
 }
 $('views').addEventListener('click', e => { const name = e.target.closest('button')?.dataset.view; if (name) turnTo(VIEWS[name]); });
+// Klappen auf oder zu, ohne dass sich sonst etwas bewegt
+function toggleFlaps() { const from = glide ? goal : view; turnTo({ ...from, open: from.open ? 0 : 1 }); }
+$('flaps').addEventListener('click', toggleFlaps);
 
 // Ein Zeiger dreht, zwei Finger zoomen und verschieben. held merkt sich, wo sie gerade sind, grip, wie es beim Zufassen war.
 const held = new Map();
@@ -6321,7 +6786,7 @@ stage.addEventListener('gesturestart', e => { e.preventDefault(); pulled = 1; })
 stage.addEventListener('gesturechange', e => { e.preventDefault(); if (!held.size) zoomAt(e, e.scale / pulled); pulled = e.scale; });
 // Knöpfe und Tastatur: auf die ausgewählte Taste zu, wenn sie im Bild ist, sonst auf die Bildmitte
 function zoomStep(way) {
-  const from = glide ? goal : view, zoom = step(from.zoom, way), { eye, project } = lens(from, size), spot = picked && seen(picked, eye);
+  const from = glide ? goal : view, zoom = step(from.zoom, way), { eye, project } = lens(from, size), spot = picked && seen(picked, eye, from.open);
   if (zoom === from.zoom) return;
   const [x, y] = spot ? project(spot.at) : [-1, -1];
   turnTo(grab(from, size, zoom, x > 0 && x < size.w && y > 0 && y < size.h ? [x, y] : [size.w / 2, size.h / 2]));
@@ -6343,23 +6808,26 @@ const keyDone = () => { if (keyTurn) { keyTurn = false; rest(); } };
 stage.addEventListener('keyup', keyDone);
 stage.addEventListener('blur', keyDone);
 
-// ---- Antippen wählt aus, noch einmal wählt wieder ab: Schild oder sein Punkt, sonst die Taste am Modell, sonst die nächste in Fingerbreite ----
+// ---- Antippen wählt aus, noch einmal wählt wieder ab: Schild oder sein Punkt, sonst die Taste am Modell, sonst die nächste in Fingerbreite.
+// Erst wenn dort keine ist, gilt es der Klappe darunter. ----
 const nearby = (list, x, y, far) => list.map(([id, px, py]) => [Math.hypot(px - x, py - y), id]).filter(([d]) => d < far).sort((a, b) => a[0] - b[0])[0]?.[1] ?? null;
 function keyAt(e) {
   const box = stage.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top, { eye, project } = lens(view, size);
-  const middles = shown.map(id => [id, ...project(seen(id, eye).at)]);
+  const middles = shown.map(id => [id, ...project(seen(id, eye, view.open).at)]);
   // Flach von der Seite ragt am Modell manchmal schon die Nachbartaste vor die beschriftete Stelle
   const labelled = nearby([...dots, ...middles], x, y, 6);
-  if (labelled) return labelled;
-  const { camera, model } = scene3d, ray = new THREE.Raycaster();
+  if (labelled) return { key: labelled };
+  const { camera, hit } = scene3d, ray = new THREE.Raycaster();
   camera.updateMatrixWorld();
   ray.setFromCamera(new THREE.Vector2((x / size.w) * 2 - 1, 1 - (y / size.h) * 2), camera);
-  return ray.intersectObject(model, true)[0]?.object.userData.key ?? nearby(middles, x, y, 22);
+  const { key, flap } = hit(ray);
+  return { key: key ?? nearby(middles, x, y, 22), flap };
 }
 stage.addEventListener('click', e => {
   if (swiped || !scene3d) return;
-  const id = e.target.closest('[data-id]')?.dataset.id ?? keyAt(e);
+  const tag = e.target.closest('[data-id]')?.dataset.id, { key: id, flap } = tag ? { key: tag } : keyAt(e);
   if (id) pick(id === picked ? null : id);
+  else if (flap) toggleFlaps();
 });
 
 // Safari auf dem iPhone zeigt gedrückte Knöpfe erst, wenn jemand auf Berührungen hört
@@ -6396,9 +6864,9 @@ function start() {
   // Die Lampe hängt an der Kamera, damit jede Seite gut zu sehen ist
   lamp.position.set(-140, 260, 0);
   camera.add(lamp);
-  const { model, keys } = buildModel(small.matches ? 2 : 1.5);
+  const { model, ...parts } = buildModel(small.matches ? 2 : 1.5);
   scene.add(camera, model);
-  scene3d = { renderer, scene, camera, model, keys };
+  scene3d = { renderer, scene, camera, ...parts };
   // Gibt der Browser den Grafikspeicher frei, ist auch das Umgebungslicht weg
   $('canvas').addEventListener('webglcontextrestored', () => { scene.environment = studio(renderer); draw(); });
   if (picked) tint(picked, true);

@@ -103,6 +103,9 @@ test('ein Schwenk beginnt und endet genau an seinen Blickpunkten', () => {
   assert.deepEqual(blend(from, to, 1), to);
   const half = blend(from, to, 0.5);
   assert.ok(half.zoom > 1 && half.zoom < 3 && half.yaw > from.yaw && half.yaw < to.yaw);
+  // Die Klappen gehen im selben Schwenk auf und zu
+  assert.equal(blend(from, { ...to, open: 1 }, 0.5).open, 0.5);
+  assert.equal(blend({ ...from, open: 1 }, to, 0.75).open, 0.25);
 });
 
 // ---- Beschriftung, wenn das Bild vergrößert ist ----
@@ -113,8 +116,8 @@ const crosses = ([a, b, c, d], [e, f, g, h]) => side(a, b, c, d, e, f) !== side(
 for (const [name, stage] of Object.entries(STAGES)) {
   test(`${name}, vergrößert: Schilder liegen im Bild, überdecken weder sich noch Tasten, ihre Linien kreuzen sich nicht`, () => {
     const kinds = {};
-    for (let yaw = 0.05; yaw < 6.28; yaw += 0.45) for (const pitch of [-0.5, 0.1, 0.5, 1.1, 1.4]) for (const zoom of [1.1, 1.5, 2, 2.83, ZOOM]) for (const focus of [CENTER, tip('quick'), tip('mode'), tip('dof')]) {
-      const view = { yaw, pitch, zoom, focus }, all = marks(view, stage), { kind, boxes } = label(all, stage, zoom), where = `${kind}, yaw ${yaw.toFixed(2)}, pitch ${pitch}, Zoom ${zoom}`;
+    for (let yaw = 0.05; yaw < 6.28; yaw += 0.45) for (const pitch of [-0.5, 0.1, 0.5, 1.1, 1.4]) for (const zoom of [1.1, 1.5, 2, 2.83, ZOOM]) for (const [focus, open] of [[CENTER, 1], [tip('quick')], [tip('mode')], [tip('dof')], [tip('usb'), 1], [tip('card1'), 1]]) {
+      const view = { yaw, pitch, zoom, focus, open }, all = marks(view, stage), { kind, boxes } = label(all, stage, zoom), where = `${kind}, yaw ${yaw.toFixed(2)}, pitch ${pitch}, Zoom ${zoom}`;
       kinds[kind] = (kinds[kind] ?? 0) + 1;
       // Am Bildrand angeschnittene Tasten bekommen kein Schild, unter den Nummern am Rand liegende auch nicht, alle anderen immer
       const strip = kind === 'number' ? 42 : 10, ids = boxes.map(b => b.id), within = ([x, y], edge) => x > edge && x < stage.w - edge && y > 10 && y < stage.h - 10;

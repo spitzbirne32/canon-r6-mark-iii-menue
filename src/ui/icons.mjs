@@ -50,6 +50,10 @@ const SVG = {
   'btn-remote1': '<circle cx="12" cy="12" r="9"/><text x="12" y="16.2">1</text>', 'btn-remote2': '<circle cx="12" cy="12" r="9"/><text x="12" y="16.2">2</text>',
   'btn-smn': '<path class="f" d="M13.5 2 5 13.5h5.5L9 22l9-12h-5.8z"/>',
   erase: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13.5h10L18 7M10 11v6M14 11v6"/>',
+  // Anschlüsse
+  headphones: '<path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><path class="f" d="M3 13.5h4v7H5.5A2.5 2.5 0 0 1 3 18zM17 13.5h4V18a2.5 2.5 0 0 1-2.5 2.5H17z"/>',
+  'release-cable': '<rect x="6" y="2.5" width="8" height="12.5" rx="3"/><circle class="f" cx="10" cy="7" r="1.8"/><path d="M10 15v2.5a3.8 3.8 0 0 0 7.6 0V13"/>',
+  usb: '<path d="M12 19V5M12 16l-5.5-3.5V10M12 13.5l5.5-3.5V8"/><path class="f" d="m12 1.5 2.5 4.3h-5z"/><circle class="f" cx="12" cy="20" r="2.2"/><circle class="f" cx="6.5" cy="8.8" r="1.9"/><path class="f" d="M15.7 5h3.6v3.6h-3.6z"/>',
   // Registerkarten und Oberfläche
   'tab-shooting': CAMERA, 'tab-playback': `${FRAME}<path class="f" d="M9.5 8.5v7l6-3.5z"/>`,
   'tab-network': '<path d="M3 16c2.5-9 6-9 9-4s6.5 5 9-4M2.5 11.5 3 16l4.5-1M21.5 12.5 21 8l-4.5 1"/>',

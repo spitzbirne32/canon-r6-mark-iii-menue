@@ -3,73 +3,20 @@ import { THREE } from '../vendor/three.mjs';
 import { body, cup, normal, up, fromFront, fromRear, fromAbove, MOUNT, DRUMS, MAIN, SHOE } from '../lib/shape.mjs';
 import { surfaceNet } from '../lib/mesh.mjs';
 import { SPOTS, WHEEL, LEVER } from '../lib/keyspots.mjs';
-import { shapes } from './icons.mjs';
+import { FLAPS, SHAFT, pierced } from '../lib/openings.mjs';
+import { buildFlaps } from './flaps.mjs';
+import { BLUE, M, WHITE, box, canvas, geometry, lathe, paint, panel, place, print, slabShape, stamp, upright } from './kit.mjs';
 
 const { Mesh, Group, Vector3 } = THREE;
-const Z = new Vector3(0, 0, 1);
-
-const paint = (color, roughness, metalness = 0, more) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...more });
-const M = {
-  key: paint(0x303135, 0.4), dark: paint(0x0c0c0d, 0.7), knurl: paint(0x303134, 0.38, 0.35, { flatShading: true }), rubber: paint(0x232326, 0.82),
-  silver: paint(0xb9bbbf, 0.34, 1), steel: paint(0x9b9da1, 0.36, 1), rail: paint(0x8e9095, 0.5, 0.9), plate: paint(0x55575b, 0.55, 0.7), gold: paint(0xd9a942, 0.3, 1), red: paint(0xc4202b, 0.35),
-  glass: paint(0x121418, 0.16, 0.2), sensor: paint(0x2f6f6b, 0.12, 0.55), lens: paint(0x4a3a68, 0.12, 0.75), plastic: paint(0x292a2d, 0.56),
-};
 
 // ---- Flächen und Aufdrucke ----
-function canvas(w, h, scale, draw) {
-  const c = document.createElement('canvas');
-  c.width = Math.ceil(w * scale); c.height = Math.ceil(h * scale);
-  const g = c.getContext('2d');
-  g.scale(scale, scale);
-  draw(g, w, h);
-  return new THREE.CanvasTexture(c);
-}
-const FONT = '"Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif';
-
-// Zeichnet Text oder eines der eigenen Symbole mittig in das Feld
-function stamp(g, what, x, y, size, color) {
-  g.fillStyle = g.strokeStyle = color;
-  if (what.startsWith('{')) {
-    g.save();
-    g.translate(x - size / 2, y - size / 2); g.scale(size / 24, size / 24);
-    g.lineWidth = 2; g.lineCap = g.lineJoin = 'round';
-    for (const { path, filled } of shapes(what.slice(1, -1))) { if (filled) g.fill(path, 'evenodd'); else g.stroke(path); }
-    g.restore();
-  } else if (what === 'Q') {
-    // Q im Rahmen, wie auf der Taste
-    g.lineWidth = size * 0.1; g.beginPath(); g.roundRect(x - size * 0.52, y - size * 0.52, size * 1.04, size * 1.04, size * 0.2); g.stroke();
-    g.font = `700 ${size * 0.82}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText('Q', x, y);
-  } else {
-    g.font = `600 ${size}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(what, x, y);
-  }
-}
-const WHITE = '#eef0f2', BLUE = '#7fc4ee';
-function print(what, at, dir, size, { color = WHITE, turn = 0, wide = what === 'Q' ? 1.1 : what.length * 0.72 } = {}) {
-  const w = what.startsWith('{') ? size * 1.1 : size * wide + 1, h = size * 1.35;
-  const map = canvas(w, h, 28, g => stamp(g, what, w / 2, h / 2, size, color));
-  map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
-  const mesh = new Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
-  place(mesh, at, dir);
-  mesh.rotateZ(turn);
-  return mesh;
-}
-// Stellt etwas, das nach +z zeigt, auf die Fläche; oben bleibt oben. Auf waagerechten Flächen zeigt oben nach vorn, wie beim Blick von hinten.
-function place(object, at, dir) {
-  const d = new Vector3(...dir).normalize(), rise = Math.abs(d.y) > 0.9 ? new Vector3(0, 0, 1) : new Vector3(0, 1, 0);
-  const x = rise.clone().cross(d).normalize(), y = d.clone().cross(x), m = object.matrix.makeBasis(x, y, d);
-  object.quaternion.setFromRotationMatrix(m);
-  object.position.set(...at);
-  return object;
-}
 const beside = (id, dx, dy, lift = 0.3) => {
   const probe = place(new Group(), SPOTS[id].at, SPOTS[id].dir), p = new Vector3(dx, dy, 0).applyQuaternion(probe.quaternion).add(probe.position);
   const n = normal(body, p.x, p.y, p.z, 0.6), d = body(p.x, p.y, p.z);
   return { at: [p.x - n[0] * (d - lift), p.y - n[1] * (d - lift), p.z - n[2] * (d - lift)], dir: n };
 };
 
-// Welche Stellen Leder tragen (rot) und wo Fugen laufen (grün), je Ansicht als Bild
+// Welche Stellen Leder tragen (rot), wo Fugen laufen (grün) und wo bei offenen Klappen ein Loch ist (blau), je Ansicht als Bild
 const SHEET = 7;
 function sheet(draw) {
   const map = canvas(140, 104, SHEET, g => {
@@ -77,18 +24,22 @@ function sheet(draw) {
     g.globalCompositeOperation = 'lighter'; g.lineJoin = 'round';
     const path = (points, r = 3) => { g.beginPath(); points.forEach((p, i) => { const q = points[(i + 1) % points.length], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; if (i) g.arcTo(...p, ...m, r); else { const l = points.at(-1); g.moveTo((l[0] + p[0]) / 2, (l[1] + p[1]) / 2); g.arcTo(...p, ...m, r); } }); g.closePath(); };
     const seam = (width = 0.35) => { g.strokeStyle = '#0f0'; g.lineWidth = width; g.stroke(); };
-    draw({ g, leather: (points, r) => { path(points, r); g.fillStyle = '#f00'; g.fill(); seam(); }, cover: (points, r) => { path(points, r); seam(0.45); }, line: (...points) => { g.beginPath(); points.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); seam(); }, ring: (x, y, r, w = 0.8) => { g.beginPath(); g.arc(x, y, r, 0, 7); seam(w); } });
+    // Das Loch endet 0,15 mm vor der Wand der Mulde, sonst blitzt zwischen Hülle und Wand der Hintergrund durch
+    const gap = points => { g.save(); g.beginPath(); points.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); g.closePath(); g.fillStyle = '#00f'; g.fill(); g.globalCompositeOperation = 'source-over'; g.strokeStyle = '#000'; g.lineWidth = 0.3; g.stroke(); g.restore(); };
+    draw({ g, gap, leather: (points, r) => { path(points, r); g.fillStyle = '#f00'; g.fill(); seam(); }, cover: (points, r) => { path(points, r); seam(0.45); }, line: (...points) => { g.beginPath(); points.forEach((p, i) => (i ? g.lineTo(...p) : g.moveTo(...p))); seam(); }, ring: (x, y, r, w = 0.8) => { g.beginPath(); g.arc(x, y, r, 0, 7); seam(w); } });
   });
   map.anisotropy = 8;
   return map;
 }
+const down = y => (98.4 - y) / 0.97, DOOR = [down(SHAFT.high), down(SHAFT.low)];
 const sheets = () => ({
   front: sheet(({ leather, line }) => {
     leather([[-4, 30.8], [62, 30.8], [70, 40], [70, 56], [80, 76], [88, 82], [100, 80], [114, 79.6], [118, 83], [118, 98], [32.6, 98], [31, 99.4], [-4, 99.4]], 2.5);
     line([113.6, 98], [113.6, 104]); line([32.6, 98], [32.6, 104]);
     line([113, 30.6], [140, 30.6]);
   }),
-  back: sheet(({ leather, cover, ring }) => {
+  back: sheet(({ leather, cover, ring, gap }) => {
+    gap([[69.2 - SHAFT.rim, DOOR[0]], [144, DOOR[0]], [144, DOOR[1]], [69.2 - SHAFT.rim, DOOR[1]]]);
     leather([[107.4, 30], [115.4, 29], [117.4, 36.6], [127, 38.4], [127.4, 90.6], [140, 90.6], [140, 99], [122, 99], [117.4, 94], [118.6, 84], [121, 74], [117, 64], [110.6, 60], [112, 53], [110, 49], [103, 47.6], [102.6, 38], [106, 36]], 2.5);
     cover([[128.4, 42.8], [142, 42.8], [142, 89.4], [128.4, 89.4]], 1);
     cover([[-3, 59.6], [8, 59.6], [8, 83.8], [-3, 83.8]], 0.6);
@@ -102,14 +53,16 @@ const sheets = () => ({
     for (const [x, y] of [[20.6, 42.6], [19.4, 43.9], [20.6, 45.2], [22, 43.9], [21, 34], [79, 34]]) { g.beginPath(); g.arc(x, y, 0.5, 0, 7); g.fill(); }
     line([28.6, 76.6], [74, 76.6]); line([0, 61], [6, 62.6], [10, 66], [28, 66.6]);
   }),
-  grip: sheet(({ leather, cover, line }) => {
+  grip: sheet(({ leather, cover, line, gap }) => {
+    gap([[-2, DOOR[0]], [SHAFT.front + 38.9, DOOR[0]], [SHAFT.front + 38.9, DOOR[1]], [-2, DOOR[1]]]);
     leather([[50.4, 30.8], [92, 30.8], [92, 99.4], [50.4, 99.4]], 3);
     line([0, 40.8], [50, 40.8]); line([0, 90], [50.4, 90]); line([50.4, 40], [50.4, 101]);
     cover([[40.4, 53.4], [50.4, 53.4], [50.4, 77.6], [40.4, 77.6]], 1.2); cover([[26.4, 53], [39, 53], [39, 78], [26.4, 78]], 2.4);
     leather([[14, 91], [34.4, 91], [34.4, 99], [14, 99]], 1.5);
     line([22, 22.8], [29, 25], [33, 29], [50, 30.4]);
   }),
-  ports: sheet(({ cover, line }) => {
+  ports: sheet(({ cover, line, gap }) => {
+    for (const { side, line: edge } of Object.values(FLAPS)) if (side > 0) gap(edge.map(([z, y]) => [49.5 - z, down(y)]));
     cover([[31.4, 35], [43.8, 35], [43.8, 95.4], [31, 95.4], [28.4, 91], [28.4, 44]], 3); line([28.4, 77], [43.8, 77]); line([28.8, 92.6], [43.8, 92.6]);
     cover([[45, 37.2], [57, 37.2], [63, 42.6], [63, 95.4], [47.6, 95.4], [45, 92]], 3);
     line([26, 30.4], [62, 30.4], [61, 36], [65.4, 42], [65.4, 100]);
@@ -137,25 +90,28 @@ function grain() {
   return t;
 }
 
-function skin() {
-  const material = paint(0x2c2d30, 0.56), maps = sheets();
+// open.value 1 lässt die Löcher hinter den Klappen frei
+function skin(maps, pattern, open) {
+  const material = paint(0x2c2d30, 0.56);
   material.onBeforeCompile = shader => {
     for (const [name, map] of Object.entries(maps)) shader.uniforms[`u_${name}`] = { value: map };
-    shader.uniforms.u_grain = { value: grain() };
+    shader.uniforms.u_grain = { value: pattern };
+    shader.uniforms.u_open = open;
     shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nattribute float shade; varying float vShade; varying vec3 vAt, vOut;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvShade = shade; vAt = position; vOut = normal;');
     shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
       varying float vShade; varying vec3 vAt, vOut;
       uniform sampler2D u_front, u_back, u_top, u_grip, u_ports, u_grain;
+      uniform float u_open;
       vec2 sheetUv(vec2 mm) { return vec2(mm.x / 140.0, 1.0 - mm.y / 104.0); }
-      vec2 skinUv; vec2 zone;
+      vec2 skinUv; vec3 zone;
       void findZone() {
         vec3 a = abs(vOut); float Y = (98.4 - vAt.y) / 0.97;
-        if (a.z >= a.x && a.z >= a.y) { skinUv = vAt.xy; zone = vOut.z > 0.0 ? texture2D(u_front, sheetUv(vec2(vAt.x + 69.2, Y))).rg : texture2D(u_back, sheetUv(vec2(69.2 - vAt.x, Y))).rg; }
-        else if (a.x >= a.y) { skinUv = vAt.zy; zone = vOut.x < 0.0 ? texture2D(u_grip, sheetUv(vec2(vAt.z + 38.9, Y))).rg : texture2D(u_ports, sheetUv(vec2(49.5 - vAt.z, Y))).rg; }
-        else { skinUv = vAt.xz; zone = vOut.y > 0.0 ? texture2D(u_top, sheetUv(vec2(69.2 - vAt.x, 49.5 - vAt.z))).rg : vec2(0.0); }
+        if (a.z >= a.x && a.z >= a.y) { skinUv = vAt.xy; zone = vOut.z > 0.0 ? texture2D(u_front, sheetUv(vec2(vAt.x + 69.2, Y))).rgb : texture2D(u_back, sheetUv(vec2(69.2 - vAt.x, Y))).rgb; }
+        else if (a.x >= a.y) { skinUv = vAt.zy; zone = vOut.x < 0.0 ? texture2D(u_grip, sheetUv(vec2(vAt.z + 38.9, Y))).rgb : texture2D(u_ports, sheetUv(vec2(49.5 - vAt.z, Y))).rgb; }
+        else { skinUv = vAt.xz; zone = vOut.y > 0.0 ? texture2D(u_top, sheetUv(vec2(69.2 - vAt.x, 49.5 - vAt.z))).rgb : vec3(0.0); }
       }`)
-      .replace('#include <map_fragment>', 'findZone(); float grainAt = texture2D(u_grain, skinUv / 26.0).r;\ndiffuseColor.rgb *= mix(1.0, 0.62 + 0.3 * grainAt, zone.r) * (1.0 - 0.86 * zone.g);')
+      .replace('#include <map_fragment>', 'findZone(); if (u_open > 0.5 && zone.b > 0.8 && abs(vAt.x) > 55.0) discard;\nfloat grainAt = texture2D(u_grain, skinUv / 26.0).r;\ndiffuseColor.rgb *= mix(1.0, 0.62 + 0.3 * grainAt, zone.r) * (1.0 - 0.86 * zone.g);')
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(roughness, 0.7, zone.r);')
       .replace('#include <normal_fragment_maps>', `
         float bump = grainAt * zone.r * 0.2;
@@ -166,14 +122,6 @@ function skin() {
   return material;
 }
 
-function geometry({ position, normal: n, index }, shade) {
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(position, 3));
-  g.setAttribute('normal', new THREE.BufferAttribute(n, 3));
-  if (shade) g.setAttribute('shade', new THREE.BufferAttribute(shade, 1));
-  g.setIndex(new THREE.BufferAttribute(index, 1));
-  return g;
-}
 // Wie frei eine Stelle liegt: In Kehlen kommt der Abstand zur Fläche langsamer hoch als im Freien
 function shades({ position: p, normal: n }) {
   const out = new Float32Array(p.length / 3);
@@ -186,20 +134,6 @@ function shades({ position: p, normal: n }) {
 }
 
 // ---- Bauteile ----
-// Punkte [Halbmesser, Höhe] von außen unten nach innen oben, sonst zeigen die Flächen nach innen
-const lathe = (points, material, segments = 48) => new Mesh(new THREE.LatheGeometry(points.map(p => new THREE.Vector2(...p)), segments), material);
-const box = (w, h, d, material, x = 0, y = 0, z = 0) => { const m = new Mesh(new THREE.BoxGeometry(w, h, d), material); m.position.set(x, y, z); return m; };
-// Drehteile entstehen um die y-Achse; hier zeigt ihre Achse nach +z, damit place() sie aufsetzen kann
-const upright = mesh => { const g = new Group(); mesh.rotation.x = Math.PI / 2; g.add(mesh); return g; };
-
-function slabShape(w, h, r) {
-  const s = new THREE.Shape(), x = w / 2, y = h / 2;
-  s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.absarc(x - r, -y + r, r, -Math.PI / 2, 0); s.lineTo(x, y - r); s.absarc(x - r, y - r, r, 0, Math.PI / 2);
-  s.lineTo(-x + r, y); s.absarc(-x + r, y - r, r, Math.PI / 2, Math.PI); s.lineTo(-x, -y + r); s.absarc(-x + r, -y + r, r, Math.PI, Math.PI * 1.5);
-  return s;
-}
-const panel = (w, h, depth, r, material, bevel = 0.4) => new Mesh(new THREE.ExtrudeGeometry(slabShape(w - bevel * 2, h - bevel * 2, r), { depth, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 8 }), material);
-
 // Runder Knopf mit gewölbter Kante; crown < 0 ergibt eine Mulde
 function cap(r, height, material = M.key, crown = 0.25) {
   const e = Math.min(0.6, r * 0.25), points = [[r, -2], [r, height - e]];
@@ -435,17 +369,30 @@ function prints() {
 }
 
 // step: Maschenweite des Gehäuses in Millimetern
+// Zurück kommen auch swing(open), das die Klappen stellt (0 zu, 1 offen), und hit(strahl), das sagt, was man am Modell trifft
 export function buildModel(step = 1.5) {
   const model = new Group(), keys = {}, net = surfaceNet(body, [[-73, -4, -44], [73, 102, 54]], step);
-  const shell = new Mesh(geometry(net, shades(net)), skin());
+  const maps = sheets(), pattern = grain(), gaps = { value: 0 };
+  const shell = new Mesh(geometry(net, shades(net)), skin(maps, pattern, gaps)), flaps = buildFlaps(skin(maps, pattern, { value: 0 }), shades);
   model.add(shell, mount(), shoe(), finder(), monitor(), lugs(), prints());
-  for (const [id, build] of Object.entries(BUILD)) {
-    const part = build();
-    part.traverse(o => { o.userData.key = id; });
-    keys[id] = part;
-    model.add(part);
-  }
-  return { model, keys };
+  for (const [id, build] of Object.entries(BUILD)) model.add(keys[id] = build());
+  Object.assign(keys, flaps.keys);
+  for (const [id, part] of Object.entries(keys)) part.traverse(o => { o.userData.key = id; });
+  const swing = open => {
+    gaps.value = open > 0 ? 1 : 0;
+    flaps.swing(open);
+    if (open > 0) model.add(flaps.group); else model.remove(flaps.group);
+  };
+  const hit = ray => {
+    for (const { object, point } of ray.intersectObject(model, true)) {
+      const hole = object === shell && pierced(point.x, point.y, point.z);
+      // Bei offenen Klappen geht der Strahl durch das Loch in der Hülle weiter
+      if (hole && gaps.value) continue;
+      return { key: object.userData.key, flap: hole || Boolean(object.userData.flap) };
+    }
+    return {};
+  };
+  return { model, keys, swing, hit };
 }
 
 // Weiches Studiolicht als Umgebung: große helle Flächen, die sich in den Kanten spiegeln

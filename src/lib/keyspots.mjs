@@ -1,5 +1,6 @@
 // Lage der Bedienelemente auf dem Gehäuse, ausgemessen in den Blattkoordinaten der Ansichten (siehe shape.mjs)
 import { body, solid, march, normal, fromFront, fromRear, fromAbove, up, DRUMS, MAIN } from './shape.mjs';
+import { CARDS, FLOOR, PORTS, opened } from './openings.mjs';
 
 const land = (from, dir) => {
   const { at } = march(body, from, dir, 200);
@@ -48,12 +49,16 @@ const RAW = {
   set: { ...fixed([dx, dy, WHEEL.z - 1.6], [0, 0, -1]), r: 4.3 },
   play: { ...rear(100.4, 94.3), r: 3.2 },
   trash: { ...rear(110, 94.3), r: 3.2 },
+  // Hinter den Klappen: Buchsen und die Enden der Karten, r reicht bis zum Rand der schmalen Seite
+  ...Object.fromEntries(Object.entries(PORTS).map(([id, { y, z, wide, flap }]) => [id, { ...fixed([FLOOR, y, z], [1, 0, 0]), r: wide / 2 + 1, flap }])),
+  ...Object.fromEntries(Object.entries(CARDS).map(([id, { y, z, tip }]) => [id, { ...fixed([tip[1], y, z], [-1, 0, 0]), r: 2, flap: 'card' }])),
 };
 
 export const SPOTS = Object.fromEntries(Object.entries(RAW).map(([id, { more = [], ...spot }]) => {
   // Der Zielpunkt liegt so weit vor der Oberfläche, dass ihn der eigene Knopf nicht verdeckt
+  const around = spot.flap ? opened : solid;
   let lift = 0.8, tip;
-  do tip = spot.at.map((v, i) => v + spot.dir[i] * (lift += 0.4)); while (solid(...tip) < 0.8 && lift < 6);
+  do tip = spot.at.map((v, i) => v + spot.dir[i] * (lift += 0.4)); while (around(...tip) < 0.8 && lift < 6);
   // Bei Knöpfen endet die Linie am Rand, damit die Aufschrift frei bleibt; bei Rädern und Schaltern am Zielpunkt selbst
   const button = !more.length && !['power', 'dial1', 'diopter'].includes(id);
   return [id, { ...spot, inset: button ? spot.r * 0.85 : 0, tips: [{ at: tip, dir: spot.dir }, ...more.filter(t => solid(...t.at) > 0.5)] }];

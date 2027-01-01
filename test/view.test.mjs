@@ -5,18 +5,21 @@ import { KEYS } from '../src/data/keys.mjs';
 import { solid } from '../src/lib/shape.mjs';
 import { SPOTS } from '../src/lib/keyspots.mjs';
 import { DRUMS } from '../src/lib/shape.mjs';
-import { VIEWS, CENTER, FOV, eyeAt, nearest, seen, lens, layout, sizeFor } from '../src/lib/view.mjs';
+import { hidden, opened } from '../src/lib/openings.mjs';
+import { VIEWS, CENTER, FOV, eyeAt, nearest, seen, lens, layout, marks, sizeFor } from '../src/lib/view.mjs';
 
 const STAGE = { w: 850, h: 560 }, from = v => eyeAt(v, 480);
-const seenFrom = v => KEYS.map(k => k.id).filter(id => seen(id, from(v)));
+const seenFrom = v => KEYS.map(k => k.id).filter(id => seen(id, from(v), v.open));
+const BEHIND = KEYS.filter(k => ['ports', 'grip'].includes(k.side)).map(k => k.id);
 const GRID = [];
 for (let yaw = 0; yaw < 6.28; yaw += 0.17) for (const pitch of [-1, -0.4, 0, 0.2, 0.4, 0.6, 0.8, 1.05, 1.4]) GRID.push({ yaw, pitch });
 
 test('jede Taste hat einen Platz am Gehäuse und Zielpunkte frei davor', () => {
   assert.deepEqual(Object.keys(SPOTS).sort(), KEYS.map(k => k.id).sort());
   for (const [id, { tips }] of Object.entries(SPOTS)) for (const { at, dir } of tips) {
-    assert.ok(solid(...at) > 0.4, `${id} steckt im Gehäuse: ${solid(...at)}`);
-    assert.ok(solid(...at) < 7, `${id} schwebt: ${solid(...at)}`);
+    const gap = (BEHIND.includes(id) ? opened : solid)(...at);
+    assert.ok(gap > 0.4, `${id} steckt im Gehäuse: ${gap}`);
+    assert.ok(gap < 7, `${id} schwebt: ${gap}`);
     assert.ok(Math.abs(Math.hypot(...dir) - 1) < 0.01, id);
   }
 });
@@ -61,9 +64,9 @@ const crosses = ([a, b, c, d], [e, f, g, h]) => {
 
 for (const [name, stage] of Object.entries({ PC: { w: 850, h: 560 }, Tablet: { w: 700, h: 520 }, Handy: { w: 351, h: 340 }, 'kleines Handy': { w: 296, h: 320 } })) {
   test(`${name}: Beschriftungen liegen im Bild, überdecken sich nicht und ihre Linien kreuzen sich nicht`, () => {
-    for (const view of GRID) {
-      const l = lens(view, stage), items = KEYS.flatMap(k => { const tip = seen(k.id, l.eye); return tip ? [{ id: k.id, at: l.project(tip.at) }] : []; });
-      const { boxes, w, h } = layout(items, stage), where = `yaw ${view.yaw.toFixed(2)}, pitch ${view.pitch}`;
+    for (const view of GRID.flatMap(v => [v, { ...v, open: 1 }])) {
+      const l = lens(view, stage), items = KEYS.flatMap(k => { const tip = seen(k.id, l.eye, view.open); return tip ? [{ id: k.id, at: l.project(tip.at) }] : []; });
+      const { boxes, w, h } = layout(items, stage), where = `yaw ${view.yaw.toFixed(2)}, pitch ${view.pitch}${view.open ? ', offen' : ''}`;
       assert.deepEqual(boxes.map(b => b.id).sort(), items.map(i => i.id).sort(), where);
       for (const b of boxes) {
         assert.ok(b.x >= 0 && b.x + w <= stage.w && b.y >= 0 && b.y + h <= stage.h, `${b.id} ragt hinaus, ${where}`);
@@ -92,4 +95,40 @@ test('das Schild für Schnellwahlrad 2 zeigt nicht auf den Hebel des Netzschalte
 test('auf dem PC steht in den drei Hauptansichten auch dabei, was die Taste macht', () => {
   for (const view of [VIEWS.front, VIEWS.back, VIEWS.top]) assert.equal(sizeFor(STAGE, seenFrom(view).length).kind, 'full', view.name);
   assert.equal(sizeFor({ w: 351, h: 340 }, 5).kind, 'number');
+});
+
+test('Anschlüsse und Karten sind nur beschriftet, wenn die Klappen offen sind', () => {
+  assert.equal(BEHIND.length, 7);
+  for (const view of GRID) assert.deepEqual(seenFrom(view).filter(id => BEHIND.includes(id)), []);
+  assert.deepEqual(seenFrom(VIEWS.ports).filter(id => BEHIND.includes(id)), ['mic', 'phones', 'remote', 'usb', 'hdmi']);
+  assert.deepEqual(seenFrom(VIEWS.grip).filter(id => BEHIND.includes(id)), ['card1', 'card2']);
+  // Halb offen zählt erst, wenn die Klappe den Weg freigibt
+  assert.equal(seen('usb', from(VIEWS.ports), 0.3), null);
+});
+
+test('nur die Ansichten der beiden Seiten öffnen die Klappen', () => {
+  assert.deepEqual(Object.entries(VIEWS).filter(([, v]) => v.open).map(([name]) => name), ['grip', 'ports']);
+});
+
+test('vorn, hinten und oben stehen dieselben Schilder wie vor dem Einbau der Anschlüsse', () => {
+  const before = {
+    front: ['shutter', 'dof', 'release', 'main', 'mode', 'dial2', 'switch'],
+    back: ['main', 'mode', 'dial2', 'switch', 'color', 'menu', 'diopter', 'stick', 'afon', 'aelock', 'afpoint', 'magnify', 'info', 'quick', 'dial1', 'set', 'play', 'trash'],
+    top: ['shutter', 'mfn', 'main', 'rec', 'mode', 'power', 'dial2', 'switch', 'afon', 'aelock', 'afpoint'],
+  };
+  for (const [name, ids] of Object.entries(before)) assert.deepEqual(marks(VIEWS[name], STAGE).map(m => m.id), ids, name);
+});
+
+test('kein Linienende liegt auf einer offenen Klappe', () => {
+  for (let yaw = 0; yaw < 6.28; yaw += 0.06) for (const pitch of [-0.6, -0.2, 0.1, 0.3, 0.6, 1]) for (const { id } of KEYS) {
+    const eye = eyeAt({ yaw, pitch }, 480), spot = seen(id, eye, 1); if (!spot) continue;
+    // Die Linie endet links oder rechts am Rand der Taste
+    const way = eye.map((v, i) => v - spot.at[i]), far = Math.hypot(...way), to = way.map(v => v / far), flat = Math.hypot(to[0], to[2]), side = [to[2] / flat, 0, -to[0] / flat];
+    for (const k of [-1, 1]) assert.ok(!hidden(spot.at.map((v, i) => v + side[i] * k * spot.inset), to), `${id}, yaw ${yaw.toFixed(2)}, pitch ${pitch}`);
+  }
+});
+
+test('was hinter einer offenen Klappe verschwindet, verliert sein Schild', () => {
+  const low = { yaw: 1.08, pitch: -0.5 };
+  assert.ok(seenFrom(low).includes('release') && !seenFrom({ ...low, open: 1 }).includes('release'), 'schräg von unten steht die vordere Klappe vor der Objektiventriegelung');
 });

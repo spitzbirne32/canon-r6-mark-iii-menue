@@ -1,4 +1,4 @@
-// Seite „Tasten in 3D“: Drehen, Zoomen, Beschriften, Antippen. Gezeichnet wird nur, wenn sich etwas ändert.
+// Seite „Kamera in 3D“: Drehen, Zoomen, Beschriften, Antippen, Klappen öffnen. Gezeichnet wird nur, wenn sich etwas ändert.
 import { THREE } from '../vendor/three.mjs';
 import { KEYS } from '../data/keys.mjs';
 import { CENTER, FOV, PITCH, VIEWS, ZOOM, label, lens, marks, nearest, seen } from '../lib/view.mjs';
@@ -10,11 +10,15 @@ const stage = $('stage'), tags = $('tags'), hint = $('hint'), list = $('keys');
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)'), small = window.matchMedia('(max-width: 45rem)'), finger = window.matchMedia('(pointer: coarse)');
 const rows = new Map([...list.querySelectorAll('[data-id]')].map(r => [r.dataset.id, r]));
 const byId = new Map(KEYS.map((k, i) => [k.id, { ...k, nr: i + 1 }]));
+// Was hinter den Klappen liegt, ist auf schmalen Flächen nur wenige Bildpunkte groß und wird beim Auswählen herangeholt
+const ASIDE = new Set(['ports', 'grip']), CLOSE = 2.2;
+const nearer = id => (size.w < 620 && ASIDE.has(byId.get(id).side) ? CLOSE : 1);
 
 // Schild am Modell; bei wenig Platz blendet die Gestaltung alles bis auf die Nummer aus
 const plate = key => `<span class="tag-name"><b>${key.nr}</b> ${key.tag ?? key.name}</span><small>${key.short}</small>`;
 
-const view = { yaw: VIEWS.front.yaw, pitch: VIEWS.front.pitch, zoom: 1, focus: CENTER };
+// open: 0 sind die Klappen zu, 1 sind sie offen, dazwischen schwingen sie gerade
+const view = { yaw: VIEWS.front.yaw, pitch: VIEWS.front.pitch, zoom: 1, focus: CENTER, open: 0 };
 let size = { w: 0, h: 0 }, scene3d = null, frame = 0, glide = 0;
 let shown = [], dots = [], picked = null, onlySeen = small.matches;
 let goal = null, grip = null, swiped = false, keyTurn = false, pause = 0;
@@ -23,7 +27,8 @@ let goal = null, grip = null, swiped = false, keyTurn = false, pause = 0;
 function draw() { if (scene3d && !frame) frame = requestAnimationFrame(paint); }
 function paint() {
   frame = 0;
-  const { renderer, scene, camera } = scene3d, { eye, crop } = lens(view, size);
+  const { renderer, scene, camera, swing } = scene3d, { eye, crop } = lens(view, size);
+  swing(view.open);
   camera.position.set(...eye);
   camera.lookAt(...CENTER);
   camera.setViewOffset(size.w, size.h, ...crop);
@@ -52,9 +57,11 @@ function settle() {
 function markPicked() {
   tags.querySelectorAll('.tag').forEach(t => t.classList.toggle('is-picked', t.dataset.id === picked));
   const how = !finger.matches ? 'Ziehen dreht, Scrollen zoomt, Anklicken erklärt.' : small.matches ? 'Ziehen dreht, Antippen erklärt.' : 'Ziehen dreht, zwei Finger zoomen, Antippen erklärt.';
+  // Von der Seite sieht man geschlossene Klappen, sonst gibt es dahinter nichts zu entdecken
+  const behind = !view.open && marks({ ...view, open: 1 }, size).some(m => !shown.includes(m.id) && ASIDE.has(byId.get(m.id).side)), lift = `Klappe ${finger.matches ? 'antippen' : 'anklicken'} öffnet sie.`;
   hint.textContent = shown.length
-    ? `Zu sehen: ${shown.length} von ${KEYS.length}. ${shown.includes(picked) ? `Nochmal ${finger.matches ? 'antippen' : 'anklicken'} wählt ab.` : how}`
-    : `${view.zoom > 1 ? 'In diesem Ausschnitt' : 'Von hier'} ist keine Taste zu sehen. Ziehen dreht weiter.`;
+    ? `Zu sehen: ${shown.length} von ${KEYS.length}. ${shown.includes(picked) ? `Nochmal ${finger.matches ? 'antippen' : 'anklicken'} wählt ab.` : behind ? lift : how}`
+    : `${view.zoom > 1 ? 'In diesem Ausschnitt' : 'Von hier'} ist keine Taste zu sehen. ${behind ? lift : 'Ziehen dreht weiter.'}`;
 }
 // Beschriftet wird erst, wenn niemand mehr dreht oder zoomt
 function rest() { if (!held.size && !glide && !keyTurn && !pause) settle(); }
@@ -83,7 +90,7 @@ function pick(id) {
   picked = id;
   for (const [key, row] of rows) row.open = key === id;
   if (id) tint(id, true);
-  if (id && !labels().boxes.some(b => b.id === id)) bring(id);
+  if (id && (!labels().boxes.some(b => b.id === id) || (glide ? goal : view).zoom < nearer(id))) bring(id);
   else { markPicked(); filterList(); draw(); }
   if (id) rows.get(id).scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
 }
@@ -100,8 +107,8 @@ $('filter').addEventListener('click', e => {
 
 // Holt eine Taste ins Bild. Ist sie vergrößert nur aus dem Ausschnitt gerutscht, genügt Verschieben, sonst dreht sich die Kamera.
 function bring(id) {
-  const spot = v => seen(id, lens(v, size).eye)?.at, side = VIEWS[byId.get(id).side], from = glide ? goal : view, here = from.zoom > 1 && spot(from);
-  turnTo(here ? { ...from, focus: here } : { ...side, zoom: from.zoom, focus: spot(side) });
+  const spot = v => seen(id, lens(v, size).eye, v.open)?.at, side = VIEWS[byId.get(id).side], from = glide ? goal : view, zoom = Math.max(from.zoom, nearer(id)), here = zoom > 1 && spot(from);
+  turnTo(here ? { ...from, zoom, focus: here } : { ...side, zoom, focus: spot(side) });
 }
 
 // ---- Drehen ----
@@ -112,6 +119,8 @@ function stopGlide() {
   cancelAnimationFrame(glide);
   glide = 0;
   if (!same(view, goal)) pressView(null);
+  // Wer mitten im Schwenk zufasst, soll keine halb offenen Klappen behalten
+  view.open = goal.open;
 }
 function turnBy(yaw, pitch) {
   view.yaw = yaw;
@@ -120,10 +129,12 @@ function turnBy(yaw, pitch) {
   hideTags();
   draw();
 }
-function turnTo({ yaw, pitch, zoom = 1, focus = CENTER }) {
+function turnTo({ yaw, pitch, zoom = 1, focus = CENTER, open = 0 }) {
+  const from = { ...view };
   stopGlide();
-  const from = { ...view }, start = performance.now(), ms = calm.matches || !scene3d ? 0 : 450;
-  goal = { yaw: nearest(from.yaw, yaw), pitch, zoom, focus };
+  const start = performance.now(), ms = calm.matches || !scene3d ? 0 : 450;
+  goal = { yaw: nearest(from.yaw, yaw), pitch, zoom, focus, open };
+  $('flaps').setAttribute('aria-pressed', String(open > 0));
   pressView(Object.keys(VIEWS).find(name => same(VIEWS[name], goal)));
   limitZoom(zoom);
   hideTags();
@@ -136,6 +147,9 @@ function turnTo({ yaw, pitch, zoom = 1, focus = CENTER }) {
   })(start);
 }
 $('views').addEventListener('click', e => { const name = e.target.closest('button')?.dataset.view; if (name) turnTo(VIEWS[name]); });
+// Klappen auf oder zu, ohne dass sich sonst etwas bewegt
+function toggleFlaps() { const from = glide ? goal : view; turnTo({ ...from, open: from.open ? 0 : 1 }); }
+$('flaps').addEventListener('click', toggleFlaps);
 
 // Ein Zeiger dreht, zwei Finger zoomen und verschieben. held merkt sich, wo sie gerade sind, grip, wie es beim Zufassen war.
 const held = new Map();
@@ -220,7 +234,7 @@ stage.addEventListener('gesturestart', e => { e.preventDefault(); pulled = 1; })
 stage.addEventListener('gesturechange', e => { e.preventDefault(); if (!held.size) zoomAt(e, e.scale / pulled); pulled = e.scale; });
 // Knöpfe und Tastatur: auf die ausgewählte Taste zu, wenn sie im Bild ist, sonst auf die Bildmitte
 function zoomStep(way) {
-  const from = glide ? goal : view, zoom = step(from.zoom, way), { eye, project } = lens(from, size), spot = picked && seen(picked, eye);
+  const from = glide ? goal : view, zoom = step(from.zoom, way), { eye, project } = lens(from, size), spot = picked && seen(picked, eye, from.open);
   if (zoom === from.zoom) return;
   const [x, y] = spot ? project(spot.at) : [-1, -1];
   turnTo(grab(from, size, zoom, x > 0 && x < size.w && y > 0 && y < size.h ? [x, y] : [size.w / 2, size.h / 2]));
@@ -242,23 +256,26 @@ const keyDone = () => { if (keyTurn) { keyTurn = false; rest(); } };
 stage.addEventListener('keyup', keyDone);
 stage.addEventListener('blur', keyDone);
 
-// ---- Antippen wählt aus, noch einmal wählt wieder ab: Schild oder sein Punkt, sonst die Taste am Modell, sonst die nächste in Fingerbreite ----
+// ---- Antippen wählt aus, noch einmal wählt wieder ab: Schild oder sein Punkt, sonst die Taste am Modell, sonst die nächste in Fingerbreite.
+// Erst wenn dort keine ist, gilt es der Klappe darunter. ----
 const nearby = (list, x, y, far) => list.map(([id, px, py]) => [Math.hypot(px - x, py - y), id]).filter(([d]) => d < far).sort((a, b) => a[0] - b[0])[0]?.[1] ?? null;
 function keyAt(e) {
   const box = stage.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top, { eye, project } = lens(view, size);
-  const middles = shown.map(id => [id, ...project(seen(id, eye).at)]);
+  const middles = shown.map(id => [id, ...project(seen(id, eye, view.open).at)]);
   // Flach von der Seite ragt am Modell manchmal schon die Nachbartaste vor die beschriftete Stelle
   const labelled = nearby([...dots, ...middles], x, y, 6);
-  if (labelled) return labelled;
-  const { camera, model } = scene3d, ray = new THREE.Raycaster();
+  if (labelled) return { key: labelled };
+  const { camera, hit } = scene3d, ray = new THREE.Raycaster();
   camera.updateMatrixWorld();
   ray.setFromCamera(new THREE.Vector2((x / size.w) * 2 - 1, 1 - (y / size.h) * 2), camera);
-  return ray.intersectObject(model, true)[0]?.object.userData.key ?? nearby(middles, x, y, 22);
+  const { key, flap } = hit(ray);
+  return { key: key ?? nearby(middles, x, y, 22), flap };
 }
 stage.addEventListener('click', e => {
   if (swiped || !scene3d) return;
-  const id = e.target.closest('[data-id]')?.dataset.id ?? keyAt(e);
+  const tag = e.target.closest('[data-id]')?.dataset.id, { key: id, flap } = tag ? { key: tag } : keyAt(e);
   if (id) pick(id === picked ? null : id);
+  else if (flap) toggleFlaps();
 });
 
 // Safari auf dem iPhone zeigt gedrückte Knöpfe erst, wenn jemand auf Berührungen hört
@@ -295,9 +312,9 @@ function start() {
   // Die Lampe hängt an der Kamera, damit jede Seite gut zu sehen ist
   lamp.position.set(-140, 260, 0);
   camera.add(lamp);
-  const { model, keys } = buildModel(small.matches ? 2 : 1.5);
+  const { model, ...parts } = buildModel(small.matches ? 2 : 1.5);
   scene.add(camera, model);
-  scene3d = { renderer, scene, camera, model, keys };
+  scene3d = { renderer, scene, camera, ...parts };
   // Gibt der Browser den Grafikspeicher frei, ist auch das Umgebungslicht weg
   $('canvas').addEventListener('webglcontextrestored', () => { scene.environment = studio(renderer); draw(); });
   if (picked) tint(picked, true);
