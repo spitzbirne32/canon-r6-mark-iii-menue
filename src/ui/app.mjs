@@ -1,10 +1,10 @@
 import { TABS, MENU } from '../data/index.mjs';
 import { createState, setMode, move, open, back, jump, screen, currentPage, openNodes, setValue, resetAll, showValue, pathOf, pressInfo, pressQuick, pressColor } from '../lib/menu.mjs';
-import { buildIndex, placesOf } from '../lib/search.mjs';
+import { buildIndex, caption, placesOf } from '../lib/search.mjs';
 import { route } from '../lib/route.mjs';
-import { plain } from '../lib/symbols.mjs';
-import { linked } from '../lib/keys.mjs';
-import { icon } from './icons.mjs';
+import { named, plain } from '../lib/symbols.mjs';
+import { address, linked } from '../lib/keys.mjs';
+import { icon, rich } from './icons.mjs';
 import { drawScreen } from './screen.mjs';
 import { drawPanel } from './panel.mjs';
 import { searchBox } from './searchbox.mjs';
@@ -13,7 +13,7 @@ const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 const STEP_MS = 1500;
 const HELP = 'Antippen wie am Touchscreen oder die Räder und Tasten benutzen. Tastatur: Pfeile, Enter für SET, Esc für MENU, Schrägstrich für die Suche.';
 const $ = id => document.getElementById(id);
-const camera = $('camera'), lcd = $('lcd'), slip = $('slip'), hint = $('hint'), reset = $('reset');
+const camera = $('camera'), lcd = $('lcd'), slip = $('slip'), hint = $('hint'), reset = $('reset'), brief = $('brief'), tripKey = $('trip');
 
 const store = (() => { try { return window.localStorage; } catch { return undefined; } })();
 const s = createState(MENU, store);
@@ -45,24 +45,46 @@ function draw({ focus = false } = {}) {
   light(trip && trip.step >= 0 ? steps[trip.step].control : null);
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === s.mode)));
   reset.hidden = !Object.keys(s.values).length;
+  tripKey.hidden = !trip;
+  tripKey.textContent = trip?.timer ? 'Anhalten' : 'Zur Liste';
+  const { name, where } = caption({ ...index.entries.get(`${path.tab}/${node.id}`), path, option: path.option }, lang);
+  $('brief-name').innerHTML = rich(named(name));
+  $('brief-where').textContent = where;
+  if (moved) remember(path);
+  moved = true;
+}
+
+// Der gewählte Punkt steht in der Adresse, damit er das Neuladen übersteht und sich verschicken lässt. Beim ersten Zeichnen
+// bleibt sie, wie sie ist, und schnelles Drehen schreibt nur einmal: Safari erlaubt nicht beliebig viele Änderungen.
+let moved = false, writing = 0;
+function remember(path) {
+  clearTimeout(writing);
+  writing = setTimeout(() => { const hash = address(index, path); if (hash !== location.hash) try { history.replaceState(null, '', hash); } catch { /* dann ohne */ } }, 250);
 }
 
 const light = control => camera.querySelectorAll('[data-key]').forEach(k => k.classList.toggle('is-next', k.dataset.key === control));
 const say = text => { hint.textContent = text; };
-// Auf kleinen Bildschirmen liegt der Schritt kurz über dem Suchfeld (.on-trip), weil der Zettel dort außer Sicht ist
+// Auf kleinen Bildschirmen liegt der Schritt eine Weile über dem Suchfeld (.on-trip), weil der Zettel dort außer Sicht ist
 let banner = 0;
 function showBanner(on) {
   clearTimeout(banner);
   document.body.classList.toggle('on-trip', on);
-  if (on) banner = setTimeout(showBanner, 4000, false);
+  if (on) banner = setTimeout(() => showBanner(document.activeElement === tripKey && tripKey.matches(':focus-visible')), 6000);
 }
 function stopTrip() { clearTimeout(trip?.timer); trip = null; showBanner(false); }
 function act(change, message = HELP) { stopTrip(); change(); say(message); draw(); }
 
+const reveal = (el, block) => el.scrollIntoView({ block, behavior: calm.matches ? 'auto' : 'smooth' });
+const isShown = el => el.getClientRects().length > 0;
 // Kamera nur dann ins Bild holen, wenn sie oben oder unten heraushängt
 function showCamera() {
   const { top } = camera.getBoundingClientRect();
-  if (top < 0 || top > window.innerHeight / 2) camera.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+  if (top < 0 || top > window.innerHeight / 2) reveal(camera, 'start');
+}
+// Nach einem einzelnen Schritt zählt der Kamerabildschirm. Liegt der Zettel daneben, genügt die Hälfte, sonst spränge die Liste unter dem Zeiger weg.
+function showScreen() {
+  const { top, bottom, height } = lcd.getBoundingClientRect(), seen = Math.min(bottom, window.innerHeight) - Math.max(top, 0);
+  if (seen < (isShown(tripKey) ? height - 1 : height / 2)) reveal(camera, 'start');
 }
 
 // ---- Weg zeigen ----
@@ -78,13 +100,21 @@ function play() {
   const path = trip?.path ?? pathOf(s);
   stopTrip();
   trip = { path, step: -1, timer: 0 };
-  showCamera();
   (function next() {
     showStep(trip.step + 1);
     trip.timer = trip.step + 1 < stepsTo(path).length ? setTimeout(next, STEP_MS) : 0;
     draw();
   })();
+  showCamera();
 }
+function halt() { clearTimeout(trip.timer); trip.timer = 0; showBanner(true); draw(); }
+tripKey.addEventListener('click', () => {
+  if (trip.timer) return halt();
+  showBanner(false);
+  const step = slip.querySelector(`[data-step="${trip.step}"]`);
+  step.focus({ preventScroll: true });
+  reveal(step, 'center');
+});
 
 // ---- Tasten und Räder ----
 function spin(dir) {
@@ -105,13 +135,17 @@ const PRESS = {
   info: () => {
     let opened;
     act(() => { opened = pressInfo(s); });
-    if (opened) return;
-    slip.focus({ preventScroll: true });
-    slip.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+    if (!opened) showSlip('nearest');
   },
   quick: () => { let done; act(() => { done = pressQuick(s); }); if (!done) say('Die Q-Taste hat hier keine Funktion.'); },
   color: () => { let done; act(() => { done = pressColor(s); }); if (!done) say('Die Farbmodus-Taste hat hier im Menü keine Funktion.'); },
 };
+
+function showSlip(block) {
+  slip.focus({ preventScroll: true });
+  reveal(slip, block);
+}
+$('to-slip').addEventListener('click', () => showSlip('start'));
 
 function pickRow(row) {
   act(() => {
@@ -158,8 +192,8 @@ slip.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   const d = b.dataset, path = trip?.path ?? pathOf(s);
-  if (d.step) { stopTrip(); trip = { path, step: -1, timer: 0 }; showStep(Number(d.step)); draw(); }
-  else if ('play' in d) { if (trip?.timer) { clearTimeout(trip.timer); trip.timer = 0; draw(); } else play(); }
+  if (d.step) { stopTrip(); trip = { path, step: -1, timer: 0 }; showStep(Number(d.step)); draw(); showScreen(); }
+  else if ('play' in d) { if (trip?.timer) halt(); else play(); }
   else if ('elsewhere' in d) act(() => jump(s, placesOf(index, path.tab, nodeAt(path).id)[path.mode === 'photo' ? 'movie' : 'photo']));
   else if ('default' in d) act(() => { const node = nodeAt(path); setValue(s, node, node.def); showValue(s); });
 });
@@ -190,6 +224,9 @@ document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click'
   box.refresh(); draw();
 }));
 
+// Safari auf dem iPhone zeigt gedrückte Knöpfe erst, wenn jemand auf Berührungen hört
+document.addEventListener('touchstart', () => {}, { passive: true });
+
 document.querySelectorAll('[data-icon]').forEach(el => { el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)); });
 const box = searchBox({
   index, getMode: () => s.mode, getLang: () => lang,
@@ -199,11 +236,13 @@ function goTo(path) {
   stopTrip();
   jump(s, path);
   say(HELP);
+  brief.hidden = false;
   draw({ focus: true });
   const row = lcd.querySelector('.row-active');
   row?.classList.add('found');
   row?.addEventListener('animationend', () => row.classList.remove('found'), { once: true });
-  showCamera();
+  // Die Kurzinfo gibt es nur, wo der Zettel unter der Kamera liegt. Dort kommt sie mit ins Bild.
+  if (isShown(brief)) reveal(brief, 'start'); else showCamera();
 }
 
 // Sprung von der 3D-Seite: index.html#kennung öffnet den Menüpunkt

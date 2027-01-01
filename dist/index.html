@@ -25,7 +25,7 @@
   --color-accent: oklch(74% 0.125 30); --color-accent-2: oklch(54% 0.165 29); --color-focus: oklch(54% 0.17 30); --color-mark: oklch(93% 0.035 40);
   --color-cotton: oklch(98.8% 0.0045 80); --color-desk: oklch(92.5% 0.01 64); --color-print: oklch(23% 0.012 38);
   --color-board: oklch(24% 0.011 40); --color-board-type: oklch(96.5% 0.006 70); --color-board-muted: oklch(78% 0.01 60);
-  --color-key: oklch(33% 0.011 40); --color-key-low: oklch(28% 0.011 40); --color-key-lit: oklch(43% 0.012 40);
+  --color-key: oklch(33% 0.011 40); --color-key-low: oklch(28% 0.011 40); --color-key-lit: oklch(43% 0.012 40); --color-key-down: oklch(50% 0.014 40);
   --lcd: oklch(13% 0.004 60); --lcd-2: oklch(22% 0.005 60); --lcd-line: oklch(36% 0.006 60); --lcd-type: oklch(97% 0.003 80); --lcd-dim: oklch(76% 0.006 80); --lcd-now: oklch(82% 0.12 215);
   --tab-shooting: oklch(55% 0.21 25); --tab-af: oklch(56% 0.23 340); --tab-playback: oklch(57% 0.17 255); --tab-network: oklch(56% 0.19 300);
   --tab-setup: oklch(60% 0.12 80); --tab-customize: oklch(57% 0.13 128); --tab-custom: oklch(59% 0.16 48); --tab-mymenu: oklch(56% 0.12 155);
@@ -57,12 +57,12 @@ a { color: inherit; text-decoration-color: var(--color-accent-2); text-decoratio
 .num { font-variant-numeric: tabular-nums; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .icon { display: inline-block; width: 1.2em; height: 1.2em; vertical-align: -0.22em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; flex-shrink: 0; }
-.row .icon, .lcd-title .icon, .hit-name .icon, .slip h2 .icon, .step-text .icon, .aka .icon { margin-inline: 0.1em 0.2em; }
+.row .icon, .lcd-title .icon, .hit-name .icon, .brief .icon, .slip h2 .icon, .step-text .icon, .aka .icon { margin-inline: 0.1em 0.2em; }
 .tie { white-space: nowrap; }
 .icon .f { fill: currentColor; stroke: none; }
 .icon text { fill: currentColor; stroke: none; font: 700 11px var(--font-body); text-anchor: middle; }
 .chip { display: inline-block; padding: 0 0.3em; border: 1px solid currentColor; border-radius: 3px; font-size: 0.72em; font-weight: 600; line-height: 1.45; vertical-align: 0.1em; white-space: nowrap; }
-.row .chip, .lcd-title .chip, .hit-name .chip, .slip h2 .chip, .step-text .chip { margin-inline: 0.15em 0.3em; }
+.row .chip, .lcd-title .chip, .hit-name .chip, .brief .chip, .slip h2 .chip, .step-text .chip { margin-inline: 0.15em 0.3em; }
 .chip-key { border-radius: 1em; padding-inline: 0.5em; }
 
 /* Kopf */
@@ -70,11 +70,13 @@ a { color: inherit; text-decoration-color: var(--color-accent-2); text-decoratio
 h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .bar h1 { margin-right: auto; }
 .bar .quiet { display: inline-flex; align-items: center; margin-top: 0; font-size: var(--text-sm); text-decoration: none; }
-.choice { display: flex; align-items: center; gap: var(--space-2xs); padding: var(--space-3xs); font-size: var(--text-sm); }
+.choice, .choice-pair { display: flex; align-items: center; gap: var(--space-2xs); }
+.choice { padding: var(--space-3xs); font-size: var(--text-sm); }
 .choice-name { color: var(--color-muted); padding-inline: var(--space-xs); }
-.choice button { min-height: 36px; padding-inline: var(--space-sm); border-radius: var(--radius-stock); color: var(--color-ink-2); font-weight: 500; }
-.choice button[aria-pressed="true"] { background: var(--color-cotton); box-shadow: var(--edge-stock), var(--cast-stock); }
-.choice button[aria-pressed="false"]:hover { color: var(--color-ink); background: color-mix(in oklab, var(--color-cotton) 50%, transparent); }
+.choice button { --pad: var(--space-sm); position: relative; min-height: 36px; padding-inline: var(--pad); border-radius: var(--radius-stock); color: var(--color-ink-2); font-weight: 500; }
+/* Ausgewählt heißt überall auf hellem Grund: rosa. Der Strich hält es von Knöpfen und Links auseinander. */
+.choice button[aria-pressed="true"] { background: var(--color-mark); color: var(--color-ink); }
+.choice button[aria-pressed="true"]::after { content: ""; position: absolute; inset: auto var(--pad) 4px; height: 2px; border-radius: 1px; background: var(--color-accent-2); }
 .noscript { max-width: 60ch; margin: var(--space-xl) auto; padding-inline: var(--gutter); }
 
 /* Werktisch */
@@ -82,24 +84,29 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 
 /* Suche */
 .find { grid-area: find; position: relative; z-index: var(--z-dropdown); }
-.find-icon { position: absolute; left: var(--space-md); top: 28px; transform: translateY(-50%); font-size: 1.15rem; color: var(--color-muted); pointer-events: none; line-height: 0; }
+.find-icon { position: absolute; left: var(--space-md); top: 28px; transform: translateY(-50%); font-size: min(1.15rem, 26px); color: var(--color-muted); pointer-events: none; line-height: 0; }
 .find input { width: 100%; height: 56px; padding: 0 56px 0 52px; border: 1px solid var(--color-muted); border-radius: var(--radius-card); background: var(--color-cotton); font-size: 1.125rem; box-shadow: var(--cast-stock); }
+.find input { text-overflow: ellipsis; }
 .find input::placeholder { color: var(--color-muted); opacity: 1; }
 .find input:focus-visible { outline-offset: -1px; }
 .find-key { position: absolute; right: var(--space-md); top: 16px; min-width: 24px; height: 24px; border: 1px solid var(--color-rule-2); border-radius: 5px; font: 500 var(--text-sm)/22px var(--font-body); text-align: center; color: var(--color-muted); }
 .find:focus-within .find-key, .find-clear:not([hidden]) ~ .find-key { display: none; }
 .find-clear { position: absolute; right: 6px; top: 6px; width: 44px; height: 44px; border-radius: var(--radius-stock); color: var(--color-muted); }
-.find-clear:hover { color: var(--color-ink); }
 .find:has(.find-clear:not([hidden])) .find-key { display: none; }
 .hits { position: absolute; inset: calc(100% + var(--space-xs)) 0 auto; padding: var(--space-xs); border-radius: var(--radius-card); background: var(--color-cotton); box-shadow: var(--edge-stock), var(--cast-body); }
 .hits-head { overflow-wrap: anywhere; padding: var(--space-2xs) var(--space-sm) var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
 .hits ul { position: relative; max-height: min(60vh, 520px); overflow-y: auto; overscroll-behavior: contain; }
 .hits li { display: grid; gap: 1px; padding: var(--space-xs) var(--space-sm); border-radius: 6px; cursor: pointer; min-height: 44px; align-content: center; }
-.hits li:hover { background: color-mix(in oklab, var(--color-mark) 50%, transparent); }
 .hits li[aria-selected="true"] { background: var(--color-mark); }
 .hit-name { font-weight: 500; }
 .hit-path { font-size: var(--text-sm); color: var(--color-muted); }
 .only-mode { margin-left: var(--space-xs); padding: 0 var(--space-2xs); border: 1px solid var(--color-muted); border-radius: 4px; font-size: var(--text-xs); font-weight: 400; color: var(--color-ink-2); white-space: nowrap; }
+
+/* Kurzinfo zum Treffer, nur wo der Zettel unter der Kamera liegt. Der Name bleibt einzeilig, damit die Räder beim Drehen nicht wandern. */
+.brief { display: none; grid-area: brief; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-sm); scroll-margin-top: 76px; }
+.brief b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.brief .tie { white-space: nowrap; }
+.brief > span { grid-column: 1 / -1; font-size: var(--text-sm); line-height: 1.35; color: var(--color-muted); }
 
 /* Kamera */
 .camera { grid-area: camera; display: grid; grid-template-columns: minmax(0, 1fr) auto 156px; grid-template-areas: "left top top" "lcd lcd side"; gap: var(--space-md) var(--space-lg); padding: var(--space-md) var(--space-lg) var(--space-lg); border-radius: var(--radius-body); background: linear-gradient(100deg, var(--color-key-low), var(--color-board) 40%); color: var(--color-board-type); box-shadow: inset 1px 1px 0 oklch(var(--lit) / 0.14), var(--cast-body); scroll-margin-top: 76px; }
@@ -112,18 +119,14 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .deck-side > p { margin-top: calc(var(--space-xs) * -1); }
 .mode { display: flex; padding: var(--space-2xs); border-radius: var(--radius-card); background: var(--lcd); }
 .mode button { display: flex; align-items: center; gap: var(--space-xs); min-height: 36px; padding-inline: var(--space-sm); border-radius: 6px; font-size: var(--text-sm); color: var(--color-board-muted); }
-.mode button:hover { color: var(--color-board-type); }
 .mode button[aria-pressed="true"] { background: var(--color-key-lit); color: var(--color-board-type); box-shadow: var(--edge-key); }
-.key { min-width: 48px; height: 44px; padding-inline: var(--space-sm); border-radius: 22px; background: var(--color-key); box-shadow: var(--edge-key); font-size: var(--text-xs); font-weight: 600; transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out); }
-.key:hover { background: var(--color-key-lit); }
-.key:active { transform: translateY(1px); }
+.key { flex-shrink: 0; min-width: 48px; height: 44px; padding-inline: var(--space-sm); border-radius: 22px; background: var(--color-key); box-shadow: var(--edge-key); font-size: var(--text-xs); font-weight: 600; transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out); }
 .pair { display: flex; gap: var(--space-sm); }
 .wheel { width: 148px; border-radius: var(--radius-card); text-align: center; }
 .wheel p { margin-top: var(--space-2xs); }
 .wheel-body { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 44px; border-radius: 9px; overflow: clip; background: var(--color-key); box-shadow: var(--edge-key); }
 .wheel-face { position: absolute; inset: 0 -14px; background: repeating-linear-gradient(90deg, var(--color-key-low) 0 2px, transparent 2px 6px); }
 .wheel-body button { position: relative; display: grid; place-items: center; }
-.wheel-body button:hover, .ring button:hover { background: color-mix(in oklab, var(--color-key-lit) 70%, transparent); }
 .wheel-body .icon, .ring .icon { width: 20px; height: 20px; stroke-width: 2.4; }
 .wheel-body button:focus-visible { outline-offset: -3px; }
 .ring { position: relative; width: 148px; height: 148px; border-radius: 50%; overflow: clip; background: var(--color-key); box-shadow: var(--edge-key); }
@@ -133,8 +136,6 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .ring .ring-up { top: 0; padding-bottom: 32px; }
 .ring .ring-down { bottom: 0; padding-top: 32px; }
 .ring .ring-set { left: 43px; top: 43px; width: 62px; height: 62px; border-radius: 50%; background: var(--color-board); box-shadow: 0 0 0 4px var(--color-key-low), inset 0 1px 0 oklch(var(--lit) / 0.16); font-size: var(--text-sm); font-weight: 600; }
-.ring .ring-set:hover { background: var(--color-key-lit); }
-.ring .ring-set:active { transform: scale(0.97); }
 /* Der nächste Handgriff leuchtet */
 .mode.is-next, .key.is-next, .wheel.is-next .wheel-body, .ring.is-next, .ring .ring-set.is-next { box-shadow: 0 0 0 3px var(--color-accent); }
 .is-next.key, .is-next.ring-set { color: var(--color-accent); }
@@ -147,14 +148,12 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 [data-tab="customize"] { --tab: var(--tab-customize); } [data-tab="custom"] { --tab: var(--tab-custom); } [data-tab="mymenu"] { --tab: var(--tab-mymenu); } [data-tab="shooting"] { --tab: var(--tab-shooting); }
 .lcd :focus-visible { outline-offset: -3px; }
 .lcd-tabs { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); border-bottom: 2px solid var(--tab); }
-.tab { display: grid; place-items: center; height: 44px; color: var(--lcd-dim); font-size: 1.15em; }
+.tab { display: grid; place-items: center; height: 44px; color: var(--lcd-dim); font-size: min(1.15em, 6cqw); }
 .tab .chip { border: 0; padding: 0; font-size: 1em; line-height: 1; vertical-align: 0; }
-.tab:hover { color: var(--lcd-type); }
 .tab[aria-current] { background: var(--tab); color: var(--lcd-type); }
 .lcd-pages { display: flex; gap: var(--space-2xs); padding-inline: 2%; }
 .lcd-pages button { position: relative; flex: 0 1 9.4%; height: 18px; }
 .lcd-pages button::before { content: ""; position: absolute; inset: 7px 0 auto; height: 4px; border-radius: 1px; background: var(--lcd-line); }
-.lcd-pages button:hover::before { background: var(--lcd-dim); }
 .lcd-pages button[aria-current]::before { background: var(--tab); height: 6px; top: 6px; }
 .camera .lcd p { font-size: inherit; color: inherit; }
 .lcd .lcd-page { display: flex; justify-content: space-between; gap: var(--space-sm); padding: var(--space-3xs) 3% var(--space-2xs); font-size: 0.86em; }
@@ -165,8 +164,7 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .rows { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-auto-rows: minmax(calc(100% / 7), auto); align-content: start; scrollbar-width: thin; scrollbar-color: var(--lcd-dim) transparent; }
 .rows li { display: grid; min-width: 0; }
 .row { display: flex; align-items: center; gap: 0.6em; min-width: 0; padding: var(--space-3xs) 3%; text-align: left; border: 2px solid transparent; border-bottom-color: var(--lcd-2); }
-.row:hover { background: var(--lcd-2); }
-.row-active, .row-active:hover { background: linear-gradient(90deg, var(--tab) 0 1.6%, var(--lcd-2) 1.6% 98.4%, var(--tab) 98.4%); border-color: var(--tab); }
+.row-active { background: linear-gradient(90deg, var(--tab) 0 1.6%, var(--lcd-2) 1.6% 98.4%, var(--tab) 98.4%); border-color: var(--tab); }
 .row-name { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
 .camera .row-value { flex: 0 0 auto; max-width: 52%; min-width: 0; overflow-wrap: break-word; text-align: right; color: var(--lcd-dim); }
 .row-value.long { font-size: 0.86em; line-height: 1.15; }
@@ -176,14 +174,12 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .box { display: grid; place-items: center; width: 1.25em; height: 1.25em; border: 1.5px solid currentColor; border-radius: 2px; flex-shrink: 0; }
 .lcd-foot { display: flex; justify-content: space-between; align-items: center; height: 36px; padding-inline: 1.5%; font-size: 0.8em; }
 .lcd-foot button { display: flex; align-items: center; gap: var(--space-xs); min-height: 36px; padding-inline: var(--space-xs); }
-.lcd-foot button:hover b { background: var(--lcd-now); }
 .lcd-foot b { padding: 0 var(--space-2xs); border-radius: 2px; background: var(--lcd-type); color: var(--lcd); font-weight: 700; font-size: 0.92em; }
 .gauge, .note { margin: auto; width: 82%; text-align: center; }
 .lcd .gauge-value { font-size: 2.2em; }
 .gauge-value span { display: block; min-height: 1.3em; font-size: 0.4em; }
 .gauge-line { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: var(--space-xs); margin-top: var(--space-xs); }
 .gauge-line button { height: 44px; border: 1px solid var(--lcd-dim); border-radius: 3px; }
-.gauge-line button:hover { background: var(--lcd-2); }
 .gauge-track { position: relative; height: 14px; border-inline: 2px solid var(--lcd-dim); container-type: inline-size; }
 .gauge-track::before { content: ""; position: absolute; inset: 6px 0 auto; height: 2px; background: var(--lcd-dim); }
 .gauge-track i { position: absolute; left: -5px; top: 0; width: 10px; height: 14px; border-radius: 2px; background: var(--tab); box-shadow: 0 0 0 1.5px var(--lcd-type); transform: translateX(calc(var(--part) * 100cqw)); }
@@ -191,16 +187,14 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .lcd .gauge-ends { font-size: 0.86em; }
 .note { display: grid; justify-items: center; gap: var(--space-lg); }
 .note button { min-width: 120px; min-height: 40px; border: 2px solid var(--tab); border-radius: 3px; }
-.note button:hover { background: var(--lcd-2); }
 .found { animation: found 900ms var(--ease-out) 1; }
 @keyframes found { from { opacity: 0.15; } 40% { opacity: 1; } 60% { opacity: 0.45; } to { opacity: 1; } }
 
+#trip { display: none; flex-shrink: 0; min-height: 44px; margin-block: calc(var(--space-sm) * -1); white-space: nowrap; }
 .below { grid-area: below; display: flex; justify-content: space-between; align-items: start; gap: var(--space-md); padding-inline: var(--space-xs); font-size: var(--text-sm); color: var(--color-ink-2); }
 .hint { max-width: 72ch; min-height: 3em; }
 .quiet { min-height: 40px; margin-top: calc(var(--space-xs) * -1); padding-inline: var(--space-sm); border-radius: var(--radius-stock); font-weight: 500; white-space: nowrap; background: var(--color-cotton); box-shadow: var(--edge-stock), var(--cast-stock); }
-.quiet:hover { box-shadow: var(--edge-stock), var(--cast-stock-lift); }
 .link { text-decoration: underline; text-decoration-color: var(--color-accent-2); text-underline-offset: 0.18em; font-weight: 500; }
-.link:hover { color: var(--color-accent-2); }
 
 /* Zettel */
 .slip { grid-area: slip; padding: var(--space-lg); border-radius: var(--radius-stock); background: linear-gradient(100deg, var(--color-cotton), var(--color-paper)); color: var(--color-print); box-shadow: var(--edge-stock), var(--cast-body); scroll-margin-top: 84px; }
@@ -212,11 +206,8 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .way-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
 .slip .way-head h3 { margin-top: 0; }
 .play { min-height: 40px; padding-inline: var(--space-md); border-radius: var(--radius-stock); background: var(--color-board); color: var(--color-board-type); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; box-shadow: var(--cast-stock); transition: transform var(--dur-micro) var(--ease-out); }
-.play:hover { background: var(--color-key-lit); }
-.play:active { transform: translateY(1px); }
 .way { margin-top: var(--space-xs); margin-inline: calc(var(--space-xs) * -1); }
 .step { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: var(--space-sm); width: 100%; min-height: 48px; padding: var(--space-2xs) var(--space-xs); border-radius: 6px; text-align: left; line-height: 1.35; }
-.step:hover { background: color-mix(in oklab, var(--color-mark) 55%, transparent); }
 .step[aria-current] { background: var(--color-mark); }
 .step small { display: block; font-size: var(--text-sm); color: var(--color-muted); }
 .step[aria-current] small { color: var(--color-ink-2); }
@@ -239,24 +230,54 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .foot { display: grid; gap: var(--space-xs); max-width: var(--container); margin-inline: auto; padding: 0 var(--gutter) var(--space-xl); font-size: var(--text-sm); color: var(--color-muted); }
 .foot p { max-width: 75ch; }
 
+/* Maus: nur wo es eine gibt, nach dem Antippen bliebe die Farbe sonst stehen. :where hält die Regeln schwächer als „gedrückt“. */
+@media (hover: hover) {
+  .choice button:where([aria-pressed="false"]):hover { color: var(--color-ink); background: color-mix(in oklab, var(--color-cotton) 50%, transparent); }
+  .find-clear:hover { color: var(--color-ink); }
+  .hits li:where(:not([aria-selected="true"])):hover { background: color-mix(in oklab, var(--color-mark) 50%, transparent); }
+  .mode button:hover { color: var(--color-board-type); }
+  .key:hover, .ring .ring-set:hover, .play:hover { background: var(--color-key-lit); }
+  .wheel-body button:hover, .ring button:where(:not(.ring-set)):hover { background: color-mix(in oklab, var(--color-key-lit) 70%, transparent); }
+  .tab:hover { color: var(--lcd-type); }
+  .lcd-pages button:where(:not([aria-current])):hover::before { background: var(--lcd-dim); }
+  .row:where(:not(.row-active)):hover, .gauge-line button:hover, .note button:hover { background: var(--lcd-2); }
+  .lcd-foot button:hover b { background: var(--lcd-now); }
+  .quiet:hover { box-shadow: var(--edge-stock), var(--cast-stock-lift); }
+  .link:hover { color: var(--color-accent-2); }
+  .step:where(:not([aria-current])):hover { background: color-mix(in oklab, var(--color-mark) 55%, transparent); }
+}
+/* Gedrückt: jeder Knopf antwortet sofort, mit der Maus wie mit dem Finger */
+.choice button:active, .quiet:active, .find-clear:active, .hits li:active { background: var(--color-mark); }
+.hits li[aria-selected="true"]:active, .choice button[aria-pressed="true"]:active, .step:active, .link:active { background: color-mix(in oklab, var(--color-accent) 40%, var(--color-cotton)); }
+.mode button:active, .key:active, .play:active, .wheel-body button:active, .ring button:active { background: var(--color-key-down); }
+.mode button[aria-pressed="true"]:active { background: var(--color-key); }
+.key:active, .play:active { transform: translateY(1px); }
+.ring .ring-set:active { background: var(--color-key-down); transform: scale(0.97); }
+.tab:active, .row:active, .lcd-foot button:active, .gauge-line button:active, .note button:active { background: var(--lcd-line); }
+.tab[aria-current]:active { background: color-mix(in oklab, var(--tab) 70%, var(--lcd-type)); }
+.lcd-pages button:active::before { background: var(--lcd-type); }
+.lcd-foot button:active b { background: var(--lcd-now); }
+.link:active { color: var(--color-ink); }
+
 @media (max-width: 67.5rem) {
   :root { --gutter: 24px; }
   .bench { grid-template-columns: minmax(0, 1fr); grid-template-areas: "find" "camera" "below" "slip"; grid-template-rows: none; max-width: 860px; }
   .bar, .foot { max-width: 860px; }
   .find { position: sticky; top: var(--space-xs); }
+  #trip:not([hidden]) { display: inline-block; }
 }
 @media (max-width: 45rem) {
   :root { --gutter: 12px; --radius-body: 16px; }
   .bar { flex-wrap: wrap; row-gap: var(--space-2xs); padding-top: var(--space-sm); }
-  .choice { padding: 0; margin-left: calc(var(--space-xs) * -1); }
+  .choice { flex-wrap: wrap; padding: 0; margin-left: calc(var(--space-xs) * -1); }
   /* Überschrift und Knopf teilen sich eine Zeile, die Sprachwahl steht darunter */
-  .bar h1 { flex: 1 1 0; min-width: 0; text-wrap: balance; }
+  .bar h1 { flex: 1 1 7.5em; min-width: 0; text-wrap: balance; }
   .bar .choice { flex-basis: 100%; }
   .choice button { min-height: 44px; }
   .bench { gap: var(--space-sm); padding-top: var(--space-xs); }
   .find-key { display: none; }
   .camera { grid-template-columns: minmax(0, 1fr) 148px; grid-template-areas: "left left" "lcd lcd" "top side"; gap: var(--space-sm); padding: var(--space-sm); }
-  .deck-left { justify-content: space-between; }
+  .deck-left { flex-wrap: wrap; justify-content: space-between; }
   .deck-left .mode { margin-right: auto; }
   .deck-top { flex-direction: column; gap: var(--space-sm); }
   .deck-top .wheel { width: 100%; max-width: 190px; }
@@ -274,14 +295,32 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
   .hint { min-height: 0; }
   .below { flex-direction: column; }
   .quiet { margin-top: 0; min-height: 44px; }
-  /* Beim Abspielen liegt der Schritt über dem Suchfeld: Der Zettel ist hier außer Sicht, und die Räder bleiben frei */
-  .on-trip .below { position: fixed; inset: var(--space-xs) var(--space-sm) auto; z-index: calc(var(--z-dropdown) + 1); min-height: 56px; justify-content: center; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-card); background: var(--color-mark); color: var(--color-ink); font-size: var(--text-md); box-shadow: var(--cast-body); }
-  .on-trip .quiet { display: none; }
   .slip { padding: var(--space-md); }
   .play { min-height: 44px; }
   .hits ul { max-height: 50vh; }
 }
-@media (max-width: 22.5rem) { .tie { white-space: normal; } }
+/* Handy, auch quer: Der Zettel liegt unter der Kamera und damit außer Sicht */
+@media (max-width: 45rem), (max-width: 67.5rem) and (max-height: 40rem) {
+  .bench:has(.brief:not([hidden])) { grid-template-areas: "find" "brief" "camera" "below" "slip"; }
+  .brief { display: grid; }
+  .brief .quiet { min-height: 44px; margin-top: 0; }
+  /* Beim Abspielen liegt der Schritt über dem Suchfeld, die Räder bleiben frei */
+  .on-trip .below { position: fixed; inset: var(--space-xs) var(--gutter) auto; z-index: calc(var(--z-dropdown) + 1); flex-direction: row; align-items: center; min-height: 56px; padding: var(--space-2xs) var(--space-md); border-radius: var(--radius-card); background: var(--color-mark); color: var(--color-ink); line-height: 1.35; box-shadow: var(--cast-body); }
+  .on-trip .hint { min-height: 0; }
+  .on-trip #trip { margin-block: 0; }
+  .on-trip #reset { display: none; }
+}
+@media (max-width: 22.5rem) { .tie { white-space: normal; } .deck-left { gap: var(--space-xs); } .key { padding-inline: var(--space-2xs); } }
+/* Kontrastmodus von Windows: eigene Farben entfallen dort, Ausgewähltes bekommt die Systemfarbe */
+@media (forced-colors: active) {
+  .choice button[aria-pressed="true"], .mode button[aria-pressed="true"], .tab[aria-current], .row-active, .step[aria-current], .hits li[aria-selected="true"], .values .marked { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+  .row-active *, .camera .row-active .row-value, .step[aria-current] small, .hits li[aria-selected="true"] *, .values .marked * { color: HighlightText; }
+  .step[aria-current] .cap, .step[aria-current] .tabchip { background: HighlightText; color: Highlight; }
+  .choice button[aria-pressed="true"]::after { background: HighlightText; }
+  .lcd-pages button::before { border: 1px solid CanvasText; }
+  .lcd-pages button[aria-current]::before { border-color: Highlight; background: Highlight; }
+  .is-next { outline: 3px solid Highlight; outline-offset: -3px; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 </style>
 </head>
@@ -291,8 +330,10 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
   <a class="quiet" href="kamera.html">Tasten in 3D</a>
   <div class="choice" role="group" aria-label="Menüsprache der Kamera">
     <span class="choice-name">Kameramenü auf</span>
-    <button type="button" data-lang="de" aria-pressed="true">Deutsch</button>
-    <button type="button" data-lang="en" aria-pressed="false">Englisch</button>
+    <div class="choice-pair">
+      <button type="button" data-lang="de" aria-pressed="true">Deutsch</button>
+      <button type="button" data-lang="en" aria-pressed="false">Englisch</button>
+    </div>
   </div>
 </header>
 
@@ -312,14 +353,22 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
     </div>
   </section>
 
+  <div class="brief" id="brief" hidden>
+    <b id="brief-name"></b>
+    <button type="button" class="quiet" id="to-slip">Zur Erklärung</button>
+    <span id="brief-where"></span>
+  </div>
+
   <section class="camera" id="camera" aria-label="Nachgebildete Kamerarückseite">
     <div class="deck-left">
       <div class="mode" data-key="switch" role="group" aria-label="Umschalter für Foto- und Movie-Aufnahme">
         <button type="button" data-mode="photo" aria-pressed="true"><span data-icon="still"></span>Foto</button>
         <button type="button" data-mode="movie" aria-pressed="false"><span data-icon="mov"></span>Movie</button>
       </div>
-      <button type="button" class="key key-color" data-key="color" aria-label="Farbmodus-Taste">COLOR</button>
-      <button type="button" class="key" data-key="menu" aria-label="MENU-Taste, zurück">MENU</button>
+      <div class="pair">
+        <button type="button" class="key key-color" data-key="color" aria-label="Farbmodus-Taste">COLOR</button>
+        <button type="button" class="key" data-key="menu" aria-label="MENU-Taste, zurück">MENU</button>
+      </div>
     </div>
     <div class="deck-top">
       <div class="wheel" data-key="main" role="group" aria-label="Hauptwahlrad, blättert die Seiten">
@@ -353,6 +402,7 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 
   <div class="below">
     <p class="hint" id="hint" role="status"></p>
+    <button type="button" class="link" id="trip" hidden></button>
     <button type="button" class="quiet" id="reset" hidden>Eigene Werte zurücksetzen</button>
   </div>
 
@@ -2782,9 +2832,54 @@ function pressQuick(s) {
 
 return { createState, currentPage, openNodes, screen, getValue, setValue, showValue, isChanged, resetAll, setMode, move, open, back, jump, pathOf, pressInfo, pressColor, pressQuick };
 })();
+// src/lib/symbols.mjs
+const m15 = (() => {
+// Symbole in Menübezeichnungen stehen als {name}. Hier stehen ihre Namen zum Vorlesen,
+// gezeichnet werden sie in src/ui/icons.mjs.
+const SYMBOLS = {
+  still: 'Foto', mov: 'Movie', playback: 'Wiedergabe', dial: 'Hauptwahlrad', 'sub-dial': 'Schnellwahlrad 1', dial2: 'Schnellwahlrad 2', controlring: 'Steuerungsring',
+  'multi-controller': 'Multi-Controller', 'multi-controller-menu': 'Multi-Controller', 'arrows-left-right': '/', 'assigned-button': 'belegte Taste',
+  'non-detect': 'ohne Motiverkennung', 'area-cross': 'Kreuz', 'area-frame': 'AF-Messfeldwahl', CP: 'Custom Picture', 'pic-style': 'Bildstil', 'exp-com': 'Belichtungskorrektur',
+  'display-slash-finder': 'Bildschirm und Sucher', monitor: 'Bildschirm', viewfinder: 'Sucher', 'vari-angle': 'ausgeklappter Bildschirm', computer: 'Computer', smartphone: 'Smartphone',
+  card1: 'Karte 1', card2: 'Karte 2', folder: 'Ordner', 'remote-ctrl': 'Fernbedienung', 'wifi-web-cloud': 'image.canon', 'ftp-server': 'FTP-Server', language: 'Sprache',
+  'time-lapse': 'Zeitraffer', 'clean-now': 'Reinigung', 'grid-3x3': '3x3', 'grid-6x4': '6x4', 'grid-diag': '3x3+diag', fine: 'Fein', normal: 'Normal', raw: 'RAW', craw: 'CRAW',
+  'hdr-mode': 'HDR', 'hdr-movie-shooting': 'HDR', es: 'Elektronisch', dof: 'Schärfentiefe', sf: 'Slow & Fast', 'shooting-high2': 'Schnellanzeige', q1: 'Quick 1', q2: 'Quick 2',
+  'shutterbtn-halfpress': 'Auslöser', 'btn-rec': 'Movie-Aufnahmetaste', 'btn-mfn': 'Multifunktionstaste', 'btn-afon': 'AF-Start-Taste', 'btn-aelock': 'AE-Lock-Taste',
+  'btn-afframe': 'Taste für AF-Messfeldwahl', 'btn-dof': 'Schärfentiefe-Prüftaste', 'btn-magnify': 'Vergrößern/Verkleinern-Taste', 'btn-color': 'Farbmodustaste', 'btn-set': 'Einstelltaste',
+  'btn-lfn': 'Objektivfunktionstaste', 'btn-remote1': 'Taste 1 der Fernbedienung', 'btn-remote2': 'Taste 2 der Fernbedienung', 'btn-smn': 'Speedlite-Taste', erase: 'Löschen',
+};
+
+const parts = text => text.split(/(\{[^}]+\})/).filter(Boolean).map(t => (/^\{.+\}$/.test(t) ? { symbol: t.slice(1, -1) } : { text: t }));
+
+// Reiner Text ohne Zeichnung. Ein Symbol, dessen Name ohnehin danebensteht, entfällt.
+function plain(text) {
+  if (!text.includes('{')) return text;
+  const rest = text.replace(/\{[^}]+\}/g, ' ').toLowerCase();
+  let out = '', symbolBefore = false;
+  for (const { symbol, text: words } of parts(text)) {
+    if (symbol && rest.includes(SYMBOLS[symbol].toLowerCase())) continue;
+    const next = symbol ? SYMBOLS[symbol] : words;
+    const glued = !out || !(symbol || symbolBefore) || /[\s(/]$/.test(out) || /^[\s)/:.,-]/.test(next);
+    out += (glued ? '' : ' ') + next;
+    symbolBefore = Boolean(symbol);
+  }
+  return out.replace(/\s+/g, ' ').trim();
+}
+
+// Besteht die Bezeichnung nur aus Symbolen, kommt ihr Name dazu: {card1} → {card1} Karte 1.
+// Ausgenommen sind Symbole wie {raw}, die selbst schon das Wort zeigen.
+function named(text) {
+  const onlySymbols = text.includes('{') && !/[\p{L}\d]/u.test(text.replace(/\{[^}]+\}/g, ''));
+  return onlySymbols && !/^[A-Z]+$/.test(plain(text)) ? `${text} ${plain(text)}` : text;
+}
+
+return { SYMBOLS, parts, plain, named };
+})();
 // src/lib/search.mjs
 const m14 = (() => {
 // Suche über alle Menüpunkte und Optionen: beide Sprachen, Schlagwörter, Tippfehler.
+const { plain } = m15;
+
 const STOP = new Set('wie was wo ist sind ich man mir mein meine den dem der die das des ein eine einen einer im in am an auf zu zum zur von mit fur bei beim als und oder kann stelle stellen finde the a to of how do i where is my'.split(' '));
 // Was man mit einer Einstellung tut („zebra einschalten“), sagt nichts darüber, wo sie liegt
 const VERBS = new Set('andern andere andert einstellen einstelle einstellung einstellungen setzen festlegen wahlen auswahlen wechseln umstellen verstellen aktivieren aktiviere deaktivieren deaktiviere einschalten ausschalten anschalten abschalten schalten anmachen ausmachen ausblenden einblenden einschranken menu menupunkt'.split(' '));
@@ -2835,6 +2930,12 @@ function buildIndex(tabs, menu) {
 
 // Wege zu einem Punkt je Modus: { photo?: Path, movie?: Path }
 const placesOf = (index, tab, id) => index.entries.get(`${tab}/${id}`).paths;
+
+// Name und Ort eines Treffers: { name: 'Augenerkennung', where: 'Autofokus, Seite 2' }. Steht option dabei, ist der Wert gemeint.
+function caption({ node, trail, path, option }, lang) {
+  const where = [`${plain(trail[0][lang])}, Seite ${path.page + 1}`, ...[...trail.slice(1), ...(option === undefined ? [] : [node])].map(n => plain(n[lang]))];
+  return { name: (option === undefined ? node : node.options[option])[lang], where: where.join(' › ') };
+}
 
 // Editierabstände zwischen dem Suchwort und jedem Anfang des Worts; zwei vertauschte Nachbarn zählen als ein Fehler.
 // Der letzte Wert gilt für das ganze Wort. Leer, wenn alle über max liegen.
@@ -2985,59 +3086,16 @@ function shown(rated, tokens, mode) {
     .filter(h => !repeated(h));
 }
 
-return { normalize, buildIndex, placesOf, search };
-})();
-// src/lib/symbols.mjs
-const m16 = (() => {
-// Symbole in Menübezeichnungen stehen als {name}. Hier stehen ihre Namen zum Vorlesen,
-// gezeichnet werden sie in src/ui/icons.mjs.
-const SYMBOLS = {
-  still: 'Foto', mov: 'Movie', playback: 'Wiedergabe', dial: 'Hauptwahlrad', 'sub-dial': 'Schnellwahlrad 1', dial2: 'Schnellwahlrad 2', controlring: 'Steuerungsring',
-  'multi-controller': 'Multi-Controller', 'multi-controller-menu': 'Multi-Controller', 'arrows-left-right': '/', 'assigned-button': 'belegte Taste',
-  'non-detect': 'ohne Motiverkennung', 'area-cross': 'Kreuz', 'area-frame': 'AF-Messfeldwahl', CP: 'Custom Picture', 'pic-style': 'Bildstil', 'exp-com': 'Belichtungskorrektur',
-  'display-slash-finder': 'Bildschirm und Sucher', monitor: 'Bildschirm', viewfinder: 'Sucher', 'vari-angle': 'ausgeklappter Bildschirm', computer: 'Computer', smartphone: 'Smartphone',
-  card1: 'Karte 1', card2: 'Karte 2', folder: 'Ordner', 'remote-ctrl': 'Fernbedienung', 'wifi-web-cloud': 'image.canon', 'ftp-server': 'FTP-Server', language: 'Sprache',
-  'time-lapse': 'Zeitraffer', 'clean-now': 'Reinigung', 'grid-3x3': '3x3', 'grid-6x4': '6x4', 'grid-diag': '3x3+diag', fine: 'Fein', normal: 'Normal', raw: 'RAW', craw: 'CRAW',
-  'hdr-mode': 'HDR', 'hdr-movie-shooting': 'HDR', es: 'Elektronisch', dof: 'Schärfentiefe', sf: 'Slow & Fast', 'shooting-high2': 'Schnellanzeige', q1: 'Quick 1', q2: 'Quick 2',
-  'shutterbtn-halfpress': 'Auslöser', 'btn-rec': 'Movie-Aufnahmetaste', 'btn-mfn': 'Multifunktionstaste', 'btn-afon': 'AF-Start-Taste', 'btn-aelock': 'AE-Lock-Taste',
-  'btn-afframe': 'Taste für AF-Messfeldwahl', 'btn-dof': 'Schärfentiefe-Prüftaste', 'btn-magnify': 'Vergrößern/Verkleinern-Taste', 'btn-color': 'Farbmodustaste', 'btn-set': 'Einstelltaste',
-  'btn-lfn': 'Objektivfunktionstaste', 'btn-remote1': 'Taste 1 der Fernbedienung', 'btn-remote2': 'Taste 2 der Fernbedienung', 'btn-smn': 'Speedlite-Taste', erase: 'Löschen',
-};
-
-const parts = text => text.split(/(\{[^}]+\})/).filter(Boolean).map(t => (/^\{.+\}$/.test(t) ? { symbol: t.slice(1, -1) } : { text: t }));
-
-// Reiner Text ohne Zeichnung. Ein Symbol, dessen Name ohnehin danebensteht, entfällt.
-function plain(text) {
-  if (!text.includes('{')) return text;
-  const rest = text.replace(/\{[^}]+\}/g, ' ').toLowerCase();
-  let out = '', symbolBefore = false;
-  for (const { symbol, text: words } of parts(text)) {
-    if (symbol && rest.includes(SYMBOLS[symbol].toLowerCase())) continue;
-    const next = symbol ? SYMBOLS[symbol] : words;
-    const glued = !out || !(symbol || symbolBefore) || /[\s(/]$/.test(out) || /^[\s)/:.,-]/.test(next);
-    out += (glued ? '' : ' ') + next;
-    symbolBefore = Boolean(symbol);
-  }
-  return out.replace(/\s+/g, ' ').trim();
-}
-
-// Besteht die Bezeichnung nur aus Symbolen, kommt ihr Name dazu: {card1} → {card1} Karte 1.
-// Ausgenommen sind Symbole wie {raw}, die selbst schon das Wort zeigen.
-function named(text) {
-  const onlySymbols = text.includes('{') && !/[\p{L}\d]/u.test(text.replace(/\{[^}]+\}/g, ''));
-  return onlySymbols && !/^[A-Z]+$/.test(plain(text)) ? `${text} ${plain(text)}` : text;
-}
-
-return { SYMBOLS, parts, plain, named };
+return { normalize, buildIndex, placesOf, caption, search };
 })();
 // src/lib/route.mjs
-const m15 = (() => {
+const m16 = (() => {
 // Bedienschritte an der Kamera bis zu einem Menüpunkt oder einer Option.
 // Rückgabe: [{ control, text, at }]
 //   control  'switch' | 'mode' | 'menu' | 'dial2' | 'main' | 'dial1' | 'set' | 'info' | 'quick' | 'color' | 'here'
 //   text     Anweisung auf Deutsch, Menünamen in der gewählten Menüsprache (können Symbole wie {still} enthalten)
 //   at       { path, open }: Bildschirm nach dem Schritt, also jump(path) und bei open zusätzlich open()
-const { named } = m16;
+const { named } = m15;
 
 const quote = name => `„${named(name)}“`;
 const KEY = {
@@ -3111,20 +3169,29 @@ function factory(index, key) {
   return rows;
 }
 
-// Sprung von außen: index.html#kennung wird zum Weg im Menü, im eingestellten Modus, sofern es den Punkt dort gibt
+// Sprung von außen: index.html#kennung wird zum Weg im Menü, im eingestellten Modus, sofern es den Punkt dort gibt.
+// Vor der Kennung können der Modus und die Registerkarte stehen: #movie/kennung, #movie/af/kennung
 function linked(index, hash, mode) {
-  let id;
-  try { id = decodeURIComponent(hash.slice(1)); } catch { return null; }
-  const paths = index.list.find(e => e.node.id === id)?.paths;
-  return paths ? paths[mode] ?? Object.values(paths).find(Boolean) : null;
+  let parts;
+  try { parts = decodeURIComponent(hash.slice(1)).split('/'); } catch { return null; }
+  const id = parts.pop(), found = index.list.filter(e => e.node.id === id);
+  const paths = (found.find(e => parts.includes(e.trail[0].id)) ?? found[0])?.paths;
+  return paths ? paths[['photo', 'movie'].find(m => parts.includes(m)) ?? mode] ?? Object.values(paths).find(Boolean) : null;
 }
 
-return { target, factory, linked };
+// Adresse zu einem Weg, Umkehrung von linked für eine frisch geladene Seite. Sie nennt nur, was sonst nicht klar wäre.
+function address(index, { mode, tab, sub, option, ...rest }) {
+  const same = p => p && p.mode === mode && p.tab === tab && p.page === rest.page && p.row === rest.row && p.sub.join() === sub.join();
+  const { node, trail } = index.list.find(e => same(e.paths[mode]));
+  return [`#${node.id}`, `#${mode}/${node.id}`, `#${mode}/${trail[0].id}/${node.id}`].find(hash => same(linked(index, hash, 'photo')));
+}
+
+return { target, factory, linked, address };
 })();
 // src/ui/icons.mjs
 const m18 = (() => {
 // Eigene, vereinfachte Zeichnungen der Symbole. Klasse „f“ füllt die Fläche statt der Linie.
-const { parts, plain } = m16;
+const { parts, plain } = m15;
 
 const CAMERA = '<path class="f" fill-rule="evenodd" d="M4 7h3.2l1.6-2.4h6.4L16.8 7H20a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 7Zm8 2.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/>';
 const FILM = '<path class="f" d="M2.5 11h12.5v8H2.5zM16.5 14l5-3v8l-5-3zM6.2 5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM11.7 5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/>';
@@ -3260,7 +3327,7 @@ const m19 = (() => {
 const { TABS, MENU } = m1;
 const { currentPage, screen, getValue } = m13;
 const { valueText, formatNumber } = m20;
-const { plain } = m16;
+const { plain } = m15;
 const { icon, rich, spoken } = m18;
 
 function menuHead(s, lang) {
@@ -3331,7 +3398,7 @@ const m21 = (() => {
 const { TABS } = m1;
 const { getValue, isChanged } = m13;
 const { formatNumber } = m20;
-const { named } = m16;
+const { named } = m15;
 const { icon, rich, spoken } = m18;
 
 const MANUAL = 'https://cam.start.canon/de/C022/manual/html/';
@@ -3392,8 +3459,8 @@ return { drawPanel };
 // src/ui/searchbox.mjs
 const m22 = (() => {
 // Suchfeld mit Trefferliste (Combobox: Pfeile, Enter, Esc)
-const { search } = m14;
-const { named, plain } = m16;
+const { caption, search } = m14;
+const { named } = m15;
 const { rich, spoken } = m18;
 
 const COMMON = ['Augen-AF', 'Serienbild', 'Karte formatieren', 'Canon Log', 'Handy verbinden', 'Focus Stacking', 'Zebra', 'Tasten belegen'];
@@ -3404,15 +3471,9 @@ function searchBox({ index, getMode, getLang, onPick }) {
   const input = $('q'), box = $('hits-box'), list = $('hits'), head = $('hits-head'), clear = $('clear');
   let hits = [], active = 0;
 
-  const picked = ({ node, option }) => (option === undefined ? node : node.options[option]);
-  const where = ({ path, trail, option, node }, lang) => {
-    const names = [`${plain(trail[0][lang])}, Seite ${path.page + 1}`, ...trail.slice(1).map(n => plain(n[lang]))];
-    if (option !== undefined) names.push(plain(node[lang]));
-    return names.join(' › ');
-  };
   const item = (hit, i) => {
-    const lang = getLang(), only = hit.modes.length === 1 ? `<span class="only-mode">nur ${MODE[hit.modes[0]]}</span>` : '';
-    return `<li role="option" id="hit-${i}" data-hit="${i}" aria-label="${spoken(picked(hit)[lang])}, ${where(hit, lang).replaceAll(' › ', ', ')}${hit.modes.length === 1 ? `, nur ${MODE[hit.modes[0]]}` : ''}" aria-selected="${i === active}"><span class="hit-name">${rich(named(picked(hit)[lang]))}${only}</span><span class="hit-path">${where(hit, lang)}</span></li>`;
+    const { name, where } = caption(hit, getLang()), only = hit.modes.length === 1 ? `<span class="only-mode">nur ${MODE[hit.modes[0]]}</span>` : '';
+    return `<li role="option" id="hit-${i}" data-hit="${i}" aria-label="${spoken(name)}, ${where.replaceAll(' › ', ', ')}${hit.modes.length === 1 ? `, nur ${MODE[hit.modes[0]]}` : ''}" aria-selected="${i === active}"><span class="hit-name">${rich(named(name))}${only}</span><span class="hit-path">${where}</span></li>`;
   };
 
   function draw() {
@@ -3474,11 +3535,11 @@ return { searchBox };
 const m0 = (() => {
 const { TABS, MENU } = m1;
 const { createState, setMode, move, open, back, jump, screen, currentPage, openNodes, setValue, resetAll, showValue, pathOf, pressInfo, pressQuick, pressColor } = m13;
-const { buildIndex, placesOf } = m14;
-const { route } = m15;
-const { plain } = m16;
-const { linked } = m17;
-const { icon } = m18;
+const { buildIndex, caption, placesOf } = m14;
+const { route } = m16;
+const { named, plain } = m15;
+const { address, linked } = m17;
+const { icon, rich } = m18;
 const { drawScreen } = m19;
 const { drawPanel } = m21;
 const { searchBox } = m22;
@@ -3487,7 +3548,7 @@ const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 const STEP_MS = 1500;
 const HELP = 'Antippen wie am Touchscreen oder die Räder und Tasten benutzen. Tastatur: Pfeile, Enter für SET, Esc für MENU, Schrägstrich für die Suche.';
 const $ = id => document.getElementById(id);
-const camera = $('camera'), lcd = $('lcd'), slip = $('slip'), hint = $('hint'), reset = $('reset');
+const camera = $('camera'), lcd = $('lcd'), slip = $('slip'), hint = $('hint'), reset = $('reset'), brief = $('brief'), tripKey = $('trip');
 
 const store = (() => { try { return window.localStorage; } catch { return undefined; } })();
 const s = createState(MENU, store);
@@ -3519,24 +3580,46 @@ function draw({ focus = false } = {}) {
   light(trip && trip.step >= 0 ? steps[trip.step].control : null);
   document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === s.mode)));
   reset.hidden = !Object.keys(s.values).length;
+  tripKey.hidden = !trip;
+  tripKey.textContent = trip?.timer ? 'Anhalten' : 'Zur Liste';
+  const { name, where } = caption({ ...index.entries.get(`${path.tab}/${node.id}`), path, option: path.option }, lang);
+  $('brief-name').innerHTML = rich(named(name));
+  $('brief-where').textContent = where;
+  if (moved) remember(path);
+  moved = true;
+}
+
+// Der gewählte Punkt steht in der Adresse, damit er das Neuladen übersteht und sich verschicken lässt. Beim ersten Zeichnen
+// bleibt sie, wie sie ist, und schnelles Drehen schreibt nur einmal: Safari erlaubt nicht beliebig viele Änderungen.
+let moved = false, writing = 0;
+function remember(path) {
+  clearTimeout(writing);
+  writing = setTimeout(() => { const hash = address(index, path); if (hash !== location.hash) try { history.replaceState(null, '', hash); } catch { /* dann ohne */ } }, 250);
 }
 
 const light = control => camera.querySelectorAll('[data-key]').forEach(k => k.classList.toggle('is-next', k.dataset.key === control));
 const say = text => { hint.textContent = text; };
-// Auf kleinen Bildschirmen liegt der Schritt kurz über dem Suchfeld (.on-trip), weil der Zettel dort außer Sicht ist
+// Auf kleinen Bildschirmen liegt der Schritt eine Weile über dem Suchfeld (.on-trip), weil der Zettel dort außer Sicht ist
 let banner = 0;
 function showBanner(on) {
   clearTimeout(banner);
   document.body.classList.toggle('on-trip', on);
-  if (on) banner = setTimeout(showBanner, 4000, false);
+  if (on) banner = setTimeout(() => showBanner(document.activeElement === tripKey && tripKey.matches(':focus-visible')), 6000);
 }
 function stopTrip() { clearTimeout(trip?.timer); trip = null; showBanner(false); }
 function act(change, message = HELP) { stopTrip(); change(); say(message); draw(); }
 
+const reveal = (el, block) => el.scrollIntoView({ block, behavior: calm.matches ? 'auto' : 'smooth' });
+const isShown = el => el.getClientRects().length > 0;
 // Kamera nur dann ins Bild holen, wenn sie oben oder unten heraushängt
 function showCamera() {
   const { top } = camera.getBoundingClientRect();
-  if (top < 0 || top > window.innerHeight / 2) camera.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
+  if (top < 0 || top > window.innerHeight / 2) reveal(camera, 'start');
+}
+// Nach einem einzelnen Schritt zählt der Kamerabildschirm. Liegt der Zettel daneben, genügt die Hälfte, sonst spränge die Liste unter dem Zeiger weg.
+function showScreen() {
+  const { top, bottom, height } = lcd.getBoundingClientRect(), seen = Math.min(bottom, window.innerHeight) - Math.max(top, 0);
+  if (seen < (isShown(tripKey) ? height - 1 : height / 2)) reveal(camera, 'start');
 }
 
 // ---- Weg zeigen ----
@@ -3552,13 +3635,21 @@ function play() {
   const path = trip?.path ?? pathOf(s);
   stopTrip();
   trip = { path, step: -1, timer: 0 };
-  showCamera();
   (function next() {
     showStep(trip.step + 1);
     trip.timer = trip.step + 1 < stepsTo(path).length ? setTimeout(next, STEP_MS) : 0;
     draw();
   })();
+  showCamera();
 }
+function halt() { clearTimeout(trip.timer); trip.timer = 0; showBanner(true); draw(); }
+tripKey.addEventListener('click', () => {
+  if (trip.timer) return halt();
+  showBanner(false);
+  const step = slip.querySelector(`[data-step="${trip.step}"]`);
+  step.focus({ preventScroll: true });
+  reveal(step, 'center');
+});
 
 // ---- Tasten und Räder ----
 function spin(dir) {
@@ -3579,13 +3670,17 @@ const PRESS = {
   info: () => {
     let opened;
     act(() => { opened = pressInfo(s); });
-    if (opened) return;
-    slip.focus({ preventScroll: true });
-    slip.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+    if (!opened) showSlip('nearest');
   },
   quick: () => { let done; act(() => { done = pressQuick(s); }); if (!done) say('Die Q-Taste hat hier keine Funktion.'); },
   color: () => { let done; act(() => { done = pressColor(s); }); if (!done) say('Die Farbmodus-Taste hat hier im Menü keine Funktion.'); },
 };
+
+function showSlip(block) {
+  slip.focus({ preventScroll: true });
+  reveal(slip, block);
+}
+$('to-slip').addEventListener('click', () => showSlip('start'));
 
 function pickRow(row) {
   act(() => {
@@ -3632,8 +3727,8 @@ slip.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   const d = b.dataset, path = trip?.path ?? pathOf(s);
-  if (d.step) { stopTrip(); trip = { path, step: -1, timer: 0 }; showStep(Number(d.step)); draw(); }
-  else if ('play' in d) { if (trip?.timer) { clearTimeout(trip.timer); trip.timer = 0; draw(); } else play(); }
+  if (d.step) { stopTrip(); trip = { path, step: -1, timer: 0 }; showStep(Number(d.step)); draw(); showScreen(); }
+  else if ('play' in d) { if (trip?.timer) halt(); else play(); }
   else if ('elsewhere' in d) act(() => jump(s, placesOf(index, path.tab, nodeAt(path).id)[path.mode === 'photo' ? 'movie' : 'photo']));
   else if ('default' in d) act(() => { const node = nodeAt(path); setValue(s, node, node.def); showValue(s); });
 });
@@ -3664,6 +3759,9 @@ document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click'
   box.refresh(); draw();
 }));
 
+// Safari auf dem iPhone zeigt gedrückte Knöpfe erst, wenn jemand auf Berührungen hört
+document.addEventListener('touchstart', () => {}, { passive: true });
+
 document.querySelectorAll('[data-icon]').forEach(el => { el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)); });
 const box = searchBox({
   index, getMode: () => s.mode, getLang: () => lang,
@@ -3673,11 +3771,13 @@ function goTo(path) {
   stopTrip();
   jump(s, path);
   say(HELP);
+  brief.hidden = false;
   draw({ focus: true });
   const row = lcd.querySelector('.row-active');
   row?.classList.add('found');
   row?.addEventListener('animationend', () => row.classList.remove('found'), { once: true });
-  showCamera();
+  // Die Kurzinfo gibt es nur, wo der Zettel unter der Kamera liegt. Dort kommt sie mit ins Bild.
+  if (isShown(brief)) reveal(brief, 'start'); else showCamera();
 }
 
 // Sprung von der 3D-Seite: index.html#kennung öffnet den Menüpunkt

@@ -7,7 +7,7 @@ Eine Webseite, die das Kameramenü nachbildet und zu jeder Einstellung zeigt, wo
 Inoffizielle Hilfe, kein Angebot von Canon.
 
 - **Menü zum Durchklicken:** alle acht Registerkarten im Foto- und im Movie-Modus, mit Untermenüs, Auswahllisten und Reglern. Bedienung per Antippen, mit den Rädern und Tasten der Kamera oder mit der Tastatur.
-- **Suche:** findet Einstellungen über ihre deutsche oder englische Bezeichnung, über Alltagswörter („Augen-AF“, „Karte löschen“, „C-Log“) und auch mit Tippfehlern. Ein Treffer springt direkt in das richtige Untermenü.
+- **Suche:** findet Einstellungen über ihre deutsche oder englische Bezeichnung, über Alltagswörter („Augen-AF“, „Karte löschen“, „C-Log“) und auch mit Tippfehlern. Ein Treffer springt direkt in das richtige Untermenü. Der gewählte Punkt steht danach in der Adresse und lässt sich als Link verschicken.
 - **Weg an der Kamera:** Schritt für Schritt, welche Taste oder welches Rad an der Reihe ist. „Weg abspielen“ führt es auf dem Bildschirm vor.
 - **Menüsprache:** Deutsch oder Englisch, je nachdem, wie die Kamera eingestellt ist.
 - **Tasten in 3D:** ein drehbares Modell der Kamera auf einer eigenen Seite. Zoomen geht mit dem Mausrad, auf dem Touchpad, mit zwei Fingern oder über die Knöpfe Plus und Minus. Nach dem Loslassen sind alle sichtbaren Tasten, Räder und Schalter beschriftet. Antippen zeigt, was eine Taste macht, womit sie ab Werk belegt ist und wo sich das im Menü ändern lässt, nochmaliges Antippen wählt sie wieder ab.
