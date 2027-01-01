@@ -35,7 +35,7 @@ test('was auf die Maus reagiert, reagiert auch auf das Drücken', () => {
 
 test('alles Ausgewählte bleibt im Kontrastmodus erkennbar', () => {
   const forced = all.filter(r => r.media === '(forced-colors: active)').map(r => r.selector).join('\n');
-  for (const part of ['.choice button[aria-pressed="true"]', '.mode button[aria-pressed="true"]', '.tab[aria-current]', '.lcd-pages button[aria-current]::before', '.row-active', '.step[aria-current]', '.hits li[aria-selected="true"]', '.key-row[open] summary', '.tag.is-picked', '.values .marked', '.is-next']) assert.ok(forced.includes(part), part);
+  for (const part of ['.choice button[aria-pressed="true"]', '.mode button[aria-pressed="true"]', '.tab[aria-current]', '.lcd-pages button[aria-current]::before', '.row-active', '.step[aria-current]', '.hits li[aria-selected="true"]', '.key-row[open] summary', '.tag.is-picked', '.values .marked', '.is-next', '.switch[aria-checked="true"] .track']) assert.ok(forced.includes(part), part);
 });
 
 test('im Kontrastmodus setzt sich die Schriftfarbe der markierten Zeile auch gegen das Blau des eingestellten Wertes durch', () => {

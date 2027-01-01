@@ -4,7 +4,7 @@ import { THREE } from '../src/vendor/three.mjs';
 import { KEYS } from '../src/data/keys.mjs';
 import { solid } from '../src/lib/shape.mjs';
 import { SPOTS } from '../src/lib/keyspots.mjs';
-import { VIEWS, FOV, CENTER, ZOOM, label, lens, marks } from '../src/lib/view.mjs';
+import { VIEWS, FOV, CENTER, ZOOM, label, lens, marks, wanted } from '../src/lib/view.mjs';
 import { anchor, blend, grab, notch, step } from '../src/lib/zoom.mjs';
 
 const STAGES = { PC: { w: 870, h: 660 }, Laptop: { w: 816, h: 560 }, Tablet: { w: 700, h: 520 }, Handy: { w: 351, h: 320 }, 'kleines Handy': { w: 296, h: 320 } };
@@ -155,5 +155,74 @@ test('ohne Vergrößerung bleibt die Beschriftung in den beiden Spalten', () => 
     assert.notEqual(kind, 'near');
     assert.equal(boxes.length, all.length);
     assert.ok(new Set(boxes.map(b => b.x)).size <= 2);
+  }
+});
+
+// ---- Ohne „Alle Beschriftungen“: nur das Ausgewählte und was hinter offenen Klappen liegt ----
+const BEHIND = { ports: ['mic', 'phones', 'remote', 'usb', 'hdmi'], grip: ['card1', 'card2'] };
+const some = (view, stage, picked = null) => label(marks(view, stage), stage, view.zoom ?? 1, wanted(false, picked));
+const ids = ({ boxes }) => boxes.map(b => b.id).sort();
+
+test('ohne Auswahl und mit geschlossenen Klappen steht kein einziges Schild am Modell', () => {
+  for (const stage of Object.values(STAGES)) for (const view of Object.values(VIEWS)) for (const zoom of [1, 1.5, 3]) assert.deepEqual(ids(some({ ...view, open: 0, zoom, focus: CENTER }, stage)), [], `${view.name}, Zoom ${zoom}, ${stage.w} px`);
+});
+
+test('offene Klappen beschriften genau die Anschlüsse und Karten, die man von dort sieht', () => {
+  for (const stage of Object.values(STAGES)) {
+    for (const [name, behind] of Object.entries(BEHIND)) assert.deepEqual(ids(some(VIEWS[name], stage)), [...behind].sort(), `${name}, ${stage.w} px`);
+    assert.deepEqual(ids(some({ ...VIEWS.top, open: 1 }, stage)), [], 'von oben ist nichts davon zu sehen');
+  }
+});
+
+test('eine ausgewählte Taste bekommt ihr Schild, und nur sie', () => {
+  for (const stage of Object.values(STAGES)) for (const k of KEYS) for (const zoom of [1, 1.2, 2, 3, ZOOM]) {
+    const side = VIEWS[k.side], spot = marks(side, stage).find(m => m.id === k.id).spot, got = ids(some({ ...side, zoom, focus: spot }, stage, k.id)), where = `${k.id}, Zoom ${zoom}, ${stage.w} px`;
+    assert.ok(got.includes(k.id), where);
+    assert.deepEqual(got.filter(id => id !== k.id && !BEHIND[k.side]?.includes(id)), [], where);
+  }
+  assert.deepEqual(ids(some(VIEWS.front, PC, 'menu')), [], 'die Menütaste liegt hinten');
+});
+
+test('einzelne Schilder zeigen auch am Handy den Namen statt nur einer Nummer', () => {
+  for (const stage of [STAGES.Handy, STAGES['kleines Handy']]) {
+    for (const k of KEYS) assert.notEqual(some(VIEWS[k.side], stage, k.id).kind, 'number', `${k.id}, ${stage.w} px`);
+    for (const name of Object.keys(BEHIND)) assert.notEqual(some(VIEWS[name], stage).kind, 'number', `${name}, ${stage.w} px`);
+  }
+});
+
+test('mit „Alle Beschriftungen“ steht alles wie bisher', () => {
+  for (const stage of Object.values(STAGES)) for (const view of Object.values(VIEWS)) for (const zoom of [1, 2]) {
+    const all = marks({ ...view, zoom, focus: CENTER }, stage);
+    assert.deepEqual(label(all, stage, zoom, wanted(true, 'menu')), label(all, stage, zoom));
+  }
+});
+
+for (const [name, stage] of Object.entries(STAGES)) {
+  test(`${name}, nur einzelne Schilder: sie liegen im Bild, verdecken weder sich noch Tasten, und wer im Bild ist, bekommt seines`, () => {
+    for (let yaw = 0.05; yaw < 6.28; yaw += 0.45) for (const pitch of [-0.5, 0.1, 0.5, 1.1, 1.4]) for (const zoom of [1, 1.5, 2.83]) for (const [picked, open] of [['shutter', 0], ['menu', 1], ['usb', 1], ['card1', 1]]) {
+      const view = { yaw, pitch, zoom, focus: tip(picked), open }, all = marks(view, stage), pass = wanted(false, picked), { kind, boxes } = label(all, stage, zoom, pass), where = `${kind}, ${picked}, yaw ${yaw.toFixed(2)}, pitch ${pitch}, Zoom ${zoom}`;
+      const strip = kind === 'number' ? 42 : 10, got = boxes.map(b => b.id);
+      for (const { id, at: [x, y] } of all) assert.ok(!pass(id) ? !got.includes(id) : !(x > strip && x < stage.w - strip && y > 10 && y < stage.h - 10) || got.includes(id), `${id}: ${where}`);
+      for (const b of boxes) {
+        assert.ok(b.x >= 0 && b.x + b.w <= stage.w && b.y >= 0 && b.y + b.h <= stage.h, `${b.id} ragt hinaus, ${where}`);
+        if (kind !== 'number') for (const { id, at: [x, y] } of all) assert.ok(x < b.x || x > b.x + b.w || y < b.y || y > b.y + b.h, `${b.id} verdeckt ${id}, ${where}`);
+        for (const c of boxes) if (b.id < c.id) assert.ok(!overlap(b, c) && (kind !== 'near' && b.x !== c.x || !crosses(b.line, c.line)), `${b.id} und ${c.id}, ${where}`);
+      }
+    }
+  });
+}
+
+test('bei großer Schrift wachsen einzelne Schilder mit oder werden zu Nummern, abgeschnittene Namen gibt es nicht', () => {
+  for (const stage of Object.values(STAGES)) for (const text of [1.25, 1.5, 2]) for (const zoom of [1, 2.2]) for (const k of KEYS) {
+    const side = VIEWS[k.side], view = { ...side, zoom, focus: marks(side, stage).find(m => m.id === k.id).spot }, big = { ...stage, text }, where = `${k.id}, ${stage.w} px, Schrift ${text}, Zoom ${zoom}`;
+    const { kind, boxes } = label(marks(view, big), big, zoom, wanted(false, k.id)), usual = Object.fromEntries(marks(view, stage).map(m => [m.id, m.w]));
+    assert.ok(boxes.some(b => b.id === k.id), where);
+    assert.ok(['near', 'number'].includes(kind), `${kind}: ${where}`);
+    for (const b of boxes) {
+      assert.ok(b.x >= 0 && b.x + b.w <= stage.w && b.y >= 0 && b.y + b.h <= stage.h && boxes.every(c => c === b || !overlap(b, c)), `${b.id}: ${where}`);
+      if (kind === 'near') assert.ok(b.w >= usual[b.id] * text - 1 && b.h >= 24 * text - 1, `${b.id} ist ${b.w} x ${b.h}: ${where}`);
+    }
+    // Steht nur ein Schild da, ist am PC und Tablet immer Platz für den Namen
+    if (stage.w > 600 && boxes.length === 1) assert.equal(kind, 'near', where);
   }
 });

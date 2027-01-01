@@ -1,7 +1,7 @@
 // Seite „Kamera in 3D“: Drehen, Zoomen, Beschriften, Antippen, Klappen öffnen. Gezeichnet wird nur, wenn sich etwas ändert.
 import { THREE } from '../vendor/three.mjs';
 import { KEYS } from '../data/keys.mjs';
-import { CENTER, FOV, PITCH, VIEWS, ZOOM, label, lens, marks, nearest, seen } from '../lib/view.mjs';
+import { CENTER, FOV, PITCH, VIEWS, ZOOM, label, lens, marks, nearest, seen, wanted } from '../lib/view.mjs';
 import { anchor, blend, grab, notch, step } from '../lib/zoom.mjs';
 import { buildModel, studio } from './model.mjs';
 
@@ -20,7 +20,8 @@ const plate = key => `<span class="tag-name"><b>${key.nr}</b> ${key.tag ?? key.n
 // open: 0 sind die Klappen zu, 1 sind sie offen, dazwischen schwingen sie gerade
 const view = { yaw: VIEWS.front.yaw, pitch: VIEWS.front.pitch, zoom: 1, focus: CENTER, open: 0 };
 let size = { w: 0, h: 0 }, scene3d = null, frame = 0, glide = 0;
-let shown = [], dots = [], picked = null, onlySeen = small.matches;
+// shown: was man von hier sieht, ob mit Schild oder ohne; dots: wo die Linien der Schilder enden; every: alle Schilder zeigen
+let shown = [], dots = [], picked = null, every = false, onlySeen = small.matches;
 let goal = null, grip = null, swiped = false, keyTurn = false, pause = 0;
 
 // ---- Zeichnen ----
@@ -37,14 +38,14 @@ function paint() {
 
 // ---- Beschriften ----
 // Die Schilder, wie sie jetzt stehen oder nach der laufenden Drehung stehen werden
-const labels = (v = glide ? goal : view) => label(marks(v, size), size, v.zoom);
+const labels = (v = glide ? goal : view) => label(marks(v, size), size, v.zoom, wanted(every, picked));
 function hideTags() { tags.hidden = true; }
 function settle() {
   // Mit zwei Fingern trifft niemand die ganze Kamera genau
   if (view.zoom < 1.01) view.zoom = 1;
-  const { kind, boxes } = labels(), n = v => v.toFixed(1);
+  const { kind, boxes } = labels(), all = every ? boxes : label(marks(view, size), size, view.zoom).boxes, n = v => v.toFixed(1);
   const ends = b => { const [x1, y1, x2, y2] = b.line.map(n); return `x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"`; };
-  shown = boxes.map(b => b.id);
+  shown = [...new Set([...all, ...boxes].map(b => b.id))];
   dots = boxes.map(b => [b.id, b.line[2], b.line[3]]);
   tags.dataset.kind = kind;
   tags.innerHTML = `<svg>${boxes.map(b => `<line class="halo" ${ends(b)}/><line ${ends(b)}/>`).join('')}${boxes.map(b => `<circle cx="${n(b.line[2])}" cy="${n(b.line[3])}" r="3"/>`).join('')}</svg>${
@@ -64,7 +65,9 @@ function markPicked() {
     : `${view.zoom > 1 ? 'In diesem Ausschnitt' : 'Von hier'} ist keine Taste zu sehen. ${behind ? lift : 'Ziehen dreht weiter.'}`;
 }
 // Beschriftet wird erst, wenn niemand mehr dreht oder zoomt
-function rest() { if (!held.size && !glide && !keyTurn && !pause) settle(); }
+const still = () => !held.size && !glide && !keyTurn && !pause;
+function rest() { if (still()) settle(); }
+$('all').addEventListener('click', () => { every = !every; $('all').setAttribute('aria-checked', String(every)); rest(); });
 
 // ---- Liste ----
 function filterList() {
@@ -91,7 +94,11 @@ function pick(id) {
   for (const [key, row] of rows) row.open = key === id;
   if (id) tint(id, true);
   if (id && (!labels().boxes.some(b => b.id === id) || (glide ? goal : view).zoom < nearer(id))) bring(id);
-  else { markPicked(); filterList(); draw(); }
+  else {
+    // Mit der Auswahl wechselt auch ihr Schild. Bewegt sich noch etwas, kommt es danach.
+    if (still()) settle(); else { markPicked(); filterList(); }
+    draw();
+  }
   if (id) rows.get(id).scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
 }
 list.addEventListener('toggle', e => {
@@ -283,7 +290,7 @@ document.addEventListener('touchstart', () => {}, { passive: true });
 
 // ---- Start: erst die Seite zeigen, dann das Modell aufbauen ----
 function measure() {
-  size = { w: stage.clientWidth, h: stage.clientHeight };
+  size = { w: stage.clientWidth, h: stage.clientHeight, text: Math.max(1, parseFloat(getComputedStyle(document.documentElement).fontSize) / 16) };
   if (!size.w || !size.h) return;
   if (scene3d) {
     const { renderer } = scene3d, dense = Math.min(window.devicePixelRatio, 2);
@@ -322,6 +329,9 @@ function start() {
   measure();
 }
 pressView('front');
-new ResizeObserver(measure).observe(stage);
+// Der Schalter wird mit der Schrift breiter: So fällt auf, wenn jemand sie größer stellt, ohne dass sich die Fläche ändert
+const sizes = new ResizeObserver(measure);
+sizes.observe(stage);
+sizes.observe($('all'));
 watchDensity();
 requestAnimationFrame(() => setTimeout(start));
