@@ -1,4 +1,6 @@
 // Suche über alle Menüpunkte und Optionen: beide Sprachen, Schlagwörter, Tippfehler.
+import { plain } from './symbols.mjs';
+
 const STOP = new Set('wie was wo ist sind ich man mir mein meine den dem der die das des ein eine einen einer im in am an auf zu zum zur von mit fur bei beim als und oder kann stelle stellen finde the a to of how do i where is my'.split(' '));
 // Was man mit einer Einstellung tut („zebra einschalten“), sagt nichts darüber, wo sie liegt
 const VERBS = new Set('andern andere andert einstellen einstelle einstellung einstellungen setzen festlegen wahlen auswahlen wechseln umstellen verstellen aktivieren aktiviere deaktivieren deaktiviere einschalten ausschalten anschalten abschalten schalten anmachen ausmachen ausblenden einblenden einschranken menu menupunkt'.split(' '));
@@ -49,6 +51,12 @@ export function buildIndex(tabs, menu) {
 
 // Wege zu einem Punkt je Modus: { photo?: Path, movie?: Path }
 export const placesOf = (index, tab, id) => index.entries.get(`${tab}/${id}`).paths;
+
+// Name und Ort eines Treffers: { name: 'Augenerkennung', where: 'Autofokus, Seite 2' }. Steht option dabei, ist der Wert gemeint.
+export function caption({ node, trail, path, option }, lang) {
+  const where = [`${plain(trail[0][lang])}, Seite ${path.page + 1}`, ...[...trail.slice(1), ...(option === undefined ? [] : [node])].map(n => plain(n[lang]))];
+  return { name: (option === undefined ? node : node.options[option])[lang], where: where.join(' › ') };
+}
 
 // Editierabstände zwischen dem Suchwort und jedem Anfang des Worts; zwei vertauschte Nachbarn zählen als ein Fehler.
 // Der letzte Wert gilt für das ganze Wort. Leer, wenn alle über max liegen.

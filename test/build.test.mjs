@@ -65,3 +65,10 @@ test('nur Kopfangaben, die Browser und Suchmaschinen kennen', () => {
 test('Trefferzahl und „Nichts gefunden“ werden Screenreadern gemeldet', () => {
   assert.match(html, /<p [^>]*id="hits-head"[^>]*aria-live="polite"/);
 });
+
+test('am Handy führt eine Kurzinfo unter der Suche zur Erklärung, und der Hinweis trägt den Knopf zum Anhalten', () => {
+  const order = ['role="search"', 'id="brief"', 'id="to-slip"', 'id="camera"', 'id="hint"', 'id="trip"', 'id="slip"'].map(part => html.indexOf(part));
+  assert.ok(order.every((at, i) => at > (order[i - 1] ?? 0)), order.join(' '));
+  assert.match(html, /<div class="brief" id="brief" hidden>/);
+  assert.match(html, /<button type="button" [^>]*id="trip" hidden>/);
+});

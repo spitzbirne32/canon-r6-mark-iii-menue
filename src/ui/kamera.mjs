@@ -257,6 +257,9 @@ stage.addEventListener('click', e => {
   if (id) pick(id === picked ? null : id);
 });
 
+// Safari auf dem iPhone zeigt gedrückte Knöpfe erst, wenn jemand auf Berührungen hört
+document.addEventListener('touchstart', () => {}, { passive: true });
+
 // ---- Start: erst die Seite zeigen, dann das Modell aufbauen ----
 function measure() {
   size = { w: stage.clientWidth, h: stage.clientHeight };

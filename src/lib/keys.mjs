@@ -15,10 +15,19 @@ export function factory(index, key) {
   return rows;
 }
 
-// Sprung von außen: index.html#kennung wird zum Weg im Menü, im eingestellten Modus, sofern es den Punkt dort gibt
+// Sprung von außen: index.html#kennung wird zum Weg im Menü, im eingestellten Modus, sofern es den Punkt dort gibt.
+// Vor der Kennung können der Modus und die Registerkarte stehen: #movie/kennung, #movie/af/kennung
 export function linked(index, hash, mode) {
-  let id;
-  try { id = decodeURIComponent(hash.slice(1)); } catch { return null; }
-  const paths = index.list.find(e => e.node.id === id)?.paths;
-  return paths ? paths[mode] ?? Object.values(paths).find(Boolean) : null;
+  let parts;
+  try { parts = decodeURIComponent(hash.slice(1)).split('/'); } catch { return null; }
+  const id = parts.pop(), found = index.list.filter(e => e.node.id === id);
+  const paths = (found.find(e => parts.includes(e.trail[0].id)) ?? found[0])?.paths;
+  return paths ? paths[['photo', 'movie'].find(m => parts.includes(m)) ?? mode] ?? Object.values(paths).find(Boolean) : null;
+}
+
+// Adresse zu einem Weg, Umkehrung von linked für eine frisch geladene Seite. Sie nennt nur, was sonst nicht klar wäre.
+export function address(index, { mode, tab, sub, option, ...rest }) {
+  const same = p => p && p.mode === mode && p.tab === tab && p.page === rest.page && p.row === rest.row && p.sub.join() === sub.join();
+  const { node, trail } = index.list.find(e => same(e.paths[mode]));
+  return [`#${node.id}`, `#${mode}/${node.id}`, `#${mode}/${trail[0].id}/${node.id}`].find(hash => same(linked(index, hash, 'photo')));
 }

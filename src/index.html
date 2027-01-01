@@ -16,8 +16,10 @@
   <a class="quiet" href="kamera.html">Tasten in 3D</a>
   <div class="choice" role="group" aria-label="Menüsprache der Kamera">
     <span class="choice-name">Kameramenü auf</span>
-    <button type="button" data-lang="de" aria-pressed="true">Deutsch</button>
-    <button type="button" data-lang="en" aria-pressed="false">Englisch</button>
+    <div class="choice-pair">
+      <button type="button" data-lang="de" aria-pressed="true">Deutsch</button>
+      <button type="button" data-lang="en" aria-pressed="false">Englisch</button>
+    </div>
   </div>
 </header>
 
@@ -37,14 +39,22 @@
     </div>
   </section>
 
+  <div class="brief" id="brief" hidden>
+    <b id="brief-name"></b>
+    <button type="button" class="quiet" id="to-slip">Zur Erklärung</button>
+    <span id="brief-where"></span>
+  </div>
+
   <section class="camera" id="camera" aria-label="Nachgebildete Kamerarückseite">
     <div class="deck-left">
       <div class="mode" data-key="switch" role="group" aria-label="Umschalter für Foto- und Movie-Aufnahme">
         <button type="button" data-mode="photo" aria-pressed="true"><span data-icon="still"></span>Foto</button>
         <button type="button" data-mode="movie" aria-pressed="false"><span data-icon="mov"></span>Movie</button>
       </div>
-      <button type="button" class="key key-color" data-key="color" aria-label="Farbmodus-Taste">COLOR</button>
-      <button type="button" class="key" data-key="menu" aria-label="MENU-Taste, zurück">MENU</button>
+      <div class="pair">
+        <button type="button" class="key key-color" data-key="color" aria-label="Farbmodus-Taste">COLOR</button>
+        <button type="button" class="key" data-key="menu" aria-label="MENU-Taste, zurück">MENU</button>
+      </div>
     </div>
     <div class="deck-top">
       <div class="wheel" data-key="main" role="group" aria-label="Hauptwahlrad, blättert die Seiten">
@@ -78,6 +88,7 @@
 
   <div class="below">
     <p class="hint" id="hint" role="status"></p>
+    <button type="button" class="link" id="trip" hidden></button>
     <button type="button" class="quiet" id="reset" hidden>Eigene Werte zurücksetzen</button>
   </div>
 

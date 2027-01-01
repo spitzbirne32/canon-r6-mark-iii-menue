@@ -1,6 +1,6 @@
 // Suchfeld mit Trefferliste (Combobox: Pfeile, Enter, Esc)
-import { search } from '../lib/search.mjs';
-import { named, plain } from '../lib/symbols.mjs';
+import { caption, search } from '../lib/search.mjs';
+import { named } from '../lib/symbols.mjs';
 import { rich, spoken } from './icons.mjs';
 
 const COMMON = ['Augen-AF', 'Serienbild', 'Karte formatieren', 'Canon Log', 'Handy verbinden', 'Focus Stacking', 'Zebra', 'Tasten belegen'];
@@ -11,15 +11,9 @@ export function searchBox({ index, getMode, getLang, onPick }) {
   const input = $('q'), box = $('hits-box'), list = $('hits'), head = $('hits-head'), clear = $('clear');
   let hits = [], active = 0;
 
-  const picked = ({ node, option }) => (option === undefined ? node : node.options[option]);
-  const where = ({ path, trail, option, node }, lang) => {
-    const names = [`${plain(trail[0][lang])}, Seite ${path.page + 1}`, ...trail.slice(1).map(n => plain(n[lang]))];
-    if (option !== undefined) names.push(plain(node[lang]));
-    return names.join(' › ');
-  };
   const item = (hit, i) => {
-    const lang = getLang(), only = hit.modes.length === 1 ? `<span class="only-mode">nur ${MODE[hit.modes[0]]}</span>` : '';
-    return `<li role="option" id="hit-${i}" data-hit="${i}" aria-label="${spoken(picked(hit)[lang])}, ${where(hit, lang).replaceAll(' › ', ', ')}${hit.modes.length === 1 ? `, nur ${MODE[hit.modes[0]]}` : ''}" aria-selected="${i === active}"><span class="hit-name">${rich(named(picked(hit)[lang]))}${only}</span><span class="hit-path">${where(hit, lang)}</span></li>`;
+    const { name, where } = caption(hit, getLang()), only = hit.modes.length === 1 ? `<span class="only-mode">nur ${MODE[hit.modes[0]]}</span>` : '';
+    return `<li role="option" id="hit-${i}" data-hit="${i}" aria-label="${spoken(name)}, ${where.replaceAll(' › ', ', ')}${hit.modes.length === 1 ? `, nur ${MODE[hit.modes[0]]}` : ''}" aria-selected="${i === active}"><span class="hit-name">${rich(named(name))}${only}</span><span class="hit-path">${where}</span></li>`;
   };
 
   function draw() {

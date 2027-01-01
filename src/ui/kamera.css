@@ -1,6 +1,7 @@
 
 /* ---- Seite „Tasten in 3D“, ergänzt die Gestaltung des Menüfinders ---- */
-.turntable { --stage: clamp(560px, 100dvh - 190px, 700px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 360px); gap: var(--space-md) var(--space-lg); max-width: var(--container); margin-inline: auto; padding: var(--space-md) var(--gutter) var(--space-xl); align-items: start; }
+:root { --stage: clamp(560px, 100dvh - 190px, 700px); }
+.turntable { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 360px); gap: var(--space-md) var(--space-lg); max-width: var(--container); margin-inline: auto; padding: var(--space-md) var(--gutter) var(--space-xl); align-items: start; }
 .no-model { grid-column: 1 / -1; max-width: 60ch; }
 .show { position: sticky; top: var(--space-sm); z-index: var(--z-raised); display: grid; grid-template: "gap views zoom" "stage stage stage" "hint hint hint" / minmax(0, 1fr) max-content minmax(max-content, 1fr); gap: var(--space-xs); min-width: 0; }
 .show .choice { grid-area: views; justify-content: center; flex-wrap: wrap; }
@@ -33,8 +34,11 @@
 /* Nur mit der Maus: nach dem Antippen bliebe die Farbe stehen, Abgewähltes sähe weiter ausgewählt aus */
 @media (hover: hover) {
   .show .zoom button:not([aria-disabled="true"]):hover, .tags[data-kind] .tag:hover { background: var(--color-mark); }
-  .key-row:not([open]) summary:hover { background: color-mix(in oklab, var(--color-mark) 55%, transparent); }
+  .key-row:where(:not([open])) summary:hover { background: color-mix(in oklab, var(--color-mark) 55%, transparent); }
+  .key-text a:hover { color: var(--color-accent-2); }
 }
+.show .zoom button:not([aria-disabled="true"]):active, .tags[data-kind] .tag:active, .key-row summary:active, .key-text a:active { background: color-mix(in oklab, var(--color-accent) 40%, var(--color-cotton)); }
+.key-text a:active { color: var(--color-ink); }
 .tag.is-picked, .tags[data-kind] .tag.is-picked { background: var(--color-accent-2); color: var(--color-cotton); }
 .tag.is-picked b, .tag.is-picked small, .tags[data-kind="number"] .is-picked b { color: inherit; }
 
@@ -42,10 +46,9 @@
 .keys-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2xs) var(--space-sm); padding-inline: var(--space-xs); }
 .keys h2 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .keys-bar .choice { margin-left: calc(var(--space-sm) * -1); }
-.keys-bar .choice button[aria-pressed="true"] { background: var(--color-mark); box-shadow: none; }
 .keys > .only { padding-inline: var(--space-xs); }
 .key-side h3 { margin: var(--space-md) var(--space-xs) var(--space-2xs); font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
-.key-row { border-top: 1px solid var(--color-rule); scroll-margin-block: var(--space-md); }
+.key-row { border-top: 1px solid var(--color-rule); scroll-margin-block: var(--space-2xs) var(--space-md); }
 .key-row summary { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: var(--space-xs); min-height: 52px; padding: var(--space-2xs) var(--space-xs); border-radius: 6px; line-height: 1.3; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
 .key-row summary::-webkit-details-marker { display: none; }
 .key-row[open] summary { background: var(--color-mark); }
@@ -63,32 +66,38 @@
 .key-text .values dt { font-weight: 400; color: var(--color-muted); }
 .key-text .values dd { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--space-sm); font-size: inherit; }
 .key-text .values a, .key-menu a { display: inline-block; padding-block: 2px; font-weight: 500; }
-.key-text a:hover { color: var(--color-accent-2); }
 .key-menu { margin-top: var(--space-sm); font-size: var(--text-sm); }
 
 /* Neben dem Modell scrollt die Liste für sich, damit die Kamera stehen bleibt */
 @media (min-width: 67.51rem) {
-  .show:not([hidden]) ~ .keys { max-height: calc(var(--stage) + 82px); padding-top: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .show:not([hidden]) ~ .keys { max-height: calc(var(--stage) + 82px); padding-top: 0; scroll-padding-top: 7rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
   .show:not([hidden]) ~ .keys .keys-bar { position: sticky; top: 0; z-index: var(--z-raised); margin-inline: calc(var(--space-md) * -1); padding: var(--space-md) var(--space-lg) var(--space-xs); background: var(--color-cotton); border-bottom: 1px solid var(--color-rule); }
-  .key-row { scroll-margin-block: 116px var(--space-md); }
 }
 @media (max-width: 67.5rem) {
-  .turntable { --stage: 520px; grid-template-columns: minmax(0, 1fr); max-width: 860px; }
+  :root { --stage: 520px; }
+  /* Das Modell bleibt beim Lesen stehen: Was den Fokus bekommt oder ausgewählt wird, soll nicht darunter landen */
+  html:has(.show:not([hidden])) { scroll-padding-top: calc(var(--stage) + 7rem); }
+  .turntable { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
   .show { background: var(--color-desk) var(--tex-desk); padding-bottom: var(--space-xs); top: 0; padding-top: var(--space-2xs); }
-  .key-row { scroll-margin-block: calc(var(--stage) + 116px) var(--space-md); }
 }
 @media (max-width: 45rem) {
-  .turntable { --stage: clamp(320px, 44svh, 420px); gap: var(--space-xs); padding-top: var(--space-2xs); }
+  :root { --stage: clamp(320px, 44svh, 420px); }
+  .turntable { gap: var(--space-xs); padding-top: var(--space-2xs); }
   .show { grid-template: "views views" "stage stage" "hint zoom" / minmax(0, 1fr) auto; gap: 0 var(--space-xs); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
-  .show .choice { flex-wrap: nowrap; margin-left: 0; gap: 0; }
-  .show .choice button { padding-inline: clamp(4px, 2.6vw, var(--space-xs)); }
+  .show .choice { margin-left: 0; gap: 0; }
+  .show .choice button { --pad: clamp(4px, 10vw - 28px, var(--space-xs)); }
   .show .zoom { gap: var(--space-2xs); }
   .say { align-self: center; margin-inline: 0; text-align: left; line-height: 1.35; }
   .keys { padding-inline: var(--space-xs); }
   .key-text .values a, .key-menu a { padding-block: 10px; }
 }
 /* Zu wenig Höhe, um das Modell beim Lesen stehen zu lassen */
-@media (max-width: 67.5rem) and (max-height: 40rem) {
+@media (max-width: 67.5rem) and (max-height: 40rem), (min-width: 45.01rem) and (max-width: 67.5rem) and (max-height: 43rem) {
   .show { position: relative; }
-  .key-row { scroll-margin-block: var(--space-md); }
+  html:has(.show:not([hidden])) { scroll-padding-top: 0; }
+}
+@media (forced-colors: active) {
+  .key-row[open] summary, .tag.is-picked, .tags[data-kind] .tag.is-picked { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .key-row[open] summary *, .tag.is-picked * { color: HighlightText; }
+  .key-row[open] .key-nr, .key-row[open] .key-mark, .key-row[open] .key-mark * { background: HighlightText; color: Highlight; }
 }
