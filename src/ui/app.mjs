@@ -11,7 +11,8 @@ import { searchBox } from './searchbox.mjs';
 
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 const STEP_MS = 1500;
-const HELP = 'Antippen wie am Touchscreen oder die Räder und Tasten benutzen. Tastatur: Pfeile, Enter für SET, Esc für MENU, Schrägstrich für die Suche.';
+const finger = window.matchMedia('(pointer: coarse)');
+const help = () => (finger.matches ? 'Einträge antippen oder die Räder und Tasten benutzen.' : 'Einträge anklicken oder die Räder und Tasten benutzen. Tastatur: Pfeile, Enter für SET, Esc für MENU, Schrägstrich für die Suche.');
 const $ = id => document.getElementById(id);
 const camera = $('camera'), lcd = $('lcd'), slip = $('slip'), hint = $('hint'), reset = $('reset'), brief = $('brief'), tripKey = $('trip');
 
@@ -72,7 +73,7 @@ function showBanner(on) {
   if (on) banner = setTimeout(() => showBanner(document.activeElement === tripKey && tripKey.matches(':focus-visible')), 6000);
 }
 function stopTrip() { clearTimeout(trip?.timer); trip = null; showBanner(false); }
-function act(change, message = HELP) { stopTrip(); change(); say(message); draw(); }
+function act(change, message = help()) { stopTrip(); change(); say(message); draw(); }
 
 const reveal = (el, block) => el.scrollIntoView({ block, behavior: calm.matches ? 'auto' : 'smooth' });
 const isShown = el => el.getClientRects().length > 0;
@@ -136,7 +137,7 @@ function confirm() {
 }
 const PRESS = {
   set: confirm,
-  menu: () => act(() => { if (!back(s)) return; }, s.stack.length ? HELP : 'An der Kamera beendet MENU hier das Menü.'),
+  menu: () => act(() => { if (!back(s)) return; }, s.stack.length ? help() : 'An der Kamera beendet MENU hier das Menü.'),
   info: () => {
     let opened;
     act(() => { opened = pressInfo(s); });
@@ -238,7 +239,7 @@ const box = searchBox({
 function goTo(path) {
   stopTrip();
   jump(s, path);
-  say(HELP);
+  say(help());
   brief.hidden = false;
   draw({ focus: true });
   const row = lcd.querySelector('.row-active');
@@ -251,4 +252,4 @@ function goTo(path) {
 // Sprung von der 3D-Seite: index.html#kennung öffnet den Menüpunkt
 function follow() { const path = linked(index, location.hash, s.mode); if (path) goTo(path); return Boolean(path); }
 window.addEventListener('hashchange', follow);
-if (!follow()) { say(HELP); draw(); }
+if (!follow()) { say(help()); draw(); }

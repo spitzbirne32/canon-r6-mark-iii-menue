@@ -67,7 +67,7 @@ test('Sprache, Titel, Beschreibung und Hinweis ohne JavaScript sind da', () => {
 });
 
 test('nur Kopfangaben, die Browser und Suchmaschinen kennen', () => {
-  for (const page of [html, kamera]) assert.deepEqual([...page.matchAll(/<meta name="([^"]+)"/g)].map(m => m[1]), ['viewport', 'description']);
+  for (const page of [html, kamera]) assert.deepEqual([...page.matchAll(/<meta name="([^"]+)"/g)].map(m => m[1]), ['viewport', 'theme-color', 'theme-color', 'description']);
 });
 
 test('Trefferzahl und „Nichts gefunden“ werden Screenreadern gemeldet', () => {

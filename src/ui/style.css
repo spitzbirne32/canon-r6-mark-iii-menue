@@ -16,8 +16,9 @@
   --color-accent: oklch(74% 0.125 30); --color-accent-2: oklch(54% 0.165 29); --color-focus: oklch(54% 0.17 30); --color-mark: oklch(93% 0.035 40);
   --color-cotton: oklch(98.8% 0.0045 80); --color-desk: oklch(92.5% 0.01 64); --color-print: oklch(23% 0.012 38);
   --color-board: oklch(24% 0.011 40); --color-board-type: oklch(96.5% 0.006 70); --color-board-muted: oklch(78% 0.01 60);
+  --color-call: var(--color-board); --color-call-type: var(--color-board-type); --color-call-lit: var(--color-key-lit); --color-call-down: var(--color-key-down); --color-cap: var(--color-board); --color-badge: var(--color-desk);
   --color-key: oklch(33% 0.011 40); --color-key-low: oklch(28% 0.011 40); --color-key-lit: oklch(43% 0.012 40); --color-key-down: oklch(50% 0.014 40);
-  --lcd: oklch(13% 0.004 60); --lcd-2: oklch(22% 0.005 60); --lcd-line: oklch(36% 0.006 60); --lcd-type: oklch(97% 0.003 80); --lcd-dim: oklch(76% 0.006 80); --lcd-now: oklch(82% 0.12 215);
+  --lcd: oklch(13% 0.004 60); --lcd-2: oklch(22% 0.005 60); --lcd-line: oklch(49% 0.006 60); --lcd-type: oklch(97% 0.003 80); --lcd-dim: oklch(76% 0.006 80); --lcd-now: oklch(82% 0.12 215);
   --tab-shooting: oklch(55% 0.21 25); --tab-af: oklch(56% 0.23 340); --tab-playback: oklch(57% 0.17 255); --tab-network: oklch(56% 0.19 300);
   --tab-setup: oklch(60% 0.12 80); --tab-customize: oklch(57% 0.13 128); --tab-custom: oklch(59% 0.16 48); --tab-mymenu: oklch(56% 0.12 155);
   --shade: 32% 0.03 50; --lit: 100% 0.005 80; --deep: 7% 0.01 40;
@@ -29,6 +30,33 @@
   --press-groove: inset 1px 1.5px 2px oklch(var(--shade) / 0.16), inset -1px -1px 0 oklch(var(--lit) / 0.9), 0 0 0 0.5px oklch(var(--shade) / 0.2);
   --edge-key: inset 0 1px 0 oklch(var(--lit) / 0.12), 0 1px 2px oklch(var(--deep) / 0.6);
   --tex-desk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .34 0 0 0 0 .3 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+/* Dunkle Ansicht, wenn das Gerät sie vorgibt. Der Kamerabildschirm bleibt, wie er ist; das Gehäuse wird heller, damit es sich vom Grund abhebt. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-desk: oklch(18% 0.009 50); --color-paper: oklch(25.5% 0.01 45); --color-cotton: oklch(28% 0.01 45); --color-print: oklch(94% 0.006 70);
+    --color-ink: oklch(94% 0.006 70); --color-ink-2: oklch(87% 0.008 65); --color-muted: oklch(75% 0.01 60);
+    --color-rule: oklch(36% 0.01 50); --color-rule-2: oklch(46% 0.01 50);
+    --color-accent: oklch(80% 0.11 30); --color-accent-2: oklch(74% 0.125 30); --color-focus: oklch(78% 0.12 30); --color-mark: oklch(37% 0.055 32);
+    --color-board: oklch(28% 0.011 40); --color-key: oklch(38% 0.011 40); --color-key-low: oklch(32% 0.011 40); --color-key-lit: oklch(47% 0.012 40); --color-key-down: oklch(54% 0.014 40);
+    --color-call: oklch(92% 0.008 65); --color-call-type: oklch(21% 0.012 38); --color-call-lit: oklch(98% 0.004 65); --color-call-down: oklch(80% 0.01 60); --color-cap: oklch(39% 0.012 40); --color-badge: oklch(38% 0.012 40);
+    --shade: 0% 0 0;
+    --edge-stock: inset 0 1px 0 oklch(var(--lit) / 0.07), 0 0 0 1px oklch(var(--lit) / 0.11);
+    --tex-desk: none;
+  }
+}
+/* „Mehr Kontrast“ am Gerät: graue Schrift kräftiger, Karten und Knöpfe mit klarem Rand */
+@media (prefers-contrast: more) {
+  :root {
+    --color-muted: oklch(37% 0.013 45); --color-ink-2: oklch(25% 0.013 40); --color-accent-2: oklch(44% 0.15 29); --color-focus: oklch(44% 0.16 30); --color-rule: oklch(55% 0.012 50); --color-rule-2: oklch(50% 0.012 50);
+    --color-board-muted: oklch(90% 0.008 60); --color-accent: oklch(84% 0.09 30); --color-key-lit: oklch(38% 0.012 40);
+    --lcd-dim: oklch(90% 0.005 80); --lcd-line: oklch(66% 0.006 60); --lcd-now: oklch(88% 0.1 215);
+    --edge-stock: 0 0 0 1px var(--color-muted); --edge-key: 0 0 0 1px var(--color-board-muted);
+  }
+}
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root { --color-muted: oklch(88% 0.008 60); --color-ink-2: oklch(93% 0.006 65); --color-accent: oklch(91% 0.055 30); --color-accent-2: oklch(86% 0.08 30); --color-focus: oklch(86% 0.08 30); --color-rule: oklch(62% 0.01 50); --color-rule-2: oklch(66% 0.01 50); --color-key-lit: oklch(42% 0.012 40); }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -152,8 +180,9 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .lcd .lcd-title { padding: var(--space-sm) 4% var(--space-xs); border-bottom: 2px solid var(--tab); font-size: 1.05em; }
 .lcd-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .lcd-sub .lcd-body { padding-top: var(--space-xs); }
-.rows { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-auto-rows: minmax(calc(100% / 7), auto); align-content: start; scrollbar-width: thin; scrollbar-color: var(--lcd-dim) transparent; }
-.rows li { display: grid; min-width: 0; }
+.rows { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; scrollbar-width: thin; scrollbar-color: var(--lcd-dim) transparent; }
+/* Sieben Zeilen füllen den Bildschirm wie an der Kamera. Braucht eine bei großer Schrift mehr Platz, wird sie höher und die Liste scrollt. */
+.rows li { flex: none; display: grid; min-width: 0; min-height: calc(100% / 7); }
 .row { display: flex; align-items: center; gap: 0.6em; min-width: 0; padding: var(--space-3xs) 3%; text-align: left; border: 2px solid transparent; border-bottom-color: var(--lcd-2); }
 .row-active { background: linear-gradient(90deg, var(--tab) 0 1.6%, var(--lcd-2) 1.6% 98.4%, var(--tab) 98.4%); border-color: var(--tab); }
 .row-name { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
@@ -161,9 +190,11 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .row-value.long { font-size: 0.86em; line-height: 1.15; }
 .camera .row-active .row-value { color: var(--lcd-type); }
 .row-on .row-name { color: var(--lcd-now); }
+/* Die Kamera zeigt den eingestellten Wert nur in Blau. Der Haken hilft allen, die das Blau nicht sehen. */
+.tick { flex: none; display: grid; color: var(--lcd-now); font-size: 1.1em; }
 .row-only .row-name { color: var(--lcd-dim); }
 .box { display: grid; place-items: center; width: 1.25em; height: 1.25em; border: 1.5px solid currentColor; border-radius: 2px; flex-shrink: 0; }
-.lcd-foot { display: flex; justify-content: space-between; align-items: center; height: 36px; padding-inline: 1.5%; font-size: 0.8em; }
+.lcd-foot { display: flex; justify-content: space-between; align-items: center; height: 36px; padding-inline: 1.5%; font-size: max(0.8em, 0.75rem); }
 .lcd-foot button { display: flex; align-items: center; gap: var(--space-xs); min-height: 36px; padding-inline: var(--space-xs); }
 .lcd-foot b { padding: 0 var(--space-2xs); border-radius: 2px; background: var(--lcd-type); color: var(--lcd); font-weight: 700; font-size: 0.92em; }
 .gauge, .note { margin: auto; width: 82%; text-align: center; }
@@ -196,15 +227,15 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .lead { margin-top: var(--space-sm); }
 .way-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); }
 .slip .way-head h3 { margin-top: 0; }
-.play { min-height: 40px; padding-inline: var(--space-md); border-radius: var(--radius-stock); background: var(--color-board); color: var(--color-board-type); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; box-shadow: var(--cast-stock); transition: transform var(--dur-micro) var(--ease-out); }
+.play { min-height: 40px; padding-inline: var(--space-md); border-radius: var(--radius-stock); background: var(--color-call); color: var(--color-call-type); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; box-shadow: var(--cast-stock); transition: transform var(--dur-micro) var(--ease-out); }
 .way { margin-top: var(--space-xs); margin-inline: calc(var(--space-xs) * -1); }
-.step { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: var(--space-sm); width: 100%; min-height: 48px; padding: var(--space-2xs) var(--space-xs); border-radius: 6px; text-align: left; line-height: 1.35; }
+.step { display: grid; grid-template-columns: max(52px, 2.6rem) minmax(0, 1fr); align-items: center; gap: var(--space-sm); width: 100%; min-height: 48px; padding: var(--space-2xs) var(--space-xs); border-radius: 6px; text-align: left; line-height: 1.35; }
 .step[aria-current] { background: var(--color-mark); }
 .step small { display: block; font-size: var(--text-sm); color: var(--color-muted); }
 .step[aria-current] small { color: var(--color-ink-2); }
-.cap { display: grid; place-items: center; height: 34px; border-radius: 17px; background: var(--color-board); color: var(--color-board-type); font-size: 1.05rem; }
+.cap { display: grid; place-items: center; height: max(34px, 1.7rem); border-radius: 2rem; background: var(--color-cap); color: var(--color-board-type); font-size: 1.05rem; }
 .cap-text { font-size: 0.72rem; font-weight: 600; }
-.tabchip { display: inline-grid; place-items: center; width: 26px; height: 20px; margin-left: var(--space-2xs); border-radius: 3px; background: var(--tab); color: var(--lcd-type); font-size: 0.82rem; vertical-align: -0.25em; }
+.tabchip { display: inline-grid; place-items: center; width: 1.625rem; height: 1.25rem; margin-left: var(--space-2xs); border-radius: 3px; background: var(--tab); color: var(--lcd-type); font-size: 0.82rem; vertical-align: -0.25em; }
 .step-text .tabchip .icon, .step-text .tabchip .chip { margin: 0; }
 .tabchip .chip { border: 0; padding: 0; font-size: 0.8rem; vertical-align: 0; }
 .only, .else, .changed { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); }
@@ -216,7 +247,8 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .values dt { font-weight: 600; }
 .values em { margin-left: var(--space-xs); font-style: normal; font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); }
 .values dd { font-size: 0.94rem; }
-.source { margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--color-rule); font-size: var(--text-sm); }
+.source { margin-top: var(--space-lg); padding-top: var(--space-sm); border-top: 1px solid var(--color-rule); font-size: var(--text-sm); }
+.source a { display: inline-block; padding-block: var(--space-2xs); }
 
 .foot { display: grid; gap: var(--space-xs); max-width: var(--container); margin-inline: auto; padding: 0 var(--gutter) var(--space-xl); font-size: var(--text-sm); color: var(--color-muted); }
 .foot p { max-width: 75ch; }
@@ -227,7 +259,8 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
   .find-clear:hover { color: var(--color-ink); }
   .hits li:where(:not([aria-selected="true"])):hover { background: color-mix(in oklab, var(--color-mark) 50%, transparent); }
   .mode button:hover { color: var(--color-board-type); }
-  .key:hover, .ring .ring-set:hover, .play:hover { background: var(--color-key-lit); }
+  .key:hover, .ring .ring-set:hover { background: var(--color-key-lit); }
+  .play:hover { background: var(--color-call-lit); }
   .wheel-body button:hover, .ring button:where(:not(.ring-set)):hover { background: color-mix(in oklab, var(--color-key-lit) 70%, transparent); }
   .tab:hover { color: var(--lcd-type); }
   .lcd-pages button:where(:not([aria-current])):hover::before { background: var(--lcd-dim); }
@@ -240,7 +273,8 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 /* Gedrückt: jeder Knopf antwortet sofort, mit der Maus wie mit dem Finger */
 .choice button:active, .quiet:active, .find-clear:active, .hits li:active { background: var(--color-mark); }
 .hits li[aria-selected="true"]:active, .choice button[aria-pressed="true"]:active, .step:active, .link:active { background: color-mix(in oklab, var(--color-accent) 40%, var(--color-cotton)); }
-.mode button:active, .key:active, .play:active, .wheel-body button:active, .ring button:active { background: var(--color-key-down); }
+.mode button:active, .key:active, .wheel-body button:active, .ring button:active { background: var(--color-key-down); }
+.play:active { background: var(--color-call-down); }
 .mode button[aria-pressed="true"]:active { background: var(--color-key); }
 .key:active, .play:active { transform: translateY(1px); }
 .ring .ring-set:active { background: var(--color-key-down); transform: scale(0.97); }
@@ -301,11 +335,33 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
   .on-trip #trip { margin-block: 0; }
   .on-trip #reset { display: none; }
 }
+/* Finger statt Maus, auf dem Handy wie auf dem Tablet: alles hoch genug zum Treffen, und keine Hinweise auf die Tastatur */
+@media (pointer: coarse) {
+  .choice button, .mode button, .quiet, .play, .note button { min-height: 44px; }
+  .find-key { display: none; }
+  .lcd { aspect-ratio: auto; height: 464px; }
+  .row { min-height: 44px; }
+  .lcd-pages button { height: 28px; }
+  .lcd-pages button::before { top: 12px; }
+  .lcd-pages button[aria-current]::before { top: 11px; }
+  .lcd-foot { height: 44px; }
+  .lcd-foot button { min-height: 44px; }
+  .source { padding-top: var(--space-2xs); }
+  .source a { padding-block: var(--space-sm); }
+  /* Knöpfe im Satz: die Fläche wächst, die Zeilen bleiben, wo sie sind */
+  .hint .link, .else .link, .changed .link { padding-block: var(--space-sm); margin-block: calc(var(--space-sm) * -1); }
+}
 @media (max-width: 22.5rem) { .tie { white-space: normal; } .deck-left { gap: var(--space-xs); } .key { padding-inline: var(--space-2xs); } }
+/* Mehr Kontrast: Ausgewähltes bekommt zusätzlich einen Rahmen */
+@media (prefers-contrast: more) {
+  .choice button[aria-pressed="true"], .step[aria-current], .hits li[aria-selected="true"], .values .marked { box-shadow: inset 0 0 0 1px var(--color-accent-2); }
+  .mode button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--color-board-type); }
+  .row:not(.row-active) { border-bottom-color: var(--lcd-line); }
+}
 /* Kontrastmodus von Windows: eigene Farben entfallen dort, Ausgewähltes bekommt die Systemfarbe */
 @media (forced-colors: active) {
   .choice button[aria-pressed="true"], .mode button[aria-pressed="true"], .tab[aria-current], .row-active, .step[aria-current], .hits li[aria-selected="true"], .values .marked { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
-  .row-active *, .camera .row-active .row-value, .step[aria-current] small, .hits li[aria-selected="true"] *, .values .marked * { color: HighlightText; }
+  .row-active *, .camera .row-active .row-value, .camera .row-active .row-name, .step[aria-current] small, .hits li[aria-selected="true"] *, .values .marked * { color: HighlightText; }
   .step[aria-current] .cap, .step[aria-current] .tabchip { background: HighlightText; color: Highlight; }
   .choice button[aria-pressed="true"]::after { background: HighlightText; }
   .lcd-pages button::before { border: 1px solid CanvasText; }

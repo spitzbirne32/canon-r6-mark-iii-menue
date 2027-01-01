@@ -50,3 +50,21 @@ test('bei den Cases ist der ausgewählte gekennzeichnet, und die Farbmodus-Taste
   jump(s, { mode: 'photo', tab: 1, page: 0, row: 0 });
   assert.deepEqual([pressed(), feet()], [[], ['info', 'set']]);
 });
+
+test('der eingestellte Wert trägt einen Haken, nicht nur eine andere Farbe', () => {
+  const s = createState(MENU), rows = html => html.split('<li>').slice(1);
+  let lists = 0;
+  const visit = (n, path) => {
+    jump(s, path);
+    enter(s);
+    const list = rows(draw(s)), on = list.filter(r => / row-on/.test(r)), ticked = list.filter(r => r.includes('class="tick"'));
+    if (n.type === 'choice') {
+      lists++;
+      assert.equal(on.length, 1, n.id);
+      assert.deepEqual(ticked, on, n.id);
+    } else if (n.type !== 'menu') assert.equal(ticked.length, 0, `${n.id}: Mehrfachauswahl hat ihre Kästchen`);
+    (n.children ?? []).forEach(c => visit(c, { ...path, sub: [...path.sub, c.id] }));
+  };
+  for (const mode of ['photo', 'movie']) MENU[mode].forEach((pages, tab) => pages.forEach((p, page) => p.items.forEach((n, row) => visit(n, { mode, tab, page, row, sub: [] }))));
+  assert.ok(lists > 200, `${lists} Auswahllisten geprüft`);
+});

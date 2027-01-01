@@ -1,19 +1,22 @@
 
 /* ---- Seite „Tasten in 3D“, ergänzt die Gestaltung des Menüfinders ---- */
-:root { --stage: clamp(560px, 100dvh - 190px, 700px); }
+:root { --stage: clamp(560px, 100dvh - 190px, 700px); --glow: radial-gradient(closest-side, var(--color-cotton), transparent); }
+/* Im Dunkeln steht die schwarze Kamera vor einem helleren Schein, sonst verschwände ihr Umriss */
+@media (prefers-color-scheme: dark) { :root { --glow: radial-gradient(closest-side, oklch(62% 0.01 60), oklch(34% 0.01 50) 62%, transparent); } }
 .turntable { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 360px); gap: var(--space-md) var(--space-lg); max-width: var(--container); margin-inline: auto; padding: var(--space-md) var(--gutter) var(--space-xl); align-items: start; }
 .no-model { grid-column: 1 / -1; max-width: 60ch; }
 .show { position: sticky; top: var(--space-sm); z-index: var(--z-raised); display: grid; grid-template: "gap views zoom" "stage stage stage" "hint hint hint" / minmax(0, 1fr) max-content minmax(max-content, 1fr); gap: var(--space-xs); min-width: 0; }
 .show .choice { grid-area: views; justify-content: center; flex-wrap: wrap; }
-.stage { grid-area: stage; position: relative; height: var(--stage); border-radius: var(--radius-body); background: radial-gradient(closest-side, var(--color-cotton), transparent); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.stage { grid-area: stage; position: relative; height: var(--stage); border-radius: var(--radius-body); background: var(--glow); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .stage.is-turning { cursor: grabbing; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
 .wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--color-muted); }
+/* Solange kein Modell da ist, deckt der Hinweis den Schein ab, sonst stünde graue Schrift auf Grau */
+@media (prefers-color-scheme: dark) { .wait { background: var(--color-desk); } }
 .say { grid-area: hint; min-height: 1.5em; margin-inline: auto; text-align: center; font-size: var(--text-sm); color: var(--color-ink-2); }
 .show .zoom { grid-area: zoom; justify-self: end; flex-wrap: nowrap; gap: var(--space-xs); }
 .show .zoom button { display: grid; place-items: center; width: 44px; padding: 0; background: var(--color-cotton); box-shadow: var(--edge-stock), var(--cast-stock); font-size: 1.1rem; }
 .show .zoom button[aria-disabled="true"] { background: none; box-shadow: none; color: var(--color-muted); cursor: default; }
-@media (pointer: coarse) { .show .zoom button { min-height: 44px; } }
 
 .tags { position: absolute; inset: 0; animation: shown var(--dur-short) var(--ease-out) 1; }
 @keyframes shown { from { opacity: 0; } }
@@ -24,7 +27,8 @@
 .tag { position: absolute; left: 0; top: 0; display: grid; align-content: center; padding-inline: var(--space-xs); border-radius: 6px; background: color-mix(in oklab, var(--color-cotton) 82%, transparent); font-size: var(--text-sm); line-height: 1.2; cursor: pointer; }
 .tag.left { text-align: right; }
 .tag b { margin-right: 0.15em; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--color-muted); }
-.tag > * { overflow: hidden; text-overflow: ellipsis; }
+/* Nur seitlich kürzen: „hidden“ schnitt in Firefox auch die Unterlängen ab */
+.tag > * { min-width: 0; overflow: hidden; overflow: clip visible; text-overflow: ellipsis; }
 .tag-name { font-weight: 600; white-space: nowrap; }
 .tag small { font-size: 0.78rem; line-height: 1.2; color: var(--color-ink-2); white-space: nowrap; }
 .tags:not([data-kind="full"]) small { display: none; }
@@ -49,18 +53,18 @@
 .keys > .only { padding-inline: var(--space-xs); }
 .key-side h3 { margin: var(--space-md) var(--space-xs) var(--space-2xs); font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
 .key-row { border-top: 1px solid var(--color-rule); scroll-margin-block: var(--space-2xs) var(--space-md); }
-.key-row summary { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: var(--space-xs); min-height: 52px; padding: var(--space-2xs) var(--space-xs); border-radius: 6px; line-height: 1.3; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.key-row summary { display: grid; grid-template-columns: 1.625rem minmax(0, 1fr) auto; align-items: center; gap: var(--space-xs); min-height: 52px; padding: var(--space-2xs) var(--space-xs); border-radius: 6px; line-height: 1.3; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
 .key-row summary::-webkit-details-marker { display: none; }
 .key-row[open] summary { background: var(--color-mark); }
-.key-nr { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 13px; font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; background: var(--color-desk); }
+.key-nr { display: grid; place-items: center; width: 1.625rem; height: 1.625rem; border-radius: 1rem; font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; background: var(--color-badge); }
 .key-row[open] .key-nr { background: var(--color-accent-2); color: var(--color-cotton); }
 .key-name { font-weight: 500; overflow-wrap: break-word; hyphens: auto; }
 .key-name small { display: block; font-size: var(--text-sm); font-weight: 400; color: var(--color-muted); }
 .key-row[open] .key-name small { color: var(--color-ink-2); }
-.cap.key-mark { display: flex; justify-content: center; align-items: center; gap: 0.3em; min-width: 44px; height: 28px; padding-inline: var(--space-xs); font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
+.cap.key-mark { display: flex; justify-content: center; align-items: center; gap: 0.3em; min-width: 44px; height: 1.75rem; padding-inline: var(--space-xs); font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
 .key-mark .icon { width: 1.5em; height: 1.5em; vertical-align: 0; }
 .key-mark .chip { border: 0; padding: 0; font-size: inherit; }
-.key-text { padding: var(--space-xs) var(--space-xs) var(--space-md) 42px; }
+.key-text { padding: var(--space-xs) var(--space-xs) var(--space-md) calc(1.625rem + var(--space-md)); }
 .key-text h4 { margin: var(--space-sm) 0 0; font-size: var(--text-sm); font-weight: 600; }
 .key-text .values { margin-top: 0; font-size: var(--text-sm); }
 .key-text .values dt { font-weight: 400; color: var(--color-muted); }
@@ -89,8 +93,8 @@
   .show .zoom { gap: var(--space-2xs); }
   .say { align-self: center; margin-inline: 0; text-align: left; line-height: 1.35; }
   .keys { padding-inline: var(--space-xs); }
-  .key-text .values a, .key-menu a { padding-block: 10px; }
 }
+@media (pointer: coarse), (max-width: 45rem) { .key-text .values a, .key-menu a { padding-block: 10px; } }
 /* Zu wenig Höhe, um das Modell beim Lesen stehen zu lassen */
 @media (max-width: 67.5rem) and (max-height: 40rem), (min-width: 45.01rem) and (max-width: 67.5rem) and (max-height: 43rem) {
   .show { position: relative; }
