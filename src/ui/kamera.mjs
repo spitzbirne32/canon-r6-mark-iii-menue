@@ -1,54 +1,60 @@
-// Seite „Tasten in 3D“: Drehen, Beschriften, Antippen. Gezeichnet wird nur, wenn sich etwas ändert.
+// Seite „Tasten in 3D“: Drehen, Zoomen, Beschriften, Antippen. Gezeichnet wird nur, wenn sich etwas ändert.
 import { THREE } from '../vendor/three.mjs';
 import { KEYS } from '../data/keys.mjs';
-import { CENTER, FOV, PITCH, VIEWS, layout, lens, nearest, seen } from '../lib/view.mjs';
+import { CENTER, FOV, PITCH, VIEWS, ZOOM, label, lens, marks, nearest, seen } from '../lib/view.mjs';
+import { anchor, blend, grab, notch, step } from '../lib/zoom.mjs';
 import { buildModel, studio } from './model.mjs';
 
 const $ = id => document.getElementById(id);
 const stage = $('stage'), tags = $('tags'), hint = $('hint'), list = $('keys');
-const calm = window.matchMedia('(prefers-reduced-motion: reduce)'), small = window.matchMedia('(max-width: 45rem)');
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)'), small = window.matchMedia('(max-width: 45rem)'), finger = window.matchMedia('(pointer: coarse)');
 const rows = new Map([...list.querySelectorAll('[data-id]')].map(r => [r.dataset.id, r]));
 const byId = new Map(KEYS.map((k, i) => [k.id, { ...k, nr: i + 1 }]));
 
 // Schild am Modell; bei wenig Platz blendet die Gestaltung alles bis auf die Nummer aus
 const plate = key => `<span class="tag-name"><b>${key.nr}</b> ${key.tag ?? key.name}</span><small>${key.short}</small>`;
 
-const view = { yaw: VIEWS.front.yaw, pitch: VIEWS.front.pitch };
+const view = { yaw: VIEWS.front.yaw, pitch: VIEWS.front.pitch, zoom: 1, focus: CENTER };
 let size = { w: 0, h: 0 }, scene3d = null, frame = 0, glide = 0;
 let shown = [], picked = null, onlySeen = small.matches;
-let drag = null, turned = false, keyTurn = false;
+let goal = null, grip = null, swiped = false, keyTurn = false, pause = 0;
 
 // ---- Zeichnen ----
 function draw() { if (scene3d && !frame) frame = requestAnimationFrame(paint); }
 function paint() {
   frame = 0;
-  const { renderer, scene, camera } = scene3d, { eye } = lens(view, size);
-  camera.aspect = size.w / size.h;
+  const { renderer, scene, camera } = scene3d, { eye, crop } = lens(view, size);
   camera.position.set(...eye);
   camera.lookAt(...CENTER);
-  camera.updateProjectionMatrix();
+  camera.setViewOffset(size.w, size.h, ...crop);
   renderer.render(scene, camera);
 }
 
 // ---- Beschriften ----
 function hideTags() { tags.hidden = true; }
 function settle() {
-  const { eye, scale, project } = lens(view, size);
-  const items = KEYS.flatMap(k => { const spot = seen(k.id, eye); return spot ? [{ id: k.id, at: project(spot.at), inset: spot.inset * scale }] : []; });
-  shown = items.map(i => i.id);
-  const { kind, w, h, boxes } = layout(items, size), n = v => v.toFixed(1);
+  // Mit zwei Fingern trifft niemand die ganze Kamera genau
+  if (view.zoom < 1.01) view.zoom = 1;
+  const { kind, boxes } = label(marks(view, size), size, view.zoom), n = v => v.toFixed(1);
   const ends = b => { const [x1, y1, x2, y2] = b.line.map(n); return `x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"`; };
+  shown = boxes.map(b => b.id);
   tags.dataset.kind = kind;
   tags.innerHTML = `<svg>${boxes.map(b => `<line class="halo" ${ends(b)}/><line ${ends(b)}/>`).join('')}${boxes.map(b => `<circle cx="${n(b.line[2])}" cy="${n(b.line[3])}" r="3"/>`).join('')}</svg>${
-    boxes.map(b => `<span class="tag${b.left ? ' left' : ''}" data-id="${b.id}" style="width:${w}px;height:${h}px;transform:translate(${n(b.x)}px,${n(b.y)}px)">${plate(byId.get(b.id))}</span>`).join('')}`;
+    boxes.map(b => `<span class="tag${b.left ? ' left' : ''}" data-id="${b.id}" style="width:${b.w}px;height:${b.h}px;transform:translate(${n(b.x)}px,${n(b.y)}px)">${plate(byId.get(b.id))}</span>`).join('')}`;
   tags.hidden = !scene3d;
-  hint.textContent = shown.length
-    ? `Zu sehen: ${shown.length} von ${KEYS.length}. Ziehen dreht, Antippen erklärt.`
-    : 'Von hier ist keine Taste zu sehen. Ziehen dreht weiter.';
+  limitZoom(view.zoom);
   markPicked();
   filterList();
 }
-function markPicked() { tags.querySelectorAll('.tag').forEach(t => t.classList.toggle('is-picked', t.dataset.id === picked)); }
+function markPicked() {
+  tags.querySelectorAll('.tag').forEach(t => t.classList.toggle('is-picked', t.dataset.id === picked));
+  const how = !finger.matches ? 'Ziehen dreht, Scrollen zoomt, Anklicken erklärt.' : small.matches ? 'Ziehen dreht, Antippen erklärt.' : 'Ziehen dreht, zwei Finger zoomen, Antippen erklärt.';
+  hint.textContent = shown.length
+    ? `Zu sehen: ${shown.length} von ${KEYS.length}. ${shown.includes(picked) ? `Nochmal ${finger.matches ? 'antippen' : 'anklicken'} wählt ab.` : how}`
+    : `${view.zoom > 1 ? 'In diesem Ausschnitt' : 'Von hier'} ist keine Taste zu sehen. Ziehen dreht weiter.`;
+}
+// Beschriftet wird erst, wenn niemand mehr dreht oder zoomt
+function rest() { if (!held.size && !glide && !keyTurn && !pause) settle(); }
 
 // ---- Liste ----
 function filterList() {
@@ -74,7 +80,7 @@ function pick(id) {
   picked = id;
   for (const [key, row] of rows) row.open = key === id;
   if (id) tint(id, true);
-  if (id && !shown.includes(id)) turnTo(VIEWS[byId.get(id).side]);
+  if (id && !shown.includes(id)) bring(id);
   else { markPicked(); filterList(); draw(); }
   if (id) rows.get(id).scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
 }
@@ -89,9 +95,21 @@ $('filter').addEventListener('click', e => {
   if (which) { onlySeen = which === 'seen'; filterList(); }
 });
 
+// Holt eine Taste ins Bild. Ist sie vergrößert nur aus dem Ausschnitt gerutscht, genügt Verschieben, sonst dreht sich die Kamera.
+function bring(id) {
+  const spot = v => seen(id, lens(v, size).eye)?.at, side = VIEWS[byId.get(id).side], here = view.zoom > 1 && spot(view);
+  turnTo(here ? { ...view, focus: here } : { ...side, zoom: view.zoom, focus: spot(side) });
+}
+
 // ---- Drehen ----
+const same = (a, b) => Math.abs(nearest(a.yaw, b.yaw) - a.yaw) < 1e-6 && Math.abs(a.pitch - b.pitch) < 1e-6;
 const pressView = name => document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === name)));
-function stopGlide() { const was = glide !== 0; cancelAnimationFrame(glide); glide = 0; return was; }
+function stopGlide() {
+  if (!glide) return;
+  cancelAnimationFrame(glide);
+  glide = 0;
+  if (!same(view, goal)) pressView(null);
+}
 function turnBy(yaw, pitch) {
   view.yaw = yaw;
   view.pitch = Math.max(PITCH[0], Math.min(PITCH[1], pitch));
@@ -99,66 +117,129 @@ function turnBy(yaw, pitch) {
   hideTags();
   draw();
 }
-function turnTo(goal) {
+function turnTo({ yaw, pitch, zoom = 1, focus = CENTER }) {
   stopGlide();
-  const from = { ...view }, yaw = nearest(from.yaw, goal.yaw), start = performance.now(), ms = calm.matches || !scene3d ? 0 : 450;
-  pressView(Object.keys(VIEWS).find(name => VIEWS[name] === goal));
+  const from = { ...view }, start = performance.now(), ms = calm.matches || !scene3d ? 0 : 450;
+  goal = { yaw: nearest(from.yaw, yaw), pitch, zoom, focus };
+  pressView(Object.keys(VIEWS).find(name => same(VIEWS[name], goal)));
+  limitZoom(zoom);
   hideTags();
-  (function step(now) {
-    const t = ms ? Math.max(0, Math.min(1, (now - start) / ms)) : 1, e = 1 - (1 - t) ** 3;
-    view.yaw = from.yaw + (yaw - from.yaw) * e;
-    view.pitch = from.pitch + (goal.pitch - from.pitch) * e;
+  (function move(now) {
+    const t = ms ? Math.max(0, Math.min(1, (now - start) / ms)) : 1;
+    Object.assign(view, blend(from, goal, 1 - (1 - t) ** 3));
     draw();
-    glide = t < 1 ? requestAnimationFrame(step) : 0;
-    if (!glide) settle();
+    glide = t < 1 ? requestAnimationFrame(move) : 0;
+    if (!glide) rest();
   })(start);
 }
 $('views').addEventListener('click', e => { const name = e.target.closest('button')?.dataset.view; if (name) turnTo(VIEWS[name]); });
 
+// Ein Zeiger dreht, zwei Finger zoomen und verschieben. held merkt sich, wo sie gerade sind, grip, wie es beim Zufassen war.
+const held = new Map();
+const points = () => { const box = stage.getBoundingClientRect(); return [...held.values()].map(([x, y]) => [x - box.left, y - box.top]); };
+const middle = p => [0, 1].map(i => p.reduce((sum, q) => sum + q[i], 0) / p.length);
+const spread = ([a, b]) => Math.max(30, Math.hypot(a[0] - b[0], a[1] - b[1]));
+function take() {
+  const p = points();
+  grip = p.length ? { at: middle(p), wide: p.length === 2 ? spread(p) : 0, turning: false, view: { ...view } } : null;
+}
 stage.addEventListener('pointerdown', e => {
-  if (!e.isPrimary || e.button !== 0) return;
-  turned = false;
-  drag = { pointer: e.pointerId, x: e.clientX, y: e.clientY, moved: stopGlide(), ...view };
+  if (e.button !== 0) return;
+  if (e.isPrimary) { held.clear(); swiped = false; }
+  if (held.size === 2) return;
+  stopGlide();
+  held.set(e.pointerId, [e.clientX, e.clientY]);
+  take();
+  if (held.size < 2) return;
+  swiped = true;
+  for (const id of held.keys()) stage.setPointerCapture(id);
 });
 stage.addEventListener('pointermove', e => {
-  if (drag?.pointer !== e.pointerId) return;
+  if (!held.has(e.pointerId)) return;
   if (!e.buttons) return drop(e);
-  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-  if (!turned) {
+  held.set(e.pointerId, [e.clientX, e.clientY]);
+  const p = points(), at = middle(p);
+  if (p.length === 2) {
+    Object.assign(view, grab(grip.view, size, (grip.view.zoom * spread(p)) / grip.wide, grip.at, at));
+    hideTags();
+    return draw();
+  }
+  const dx = at[0] - grip.at[0], dy = at[1] - grip.at[1];
+  if (!grip.turning) {
     // Ein kurzes Verwackeln beim Antippen soll noch nichts drehen
     if (Math.hypot(dx, dy) < 6) return;
-    turned = drag.moved = true;
+    grip.turning = swiped = true;
+    view.focus = anchor(view, size);
     stage.setPointerCapture(e.pointerId);
     stage.classList.add('is-turning');
   }
   const speed = Math.PI / Math.min(size.w, 560);
-  turnBy(drag.yaw - dx * speed, drag.pitch + dy * speed);
+  turnBy(grip.view.yaw - dx * speed, grip.view.pitch + dy * speed);
 });
 function drop(e) {
-  if (drag?.pointer !== e.pointerId) return;
-  const { moved } = drag;
-  drag = null;
+  if (!held.delete(e.pointerId)) return;
   stage.classList.remove('is-turning');
-  if (moved) settle();
+  take();
+  if (tags.hidden) rest();
 }
 for (const type of ['pointerup', 'pointercancel']) stage.addEventListener(type, drop);
+// Ohne das hält Chrome schnelles Wischen für angestoßenes Scrollen und verschluckt den nächsten Tipp, auch den auf einen Knopf
+stage.addEventListener('touchmove', e => { if (swiped) e.preventDefault(); }, { passive: false });
 // Ein Finger gehört zuerst dem Bild darunter. Übernimmt ihn die Fläche, meldet das Bild den Verlust, losgelassen ist er damit nicht.
 stage.addEventListener('lostpointercapture', e => { if (e.target === stage) drop(e); });
 
-const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
+// ---- Zoomen ----
+function limitZoom(zoom) { for (const [way, end] of [['in', ZOOM], ['out', 1]]) $('zoom').querySelector(`[data-zoom="${way}"]`).setAttribute('aria-disabled', String(zoom === end)); }
+function zoomAt(e, by) {
+  const box = stage.getBoundingClientRect(), next = grab(view, size, view.zoom * by, [e.clientX - box.left, e.clientY - box.top]);
+  if (next.zoom === view.zoom) return;
+  stopGlide();
+  Object.assign(view, next, { yaw: view.yaw, pitch: view.pitch });
+  hideTags();
+  draw();
+  clearTimeout(pause);
+  pause = setTimeout(() => { pause = 0; rest(); }, 180);
+}
+// Ist die ganze Kamera zu sehen, scrollt das Mausrad nach unten weiter die Seite. Eine Bewegung bleibt bei dem, womit sie angefangen hat.
+let rolled = -Infinity, zooming = false;
+stage.addEventListener('wheel', e => {
+  const by = notch(e);
+  if (by === 1) return;
+  if (e.timeStamp - rolled > 250) zooming = view.zoom > 1 || by > 1;
+  rolled = e.timeStamp;
+  if (!zooming && !e.ctrlKey) return;
+  e.preventDefault();
+  zoomAt(e, by);
+}, { passive: false });
+// Safari auf dem Mac meldet das Auseinanderziehen auf dem Touchpad als eigene Geste, auf dem iPhone zusätzlich zu den Fingern
+let pulled = 1;
+stage.addEventListener('gesturestart', e => { e.preventDefault(); pulled = 1; });
+stage.addEventListener('gesturechange', e => { e.preventDefault(); if (!held.size) zoomAt(e, e.scale / pulled); pulled = e.scale; });
+// Knöpfe und Tastatur: auf die ausgewählte Taste zu, wenn sie im Bild ist, sonst auf die Bildmitte
+function zoomStep(way) {
+  const from = glide ? goal : view, zoom = step(from.zoom, way), { eye, project } = lens(from, size), spot = picked && seen(picked, eye);
+  if (zoom === from.zoom) return;
+  const [x, y] = spot ? project(spot.at) : [-1, -1];
+  turnTo(grab(from, size, zoom, x > 0 && x < size.w && y > 0 && y < size.h ? [x, y] : [size.w / 2, size.h / 2]));
+}
+$('zoom').addEventListener('click', e => { const way = e.target.closest('button')?.dataset.zoom; if (way) zoomStep(way === 'in' ? 1 : -1); });
+
+const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }, SIGNS = { '+': 1, '=': 1, '-': -1 };
 stage.addEventListener('keydown', e => {
   const way = ARROWS[e.key];
-  if (!way || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!way && !SIGNS[e.key] || e.ctrlKey || e.metaKey || e.altKey) return;
   e.preventDefault();
+  if (!way) return zoomStep(SIGNS[e.key]);
   stopGlide();
+  if (!keyTurn) view.focus = anchor(view, size);
   keyTurn = true;
   turnBy(view.yaw - way[0] * 0.14, view.pitch + way[1] * 0.14);
 });
-const keyDone = () => { if (keyTurn) { keyTurn = false; settle(); } };
+const keyDone = () => { if (keyTurn) { keyTurn = false; rest(); } };
 stage.addEventListener('keyup', keyDone);
 stage.addEventListener('blur', keyDone);
 
-// ---- Antippen: Schild, sonst die Taste am Modell, sonst die nächste in Fingerbreite ----
+// ---- Antippen wählt aus, noch einmal wählt wieder ab: Schild, sonst die Taste am Modell, sonst die nächste in Fingerbreite ----
 function keyAt(e) {
   const box = stage.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
   const { camera, model } = scene3d, ray = new THREE.Raycaster();
@@ -171,9 +252,9 @@ function keyAt(e) {
   return near && near[0] < 22 ? near[1] : null;
 }
 stage.addEventListener('click', e => {
-  if (turned || !scene3d) return;
+  if (swiped || !scene3d) return;
   const id = e.target.closest('[data-id]')?.dataset.id ?? keyAt(e);
-  if (id) pick(id);
+  if (id) pick(id === picked ? null : id);
 });
 
 // ---- Start: erst die Seite zeigen, dann das Modell aufbauen ----
@@ -181,7 +262,7 @@ function measure() {
   size = { w: stage.clientWidth, h: stage.clientHeight };
   if (!size.w || !size.h) return;
   scene3d?.renderer.setSize(size.w, size.h, false);
-  if (!drag && !glide && !keyTurn) settle();
+  rest();
   draw();
 }
 function start() {

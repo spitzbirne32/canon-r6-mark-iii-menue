@@ -50,6 +50,10 @@ test('das Symbol für den Browser-Tab steckt in der Datei, sonst fragt der Brows
   for (const page of [html, kamera]) assert.match(page, /<link rel="icon" href="data:image\/svg\+xml,[^"<>#]+">/);
 });
 
+test('das Modell lässt sich auch ohne Mausrad und zweiten Finger zoomen: zwei beschriftete Knöpfe', () => {
+  for (const [way, name] of [['in', 'Näher heran'], ['out', 'Weiter weg']]) assert.match(kamera, new RegExp(`<button type="button" data-zoom="${way}" aria-label="${name}">`));
+});
+
 test('Sprache, Titel, Beschreibung und Hinweis ohne JavaScript sind da', () => {
   for (const part of [/<html lang="de">/, /<title>[^<]{10,}<\/title>/, /<meta name="description" content="[^"]{30,}">/, /<meta name="viewport"/, /<noscript>/, /[Ii]noffiziell/]) for (const page of [html, kamera]) assert.match(page, part);
 });

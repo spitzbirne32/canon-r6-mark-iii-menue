@@ -2,13 +2,17 @@
 /* ---- Seite „Tasten in 3D“, ergänzt die Gestaltung des Menüfinders ---- */
 .turntable { --stage: clamp(560px, 100dvh - 190px, 700px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 360px); gap: var(--space-md) var(--space-lg); max-width: var(--container); margin-inline: auto; padding: var(--space-md) var(--gutter) var(--space-xl); align-items: start; }
 .no-model { grid-column: 1 / -1; max-width: 60ch; }
-.show { position: sticky; top: var(--space-sm); z-index: var(--z-raised); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); min-width: 0; }
-.show .choice { justify-content: center; flex-wrap: wrap; }
-.stage { position: relative; height: var(--stage); border-radius: var(--radius-body); background: radial-gradient(closest-side, var(--color-cotton), transparent); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.show { position: sticky; top: var(--space-sm); z-index: var(--z-raised); display: grid; grid-template: "gap views zoom" "stage stage stage" "hint hint hint" / minmax(0, 1fr) max-content minmax(max-content, 1fr); gap: var(--space-xs); min-width: 0; }
+.show .choice { grid-area: views; justify-content: center; flex-wrap: wrap; }
+.stage { grid-area: stage; position: relative; height: var(--stage); border-radius: var(--radius-body); background: radial-gradient(closest-side, var(--color-cotton), transparent); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .stage.is-turning { cursor: grabbing; }
-.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
 .wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--color-muted); }
-.say { min-height: 1.5em; margin-inline: auto; text-align: center; font-size: var(--text-sm); color: var(--color-ink-2); }
+.say { grid-area: hint; min-height: 1.5em; margin-inline: auto; text-align: center; font-size: var(--text-sm); color: var(--color-ink-2); }
+.show .zoom { grid-area: zoom; justify-self: end; flex-wrap: nowrap; gap: var(--space-xs); }
+.show .zoom button { display: grid; place-items: center; width: 44px; padding: 0; background: var(--color-cotton); box-shadow: var(--edge-stock), var(--cast-stock); font-size: 1.1rem; }
+.show .zoom button[aria-disabled="true"] { background: none; box-shadow: none; color: var(--color-muted); cursor: default; }
+@media (pointer: coarse) { .show .zoom button { min-height: 44px; } }
 
 .tags { position: absolute; inset: 0; animation: shown var(--dur-short) var(--ease-out) 1; }
 @keyframes shown { from { opacity: 0; } }
@@ -18,7 +22,6 @@
 .tags circle { fill: var(--color-accent-2); stroke: var(--color-cotton); stroke-width: 1.5; }
 .tag { position: absolute; left: 0; top: 0; display: grid; align-content: center; padding-inline: var(--space-xs); border-radius: 6px; background: color-mix(in oklab, var(--color-cotton) 82%, transparent); font-size: var(--text-sm); line-height: 1.2; cursor: pointer; }
 .tag.left { text-align: right; }
-.tag:hover { background: var(--color-mark); }
 .tag b { margin-right: 0.15em; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--color-muted); }
 .tag > * { overflow: hidden; text-overflow: ellipsis; }
 .tag-name { font-weight: 600; white-space: nowrap; }
@@ -26,7 +29,13 @@
 .tags:not([data-kind="full"]) small { display: none; }
 .tags[data-kind="number"] .tag { padding: 0; border-radius: 16px; background: var(--color-cotton); box-shadow: var(--edge-stock); text-align: center; font-size: 0; }
 .tags[data-kind="number"] b { margin: 0; font-size: var(--text-sm); font-weight: 600; color: var(--color-ink); }
-.tag.is-picked, .tags[data-kind="number"] .tag.is-picked { background: var(--color-accent-2); color: var(--color-cotton); }
+.tags[data-kind="near"] .tag { background: color-mix(in oklab, var(--color-cotton) 92%, transparent); text-align: center; }
+/* Nur mit der Maus: nach dem Antippen bliebe die Farbe stehen, Abgewähltes sähe weiter ausgewählt aus */
+@media (hover: hover) {
+  .show .zoom button:not([aria-disabled="true"]):hover, .tags[data-kind] .tag:hover { background: var(--color-mark); }
+  .key-row:not([open]) summary:hover { background: color-mix(in oklab, var(--color-mark) 55%, transparent); }
+}
+.tag.is-picked, .tags[data-kind] .tag.is-picked { background: var(--color-accent-2); color: var(--color-cotton); }
 .tag.is-picked b, .tag.is-picked small, .tags[data-kind="number"] .is-picked b { color: inherit; }
 
 .keys { min-width: 0; padding: var(--space-md) var(--space-md) var(--space-lg); border-radius: var(--radius-stock); background: linear-gradient(100deg, var(--color-cotton), var(--color-paper)); color: var(--color-print); box-shadow: var(--edge-stock), var(--cast-body); }
@@ -39,7 +48,6 @@
 .key-row { border-top: 1px solid var(--color-rule); scroll-margin-block: var(--space-md); }
 .key-row summary { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: var(--space-xs); min-height: 52px; padding: var(--space-2xs) var(--space-xs); border-radius: 6px; line-height: 1.3; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
 .key-row summary::-webkit-details-marker { display: none; }
-.key-row summary:hover { background: color-mix(in oklab, var(--color-mark) 55%, transparent); }
 .key-row[open] summary { background: var(--color-mark); }
 .key-nr { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 13px; font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; background: var(--color-desk); }
 .key-row[open] .key-nr { background: var(--color-accent-2); color: var(--color-cotton); }
@@ -71,9 +79,11 @@
 }
 @media (max-width: 45rem) {
   .turntable { --stage: clamp(320px, 44svh, 420px); gap: var(--space-xs); padding-top: var(--space-2xs); }
-  .show { gap: 0; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .show { grid-template: "views views" "stage stage" "hint zoom" / minmax(0, 1fr) auto; gap: 0 var(--space-xs); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
   .show .choice { flex-wrap: nowrap; margin-left: 0; gap: 0; }
   .show .choice button { padding-inline: clamp(4px, 2.6vw, var(--space-xs)); }
+  .show .zoom { gap: var(--space-2xs); }
+  .say { align-self: center; margin-inline: 0; text-align: left; line-height: 1.35; }
   .keys { padding-inline: var(--space-xs); }
   .key-text .values a, .key-menu a { padding-block: 10px; }
 }
