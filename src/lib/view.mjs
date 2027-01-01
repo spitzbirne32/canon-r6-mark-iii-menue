@@ -123,10 +123,10 @@ const cuts = (line, b) => { const c = [[b.x, b.y], [b.x + b.w, b.y], [b.x + b.w,
 const gapTo = ([p, q], at) => { const way = [q[0] - p[0], q[1] - p[1]], t = Math.max(0, Math.min(1, ((at[0] - p[0]) * way[0] + (at[1] - p[1]) * way[1]) / (way[0] ** 2 + way[1] ** 2 || 1))); return Math.hypot(p[0] + way[0] * t - at[0], p[1] + way[1] * t - at[1]); };
 
 // Alle Plätze rund um eine Taste, die im Bild liegen und keine Taste verdecken, die nächsten zuerst
-function places(item, seen, { w, h }) {
-  const all = RINGS.flatMap(ring => WAYS.map(([dx, dy, shift]) => {
+function places(item, seen, { w, h, text = 1 }) {
+  const line = LINE * text, all = RINGS.flatMap(ring => WAYS.map(([dx, dy, shift]) => {
     const far = (item.r + ring) * (dx && dy ? 0.72 : 1);
-    const b = { id: item.id, w: item.w, h: LINE, x: item.at[0] + dx * (far + item.w / 2) + (shift - 0.5) * item.w, y: item.at[1] + dy * (far + LINE / 2) - LINE / 2 };
+    const b = { id: item.id, w: item.w, h: line, x: item.at[0] + dx * (far + item.w / 2) + (shift - 0.5) * item.w, y: item.at[1] + dy * (far + line / 2) - line / 2 };
     b.ray = [edgeOf(b, item.at), item.at];
     // Eine Linie quer über eine andere Taste ist erlaubt, aber nur, wenn sonst nichts frei ist
     b.cost = ring + (dx ? 0 : 2) + (seen.some(o => o !== item && gapTo(b.ray, o.at) < o.r * 0.9) ? 60 : 0);
@@ -162,23 +162,30 @@ function beside(items, seen, size) {
 
 // Breite eines Schilds, nach schmalen, breiten und übrigen Zeichen geschätzt. Reicht in Segoe UI und Arial für alle Namen.
 const textWidth = text => Math.ceil([...text].reduce((sum, c) => sum + (/[iljtfr,./ -]/.test(c) ? 5 : /[mwMW]/.test(c) ? 12.5 : 8.2), 18));
-// Die Tasten, die man von hier sieht, mit ihrem Ort im Bild; r ist der Platz, den ein Schild frei lassen muss
+// Die Tasten, die man von hier sieht, mit ihrem Ort im Bild; r ist der Platz, den ein Schild frei lassen muss.
+// size.text sagt, wievielmal so groß wie üblich die Schrift eingestellt ist.
 const WIDTH = Object.fromEntries(KEYS.map((k, i) => [k.id, textWidth(`${i + 1} ${k.tag ?? k.name}`)]));
 export function marks(view, size) {
   const { eye, scale, project } = lens(view, size);
   return KEYS.flatMap(({ id }) => {
     const spot = seen(id, eye, view.open);
-    return spot ? [{ id, spot: spot.at, at: project(spot.at), inset: spot.inset * scale, r: (SPOTS[id].inset ? SPOTS[id].r : 3) * scale, w: WIDTH[id] }] : [];
+    return spot ? [{ id, spot: spot.at, at: project(spot.at), inset: spot.inset * scale, r: (SPOTS[id].inset ? SPOTS[id].r : 3) * scale, w: WIDTH[id] * (size.text ?? 1) }] : [];
   });
 }
 
+// Was beschriftet werden soll: alles (null) oder nur die ausgewählte Taste und was hinter offenen Klappen zum Vorschein kommt
+export const wanted = (all, picked) => (all ? null : id => id === picked || Boolean(SPOTS[id].flap));
+
 // Beschriftet, was im Ausschnitt liegt: mit Namen in den Spalten, solange alle Tasten dazwischen passen, sonst direkt daneben,
-// und wo dafür kein Platz ist, mit Nummern am Rand.
-export function label(items, size, zoom) {
-  if (zoom === 1) return layout(items, size);
-  const inside = edge => items.filter(({ at: [x, y] }) => x > edge && x < size.w - edge && y > FRAME && y < size.h - FRAME);
-  const { kind, w } = sizeFor(size, items.length), numbers = SIZES.filter(s => s.kind === 'number');
-  if (kind !== 'number' && inside(EDGE + w + 6).length === items.length) return layout(items, size);
-  const boxes = beside(inside(FRAME), items, size);
-  return boxes ? { kind: 'near', boxes } : layout(inside(EDGE + numbers[0].w + 6), size, numbers);
+// und wo dafür kein Platz ist, mit Nummern am Rand. only wählt aus, was ein Schild bekommt; frei bleiben müssen trotzdem alle Tasten.
+export function label(items, size, zoom, only = null) {
+  const some = only ? items.filter(i => only(i.id)) : items, { kind, w } = sizeFor(size, some.length);
+  // Auf schmalen Flächen reicht es für alle nur zu Nummern, und bei großer Schrift sind die Spalten zu eng. Ein paar einzelne Namen passen dann neben ihre Tasten.
+  const tight = only && (kind === 'number' || size.text > 1.1);
+  if (zoom === 1 && !tight) return layout(some, size);
+  const inside = (list, edge) => list.filter(({ at: [x, y] }) => x > edge && x < size.w - edge && y > FRAME && y < size.h - FRAME);
+  const numbers = SIZES.filter(s => s.kind === 'number');
+  if (kind !== 'number' && !tight && inside(items, EDGE + w + 6).length === items.length) return layout(some, size);
+  const boxes = beside(inside(some, FRAME), items, size);
+  return boxes ? { kind: 'near', boxes } : layout(inside(some, EDGE + numbers[0].w + 6), size, numbers);
 }

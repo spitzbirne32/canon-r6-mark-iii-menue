@@ -7,7 +7,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15100e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23231e1c'/%3E%3Crect x='6' y='7' width='20' height='4' rx='1' fill='%23d01c28'/%3E%3Cpath d='M6 15h20M6 20h20M6 25h12' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
 <title>Canon EOS R6 Mark III in 3D: Tasten, Anschlüsse, Karten</title>
-<meta name="description" content="Die EOS R6 Mark III zum Drehen: alle Tasten, Räder, Anschlüsse und Kartenschächte beschriftet, mit Erklärung, Werksbelegung und passender Speicherkarte.">
+<meta name="description" content="Die EOS R6 Mark III zum Drehen: alle Tasten, Räder, Anschlüsse und Kartenschächte mit Namen, Erklärung, Werksbelegung und passender Speicherkarte.">
 <style>
 /* Hallmark · shape: app screen · genre: modern-minimal · theme: Coral
  * nav: title bar with the menu language · signature: the camera back whose dials light up along the way · states: empty search, no hit, hit list, menu page, submenu, choice, slider, playing
@@ -382,12 +382,12 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 
 /* ---- Seite „Kamera in 3D“, ergänzt die Gestaltung des Menüfinders ---- */
-:root { --stage: clamp(560px, 100dvh - 190px, 700px); --glow: radial-gradient(closest-side, var(--color-cotton), transparent); }
+:root { --stage: clamp(480px, 100dvh - 190px, 700px); --glow: radial-gradient(closest-side, var(--color-cotton), transparent); }
 /* Im Dunkeln steht die schwarze Kamera vor einem helleren Schein, sonst verschwände ihr Umriss */
 @media (prefers-color-scheme: dark) { :root { --glow: radial-gradient(closest-side, oklch(62% 0.01 60), oklch(34% 0.01 50) 62%, transparent); } }
 .turntable { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 360px); gap: var(--space-md) var(--space-lg); max-width: var(--container); margin-inline: auto; padding: var(--space-md) var(--gutter) var(--space-xl); align-items: start; }
 .no-model { grid-column: 1 / -1; max-width: 60ch; }
-.show { position: sticky; top: var(--space-sm); z-index: var(--z-raised); display: grid; grid-template: "lids views zoom" "stage stage stage" "hint hint hint" / minmax(max-content, 1fr) max-content minmax(max-content, 1fr); gap: var(--space-xs); min-width: 0; }
+.show { position: sticky; top: var(--space-sm); z-index: var(--z-raised); display: grid; grid-template: "lids views zoom" "stage stage stage" "hint hint hint" / minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr); gap: var(--space-xs); min-width: 0; }
 .show .choice { grid-area: views; justify-content: center; flex-wrap: wrap; }
 .stage { grid-area: stage; position: relative; height: var(--stage); border-radius: var(--radius-body); background: var(--glow); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .stage.is-turning { cursor: grabbing; }
@@ -395,7 +395,14 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--color-muted); }
 /* Solange kein Modell da ist, deckt der Hinweis den Schein ab, sonst stünde graue Schrift auf Grau */
 @media (prefers-color-scheme: dark) { .wait { background: var(--color-desk); } }
-.say { grid-area: hint; min-height: 1.5em; margin-inline: auto; text-align: center; font-size: var(--text-sm); color: var(--color-ink-2); }
+/* Der Hinweis steht unter der Mitte des Modells, solange rechts der Schalter Platz hat. Ohne width: 0 machte die Zeile das Modell breiter als die Seite. */
+.under { grid-area: hint; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr); align-items: center; gap: var(--space-xs); width: 0; min-width: 100%; }
+.say { grid-column: 2; min-height: 1.5em; text-align: center; font-size: var(--text-sm); color: var(--color-ink-2); }
+.switch { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding-inline: var(--space-xs); border-radius: var(--radius-stock); font-size: var(--text-sm); font-weight: 500; line-height: 1.2; text-align: right; color: var(--color-ink-2); }
+.track { position: relative; flex: none; width: 40px; height: 24px; border-radius: 12px; background: var(--color-muted); transition: background-color var(--dur-micro) var(--ease-out); }
+.track::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--color-cotton); transition: transform var(--dur-micro) var(--ease-out); }
+.switch[aria-checked="true"] .track { background: var(--color-accent-2); }
+.switch[aria-checked="true"] .track::after { transform: translateX(16px); }
 .show .lids { grid-area: lids; justify-self: start; }
 .show .lids button { display: flex; align-items: center; gap: var(--space-2xs); }
 .show .zoom { grid-area: zoom; justify-self: end; flex-wrap: nowrap; gap: var(--space-xs); }
@@ -421,12 +428,14 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 .tags[data-kind="near"] .tag { background: color-mix(in oklab, var(--color-cotton) 92%, transparent); text-align: center; }
 /* Nur mit der Maus: nach dem Antippen bliebe die Farbe stehen, Abgewähltes sähe weiter ausgewählt aus */
 @media (hover: hover) {
+  .switch:hover { background: color-mix(in oklab, var(--color-cotton) 50%, transparent); }
   .show .zoom button:not([aria-disabled="true"]):hover, .tags[data-kind] .tag:hover { background: var(--color-mark); }
   .key-row:where(:not([open])) summary:hover { background: color-mix(in oklab, var(--color-mark) 55%, transparent); }
   .key-text a:hover { color: var(--color-accent-2); }
 }
 .show .zoom button:not([aria-disabled="true"]):active, .tags[data-kind] .tag:active, .key-row summary:active, .key-text a:active { background: color-mix(in oklab, var(--color-accent) 40%, var(--color-cotton)); }
 .key-text a:active { color: var(--color-ink); }
+.switch:active { background: var(--color-mark); }
 .tag.is-picked, .tags[data-kind] .tag.is-picked { background: var(--color-accent-2); color: var(--color-cotton); }
 .tag.is-picked b, .tag.is-picked small, .tags[data-kind="number"] .is-picked b { color: inherit; }
 
@@ -458,27 +467,30 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
 
 /* Neben dem Modell scrollt die Liste für sich, damit die Kamera stehen bleibt */
 @media (min-width: 67.51rem) {
-  .show:not([hidden]) ~ .keys { max-height: calc(var(--stage) + 82px); padding-top: 0; scroll-padding-top: 7rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .show:not([hidden]) ~ .keys { max-height: calc(var(--stage) + 105px); padding-top: 0; scroll-padding-top: 7rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
   .show:not([hidden]) ~ .keys .keys-bar { position: sticky; top: 0; z-index: var(--z-raised); margin-inline: calc(var(--space-md) * -1); padding: var(--space-md) var(--space-lg) var(--space-xs); background: var(--color-cotton); border-bottom: 1px solid var(--color-rule); }
 }
 @media (max-width: 67.5rem) {
   :root { --stage: 520px; }
   /* Das Modell bleibt beim Lesen stehen: Was den Fokus bekommt oder ausgewählt wird, soll nicht darunter landen */
-  html:has(.show:not([hidden])) { scroll-padding-top: calc(var(--stage) + 7rem); }
+  html:has(.show:not([hidden])) { scroll-padding-top: calc(var(--stage) + 8.75rem); }
   .turntable { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
   .show { background: var(--color-desk) var(--tex-desk); padding-bottom: var(--space-xs); top: 0; padding-top: var(--space-2xs); }
 }
 @media (max-width: 45rem) {
   :root { --stage: clamp(320px, 44svh, 420px); }
   .turntable { gap: var(--space-xs); padding-top: var(--space-2xs); }
-  .show { grid-template: "views views views" "stage stage stage" "hint lids zoom" / minmax(0, 1fr) auto auto; gap: 0 var(--space-xs); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .show { grid-template: "views views views" "stage stage stage" "lids all zoom" "hint hint hint" / auto minmax(0, 1fr) auto; gap: 0 var(--space-xs); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
   .show .choice { margin-left: 0; gap: 0; }
   .show .choice button { --pad: clamp(4px, 10vw - 28px, var(--space-xs)); }
   .show .zoom { gap: var(--space-2xs); }
-  /* Neben dem Hinweis ist nur Platz für das Zeichen, der Name steht im aria-label */
+  .under { display: contents; }
+  .switch { grid-area: all; justify-self: center; min-width: 0; padding-inline: var(--space-3xs); }
+  .switch span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+  /* Neben dem Schalter ist nur Platz für das Zeichen, der Name steht im aria-label */
   .show .lids button { --pad: var(--space-xs); width: 44px; padding-inline: 0; justify-content: center; }
   .show .lids span { display: none; }
-  .say { align-self: center; margin-inline: 0; text-align: left; line-height: 1.35; }
+  .say { grid-area: hint; line-height: 1.35; }
   .keys { padding-inline: var(--space-xs); }
 }
 @media (pointer: coarse), (max-width: 45rem) { .key-text .values a, .key-menu a { padding-block: 10px; } }
@@ -488,6 +500,10 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
   html:has(.show:not([hidden])) { scroll-padding-top: 0; }
 }
 @media (forced-colors: active) {
+  .track { forced-color-adjust: none; background: ButtonText; }
+  .track::after { background: ButtonFace; }
+  .switch[aria-checked="true"] .track { background: Highlight; }
+  .switch[aria-checked="true"] .track::after { background: HighlightText; }
   .key-row[open] summary, .tag.is-picked, .tags[data-kind] .tag.is-picked { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .key-row[open] summary *, .tag.is-picked * { color: HighlightText; }
   .key-row[open] .key-nr, .key-row[open] .key-mark, .key-row[open] .key-mark * { background: HighlightText; color: Highlight; }
@@ -522,7 +538,10 @@ h1 { font-size: var(--text-lg); line-height: 1.25; letter-spacing: -0.015em; }
       <div class="tags" id="tags" aria-hidden="true" hidden></div>
       <p class="wait" id="wait">Das Modell wird aufgebaut …</p>
     </div>
-    <p class="say" id="hint" role="status"></p>
+    <div class="under">
+      <p class="say" id="hint" role="status"></p>
+      <button type="button" class="switch" id="all" role="switch" aria-checked="false"><span>Alle Beschriftungen</span><i class="track" aria-hidden="true"></i></button>
+    </div>
   </section>
   <script>document.getElementById('show').hidden = false;</script>
 
@@ -5561,10 +5580,10 @@ const cuts = (line, b) => { const c = [[b.x, b.y], [b.x + b.w, b.y], [b.x + b.w,
 const gapTo = ([p, q], at) => { const way = [q[0] - p[0], q[1] - p[1]], t = Math.max(0, Math.min(1, ((at[0] - p[0]) * way[0] + (at[1] - p[1]) * way[1]) / (way[0] ** 2 + way[1] ** 2 || 1))); return Math.hypot(p[0] + way[0] * t - at[0], p[1] + way[1] * t - at[1]); };
 
 // Alle Plätze rund um eine Taste, die im Bild liegen und keine Taste verdecken, die nächsten zuerst
-function places(item, seen, { w, h }) {
-  const all = RINGS.flatMap(ring => WAYS.map(([dx, dy, shift]) => {
+function places(item, seen, { w, h, text = 1 }) {
+  const line = LINE * text, all = RINGS.flatMap(ring => WAYS.map(([dx, dy, shift]) => {
     const far = (item.r + ring) * (dx && dy ? 0.72 : 1);
-    const b = { id: item.id, w: item.w, h: LINE, x: item.at[0] + dx * (far + item.w / 2) + (shift - 0.5) * item.w, y: item.at[1] + dy * (far + LINE / 2) - LINE / 2 };
+    const b = { id: item.id, w: item.w, h: line, x: item.at[0] + dx * (far + item.w / 2) + (shift - 0.5) * item.w, y: item.at[1] + dy * (far + line / 2) - line / 2 };
     b.ray = [edgeOf(b, item.at), item.at];
     // Eine Linie quer über eine andere Taste ist erlaubt, aber nur, wenn sonst nichts frei ist
     b.cost = ring + (dx ? 0 : 2) + (seen.some(o => o !== item && gapTo(b.ray, o.at) < o.r * 0.9) ? 60 : 0);
@@ -5600,28 +5619,35 @@ function beside(items, seen, size) {
 
 // Breite eines Schilds, nach schmalen, breiten und übrigen Zeichen geschätzt. Reicht in Segoe UI und Arial für alle Namen.
 const textWidth = text => Math.ceil([...text].reduce((sum, c) => sum + (/[iljtfr,./ -]/.test(c) ? 5 : /[mwMW]/.test(c) ? 12.5 : 8.2), 18));
-// Die Tasten, die man von hier sieht, mit ihrem Ort im Bild; r ist der Platz, den ein Schild frei lassen muss
+// Die Tasten, die man von hier sieht, mit ihrem Ort im Bild; r ist der Platz, den ein Schild frei lassen muss.
+// size.text sagt, wievielmal so groß wie üblich die Schrift eingestellt ist.
 const WIDTH = Object.fromEntries(KEYS.map((k, i) => [k.id, textWidth(`${i + 1} ${k.tag ?? k.name}`)]));
 function marks(view, size) {
   const { eye, scale, project } = lens(view, size);
   return KEYS.flatMap(({ id }) => {
     const spot = seen(id, eye, view.open);
-    return spot ? [{ id, spot: spot.at, at: project(spot.at), inset: spot.inset * scale, r: (SPOTS[id].inset ? SPOTS[id].r : 3) * scale, w: WIDTH[id] }] : [];
+    return spot ? [{ id, spot: spot.at, at: project(spot.at), inset: spot.inset * scale, r: (SPOTS[id].inset ? SPOTS[id].r : 3) * scale, w: WIDTH[id] * (size.text ?? 1) }] : [];
   });
 }
 
+// Was beschriftet werden soll: alles (null) oder nur die ausgewählte Taste und was hinter offenen Klappen zum Vorschein kommt
+const wanted = (all, picked) => (all ? null : id => id === picked || Boolean(SPOTS[id].flap));
+
 // Beschriftet, was im Ausschnitt liegt: mit Namen in den Spalten, solange alle Tasten dazwischen passen, sonst direkt daneben,
-// und wo dafür kein Platz ist, mit Nummern am Rand.
-function label(items, size, zoom) {
-  if (zoom === 1) return layout(items, size);
-  const inside = edge => items.filter(({ at: [x, y] }) => x > edge && x < size.w - edge && y > FRAME && y < size.h - FRAME);
-  const { kind, w } = sizeFor(size, items.length), numbers = SIZES.filter(s => s.kind === 'number');
-  if (kind !== 'number' && inside(EDGE + w + 6).length === items.length) return layout(items, size);
-  const boxes = beside(inside(FRAME), items, size);
-  return boxes ? { kind: 'near', boxes } : layout(inside(EDGE + numbers[0].w + 6), size, numbers);
+// und wo dafür kein Platz ist, mit Nummern am Rand. only wählt aus, was ein Schild bekommt; frei bleiben müssen trotzdem alle Tasten.
+function label(items, size, zoom, only = null) {
+  const some = only ? items.filter(i => only(i.id)) : items, { kind, w } = sizeFor(size, some.length);
+  // Auf schmalen Flächen reicht es für alle nur zu Nummern, und bei großer Schrift sind die Spalten zu eng. Ein paar einzelne Namen passen dann neben ihre Tasten.
+  const tight = only && (kind === 'number' || size.text > 1.1);
+  if (zoom === 1 && !tight) return layout(some, size);
+  const inside = (list, edge) => list.filter(({ at: [x, y] }) => x > edge && x < size.w - edge && y > FRAME && y < size.h - FRAME);
+  const numbers = SIZES.filter(s => s.kind === 'number');
+  if (kind !== 'number' && !tight && inside(items, EDGE + w + 6).length === items.length) return layout(some, size);
+  const boxes = beside(inside(some, FRAME), items, size);
+  return boxes ? { kind: 'near', boxes } : layout(inside(some, EDGE + numbers[0].w + 6), size, numbers);
 }
 
-return { CENTER, FOV, VIEWS, PITCH, ZOOM, eyeAt, nearest, sizeFor, scaleFor, lens, seen, layout, marks, label };
+return { CENTER, FOV, VIEWS, PITCH, ZOOM, eyeAt, nearest, sizeFor, scaleFor, lens, seen, layout, marks, wanted, label };
 })();
 // src/lib/zoom.mjs
 const m7 = (() => {
@@ -6553,7 +6579,7 @@ const m0 = (() => {
 // Seite „Kamera in 3D“: Drehen, Zoomen, Beschriften, Antippen, Klappen öffnen. Gezeichnet wird nur, wenn sich etwas ändert.
 const { THREE } = m1;
 const { KEYS } = m2;
-const { CENTER, FOV, PITCH, VIEWS, ZOOM, label, lens, marks, nearest, seen } = m3;
+const { CENTER, FOV, PITCH, VIEWS, ZOOM, label, lens, marks, nearest, seen, wanted } = m3;
 const { anchor, blend, grab, notch, step } = m7;
 const { buildModel, studio } = m8;
 
@@ -6572,7 +6598,8 @@ const plate = key => `<span class="tag-name"><b>${key.nr}</b> ${key.tag ?? key.n
 // open: 0 sind die Klappen zu, 1 sind sie offen, dazwischen schwingen sie gerade
 const view = { yaw: VIEWS.front.yaw, pitch: VIEWS.front.pitch, zoom: 1, focus: CENTER, open: 0 };
 let size = { w: 0, h: 0 }, scene3d = null, frame = 0, glide = 0;
-let shown = [], dots = [], picked = null, onlySeen = small.matches;
+// shown: was man von hier sieht, ob mit Schild oder ohne; dots: wo die Linien der Schilder enden; every: alle Schilder zeigen
+let shown = [], dots = [], picked = null, every = false, onlySeen = small.matches;
 let goal = null, grip = null, swiped = false, keyTurn = false, pause = 0;
 
 // ---- Zeichnen ----
@@ -6589,14 +6616,14 @@ function paint() {
 
 // ---- Beschriften ----
 // Die Schilder, wie sie jetzt stehen oder nach der laufenden Drehung stehen werden
-const labels = (v = glide ? goal : view) => label(marks(v, size), size, v.zoom);
+const labels = (v = glide ? goal : view) => label(marks(v, size), size, v.zoom, wanted(every, picked));
 function hideTags() { tags.hidden = true; }
 function settle() {
   // Mit zwei Fingern trifft niemand die ganze Kamera genau
   if (view.zoom < 1.01) view.zoom = 1;
-  const { kind, boxes } = labels(), n = v => v.toFixed(1);
+  const { kind, boxes } = labels(), all = every ? boxes : label(marks(view, size), size, view.zoom).boxes, n = v => v.toFixed(1);
   const ends = b => { const [x1, y1, x2, y2] = b.line.map(n); return `x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"`; };
-  shown = boxes.map(b => b.id);
+  shown = [...new Set([...all, ...boxes].map(b => b.id))];
   dots = boxes.map(b => [b.id, b.line[2], b.line[3]]);
   tags.dataset.kind = kind;
   tags.innerHTML = `<svg>${boxes.map(b => `<line class="halo" ${ends(b)}/><line ${ends(b)}/>`).join('')}${boxes.map(b => `<circle cx="${n(b.line[2])}" cy="${n(b.line[3])}" r="3"/>`).join('')}</svg>${
@@ -6616,7 +6643,9 @@ function markPicked() {
     : `${view.zoom > 1 ? 'In diesem Ausschnitt' : 'Von hier'} ist keine Taste zu sehen. ${behind ? lift : 'Ziehen dreht weiter.'}`;
 }
 // Beschriftet wird erst, wenn niemand mehr dreht oder zoomt
-function rest() { if (!held.size && !glide && !keyTurn && !pause) settle(); }
+const still = () => !held.size && !glide && !keyTurn && !pause;
+function rest() { if (still()) settle(); }
+$('all').addEventListener('click', () => { every = !every; $('all').setAttribute('aria-checked', String(every)); rest(); });
 
 // ---- Liste ----
 function filterList() {
@@ -6643,7 +6672,11 @@ function pick(id) {
   for (const [key, row] of rows) row.open = key === id;
   if (id) tint(id, true);
   if (id && (!labels().boxes.some(b => b.id === id) || (glide ? goal : view).zoom < nearer(id))) bring(id);
-  else { markPicked(); filterList(); draw(); }
+  else {
+    // Mit der Auswahl wechselt auch ihr Schild. Bewegt sich noch etwas, kommt es danach.
+    if (still()) settle(); else { markPicked(); filterList(); }
+    draw();
+  }
   if (id) rows.get(id).scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
 }
 list.addEventListener('toggle', e => {
@@ -6835,7 +6868,7 @@ document.addEventListener('touchstart', () => {}, { passive: true });
 
 // ---- Start: erst die Seite zeigen, dann das Modell aufbauen ----
 function measure() {
-  size = { w: stage.clientWidth, h: stage.clientHeight };
+  size = { w: stage.clientWidth, h: stage.clientHeight, text: Math.max(1, parseFloat(getComputedStyle(document.documentElement).fontSize) / 16) };
   if (!size.w || !size.h) return;
   if (scene3d) {
     const { renderer } = scene3d, dense = Math.min(window.devicePixelRatio, 2);
@@ -6874,7 +6907,10 @@ function start() {
   measure();
 }
 pressView('front');
-new ResizeObserver(measure).observe(stage);
+// Der Schalter wird mit der Schrift breiter: So fällt auf, wenn jemand sie größer stellt, ohne dass sich die Fläche ändert
+const sizes = new ResizeObserver(measure);
+sizes.observe(stage);
+sizes.observe($('all'));
 watchDensity();
 requestAnimationFrame(() => setTimeout(start));
 

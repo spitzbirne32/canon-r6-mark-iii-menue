@@ -1,11 +1,11 @@
 
 /* ---- Seite „Kamera in 3D“, ergänzt die Gestaltung des Menüfinders ---- */
-:root { --stage: clamp(560px, 100dvh - 190px, 700px); --glow: radial-gradient(closest-side, var(--color-cotton), transparent); }
+:root { --stage: clamp(480px, 100dvh - 190px, 700px); --glow: radial-gradient(closest-side, var(--color-cotton), transparent); }
 /* Im Dunkeln steht die schwarze Kamera vor einem helleren Schein, sonst verschwände ihr Umriss */
 @media (prefers-color-scheme: dark) { :root { --glow: radial-gradient(closest-side, oklch(62% 0.01 60), oklch(34% 0.01 50) 62%, transparent); } }
 .turntable { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 360px); gap: var(--space-md) var(--space-lg); max-width: var(--container); margin-inline: auto; padding: var(--space-md) var(--gutter) var(--space-xl); align-items: start; }
 .no-model { grid-column: 1 / -1; max-width: 60ch; }
-.show { position: sticky; top: var(--space-sm); z-index: var(--z-raised); display: grid; grid-template: "lids views zoom" "stage stage stage" "hint hint hint" / minmax(max-content, 1fr) max-content minmax(max-content, 1fr); gap: var(--space-xs); min-width: 0; }
+.show { position: sticky; top: var(--space-sm); z-index: var(--z-raised); display: grid; grid-template: "lids views zoom" "stage stage stage" "hint hint hint" / minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr); gap: var(--space-xs); min-width: 0; }
 .show .choice { grid-area: views; justify-content: center; flex-wrap: wrap; }
 .stage { grid-area: stage; position: relative; height: var(--stage); border-radius: var(--radius-body); background: var(--glow); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .stage.is-turning { cursor: grabbing; }
@@ -13,7 +13,14 @@
 .wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--color-muted); }
 /* Solange kein Modell da ist, deckt der Hinweis den Schein ab, sonst stünde graue Schrift auf Grau */
 @media (prefers-color-scheme: dark) { .wait { background: var(--color-desk); } }
-.say { grid-area: hint; min-height: 1.5em; margin-inline: auto; text-align: center; font-size: var(--text-sm); color: var(--color-ink-2); }
+/* Der Hinweis steht unter der Mitte des Modells, solange rechts der Schalter Platz hat. Ohne width: 0 machte die Zeile das Modell breiter als die Seite. */
+.under { grid-area: hint; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr); align-items: center; gap: var(--space-xs); width: 0; min-width: 100%; }
+.say { grid-column: 2; min-height: 1.5em; text-align: center; font-size: var(--text-sm); color: var(--color-ink-2); }
+.switch { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding-inline: var(--space-xs); border-radius: var(--radius-stock); font-size: var(--text-sm); font-weight: 500; line-height: 1.2; text-align: right; color: var(--color-ink-2); }
+.track { position: relative; flex: none; width: 40px; height: 24px; border-radius: 12px; background: var(--color-muted); transition: background-color var(--dur-micro) var(--ease-out); }
+.track::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--color-cotton); transition: transform var(--dur-micro) var(--ease-out); }
+.switch[aria-checked="true"] .track { background: var(--color-accent-2); }
+.switch[aria-checked="true"] .track::after { transform: translateX(16px); }
 .show .lids { grid-area: lids; justify-self: start; }
 .show .lids button { display: flex; align-items: center; gap: var(--space-2xs); }
 .show .zoom { grid-area: zoom; justify-self: end; flex-wrap: nowrap; gap: var(--space-xs); }
@@ -39,12 +46,14 @@
 .tags[data-kind="near"] .tag { background: color-mix(in oklab, var(--color-cotton) 92%, transparent); text-align: center; }
 /* Nur mit der Maus: nach dem Antippen bliebe die Farbe stehen, Abgewähltes sähe weiter ausgewählt aus */
 @media (hover: hover) {
+  .switch:hover { background: color-mix(in oklab, var(--color-cotton) 50%, transparent); }
   .show .zoom button:not([aria-disabled="true"]):hover, .tags[data-kind] .tag:hover { background: var(--color-mark); }
   .key-row:where(:not([open])) summary:hover { background: color-mix(in oklab, var(--color-mark) 55%, transparent); }
   .key-text a:hover { color: var(--color-accent-2); }
 }
 .show .zoom button:not([aria-disabled="true"]):active, .tags[data-kind] .tag:active, .key-row summary:active, .key-text a:active { background: color-mix(in oklab, var(--color-accent) 40%, var(--color-cotton)); }
 .key-text a:active { color: var(--color-ink); }
+.switch:active { background: var(--color-mark); }
 .tag.is-picked, .tags[data-kind] .tag.is-picked { background: var(--color-accent-2); color: var(--color-cotton); }
 .tag.is-picked b, .tag.is-picked small, .tags[data-kind="number"] .is-picked b { color: inherit; }
 
@@ -76,27 +85,30 @@
 
 /* Neben dem Modell scrollt die Liste für sich, damit die Kamera stehen bleibt */
 @media (min-width: 67.51rem) {
-  .show:not([hidden]) ~ .keys { max-height: calc(var(--stage) + 82px); padding-top: 0; scroll-padding-top: 7rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .show:not([hidden]) ~ .keys { max-height: calc(var(--stage) + 105px); padding-top: 0; scroll-padding-top: 7rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
   .show:not([hidden]) ~ .keys .keys-bar { position: sticky; top: 0; z-index: var(--z-raised); margin-inline: calc(var(--space-md) * -1); padding: var(--space-md) var(--space-lg) var(--space-xs); background: var(--color-cotton); border-bottom: 1px solid var(--color-rule); }
 }
 @media (max-width: 67.5rem) {
   :root { --stage: 520px; }
   /* Das Modell bleibt beim Lesen stehen: Was den Fokus bekommt oder ausgewählt wird, soll nicht darunter landen */
-  html:has(.show:not([hidden])) { scroll-padding-top: calc(var(--stage) + 7rem); }
+  html:has(.show:not([hidden])) { scroll-padding-top: calc(var(--stage) + 8.75rem); }
   .turntable { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
   .show { background: var(--color-desk) var(--tex-desk); padding-bottom: var(--space-xs); top: 0; padding-top: var(--space-2xs); }
 }
 @media (max-width: 45rem) {
   :root { --stage: clamp(320px, 44svh, 420px); }
   .turntable { gap: var(--space-xs); padding-top: var(--space-2xs); }
-  .show { grid-template: "views views views" "stage stage stage" "hint lids zoom" / minmax(0, 1fr) auto auto; gap: 0 var(--space-xs); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .show { grid-template: "views views views" "stage stage stage" "lids all zoom" "hint hint hint" / auto minmax(0, 1fr) auto; gap: 0 var(--space-xs); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
   .show .choice { margin-left: 0; gap: 0; }
   .show .choice button { --pad: clamp(4px, 10vw - 28px, var(--space-xs)); }
   .show .zoom { gap: var(--space-2xs); }
-  /* Neben dem Hinweis ist nur Platz für das Zeichen, der Name steht im aria-label */
+  .under { display: contents; }
+  .switch { grid-area: all; justify-self: center; min-width: 0; padding-inline: var(--space-3xs); }
+  .switch span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+  /* Neben dem Schalter ist nur Platz für das Zeichen, der Name steht im aria-label */
   .show .lids button { --pad: var(--space-xs); width: 44px; padding-inline: 0; justify-content: center; }
   .show .lids span { display: none; }
-  .say { align-self: center; margin-inline: 0; text-align: left; line-height: 1.35; }
+  .say { grid-area: hint; line-height: 1.35; }
   .keys { padding-inline: var(--space-xs); }
 }
 @media (pointer: coarse), (max-width: 45rem) { .key-text .values a, .key-menu a { padding-block: 10px; } }
@@ -106,6 +118,10 @@
   html:has(.show:not([hidden])) { scroll-padding-top: 0; }
 }
 @media (forced-colors: active) {
+  .track { forced-color-adjust: none; background: ButtonText; }
+  .track::after { background: ButtonFace; }
+  .switch[aria-checked="true"] .track { background: Highlight; }
+  .switch[aria-checked="true"] .track::after { background: HighlightText; }
   .key-row[open] summary, .tag.is-picked, .tags[data-kind] .tag.is-picked { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .key-row[open] summary *, .tag.is-picked * { color: HighlightText; }
   .key-row[open] .key-nr, .key-row[open] .key-mark, .key-row[open] .key-mark * { background: HighlightText; color: Highlight; }

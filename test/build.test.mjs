@@ -85,3 +85,9 @@ test('der Knopf für die Klappen nennt, was er tut, und ob sie offen sind', () =
   assert.match(kamera, /<button type="button" id="flaps" aria-pressed="false"[^>]*>/);
   assert.match(kamera, /<button type="button" data-filter="all">Alle 31<\/button>/);
 });
+
+test('der Schalter für alle Beschriftungen ist ein echter Schalter und steht am Anfang auf aus', () => {
+  assert.match(kamera, /<button type="button" [^>]*id="all" role="switch" aria-checked="false"[^>]*>[\s\S]*?Alle Beschriftungen[\s\S]*?<\/button>/);
+  const show = kamera.slice(kamera.indexOf('id="show"'), kamera.indexOf('</section>', kamera.indexOf('id="show"')));
+  assert.match(show, /id="all"/, 'ohne 3D-Modell ist auch der Schalter weg');
+});
